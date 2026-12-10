@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+pipeline/raw/
+packages/*/data/
+docs/
