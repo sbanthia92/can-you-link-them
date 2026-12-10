@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "data:pull": "tsx src/wikidata/pull.ts",
+    "spike": "tsx src/spike/run.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"
