@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 import { playerDetailsQuery, playersQuery, stintsQuery, teamsQuery } from "./queries";
 import type { RawPlayer, RawStint, RawTeam } from "./raw";
 import { RAW_DIR, saveGz } from "./raw";
-import { chunk, entityId, list, runQuery, val } from "./sparql";
+import { chunk, entityId, isItemId, list, runQuery, val } from "./sparql";
 import { pullSpotCheck } from "./wikipedia";
 
 const MIN_SITELINKS = 5;
@@ -54,7 +54,8 @@ async function pullStints(ids: string[]): Promise<RawStint[]> {
   for (const batch of chunk(ids, 150)) {
     for (const b of await runQuery(stintsQuery(batch))) {
       const st = val(b, "st")!;
-      if (byStatement.has(st)) continue; // duplicate qualifiers: keep the first
+      // Skip duplicate rows and "unknown value" teams, which have no item id.
+      if (byStatement.has(st) || !isItemId(entityId(val(b, "team")!))) continue;
       const sp = val(b, "startP");
       const ep = val(b, "endP");
       byStatement.set(st, {

@@ -23,6 +23,13 @@ export function list(b: Binding, key: string): string[] {
   return v ? v.split("|").filter(Boolean) : [];
 }
 
+class FatalQueryError extends Error {}
+
+/** True for a plain Wikidata item id like "Q42" (not unknown-value or blank nodes). */
+export function isItemId(id: string): boolean {
+  return /^Q\d+$/.test(id);
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function runQuery(query: string, attempts = 5): Promise<Binding[]> {
@@ -42,10 +49,15 @@ export async function runQuery(query: string, attempts = 5): Promise<Binding[]> 
         const wait = Number(res.headers.get("retry-after")) || 5 * 2 ** i;
         throw new Error(`HTTP ${res.status}, retry in ${wait}s`, { cause: wait });
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      if (!res.ok) {
+        // Client errors (bad query) won't succeed on retry: fail at once with the server's reason.
+        const text = await res.text();
+        throw new FatalQueryError(`HTTP ${res.status}: ${text.slice(-500)}`);
+      }
       const json = (await res.json()) as { results: { bindings: Binding[] } };
       return json.results.bindings;
     } catch (e) {
+      if (e instanceof FatalQueryError) throw e;
       lastError = e;
       const wait =
         typeof (e as Error).cause === "number" ? ((e as Error).cause as number) : 5 * 2 ** i;
