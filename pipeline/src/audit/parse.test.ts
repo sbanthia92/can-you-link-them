@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { firstLinkTarget, monthMentions, parseSeniorRows, parseYears } from "./parse";
+import {
+  firstLinkTarget,
+  isFootballBio,
+  monthMentions,
+  parseSeniorRows,
+  parseYears,
+} from "./parse";
 
 describe("audit parsing", () => {
   it("reads infobox rows with link targets and loans", () => {
@@ -28,5 +34,14 @@ describe("audit parsing", () => {
     expect(m).toContainEqual({ clubTitle: "AFC Ajax", month: 7, year: 2001, verb: "join" });
     expect(m).toContainEqual({ clubTitle: "Malmö FF", month: 8, year: 2001, verb: "leave" });
     expect(monthMentions(text, new Set(["Malmö FF"]))).toHaveLength(1);
+  });
+});
+
+describe("isFootballBio", () => {
+  it("accepts football biographies only", () => {
+    expect(isFootballBio("{{Infobox football biography\n| name = X")).toBe(true);
+    expect(isFootballBio("{{ infobox Football biography | name = X")).toBe(true);
+    expect(isFootballBio("{{Infobox officeholder\n| name = Y")).toBe(false);
+    expect(isFootballBio("")).toBe(false);
   });
 });

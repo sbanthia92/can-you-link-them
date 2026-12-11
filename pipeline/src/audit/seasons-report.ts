@@ -11,12 +11,21 @@ import type { WikiStint } from "./pairs";
 import { classifyPairs, wikiStints } from "./pairs";
 import type { CheckResult, PlayerTransfers } from "./seasons";
 import { bestResult, checkTouch } from "./seasons";
+import { parseReviews, withReview } from "./reviewed";
+import { readFileSync } from "node:fs";
 
 const nowYear = new Date().getUTCFullYear();
 const pages = loadGz<AuditPage[]>("wikipedia-audit.json.gz");
 const seasons = loadGz<SeasonPage[]>("season-transfers.json.gz");
-const names = new Map(loadGz<RawPlayer[]>("players.json.gz").map((p) => [p.id, p.name ?? p.id]));
+const titles = new Map(pages.map((p) => [p.player, p.title]));
+// Some Wikidata items lack an English label; fall back to the Wikipedia title.
+const names = new Map(
+  loadGz<RawPlayer[]>("players.json.gz").map((p) => [p.id, p.name ?? titles.get(p.id) ?? p.id]),
+);
 
+const reviews = parseReviews(
+  readFileSync(new URL("../../review/one-year-pairs.csv", import.meta.url), "utf8"),
+);
 const stints = wikiStints(pages);
 const { kinds, touches } = classifyPairs(stints, nowYear);
 
@@ -42,6 +51,7 @@ const awayOnLoan = (player: string, clubQid: string, year: number) =>
 
 const counts: Record<CheckResult, number> = { proven: 0, none: 0, unproven: 0 };
 const examples: Record<CheckResult, string[]> = { proven: [], none: [], unproven: [] };
+const reviewed: Record<CheckResult, number> = { proven: 0, none: 0, unproven: 0 };
 for (const [key, list] of touches) {
   const results = list.map((t) =>
     checkTouch(
@@ -59,13 +69,14 @@ for (const [key, list] of touches) {
   );
   const r = bestResult(results);
   counts[r]++;
-  const t = list[0]!;
-  if (examples[r].length < 8) {
+  reviewed[withReview(r, reviews.get(key))]++;
+  // Show the stint pair that decided it.
+  const t = list[Math.max(0, results.indexOf(r))]!;
+  if (examples[r].length < 12) {
     examples[r].push(
       `${names.get(t.a.player)} / ${names.get(t.b.player)}: ${t.a.clubTitle} ${t.year}`,
     );
   }
-  void key;
 }
 
 const found = seasons.filter((p) => p.found);
@@ -79,6 +90,8 @@ const out = [
   `| Proven by transfer dates | ${counts.proven} |`,
   `| Ruled out by transfer dates | ${counts.none} |`,
   `| Still unproven | ${counts.unproven} |`,
+  "",
+  `After hand review (pipeline/review/one-year-pairs.csv): ${reviewed.proven} linked, ${reviewed.none} not linked, ${reviewed.unproven} still unproven.`,
   "",
   ...(["proven", "none", "unproven"] as const).flatMap((k) => [
     `${k}:`,

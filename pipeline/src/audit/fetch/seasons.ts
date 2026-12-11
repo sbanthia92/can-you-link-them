@@ -56,19 +56,27 @@ function resolver(q: Query) {
   };
 }
 
-/** Asked title → wikitext (following redirects). */
+/** Asked title → wikitext (following redirects and "continue" for big batches). */
 async function wikitexts(titles: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  for (const batch of chunk(titles, 10)) {
-    const { query } = (await getJson(
-      "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=" +
-        encodeURIComponent(batch.join("|")),
-    )) as { query: Query };
-    const to = resolver(query);
-    const byTitle = new Map(query.pages.map((p) => [p.title, p]));
-    for (const t of batch) {
-      const text = byTitle.get(to(t))?.revisions?.[0]?.slots.main.content;
-      if (text) out.set(t, text);
+  for (const batch of chunk(titles, 20)) {
+    let cont: Record<string, string> = {};
+    for (;;) {
+      const json = (await getJson(
+        "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles=" +
+          encodeURIComponent(batch.join("|")) +
+          Object.entries(cont)
+            .map(([k, v]) => `&${k}=${encodeURIComponent(v)}`)
+            .join(""),
+      )) as { continue?: Record<string, string>; query: Query };
+      const to = resolver(json.query);
+      const byTitle = new Map(json.query.pages.map((p) => [p.title, p]));
+      for (const t of batch) {
+        const text = byTitle.get(to(t))?.revisions?.[0]?.slots.main.content;
+        if (text) out.set(t, text);
+      }
+      if (!json.continue) break;
+      cont = json.continue;
     }
     console.log(`season pages: ${out.size} found of ${titles.length}`);
   }

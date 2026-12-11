@@ -45,6 +45,11 @@ function rawField(wikitext: string, name: string): string | null {
   return m ? m[1]! : null;
 }
 
+/** True for an article with a football biography infobox (drops politicians, actors, officials). */
+export function isFootballBio(wikitext: string): boolean {
+  return /\{\{\s*Infobox football biography/i.test(wikitext);
+}
+
 /** Senior club rows (clubsN / yearsN) from the infobox, keeping link targets. */
 export function parseSeniorRows(wikitext: string): InfoboxRow[] {
   const rows: InfoboxRow[] = [];

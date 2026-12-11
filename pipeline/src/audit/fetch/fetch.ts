@@ -7,9 +7,11 @@ import type { RawPlayer } from "../../wikidata/raw";
 import { loadGz, saveGz } from "../../wikidata/raw";
 import { chunk } from "../../wikidata/sparql";
 import type { InfoboxRow } from "../parse";
-import { monthMentions, parseSeniorRows } from "../parse";
+import { isFootballBio, monthMentions, parseSeniorRows } from "../parse";
 
 const TOP = Number(process.env.AUDIT_TOP ?? 200);
+/** Fetch extra players so that TOP remain after dropping non-footballers. */
+const POOL = Math.ceil(TOP * 1.15) + 20;
 const UA = "football-puzzle-data-pipeline/0.1 (open-source; data audit)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,23 +50,32 @@ async function enwikiTitles(ids: string[]): Promise<Map<string, string>> {
   return out;
 }
 
-/** Wikipedia title → wikitext. */
+/** Wikipedia title → wikitext. Follows "continue" when a batch is too big for one reply. */
 async function wikitexts(titles: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  for (const batch of chunk(titles, 10)) {
-    const json = (await getJson(
-      "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content&rvslots=main&titles=" +
-        encodeURIComponent(batch.join("|")),
-    )) as {
-      query: {
-        normalized?: { from: string; to: string }[];
-        pages: { title: string; revisions?: { slots: { main: { content: string } } }[] }[];
+  for (const batch of chunk(titles, 20)) {
+    let cont: Record<string, string> = {};
+    for (;;) {
+      const json = (await getJson(
+        "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content&rvslots=main&titles=" +
+          encodeURIComponent(batch.join("|")) +
+          Object.entries(cont)
+            .map(([k, v]) => `&${k}=${encodeURIComponent(v)}`)
+            .join(""),
+      )) as {
+        continue?: Record<string, string>;
+        query: {
+          normalized?: { from: string; to: string }[];
+          pages: { title: string; revisions?: { slots: { main: { content: string } } }[] }[];
+        };
       };
-    };
-    const back = new Map((json.query.normalized ?? []).map((n) => [n.to, n.from]));
-    for (const p of json.query.pages) {
-      const text = p.revisions?.[0]?.slots.main.content;
-      if (text) out.set(back.get(p.title) ?? p.title, text);
+      const back = new Map((json.query.normalized ?? []).map((n) => [n.to, n.from]));
+      for (const p of json.query.pages) {
+        const text = p.revisions?.[0]?.slots.main.content;
+        if (text) out.set(back.get(p.title) ?? p.title, text);
+      }
+      if (!json.continue) break;
+      cont = json.continue;
     }
     console.log(`pages: ${out.size}/${titles.length}`);
   }
@@ -101,15 +112,26 @@ async function titleQids(titles: string[]): Promise<Map<string, string>> {
 async function main() {
   const players = loadGz<RawPlayer[]>("players.json.gz")
     .sort((a, b) => b.sitelinks - a.sitelinks)
-    .slice(0, TOP);
+    .slice(0, POOL);
   const titles = await enwikiTitles(players.map((p) => p.id));
   const texts = await wikitexts([...titles.values()]);
 
-  const parsed = players.map((p) => {
-    const title = titles.get(p.id) ?? null;
-    const text = title ? (texts.get(title) ?? "") : "";
-    return { player: p.id, title, rows: parseSeniorRows(text), mentions: monthMentions(text) };
-  });
+  // Keep the TOP most famous players whose article is a football biography with clubs.
+  const parsed = players
+    .map((p) => {
+      const title = titles.get(p.id) ?? null;
+      const text = title ? (texts.get(title) ?? "") : "";
+      return {
+        player: p.id,
+        title,
+        footballer: isFootballBio(text),
+        rows: parseSeniorRows(text),
+        mentions: monthMentions(text),
+      };
+    })
+    .filter((p) => p.footballer && p.rows.length > 0)
+    .slice(0, TOP);
+  console.log(`kept ${parsed.length} footballers from ${players.length} candidates`);
   const allTitles = new Set<string>();
   for (const p of parsed) {
     for (const r of p.rows) if (r.clubTitle) allTitles.add(r.clubTitle);

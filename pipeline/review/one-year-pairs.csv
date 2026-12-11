@@ -1,0 +1,377 @@
+player_a,player_b,club,year,name_a,name_b,club_name,teammates,confirmed,note
+Q615,Q119562,Q7156,2021,Lionel Messi,Sergio Agüero,FC Barcelona,N,yes,"Messi's contract expired Jun 30, 2021 (left Aug 2021) before 2021–22 competitive games; Agüero debuted Oct 2021."
+Q142794,Q83006,Q7156,2013,Neymar,David Villa,FC Barcelona,N,yes,Villa sold to Atlético Madrid Jul 2013 before Neymar's competitive debut (Aug 2013 Supercopa).
+Q529207,Q483577,Q7156,1997,Ronaldo,Rivaldo,FC Barcelona,N,yes,Ronaldo left for Inter Milan Jun 1997; Rivaldo joined Aug 1997.
+Q46896,Q1255625,Q7156,2009,Zlatan Ibrahimović,Samuel Eto'o,FC Barcelona,N,yes,"Direct swap transfer on Jul 27, 2009."
+Q46896,Q17499,Q7156,2011,Zlatan Ibrahimović,Cesc Fàbregas,FC Barcelona,N,yes,"Ibrahimović on loan at AC Milan in 2010–11, sold Jun 2011; Fàbregas signed Aug 2011."
+Q39444,Q17507,Q7156,2008,Ronaldinho,Gerard Piqué,FC Barcelona,N,yes,Piqué left academy in 2004 without a senior app and returned May 2008; Ronaldinho left Jul 2008 before 2008–09 competitive games.
+Q39444,Q172720,Q7156,2008,Ronaldinho,Daniel Alves,FC Barcelona,N,yes,Alves signed Jul 2008; Ronaldinho left Jul 2008 before 2008–09 competitive games.
+Q39444,Q49704,Q7156,2008,Ronaldinho,Sergio Busquets,FC Barcelona,N,yes,Ronaldinho left Jul 2008; Busquets promoted from Barça B and debuted Sep 2008.
+Q26517,Q17499,Q7156,2014,Luis Suárez,Cesc Fàbregas,FC Barcelona,N,yes,Fàbregas sold to Chelsea Jun 2014; Suárez arrived Jul 2014 (FIFA-banned until Oct 2014).
+Q26517,Q17158,Q7156,2014,Luis Suárez,Carles Puyol,FC Barcelona,N,yes,Puyol retired May 2014; Suárez joined Jul 2014.
+Q26517,Q47548,Q7156,2014,Luis Suárez,Víctor Valdés,FC Barcelona,N,yes,Valdés left Jun 2014; Suárez joined Jul 2014.
+Q26517,Q180553,Q7156,2014,Luis Suárez,Alexis Sánchez,FC Barcelona,N,yes,Sánchez left for Arsenal Jul 2014; Suárez joined Jul 2014 (banned until Oct 2014).
+Q151269,Q455462,Q7156,2022,Robert Lewandowski,Antoine Griezmann,FC Barcelona,N,yes,Griezmann on loan at Atlético Madrid from Aug 2021 (permanent Oct 2022); Lewandowski joined Jul 2022.
+Q151269,Q20994118,Q7156,2026,Robert Lewandowski,Rodri,FC Barcelona,N,yes,Lewandowski left for Chicago Fire FC (MLS) in 2026 before Rodri's Aug 2026 arrival.
+Q43729,Q483577,Q7156,2002,Andrés Iniesta,Rivaldo,FC Barcelona,N,no,Rivaldo left Jul 2002; Iniesta debuted Oct 2002; unconfirmed if Iniesta was ever an unused sub in 2001–02.
+Q43729,Q311872,Q7156,2018,Andrés Iniesta,Philippe Coutinho,FC Barcelona,Y,yes,"Played together Jan–May 2018 (e.g., 2018 Copa del Rey final vs Sevilla, Apr 21, 2018)."
+Q43729,Q163666,Q7156,2002,Andrés Iniesta,Pepe Reina,FC Barcelona,N,no,Reina left summer 2002; Iniesta debuted Oct 2002; unconfirmed if both shared a 2001–02 senior matchday squad.
+Q45901,Q83006,Q7156,2010,Thierry Henry,David Villa,FC Barcelona,N,yes,Henry left for NY Red Bulls Jul 2010 before 2010–11 competitive season.
+Q45901,Q161571,Q7156,2010,Thierry Henry,Javier Mascherano,FC Barcelona,N,yes,Henry left Jul 2010; Mascherano joined Aug 2010.
+Q113704154,Q20851003,Q7156,2023,Lamine Yamal,Ousmane Dembélé,FC Barcelona,Y,yes,"Both subbed on in Barcelona 4–0 Real Betis, La Liga, Apr 29, 2023."
+Q113704154,Q49704,Q7156,2023,Lamine Yamal,Sergio Busquets,FC Barcelona,Y,yes,"Busquets started, Yamal subbed on in Barcelona 4–0 Real Betis, La Liga, Apr 29, 2023."
+Q113704154,Q187159,Q7156,2023,Lamine Yamal,Jordi Alba,FC Barcelona,Y,yes,"Yamal subbed on, Alba unused sub in Barcelona 4–0 Real Betis, La Liga, Apr 29, 2023."
+Q113704154,Q20994118,Q7156,2026,Lamine Yamal,Rodri,FC Barcelona,Y,yes,Teammates in Barcelona's 2026–27 competitive first-team squad (Aug–Dec 2026).
+Q455462,Q119562,Q7156,2021,Antoine Griezmann,Sergio Agüero,FC Barcelona,N,yes,"Agüero injured Aug 8, 2021 (debuted Oct 17, 2021); Griezmann loaned to Atlético Madrid Aug 31, 2021."
+Q455462,Q44977,Q7156,2022,Antoine Griezmann,Pierre-Emerick Aubameyang,FC Barcelona,N,yes,Griezmann was on loan at Atlético Madrid throughout Aubameyang's Feb–Sep 2022 spell.
+Q17500,Q487459,Q7156,2015,Xavi Hernández,Arda Turan,FC Barcelona,N,yes,Xavi left Jun 2015; Turan signed Jul 2015 and was ineligible until Jan 2016 (FIFA ban).
+Q17500,Q187125,Q7156,1998,Xavi Hernández,Hristo Stoichkov,FC Barcelona,N,no,Stoichkov left Mar 1998; Xavi debuted Aug 1998; unconfirmed if Xavi was an unused sub in 1997–98.
+Q17507,Q180326,Q7156,2008,Gerard Piqué,Lilian Thuram,FC Barcelona,N,yes,Thuram left Jun 2008; Piqué returned May 2008 before 2008–09 competitive games.
+Q17507,Q659634,Q7156,2008,Gerard Piqué,Deco,FC Barcelona,N,yes,Deco sold to Chelsea Jun 2008 before 2008–09 competitive games.
+Q119562,Q311872,Q7156,2021,Sergio Agüero,Philippe Coutinho,FC Barcelona,Y,yes,"Both subbed on in Barcelona 3–1 Valencia, La Liga, Oct 17, 2021."
+Q47778,Q188720,Q7156,1989,Gary Lineker,Michael Laudrup,FC Barcelona,N,yes,Lineker left for Tottenham summer 1989; Laudrup joined summer 1989.
+Q47778,Q192635,Q7156,1989,Gary Lineker,Ronald Koeman,FC Barcelona,N,yes,Lineker left for Tottenham summer 1989; Koeman joined summer 1989.
+Q83006,Q184277,Q7156,2010,David Villa,Yaya Touré,FC Barcelona,N,yes,"Touré sold to Man City Jul 2, 2010 before 2010–11 competitive games."
+Q172720,Q180326,Q7156,2008,Daniel Alves,Lilian Thuram,FC Barcelona,N,yes,Thuram left Jun 2008; Alves joined Jul 2008.
+Q172720,Q659634,Q7156,2008,Daniel Alves,Deco,FC Barcelona,N,yes,Deco left Jun 2008; Alves joined Jul 2008.
+Q17499,Q115453,Q7156,2014,Cesc Fàbregas,Ivan Rakitić,FC Barcelona,N,yes,"Fàbregas sold to Chelsea Jun 12, 2014; Rakitić signed Jun 16, 2014."
+Q49704,Q180326,Q7156,2008,Sergio Busquets,Lilian Thuram,FC Barcelona,N,yes,Thuram left Jun 2008; Busquets promoted from Barça B and debuted Sep 2008.
+Q49704,Q659634,Q7156,2008,Sergio Busquets,Deco,FC Barcelona,N,yes,Deco left Jun 2008; Busquets promoted from Barça B and debuted Sep 2008.
+Q178649,Q483145,Q7156,1995,Romário,Luís Figo,FC Barcelona,N,yes,Romário left for Flamengo Jan 1995; Figo joined summer 1995.
+Q483145,Q163666,Q7156,2000,Luís Figo,Pepe Reina,FC Barcelona,N,no,Figo left Jul 2000; Reina debuted Dec 2000; unconfirmed if Reina was an unused sub in 1999–2000.
+Q483145,Q192635,Q7156,1995,Luís Figo,Ronald Koeman,FC Barcelona,N,yes,Koeman left for Feyenoord summer 1995; Figo joined summer 1995.
+Q115453,Q17158,Q7156,2014,Ivan Rakitić,Carles Puyol,FC Barcelona,N,yes,Puyol retired May 2014; Rakitić joined Jun 2014.
+Q115453,Q47548,Q7156,2014,Ivan Rakitić,Víctor Valdés,FC Barcelona,N,yes,Valdés left Jun 2014; Rakitić joined Jun 2014.
+Q115453,Q180553,Q7156,2014,Ivan Rakitić,Alexis Sánchez,FC Barcelona,N,yes,Sánchez left for Arsenal Jul 2014 before 2014–15 competitive games.
+Q483577,Q47548,Q7156,2002,Rivaldo,Víctor Valdés,FC Barcelona,N,no,Rivaldo left Jul 2002; Valdés debuted Aug 2002; unconfirmed if Valdés was an unused sub in 2001–02.
+Q184277,Q161571,Q7156,2010,Yaya Touré,Javier Mascherano,FC Barcelona,N,yes,Touré sold Jul 2010; Mascherano joined Aug 2010.
+Q192671,Q161571,Q7156,2018,Arturo Vidal,Javier Mascherano,FC Barcelona,N,yes,Mascherano left Jan 2018; Vidal joined Aug 2018.
+Q311872,Q161571,Q7156,2018,Philippe Coutinho,Javier Mascherano,FC Barcelona,N,yes,"Coutinho arrived injured Jan 6, 2018 and debuted Jan 25, one day after Mascherano departed (Jan 24)."
+Q311872,Q44977,Q7156,2022,Philippe Coutinho,Pierre-Emerick Aubameyang,FC Barcelona,N,yes,"Coutinho loaned to Aston Villa Jan 7, 2022; Aubameyang joined Feb 2, 2022."
+Q163666,Q47548,Q7156,2002,Pepe Reina,Víctor Valdés,FC Barcelona,N,no,Reina left summer 2002; Valdés debuted Aug 2002; unconfirmed if Valdés was on a 2001–02 senior bench with Reina.
+Q20994118,Q188997,Q7156,2026,Rodri,Wojciech Szczęsny,FC Barcelona,Y,yes,"Both in squad for Barcelona 2–1 Manchester City, UCL, Dec 8, 2026."
+Q20994118,Q66606355,Q7156,2026,Rodri,Pedri,FC Barcelona,Y,yes,Teammates in Barcelona's 2026–27 competitive first-team squad (Aug–Dec 2026).
+Q487459,Q66606355,Q7156,2020,Arda Turan,Pedri,FC Barcelona,N,yes,"Turan's contract expired Jun 30, 2020 (after loan); Pedri debuted Sep 2020."
+Q10520,Q46896,Q483020,2013,David Beckham,Zlatan Ibrahimović,Paris Saint-Germain FC,Y,yes,"Played together Jan–May 2013 (e.g., PSG 2–0 Marseille, Ligue 1, Feb 24, 2013)."
+Q10520,Q167790,Q483020,2013,David Beckham,Edinson Cavani,Paris Saint-Germain FC,N,yes,Beckham retired May 2013; Cavani signed Jul 2013.
+Q10520,Q210453,Q483020,2013,David Beckham,Thiago Silva,Paris Saint-Germain FC,Y,yes,"Played together Jan–May 2013 (e.g., PSG 2–2 Barcelona, UCL, Apr 2, 2013)."
+Q615,Q616664,Q16844931,2026,Lionel Messi,Casemiro,Inter Miami CF,Y,yes,"Both played and scored in Inter Miami's MLS Matchday 23 match, Aug 30, 2026."
+Q26517,Q616664,Q16844931,2026,Luis Suárez,Casemiro,Inter Miami CF,Y,yes,"Both played and scored in Inter Miami's MLS Matchday 23 match, Aug 30, 2026."
+Q2339,Q22951255,Q18656,2015,Robin van Persie,Marcus Rashford,Manchester United F.C.,N,yes,"Van Persie left Jul 14, 2015; Rashford's first senior bench was Nov 21, 2015 vs Watford."
+Q129027,Q482955,Q18656,2011,Paul Pogba,Edwin van der Sar,Manchester United F.C.,N,no,"Pogba was on bench vs Crawley (Feb 19, 2011, FA Cup) without Van der Sar (Lindegaard/Kuszczak); unconfirmed if any other 2010–11 bench."
+Q22951255,Q251683,Q18656,2015,Marcus Rashford,Ángel Di María,Manchester United F.C.,N,yes,"Di María left Aug 6, 2015; Rashford's first senior bench was Nov 2015."
+Q22951255,Q482947,Q18656,2015,Marcus Rashford,Nani,Manchester United F.C.,N,yes,"Nani on loan at Sporting CP in 2014–15, sold Jul 6, 2015; Rashford's first senior bench was Nov 2015."
+Q128829,Q50600,Q18656,2009,Michael Owen,Carlos Tevez,Manchester United F.C.,N,yes,"Tevez's loan expired Jun 30, 2009; Owen signed Jul 3, 2009."
+Q47548,Q482947,Q18656,2015,Víctor Valdés,Nani,Manchester United F.C.,N,yes,"Nani on loan at Sporting CP all of 2014–15, sold Jul 6, 2015; Valdés joined Jan 2015."
+Q180553,Q4979316,Q18656,2020,Alexis Sánchez,Bruno Fernandes,Manchester United F.C.,N,yes,"Sánchez on loan at Inter Milan in 2019–20, permanent Aug 6, 2020; Fernandes joined Jan 2020."
+Q11571,Q43913,Q8682,2009,Cristiano Ronaldo,Arjen Robben,Real Madrid CF,N,yes,"Robben sold to Bayern Aug 28, 2009, 1 day before 2009–10 competitive opener (Aug 29 vs Deportivo)."
+Q11571,Q73360,Q8682,2018,Cristiano Ronaldo,Thibaut Courtois,Real Madrid CF,N,yes,Ronaldo sold to Juventus Jul 2018; Courtois signed Aug 2018.
+Q11571,Q102027,Q8682,2009,Cristiano Ronaldo,Fabio Cannavaro,Real Madrid CF,N,yes,Cannavaro returned to Juventus summer 2009 before 2009–10 season.
+Q11571,Q28973866,Q8682,2018,Cristiano Ronaldo,Vinícius Júnior,Real Madrid CF,N,yes,Ronaldo left Jul 2018; Vinícius joined Jul 2018 and debuted competitively Sep 2018.
+Q11571,Q124086,Q8682,2009,Cristiano Ronaldo,Wesley Sneijder,Real Madrid CF,N,yes,"Sneijder sold to Inter Milan Aug 27, 2009, before 2009–10 competitive opener (Aug 29)."
+Q11571,Q386876,Q8682,2011,Cristiano Ronaldo,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Both started and scored in Real Madrid 8–1 Almería, La Liga, May 21, 2011."
+Q11571,Q26069,Q8682,2009,Cristiano Ronaldo,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,"Huntelaar sold to AC Milan Aug 6, 2009, before 2009–10 competitive opener."
+Q1835,Q102027,Q8682,2006,Zinedine Zidane,Fabio Cannavaro,Real Madrid CF,N,yes,Zidane retired Jul 2006; Cannavaro signed Jul 2006.
+Q1835,Q45626,Q8682,2006,Zinedine Zidane,Ruud van Nistelrooy,Real Madrid CF,N,yes,Zidane retired Jul 2006; Van Nistelrooy signed Jul 2006.
+Q10520,Q43913,Q8682,2007,David Beckham,Arjen Robben,Real Madrid CF,N,yes,Beckham left Jun 2007; Robben signed Aug 2007.
+Q10520,Q38136,Q8682,2007,David Beckham,Marcelo Vieira,Real Madrid CF,Y,no,Both in 2006–07 squad (Jan–Jun 2007); exact shared competitive matchday sheet not verified.
+Q10520,Q124086,Q8682,2007,David Beckham,Wesley Sneijder,Real Madrid CF,N,yes,Beckham left Jun 2007; Sneijder signed Aug 2007.
+Q10520,Q485697,Q8682,2007,David Beckham,Pepe,Real Madrid CF,N,yes,Beckham left Jun 2007; Pepe signed Jul 2007.
+Q10520,Q483846,Q8682,2007,David Beckham,Gonzalo Higuaín,Real Madrid CF,Y,yes,"Both in squad for Real Madrid vs Deportivo La Coruña, La Liga, May 26, 2007 (Beckham started, Higuaín sub)."
+Q21621995,Q131234,Q8682,2024,Kylian Mbappé,Toni Kroos,Real Madrid CF,N,yes,"Kroos retired summer 2024; Mbappé joined Jul 1, 2024."
+Q529207,Q43913,Q8682,2007,Ronaldo,Arjen Robben,Real Madrid CF,N,yes,"Ronaldo left for AC Milan Jan 30, 2007; Robben signed Aug 2007."
+Q529207,Q38136,Q8682,2007,Ronaldo,Marcelo Vieira,Real Madrid CF,Y,no,"Marcelo debuted Jan 7, 2007 vs Deportivo (Ronaldo's last Real Madrid match); verify full matchday sheet."
+Q529207,Q124086,Q8682,2007,Ronaldo,Wesley Sneijder,Real Madrid CF,N,yes,Ronaldo left Jan 2007; Sneijder signed Aug 2007.
+Q529207,Q485697,Q8682,2007,Ronaldo,Pepe,Real Madrid CF,N,yes,Ronaldo left Jan 2007; Pepe signed Jul 2007.
+Q529207,Q483846,Q8682,2007,Ronaldo,Gonzalo Higuaín,Real Madrid CF,N,no,Higuaín joined Jan 2007 and debuted Jan 11 (Copa vs Betis); Ronaldo's last game was Jan 7; verify benches.
+Q1912,Q43913,Q8682,2009,Karim Benzema,Arjen Robben,Real Madrid CF,N,yes,"Robben sold Aug 28, 2009, before 2009–10 competitive opener (Aug 29)."
+Q1912,Q102027,Q8682,2009,Karim Benzema,Fabio Cannavaro,Real Madrid CF,N,yes,Cannavaro left summer 2009 before 2009–10 season.
+Q1912,Q66241169,Q8682,2023,Karim Benzema,Jude Bellingham,Real Madrid CF,N,yes,Benzema left Jun 2023; Bellingham joined summer 2023.
+Q1912,Q124086,Q8682,2009,Karim Benzema,Wesley Sneijder,Real Madrid CF,N,yes,"Sneijder sold Aug 27, 2009, before 2009–10 competitive opener (Aug 29)."
+Q1912,Q386876,Q8682,2011,Karim Benzema,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 (both scored in Real Madrid 8–1 Almería, May 21, 2011)."
+Q1912,Q26069,Q8682,2009,Karim Benzema,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,"Huntelaar sold Aug 6, 2009, before 2009–10 competitive opener."
+Q83488,Q184586,Q8682,2013,Mesut Özil,Gareth Bale,Real Madrid CF,N,yes,"Bale signed Sep 1, 2013; Özil sold to Arsenal Sep 2, 2013 with no competitive match between."
+Q83488,Q11576,Q8682,2010,Mesut Özil,Raúl,Real Madrid CF,N,yes,Raúl left for Schalke Jul 2010; Özil signed Aug 2010.
+Q83488,Q616664,Q8682,2013,Mesut Özil,Casemiro,Real Madrid CF,Y,yes,"Both started Real Madrid 3–1 Real Betis, La Liga, Apr 20, 2013."
+Q83488,Q45626,Q8682,2010,Mesut Özil,Ruud van Nistelrooy,Real Madrid CF,N,yes,Van Nistelrooy left for HSV Jan 2010; Özil signed Aug 2010.
+Q83488,Q386876,Q8682,2011,Mesut Özil,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 in La Liga, Copa del Rey, and UCL."
+Q83488,Q127452,Q8682,2013,Mesut Özil,Dani Carvajal,Real Madrid CF,Y,yes,"Özil started, Carvajal subbed on in Granada 0–1 Real Madrid, La Liga, Aug 26, 2013."
+Q11584,Q386876,Q8682,2011,Iker Casillas,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 (e.g., UCL knockouts & 2011 Copa del Rey final)."
+Q11584,Q26069,Q8682,2009,Iker Casillas,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–May 2009 in La Liga.
+Q531814,Q184586,Q8682,2013,Kaká,Gareth Bale,Real Madrid CF,N,yes,"Bale signed Sep 1, 2013; Kaká left for AC Milan Sep 2, 2013."
+Q531814,Q43913,Q8682,2009,Kaká,Arjen Robben,Real Madrid CF,N,yes,"Robben sold Aug 28, 2009, before 2009–10 competitive opener (Aug 29)."
+Q531814,Q102027,Q8682,2009,Kaká,Fabio Cannavaro,Real Madrid CF,N,yes,Cannavaro left summer 2009 before 2009–10 season.
+Q531814,Q616664,Q8682,2013,Kaká,Casemiro,Real Madrid CF,Y,yes,"Both on bench in Granada 0–1 Real Madrid, La Liga, Aug 26, 2013."
+Q531814,Q124086,Q8682,2009,Kaká,Wesley Sneijder,Real Madrid CF,N,yes,"Sneijder sold Aug 27, 2009, before 2009–10 competitive opener (Aug 29)."
+Q531814,Q386876,Q8682,2011,Kaká,Emmanuel Adebayor,Real Madrid CF,Y,yes,Played together Jan–May 2011 in La Liga and UCL.
+Q531814,Q26069,Q8682,2009,Kaká,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,"Huntelaar sold Aug 6, 2009, before 2009–10 competitive opener."
+Q531814,Q127452,Q8682,2013,Kaká,Dani Carvajal,Real Madrid CF,Y,yes,"Both on bench (Carvajal subbed on) in Granada 0–1 Real Madrid, La Liga, Aug 26, 2013."
+Q184586,Q483846,Q8682,2013,Gareth Bale,Gonzalo Higuaín,Real Madrid CF,N,yes,"Higuaín sold to Napoli Jul 2013; Bale signed Sep 1, 2013."
+Q43913,Q429039,Q8682,2007,Arjen Robben,Roberto Carlos,Real Madrid CF,N,yes,Roberto Carlos left Jun 2007; Robben signed Aug 2007.
+Q43913,Q250901,Q8682,2009,Arjen Robben,Álvaro Arbeloa,Real Madrid CF,N,yes,"Arbeloa rejoined Jul 29, 2009; Robben sold Aug 28, 2009 before 2009–10 competitive opener."
+Q214204,Q66241169,Q8682,2023,Eden Hazard,Jude Bellingham,Real Madrid CF,N,yes,Hazard left Jun 2023; Bellingham joined summer 2023.
+Q214204,Q969423,Q8682,2019,Eden Hazard,Keylor Navas,Real Madrid CF,N,yes,"Hazard injured in Aug 2019 (debuted Sep 14 vs Levante); Navas joined PSG Sep 2, 2019."
+Q1255625,Q483145,Q8682,2000,Samuel Eto'o,Luís Figo,Real Madrid CF,N,yes,Eto'o on loan/sold to Mallorca in 2000; Figo signed Jul 2000.
+Q368441,Q208104,Q8682,2014,James Rodríguez,Xabi Alonso,Real Madrid CF,Y,yes,"Both played in 2014 Supercopa de España vs Atlético Madrid (Aug 19 & Aug 22, 2014)."
+Q368441,Q251683,Q8682,2014,James Rodríguez,Ángel Di María,Real Madrid CF,Y,yes,"Both played in 2014 Supercopa de España 1st leg vs Atlético Madrid (Aug 19, 2014)."
+Q483309,Q483145,Q8682,2005,Sergio Ramos,Luís Figo,Real Madrid CF,N,yes,"Figo joined Inter Milan Aug 5, 2005; Ramos signed Aug 31, 2005 (Q483309 mapped to Sergio Ramos)."
+Q483309,Q128829,Q8682,2005,Sergio Ramos,Michael Owen,Real Madrid CF,N,yes,"Owen joined Newcastle and Ramos joined Real Madrid on Aug 31, 2005 (Q483309 mapped to Sergio Ramos)."
+Q483309,Q386876,Q8682,2011,Sergio Ramos,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Both started Real Madrid 8–1 Almería, La Liga, May 21, 2011 (Q483309 mapped to Sergio Ramos)."
+Q483309,Q26069,Q8682,2009,Sergio Ramos,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–May 2009 in La Liga (Q483309 mapped to Sergio Ramos).
+Q208104,Q131234,Q8682,2014,Xabi Alonso,Toni Kroos,Real Madrid CF,Y,yes,"Both played in 2014 Supercopa de España vs Atlético Madrid (Aug 19 & Aug 22, 2014)."
+Q208104,Q102027,Q8682,2009,Xabi Alonso,Fabio Cannavaro,Real Madrid CF,N,yes,Cannavaro left summer 2009; Alonso signed Aug 2009.
+Q208104,Q124086,Q8682,2009,Xabi Alonso,Wesley Sneijder,Real Madrid CF,N,yes,"Sneijder sold Aug 27, 2009, before 2009–10 competitive opener (Aug 29)."
+Q208104,Q969423,Q8682,2014,Xabi Alonso,Keylor Navas,Real Madrid CF,Y,yes,"2014 Supercopa de España (Aug 19/22, 2014): Alonso played, Navas sole backup GK after Diego López exited Aug 13."
+Q208104,Q386876,Q8682,2011,Xabi Alonso,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 in La Liga, Copa del Rey, and UCL."
+Q208104,Q26069,Q8682,2009,Xabi Alonso,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,"Huntelaar sold Aug 6, 2009, before 2009–10 competitive opener."
+Q251683,Q131234,Q8682,2014,Ángel Di María,Toni Kroos,Real Madrid CF,Y,yes,"Both played in 2014 Supercopa de España 1st leg vs Atlético Madrid (Aug 19, 2014)."
+Q251683,Q11576,Q8682,2010,Ángel Di María,Raúl,Real Madrid CF,N,yes,Raúl left for Schalke Jul 2010; Di María joined summer 2010 before 2010–11 competitive games.
+Q251683,Q45626,Q8682,2010,Ángel Di María,Ruud van Nistelrooy,Real Madrid CF,N,yes,Van Nistelrooy left for HSV Jan 2010; Di María signed Jun 2010.
+Q251683,Q386876,Q8682,2011,Ángel Di María,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 in La Liga, Copa del Rey, and UCL."
+Q102027,Q250901,Q8682,2009,Fabio Cannavaro,Álvaro Arbeloa,Real Madrid CF,N,yes,Arbeloa left summer 2006 (before Cannavaro arrived) and rejoined Jul 2009 (after Cannavaro returned to Juventus).
+Q102027,Q26069,Q8682,2009,Fabio Cannavaro,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–May 2009 in La Liga.
+Q429039,Q38136,Q8682,2007,Roberto Carlos,Marcelo Vieira,Real Madrid CF,Y,no,Both in 2006–07 squad (Jan–Jun 2007); exact shared competitive matchday sheet not verified.
+Q429039,Q124086,Q8682,2007,Roberto Carlos,Wesley Sneijder,Real Madrid CF,N,yes,Roberto Carlos left Jun 2007; Sneijder signed Aug 2007.
+Q429039,Q485697,Q8682,2007,Roberto Carlos,Pepe,Real Madrid CF,N,yes,Roberto Carlos left Jun 2007; Pepe signed Jul 2007.
+Q429039,Q483846,Q8682,2007,Roberto Carlos,Gonzalo Higuaín,Real Madrid CF,Y,yes,"Both in squad for Real Madrid vs Deportivo La Coruña, La Liga, May 26, 2007 (Roberto Carlos started, Higuaín sub)."
+Q429039,Q188720,Q8682,1996,Roberto Carlos,Michael Laudrup,Real Madrid CF,N,yes,Laudrup left summer 1996; Roberto Carlos joined summer 1996.
+Q11576,Q54094,Q8682,2010,Raúl,Sami Khedira,Real Madrid CF,N,yes,"Raúl left for Schalke Jul 26, 2010; Khedira signed Jul 30, 2010."
+Q11576,Q48770,Q8682,2010,Raúl,Álvaro Morata,Real Madrid CF,N,yes,Raúl left Jul 2010; Morata made his first senior squad/debut in Dec 2010 vs Zaragoza.
+Q483145,Q58441,Q8682,2005,Luís Figo,Robinho,Real Madrid CF,N,yes,"Figo joined Inter Milan Aug 5, 2005; Robinho joined Aug 25, 2005."
+Q483145,Q1939,Q8682,2000,Luís Figo,Nicolas Anelka,Real Madrid CF,N,yes,"Both transferred Jul 24, 2000 (Anelka to PSG, Figo to Real Madrid)."
+Q128829,Q58441,Q8682,2005,Michael Owen,Robinho,Real Madrid CF,N,no,"Robinho debuted Aug 28, 2005 vs Cádiz; Owen left Aug 31, 2005 — verify if Owen was in the Aug 28 squad."
+Q38136,Q386876,Q8682,2011,Marcelo Vieira,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 in La Liga, Copa del Rey, and UCL."
+Q38136,Q26069,Q8682,2009,Marcelo Vieira,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–May 2009 in La Liga.
+Q616664,Q483846,Q8682,2013,Casemiro,Gonzalo Higuaín,Real Madrid CF,Y,no,"Casemiro's sole 2012–13 first-team app was Apr 20, 2013 vs Betis (Benzema started); verify if Higuaín was on that bench."
+Q489039,Q386876,Q8682,2011,Raphaël Varane,Emmanuel Adebayor,Real Madrid CF,N,yes,"Adebayor's loan ended May/Jun 2011; Varane signed Jun 27, 2011."
+Q124086,Q250901,Q8682,2009,Wesley Sneijder,Álvaro Arbeloa,Real Madrid CF,N,yes,"Arbeloa rejoined Jul 29, 2009; Sneijder sold Aug 27, 2009 before 2009–10 competitive opener (Aug 29)."
+Q58441,Q250901,Q8682,2005,Robinho,Álvaro Arbeloa,Real Madrid CF,N,no,Arbeloa played for Castilla in 2005–06 before leaving Jul 2006; verify if Arbeloa was ever an unused senior sub with Robinho.
+Q45626,Q54094,Q8682,2010,Ruud van Nistelrooy,Sami Khedira,Real Madrid CF,N,yes,Van Nistelrooy left Jan 2010; Khedira signed Jul 2010.
+Q45626,Q48770,Q8682,2010,Ruud van Nistelrooy,Álvaro Morata,Real Madrid CF,N,yes,Van Nistelrooy left Jan 2010; Morata debuted Dec 2010.
+Q45626,Q26069,Q8682,2009,Ruud van Nistelrooy,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,Van Nistelrooy missed Nov 2008–Sep 2009 with knee injury; Huntelaar was at Real Madrid Jan–Aug 2009.
+Q485697,Q26932598,Q8682,2017,Pepe,Achraf Hakimi,Real Madrid CF,N,yes,Pepe left Jun 2017; Hakimi debuted competitively in 2017–18 (Oct 2017).
+Q485697,Q386876,Q8682,2011,Pepe,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Both started Real Madrid 8–1 Almería, La Liga, May 21, 2011."
+Q485697,Q26069,Q8682,2009,Pepe,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–Apr 2009 in La Liga.
+Q54094,Q386876,Q8682,2011,Sami Khedira,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Played together Jan–May 2011 in La Liga, Copa del Rey, and UCL."
+Q483846,Q386876,Q8682,2011,Gonzalo Higuaín,Emmanuel Adebayor,Real Madrid CF,Y,yes,Played together Apr–May 2011 after Higuaín returned from injury.
+Q483846,Q26069,Q8682,2009,Gonzalo Higuaín,Klaas-Jan Huntelaar,Real Madrid CF,Y,yes,Played together Jan–May 2009 in La Liga.
+Q483846,Q127452,Q8682,2013,Gonzalo Higuaín,Dani Carvajal,Real Madrid CF,N,yes,Carvajal was at Bayer Leverkusen in 2012–13 and returned Jun 2013; Higuaín sold to Napoli Jul 2013 before 2013–14 competitive games.
+Q26932598,Q48770,Q8682,2017,Achraf Hakimi,Álvaro Morata,Real Madrid CF,N,no,"Morata sold Jul 2017; Hakimi played for Castilla in 2016–17 — verify if Hakimi was an unused senior sub in 2016–17 (e.g., Copa del Rey)."
+Q250901,Q386876,Q8682,2011,Álvaro Arbeloa,Emmanuel Adebayor,Real Madrid CF,Y,yes,"Both started Real Madrid 8–1 Almería, La Liga, May 21, 2011."
+Q250901,Q26069,Q8682,2009,Álvaro Arbeloa,Klaas-Jan Huntelaar,Real Madrid CF,N,yes,"Arbeloa rejoined Jul 29, 2009; Huntelaar sold Aug 6, 2009 before 2009–10 competitive opener."
+Q386876,Q48770,Q8682,2011,Emmanuel Adebayor,Álvaro Morata,Real Madrid CF,N,no,Both in 2010–11 squad (Jan–May 2011); verify if Morata was on the bench with Adebayor in spring 2011.
+Q1835,Q68060,Q1422,2001,Zinedine Zidane,Gianluigi Buffon,Juventus FC,N,yes,Zidane sold to Real Madrid Jul 2001; Buffon signed Jul 2001.
+Q1835,Q45901,Q1422,1999,Zinedine Zidane,Thierry Henry,Juventus FC,Y,yes,Played together Jan–May 1999 in Serie A and UCL.
+Q1835,Q180326,Q1422,2001,Zinedine Zidane,Lilian Thuram,Juventus FC,N,yes,Zidane sold to Real Madrid Jul 2001; Thuram signed Jul 2001.
+Q68060,Q482955,Q1422,2001,Gianluigi Buffon,Edwin van der Sar,Juventus FC,N,yes,"Buffon signed Jul 2001; Van der Sar sold to Fulham Aug 1, 2001 before 2001–02 competitive games."
+Q68060,Q1939,Q1422,2013,Gianluigi Buffon,Nicolas Anelka,Juventus FC,Y,yes,"Buffon started, Anelka subbed on in Celtic 0–3 Juventus, UCL, Feb 12, 2013."
+Q45901,Q624,Q1422,1999,Thierry Henry,Alessandro Del Piero,Juventus FC,N,no,Del Piero missed Nov 1998–May 1999 with ACL injury during Henry's Jan–Aug 1999 spell; verify Jul 1999 Intertoto Cup squads.
+Q45901,Q508711,Q1422,1999,Thierry Henry,Didier Deschamps,Juventus FC,Y,yes,Played together Jan–May 1999 in Serie A and UCL.
+Q45901,Q482955,Q1422,1999,Thierry Henry,Edwin van der Sar,Juventus FC,Y,no,"Van der Sar joined summer 1999; Henry sold to Arsenal Aug 3, 1999 — verify Jul 1999 Intertoto Cup squads."
+Q129027,Q624,Q1422,2012,Paul Pogba,Alessandro Del Piero,Juventus FC,N,yes,Del Piero left Jun 2012; Pogba joined Aug 2012.
+Q129027,Q172720,Q1422,2016,Paul Pogba,Daniel Alves,Juventus FC,N,yes,"Dani Alves joined Jun 2016; Pogba sold to Man Utd Aug 9, 2016 before 2016–17 competitive games."
+Q129027,Q483846,Q1422,2016,Paul Pogba,Gonzalo Higuaín,Juventus FC,N,yes,"Higuaín signed Jul 26, 2016; Pogba sold to Man Utd Aug 9, 2016 before 2016–17 competitive games."
+Q129027,Q1939,Q1422,2013,Paul Pogba,Nicolas Anelka,Juventus FC,Y,yes,"Both subbed on in Celtic 0–3 Juventus, UCL, Feb 12, 2013."
+Q129027,Q213427,Q1422,2022,Paul Pogba,Aaron Ramsey,Juventus FC,N,yes,"Ramsey terminated contract Jul 26, 2022 before 2022–23 competitive games; Pogba joined Jul 11, 2022."
+Q43926,Q166317,Q1422,2015,Andrea Pirlo,Paulo Dybala,Juventus FC,N,yes,Pirlo left for NYCFC Jul 2015; Dybala joined Jun 2015 before 2015–16 competitive games.
+Q43926,Q187171,Q1422,2015,Andrea Pirlo,Mario Mandžukić,Juventus FC,N,yes,Pirlo left Jul 2015; Mandžukić joined Jun 2015 before 2015–16 competitive games.
+Q43926,Q54094,Q1422,2015,Andrea Pirlo,Sami Khedira,Juventus FC,N,yes,Pirlo left Jul 2015; Khedira joined Jun 2015 before 2015–16 competitive games.
+Q43926,Q1939,Q1422,2013,Andrea Pirlo,Nicolas Anelka,Juventus FC,Y,yes,"Pirlo started, Anelka subbed on in Celtic 0–3 Juventus, UCL, Feb 12, 2013."
+Q172720,Q188997,Q1422,2017,Daniel Alves,Wojciech Szczęsny,Juventus FC,N,yes,Dani Alves left Jun 2017; Szczęsny joined Jul 2017.
+Q172720,Q48770,Q1422,2016,Daniel Alves,Álvaro Morata,Juventus FC,N,yes,Morata returned to Real Madrid Jun 2016; Dani Alves joined Jun 2016 before 2016–17 competitive games.
+Q251683,Q213427,Q1422,2022,Ángel Di María,Aaron Ramsey,Juventus FC,N,yes,"Di María joined Jul 8, 2022; Ramsey terminated contract Jul 26, 2022 before 2022–23 competitive games."
+Q102027,Q208050,Q1422,2010,Fabio Cannavaro,Leonardo Bonucci,Juventus FC,N,yes,Cannavaro left Jun 2010; Bonucci joined Jul 2010.
+Q166317,Q50600,Q1422,2015,Paulo Dybala,Carlos Tevez,Juventus FC,N,yes,Tevez left for Boca Juniors Jun 2015; Dybala joined Jun 2015 before 2015–16 competitive games.
+Q166317,Q192671,Q1422,2015,Paulo Dybala,Arturo Vidal,Juventus FC,N,yes,"Vidal sold to Bayern Jul 28, 2015 before 2015 Supercoppa Italiana (Aug 8)."
+Q508711,Q482955,Q1422,1999,Didier Deschamps,Edwin van der Sar,Juventus FC,N,yes,Deschamps joined Chelsea Jun 1999; Van der Sar joined Juventus summer 1999.
+Q482955,Q180326,Q1422,2001,Edwin van der Sar,Lilian Thuram,Juventus FC,N,yes,"Thuram joined Jul 2001; Van der Sar sold to Fulham Aug 1, 2001 before 2001–02 competitive games."
+Q50600,Q187171,Q1422,2015,Carlos Tevez,Mario Mandžukić,Juventus FC,N,yes,Tevez left Jun 2015; Mandžukić signed Jun 2015 before 2015–16 competitive games.
+Q50600,Q54094,Q1422,2015,Carlos Tevez,Sami Khedira,Juventus FC,N,yes,Tevez left Jun 2015; Khedira signed Jun 2015 before 2015–16 competitive games.
+Q50600,Q1939,Q1422,2013,Carlos Tevez,Nicolas Anelka,Juventus FC,N,yes,"Anelka's loan ended May/Jun 2013; Tevez signed Jun 26, 2013."
+Q187171,Q192671,Q1422,2015,Mario Mandžukić,Arturo Vidal,Juventus FC,N,yes,"Vidal sold to Bayern Jul 28, 2015 before 2015 Supercoppa Italiana (Aug 8)."
+Q187171,Q213427,Q1422,2019,Mario Mandžukić,Aaron Ramsey,Juventus FC,N,no,"Both on 2019–20 roster (Aug–Dec 2019); Ramsey debuted Sep 18, 2019 after injury; Mandžukić made 0 apps — verify Sep 2019 benches."
+Q192671,Q54094,Q1422,2015,Arturo Vidal,Sami Khedira,Juventus FC,N,yes,"Vidal sold to Bayern Jul 28, 2015 before 2015 Supercoppa Italiana (Aug 8)."
+Q192671,Q1939,Q1422,2013,Arturo Vidal,Nicolas Anelka,Juventus FC,Y,yes,"Vidal started, Anelka subbed on in Celtic 0–3 Juventus, UCL, Feb 12, 2013."
+Q80306,Q1939,Q1422,2013,Giorgio Chiellini,Nicolas Anelka,Juventus FC,Y,no,"Both in spring 2013 squad (Chiellini missed Celtic Feb 12 injured); verify shared matchday sheet (e.g., May 2013 Serie A)."
+Q178628,Q188720,Q1422,1985,Paolo Rossi,Michael Laudrup,Juventus FC,N,yes,Rossi sold to AC Milan summer 1985; Laudrup returned from Lazio loan summer 1985.
+Q208050,Q183967,Q1422,2010,Leonardo Bonucci,David Trezeguet,Juventus FC,Y,no,Both registered in Aug 2010 before Trezeguet joined Hércules Aug 28; verify Aug 2010 UEL qualifiers (Shamrock Rovers/Sturm Graz).
+Q208050,Q1939,Q1422,2013,Leonardo Bonucci,Nicolas Anelka,Juventus FC,Y,yes,"Bonucci started, Anelka subbed on in Celtic 0–3 Juventus, UCL, Feb 12, 2013."
+Q17515,Q102027,Q2641,1991,Diego Maradona,Fabio Cannavaro,SSC Napoli,N,yes,Maradona left Mar 1991 (suspension); Cannavaro was in youth setup and debuted Mar 1993.
+Q167790,Q483846,Q2641,2013,Edinson Cavani,Gonzalo Higuaín,SSC Napoli,N,yes,"Cavani sold to PSG Jul 16, 2013; Higuaín signed Jul 27, 2013."
+Q167790,Q163666,Q2641,2013,Edinson Cavani,Pepe Reina,SSC Napoli,N,yes,"Cavani sold to PSG Jul 16, 2013; Reina joined on loan Jul 2013."
+Q142794,Q58441,Q80955,2010,Neymar,Robinho,Santos FC,Y,yes,"Played together Jan–Aug 2010, winning Campeonato Paulista and Copa do Brasil."
+Q142794,Q311872,Q80955,2026,Neymar,Philippe Coutinho,Santos FC,Y,yes,"Both played in Santos 4–0 Botafogo, Brasileirão Série A, Dec 2, 2026 (Neymar 73 mins, Coutinho 30 mins)."
+Q46896,Q133556,Q204357,2018,Zlatan Ibrahimović,Ashley Cole,LA Galaxy,Y,yes,Played together during the 2018 MLS season (Mar–Oct 2018).
+Q459830,Q133556,Q204357,2016,Steven Gerrard,Ashley Cole,LA Galaxy,Y,yes,Played together during the 2016 MLS season (Mar–Nov 2016).
+Q10520,Q39444,Q1543,2009,David Beckham,Ronaldinho,AC Milan,Y,yes,Played together during Beckham's 2009 and 2010 loan spells.
+Q10520,Q531814,Q1543,2009,David Beckham,Kaká,AC Milan,Y,yes,Played together Jan–May 2009 in Serie A and UEFA Cup.
+Q10520,Q41244,Q1543,2009,David Beckham,Andriy Shevchenko,AC Milan,Y,yes,Played together Jan–May 2009 in Serie A.
+Q10520,Q43926,Q1543,2009,David Beckham,Andrea Pirlo,AC Milan,Y,yes,Played together during Beckham's 2009 and 2010 loan spells.
+Q10520,Q483027,Q1543,2009,David Beckham,Paolo Maldini,AC Milan,Y,yes,Played together Jan–May 2009 in Serie A.
+Q10520,Q44977,Q1543,2009,David Beckham,Pierre-Emerick Aubameyang,AC Milan,N,yes,Aubameyang was on loan at Dijon (2008–09) and Lille (2009–10) during both Beckham loans.
+Q10520,Q26069,Q1543,2009,David Beckham,Klaas-Jan Huntelaar,AC Milan,Y,yes,Played together Jan–Mar 2010 during Beckham's second loan spell.
+Q529207,Q39444,Q1543,2008,Ronaldo,Ronaldinho,AC Milan,N,yes,"Ronaldo's contract expired Jun 30, 2008; Ronaldinho joined Jul 2008."
+Q529207,Q41244,Q1543,2008,Ronaldo,Andriy Shevchenko,AC Milan,N,yes,Ronaldo left Jun 2008; Shevchenko returned on loan Aug 2008.
+Q529207,Q44977,Q1543,2008,Ronaldo,Pierre-Emerick Aubameyang,AC Milan,N,yes,Aubameyang stayed in Primavera during 2007–08 with 0 senior apps and went on loan Jun 2008.
+Q46896,Q26069,Q1543,2010,Zlatan Ibrahimović,Klaas-Jan Huntelaar,AC Milan,N,yes,"Ibrahimović signed Aug 28, 2010 (debuted Sep 11 vs Cesena); Huntelaar sold to Schalke Aug 31, 2010."
+Q46896,Q187171,Q1543,2021,Zlatan Ibrahimović,Mario Mandžukić,AC Milan,Y,yes,"Played together Jan–May 2021 in Serie A and Europa League (e.g., vs Atalanta, Jan 23, 2021)."
+Q46896,Q483846,Q1543,2019,Zlatan Ibrahimović,Gonzalo Higuaín,AC Milan,N,yes,Higuaín left Jan 2019 (to Chelsea); Ibrahimović returned Jan 2020.
+Q531814,Q483577,Q1543,2003,Kaká,Rivaldo,AC Milan,Y,yes,"Kaká started, Rivaldo unused sub in Club Brugge 0–1 AC Milan, UCL, Nov 4, 2003."
+Q531814,Q210453,Q1543,2009,Kaká,Thiago Silva,AC Milan,N,yes,"Thiago Silva ineligible for official matches until Jul 1, 2009 (non-EU quota); Kaká sold Jun 2009."
+Q531814,Q42731,Q1543,2014,Kaká,Fernando Torres,AC Milan,N,yes,"Kaká left Jun 30, 2014; Torres joined on loan Aug 2014."
+Q531814,Q202054,Q1543,2014,Kaká,Keisuke Honda,AC Milan,Y,yes,Played together Jan–May 2014 in Serie A and Coppa Italia.
+Q173139,Q483629,Q1543,1995,George Weah,Marco van Basten,AC Milan,N,yes,Van Basten played his last match May 1993 and retired Aug 1995; Weah joined summer 1995.
+Q67964,Q483629,Q1543,1995,Roberto Baggio,Marco van Basten,AC Milan,N,yes,Van Basten played his last match May 1993 and retired Aug 1995; Baggio joined Jul 1995.
+Q483629,Q46347,Q1543,1995,Marco van Basten,Patrick Vieira,AC Milan,N,yes,Van Basten retired Aug 1995; Vieira joined Nov 1995.
+Q1911,Q187171,Q1543,2021,Olivier Giroud,Mario Mandžukić,AC Milan,N,yes,Mandžukić left Jun 2021; Giroud signed Jul 2021.
+Q41244,Q210453,Q1543,2009,Andriy Shevchenko,Thiago Silva,AC Milan,N,yes,"Thiago Silva ineligible for official matches until Jul 1, 2009 (non-EU quota); Shevchenko's loan ended Jun 2009."
+Q41244,Q26069,Q1543,2009,Andriy Shevchenko,Klaas-Jan Huntelaar,AC Milan,N,yes,Shevchenko's loan ended Jun 2009; Huntelaar signed Aug 2009.
+Q483027,Q210453,Q1543,2009,Paolo Maldini,Thiago Silva,AC Milan,N,yes,"Thiago Silva ineligible for official matches until Jul 1, 2009 (non-EU quota); Maldini retired May 31, 2009."
+Q483027,Q26069,Q1543,2009,Paolo Maldini,Klaas-Jan Huntelaar,AC Milan,N,yes,Maldini retired May 2009; Huntelaar signed Aug 2009.
+Q58441,Q26069,Q1543,2010,Robinho,Klaas-Jan Huntelaar,AC Milan,N,yes,"Both transferred Aug 31, 2010 (Huntelaar to Schalke, Robinho to AC Milan)."
+Q163666,Q208050,Q1543,2018,Pepe Reina,Leonardo Bonucci,AC Milan,N,yes,"Reina joined Jul 2018; Bonucci returned to Juventus Aug 2, 2018 before 2018–19 competitive games."
+Q202054,Q208050,Q1543,2017,Keisuke Honda,Leonardo Bonucci,AC Milan,N,yes,Honda left Jun 2017; Bonucci joined Jul 2017.
+Q45901,Q57079,Q180305,1994,Thierry Henry,Jürgen Klinsmann,AS Monaco FC,N,yes,"Klinsmann joined Tottenham Jul 1994; Henry debuted Aug 31, 1994."
+Q173139,Q57079,Q180305,1992,George Weah,Jürgen Klinsmann,AS Monaco FC,N,yes,Weah joined PSG summer 1992; Klinsmann arrived summer 1992 as replacement.
+Q18237361,Q133556,Q2739,2016,Alisson Becker,Ashley Cole,AS Roma,N,yes,Cole left Jan 2016 (to LA Galaxy); Alisson arrived Jul 2016.
+Q529207,Q160206,Q631,2002,Ronaldo,Hernán Crespo,Inter Milan,N,yes,"Both transferred Aug 31, 2002 (Ronaldo to Real Madrid, Crespo to Inter)."
+Q1255625,Q261534,Q631,2011,Samuel Eto'o,Diego Forlán,Inter Milan,N,yes,"Eto'o sold to Anzhi Aug 23, 2011; Forlán signed Aug 31, 2011."
+Q1255625,Q160206,Q631,2009,Samuel Eto'o,Hernán Crespo,Inter Milan,N,yes,"Crespo left for Genoa summer 2009; Eto'o signed Jul 27, 2009."
+Q1255625,Q208050,Q631,2009,Samuel Eto'o,Leonardo Bonucci,Inter Milan,N,yes,Bonucci sold to Genoa Jun 2009; Eto'o signed Jul 2009.
+Q134976,Q163564,Q631,2015,Lukas Podolski,Nemanja Vidić,Inter Milan,Y,yes,Played together Jan–May 2015 in Serie A.
+Q134976,Q161054,Q631,2015,Lukas Podolski,Ivan Perišić,Inter Milan,N,yes,Podolski's loan ended Jun 2015; Perišić signed Aug 2015.
+Q134976,Q252190,Q631,2015,Lukas Podolski,Xherdan Shaqiri,Inter Milan,Y,yes,Played together Jan–May 2015 in Serie A.
+Q102027,Q170376,Q631,2003,Fabio Cannavaro,Gabriel Batistuta,Inter Milan,Y,yes,Played together Jan–May 2003 in Serie A.
+Q429039,Q185389,Q631,1995,Roberto Carlos,Dennis Bergkamp,Inter Milan,N,yes,Bergkamp joined Arsenal Jun 1995; Roberto Carlos joined Inter Jul 1995.
+Q483145,Q124086,Q631,2009,Luís Figo,Wesley Sneijder,Inter Milan,N,yes,Figo retired May 2009; Sneijder signed Aug 2009.
+Q160206,Q170376,Q631,2003,Hernán Crespo,Gabriel Batistuta,Inter Milan,N,no,Batistuta arrived Jan 2003 after Crespo's thigh injury; Crespo returned late Apr 2003 — verify May 2003 Serie A sheets.
+Q160206,Q124086,Q631,2009,Hernán Crespo,Wesley Sneijder,Inter Milan,N,yes,Crespo left for Genoa summer 2009; Sneijder signed Aug 2009.
+Q163564,Q52876,Q631,2014,Nemanja Vidić,Javier Zanetti,Inter Milan,N,yes,Zanetti retired May 2014; Vidić joined Jul 2014.
+Q163564,Q252190,Q631,2015,Nemanja Vidić,Xherdan Shaqiri,Inter Milan,Y,yes,Played together Jan–May 2015 in Serie A and Europa League.
+Q185389,Q52876,Q631,1995,Dennis Bergkamp,Javier Zanetti,Inter Milan,N,yes,Bergkamp joined Arsenal Jun 1995; Zanetti joined Inter summer 1995.
+Q124086,Q208050,Q631,2009,Wesley Sneijder,Leonardo Bonucci,Inter Milan,N,yes,Bonucci sold to Genoa Jun 2009; Sneijder signed Aug 2009.
+Q214903,Q26932598,Q631,2020,Diego Godín,Achraf Hakimi,Inter Milan,N,yes,"Godín left for Cagliari Sep 24, 2020; Inter's first 2020–21 competitive match was Sep 26 vs Fiorentina."
+Q196219,Q161054,Q631,2022,Henrikh Mkhitaryan,Ivan Perišić,Inter Milan,N,yes,"Perišić joined Tottenham summer 2022; Mkhitaryan joined Jul 2, 2022."
+Q52876,Q170376,Q631,2003,Javier Zanetti,Gabriel Batistuta,Inter Milan,Y,yes,Played together Jan–May 2003 in Serie A.
+Q161054,Q252190,Q631,2015,Ivan Perišić,Xherdan Shaqiri,Inter Milan,N,yes,"Shaqiri sold to Stoke City Aug 11, 2015; Perišić signed Aug 30, 2015."
+Q185389,Q192635,Q81888,1986,Dennis Bergkamp,Ronald Koeman,AFC Ajax,N,yes,"Koeman joined PSV summer 1986; Bergkamp debuted Dec 14, 1986 vs Roda JC."
+Q68060,Q128725,Q2693,2001,Gianluigi Buffon,Hidetoshi Nakata,Parma AC,N,yes,"Buffon sold to Juventus Jul 3, 2001; Nakata signed Jul 5, 2001."
+Q160206,Q187125,Q2693,1996,Hernán Crespo,Hristo Stoichkov,Parma AC,N,yes,Stoichkov returned to Barcelona Jul 1996; Crespo signed Aug 1996.
+Q180326,Q128725,Q2693,2001,Lilian Thuram,Hidetoshi Nakata,Parma AC,N,yes,Thuram sold to Juventus Jun 2001; Nakata signed Jul 2001.
+Q180326,Q187125,Q2693,1996,Lilian Thuram,Hristo Stoichkov,Parma AC,N,yes,Stoichkov returned to Barcelona Jul 1996; Thuram joined Jul 1996 before 1996–97 competitive games.
+Q26517,Q214903,Q499616,2006,Luis Suárez,Diego Godín,Club Nacional de Football,N,yes,Suárez sold to Groningen Jul 2006; Godín joined Nacional Aug 2006.
+Q26517,Q42731,Q1130849,2011,Luis Suárez,Fernando Torres,Liverpool F.C.,N,yes,"Both transferred Jan 31, 2011 (Torres to Chelsea, Suárez to Liverpool)."
+Q459830,Q602525,Q1130849,2015,Steven Gerrard,Roberto Firmino,Liverpool F.C.,N,yes,"Gerrard left for LA Galaxy Jul 1, 2015; Firmino joined Jul 2015."
+Q42731,Q273715,Q1130849,2011,Fernando Torres,Jordan Henderson,Liverpool F.C.,N,yes,"Torres sold to Chelsea Jan 31, 2011; Henderson signed Jun 2011."
+Q129700,Q209942,Q1130849,2016,Mario Balotelli,Sadio Mané,Liverpool F.C.,N,yes,"Balotelli omitted from Aug 2016 first-team squads and left for Nice Aug 31, 2016; Mané debuted Aug 14."
+Q208104,Q128829,Q1130849,2004,Xabi Alonso,Michael Owen,Liverpool F.C.,N,yes,"Owen sold to Real Madrid Aug 13, 2004; Alonso signed Aug 20, 2004."
+Q26517,Q459707,Q8701,2020,Luis Suárez,Diego Costa,Atlético Madrid,Y,yes,"Both played and scored in Atlético Madrid 6–1 Granada, La Liga, Sep 27, 2020."
+Q455462,Q73360,Q8701,2014,Antoine Griezmann,Thibaut Courtois,Atlético Madrid,N,yes,Courtois's loan ended Jun 2014; Griezmann signed Jul 2014.
+Q455462,Q83006,Q8701,2014,Antoine Griezmann,David Villa,Atlético Madrid,N,yes,Villa left for NYCFC Jun 2014; Griezmann signed Jul 2014.
+Q42731,Q261534,Q8701,2007,Fernando Torres,Diego Forlán,Atlético Madrid,N,yes,"Forlán signed Jun 30, 2007 as Torres's replacement; Torres sold to Liverpool Jul 4, 2007."
+Q42731,Q187171,Q8701,2015,Fernando Torres,Mario Mandžukić,Atlético Madrid,Y,yes,"Played together Jan–May 2015 in La Liga, Copa del Rey, and UCL."
+Q42731,Q487459,Q8701,2015,Fernando Torres,Arda Turan,Atlético Madrid,Y,yes,"Played together Jan–May 2015 in La Liga, Copa del Rey, and UCL."
+Q42731,Q20994118,Q8701,2018,Fernando Torres,Rodri,Atlético Madrid,N,yes,Torres left Jun 2018 (to Sagan Tosu); Rodri joined Jul 2018.
+Q119562,Q73360,Q8701,2011,Sergio Agüero,Thibaut Courtois,Atlético Madrid,N,yes,"Courtois loaned Jul 26, 2011; Agüero sold to Man City Jul 28, 2011 with no competitive match together."
+Q119562,Q487459,Q8701,2011,Sergio Agüero,Arda Turan,Atlético Madrid,N,yes,"Agüero sold to Man City Jul 28, 2011; Arda Turan signed Aug 9, 2011."
+Q73360,Q261534,Q8701,2011,Thibaut Courtois,Diego Forlán,Atlético Madrid,N,no,Both on roster Aug 2011 (Forlán exited Aug 31); verify UEL qualifiers (Vitória Guimarães Aug 18/25) & Osasuna Aug 28.
+Q73360,Q150268,Q8701,2011,Thibaut Courtois,David de Gea,Atlético Madrid,N,yes,"De Gea sold to Man Utd Jun 29, 2011; Courtois joined on loan Jul 26, 2011."
+Q73360,Q187171,Q8701,2014,Thibaut Courtois,Mario Mandžukić,Atlético Madrid,N,yes,Courtois returned to Chelsea Jun 2014; Mandžukić signed Jul 2014.
+Q261534,Q487459,Q8701,2011,Diego Forlán,Arda Turan,Atlético Madrid,N,no,"Turan signed Aug 9, 2011; Forlán exited Aug 31 — verify Aug 2011 UEL/La Liga sheets (Vitória Guimarães / Osasuna)."
+Q83006,Q187171,Q8701,2014,David Villa,Mario Mandžukić,Atlético Madrid,N,yes,Villa left Jun 2014; Mandžukić signed Jul 2014.
+Q150268,Q487459,Q8701,2011,David de Gea,Arda Turan,Atlético Madrid,N,yes,"De Gea sold Jun 29, 2011; Arda Turan signed Aug 9, 2011."
+Q187171,Q459707,Q8701,2014,Mario Mandžukić,Diego Costa,Atlético Madrid,N,yes,Costa sold to Chelsea Jul 2014; Mandžukić signed Jul 2014.
+Q214903,Q48770,Q8701,2019,Diego Godín,Álvaro Morata,Atlético Madrid,Y,yes,"Played together Jan–May 2019 in La Liga and UCL (e.g., vs Juventus, Feb 20, 2019)."
+Q20994118,Q19518278,Q8701,2018,Rodri,Diogo Jota,Atlético Madrid,N,yes,Jota made 0 competitive apps for Atlético and joined Wolves permanently Jul 2018; Rodri joined Jul 2018.
+Q20994118,Q48770,Q8701,2019,Rodri,Álvaro Morata,Atlético Madrid,Y,yes,"Played together Jan–May 2019 in La Liga and UCL (e.g., vs Juventus, Feb 20, 2019)."
+Q45901,Q1939,Q9617,1999,Thierry Henry,Nicolas Anelka,Arsenal F.C.,N,yes,"Anelka sold to Real Madrid Aug 2, 1999; Henry signed Aug 3, 1999."
+Q45901,Q134976,Q9617,2012,Thierry Henry,Lukas Podolski,Arsenal F.C.,N,yes,"Henry's loan ended Feb 17, 2012; Podolski joined summer 2012."
+Q45901,Q1911,Q9617,2012,Thierry Henry,Olivier Giroud,Arsenal F.C.,N,yes,"Henry's loan ended Feb 17, 2012; Giroud joined Jun 2012."
+Q45901,Q213427,Q9617,2012,Thierry Henry,Aaron Ramsey,Arsenal F.C.,Y,yes,Played together Jan–Feb 2012 during Henry's loan spell.
+Q45901,Q188997,Q9617,2012,Thierry Henry,Wojciech Szczęsny,Arsenal F.C.,Y,yes,"Played together Jan–Feb 2012 (e.g., Arsenal 7–1 Blackburn, PL, Feb 4, 2012)."
+Q45901,Q47230,Q9617,2012,Thierry Henry,Andrey Arshavin,Arsenal F.C.,Y,yes,"Played together Jan–Feb 2012 (Arshavin assisted Henry's winner at Sunderland, Feb 11, 2012)."
+Q45901,Q185572,Q9617,2012,Thierry Henry,Mikel Arteta,Arsenal F.C.,Y,yes,"Played together Jan–Feb 2012 (e.g., Arsenal 7–1 Blackburn, PL, Feb 4, 2012)."
+Q134976,Q483137,Q9617,2015,Lukas Podolski,Petr Čech,Arsenal F.C.,N,yes,"Čech signed Jun 29, 2015; Podolski sold to Galatasaray Jul 4, 2015 before 2015–16 competitive games."
+Q1911,Q196219,Q9617,2018,Olivier Giroud,Henrikh Mkhitaryan,Arsenal F.C.,Y,yes,"Both subbed on in Swansea 3–1 Arsenal, Premier League, Jan 30, 2018 (Mkhitaryan 60', Giroud 76')."
+Q1911,Q44977,Q9617,2018,Olivier Giroud,Pierre-Emerick Aubameyang,Arsenal F.C.,N,yes,"Both transferred Jan 31, 2018 (Aubameyang joined Arsenal, Giroud joined Chelsea)."
+Q1911,Q59306386,Q9617,2018,Olivier Giroud,Bukayo Saka,Arsenal F.C.,N,yes,"Giroud left Jan 31, 2018; Saka debuted Nov 29, 2018."
+Q17499,Q185572,Q9617,2011,Cesc Fàbregas,Mikel Arteta,Arsenal F.C.,N,yes,"Fàbregas sold to Barcelona Aug 15, 2011; Arteta signed Aug 31, 2011."
+Q185389,Q386876,Q9617,2006,Dennis Bergkamp,Emmanuel Adebayor,Arsenal F.C.,Y,yes,Played together Jan–May 2006 in the Premier League.
+Q180553,Q59306386,Q9617,2018,Alexis Sánchez,Bukayo Saka,Arsenal F.C.,N,yes,"Sánchez left for Man Utd Jan 22, 2018; Saka debuted Nov 29, 2018."
+Q133556,Q386876,Q9617,2006,Ashley Cole,Emmanuel Adebayor,Arsenal F.C.,Y,no,Adebayor joined Jan 2006 (UCL cup-tied); Cole returned from injury May 2006 — verify May 2006 PL sheets.
+Q188997,Q386876,Q9617,2009,Wojciech Szczęsny,Emmanuel Adebayor,Arsenal F.C.,N,no,"Szczęsny was an unused sub vs Stoke City (PL, May 24, 2009); verify if Adebayor was in that matchday squad."
+Q47230,Q386876,Q9617,2009,Andrey Arshavin,Emmanuel Adebayor,Arsenal F.C.,Y,yes,Played together Feb–May 2009 in the Premier League.
+Q28967995,Q26932598,Q41420,2020,Erling Haaland,Achraf Hakimi,Borussia Dortmund,Y,yes,"Played together Jan–Jun 2020 in Bundesliga, DFB-Pokal, and UCL."
+Q28967995,Q58377,Q41420,2020,Erling Haaland,André Schürrle,Borussia Dortmund,N,yes,Schürrle on loan at Spartak Moscow all of 2019–20 and retired Jul 2020; Haaland joined Jan 2020.
+Q20851003,Q110053,Q41420,2016,Ousmane Dembélé,Mats Hummels,Borussia Dortmund,N,yes,Hummels joined Bayern Munich summer 2016 before 2016–17 competitive games; Dembélé joined summer 2016.
+Q20851003,Q196219,Q41420,2016,Ousmane Dembélé,Henrikh Mkhitaryan,Borussia Dortmund,N,yes,"Mkhitaryan sold to Man Utd Jul 6, 2016; Dembélé joined summer 2016 before 2016–17 competitive games."
+Q66241169,Q26932598,Q41420,2020,Jude Bellingham,Achraf Hakimi,Borussia Dortmund,N,yes,"Hakimi's loan ended Jun 2020; Bellingham signed Jul 20, 2020."
+Q104454,Q196219,Q41420,2013,Mario Götze,Henrikh Mkhitaryan,Borussia Dortmund,N,yes,"Götze left Jul 1, 2013 and returned Jul 21, 2016; Mkhitaryan was at Dortmund Jul 2013–Jul 6, 2016."
+Q196219,Q58377,Q41420,2016,Henrikh Mkhitaryan,André Schürrle,Borussia Dortmund,N,yes,"Mkhitaryan sold Jul 6, 2016; Schürrle signed Jul 22, 2016."
+Q26932598,Q44977,Q41420,2018,Achraf Hakimi,Pierre-Emerick Aubameyang,Borussia Dortmund,N,yes,"Aubameyang sold to Arsenal Jan 31, 2018; Hakimi joined on loan Jul 11, 2018."
+Q44977,Q161054,Q41420,2013,Pierre-Emerick Aubameyang,Ivan Perišić,Borussia Dortmund,N,yes,"Perišić sold to Wolfsburg Jan 6, 2013; Aubameyang signed Jul 4, 2013."
+Q151269,Q131234,Q15789,2014,Robert Lewandowski,Toni Kroos,FC Bayern Munich,N,yes,"Lewandowski joined Jul 1, 2014; Kroos sold to Real Madrid Jul 17, 2014 before 2014–15 competitive games."
+Q151269,Q187171,Q15789,2014,Robert Lewandowski,Mario Mandžukić,FC Bayern Munich,N,yes,"Lewandowski joined Jul 1, 2014; Mandžukić sold to Atlético Madrid Jul 10, 2014."
+Q80471,Q107365,Q15789,2011,Miroslav Klose,Manuel Neuer,FC Bayern Munich,N,yes,Klose left for Lazio Jun 2011; Neuer joined summer 2011 before 2011–12 competitive games.
+Q80471,Q151260,Q15789,2011,Miroslav Klose,Jérôme Boateng,FC Bayern Munich,N,yes,Klose left Jun 2011; Boateng signed Jul 2011.
+Q43666,Q131261,Q15789,2008,Thomas Müller,Oliver Kahn,FC Bayern Munich,N,yes,"Kahn retired May 17, 2008; Müller debuted competitively Aug 15, 2008 vs HSV."
+Q43913,Q134976,Q15789,2009,Arjen Robben,Lukas Podolski,FC Bayern Munich,N,yes,"Podolski returned to Köln Jul 1, 2009; Robben signed Aug 28, 2009."
+Q368441,Q43682,Q15789,2017,James Rodríguez,Philipp Lahm,FC Bayern Munich,N,yes,"Lahm retired May 20, 2017; James joined on loan Jul 11, 2017."
+Q134976,Q11948,Q15789,2006,Lukas Podolski,Michael Ballack,FC Bayern Munich,N,yes,Ballack joined Chelsea summer 2006; Podolski joined summer 2006 before 2006–07 competitive games.
+Q134976,Q45766,Q15789,2009,Lukas Podolski,Mario Gómez,FC Bayern Munich,N,yes,"Podolski left for Köln Jul 1, 2009; Gómez joined Jul 2009 before 2009–10 competitive games."
+Q208104,Q187171,Q15789,2014,Xabi Alonso,Mario Mandžukić,FC Bayern Munich,N,yes,"Mandžukić sold Jul 10, 2014; Alonso signed Aug 29, 2014."
+Q131234,Q163666,Q15789,2014,Toni Kroos,Pepe Reina,FC Bayern Munich,N,yes,"Kroos sold Jul 17, 2014; Reina signed Aug 8, 2014."
+Q104454,Q45766,Q15789,2013,Mario Götze,Mario Gómez,FC Bayern Munich,N,yes,"Götze joined Jul 1, 2013; Gómez sold to Fiorentina Jul 8, 2013 before 2013–14 competitive games."
+Q44298,Q192671,Q15789,2015,Bastian Schweinsteiger,Arturo Vidal,FC Bayern Munich,N,yes,"Schweinsteiger sold to Man Utd Jul 13, 2015; Vidal signed Jul 28, 2015."
+Q44298,Q13865408,Q15789,2015,Bastian Schweinsteiger,Joshua Kimmich,FC Bayern Munich,N,yes,"Kimmich joined Jul 1, 2015; Schweinsteiger sold Jul 13, 2015 before 2015–16 competitive games."
+Q187171,Q163666,Q15789,2014,Mario Mandžukić,Pepe Reina,FC Bayern Munich,N,yes,"Mandžukić sold Jul 10, 2014; Reina signed Aug 8, 2014."
+Q192671,Q163666,Q15789,2015,Arturo Vidal,Pepe Reina,FC Bayern Munich,N,yes,"Reina returned to Napoli Jun 23, 2015; Vidal signed Jul 28, 2015."
+Q192671,Q252190,Q15789,2015,Arturo Vidal,Xherdan Shaqiri,FC Bayern Munich,N,yes,Shaqiri left for Inter Milan Jan 2015; Vidal signed Jul 2015.
+Q163666,Q13865408,Q15789,2015,Pepe Reina,Joshua Kimmich,FC Bayern Munich,N,yes,"Reina left Jun 23, 2015; Kimmich joined Jul 1, 2015."
+Q110053,Q45766,Q15789,2009,Mats Hummels,Mario Gómez,FC Bayern Munich,N,yes,Hummels on loan/sold to Dortmund (Jan 2008–Jun 2009); Gómez joined Jul 2009.
+Q252190,Q13865408,Q15789,2015,Xherdan Shaqiri,Joshua Kimmich,FC Bayern Munich,N,yes,Shaqiri left Jan 2015; Kimmich joined Jul 2015.
+Q1354960,Q313316,Q9616,2014,Mohamed Salah,Romelu Lukaku,Chelsea F.C.,N,yes,"Lukaku was on loan at Everton all of 2013–14 and sold Jul 30, 2014; Salah arrived Jan 26, 2014."
+Q1354960,Q16665941,Q9616,2016,Mohamed Salah,N'Golo Kanté,Chelsea F.C.,N,yes,"Salah on loan at Roma in 2015–16 and sold Aug 3, 2016; Kanté signed Jul 16, 2016."
+Q173139,Q83456,Q9616,2000,George Weah,John Terry,Chelsea F.C.,Y,yes,Both part of Chelsea's spring 2000 competitive matchday squads (Jan–May 2000).
+Q173139,Q508711,Q9616,2000,George Weah,Didier Deschamps,Chelsea F.C.,Y,yes,"Both started the 2000 FA Cup Final (Chelsea 1–0 Aston Villa, May 20, 2000)."
+Q357984,Q48892,Q9616,2012,Kevin De Bruyne,Didier Drogba,Chelsea F.C.,N,yes,De Bruyne loaned back to Genk Jan–May 2012 and sold Jan 2014; Drogba left Jun 2012 and returned Jul 2014.
+Q214204,Q483846,Q9616,2019,Eden Hazard,Gonzalo Higuaín,Chelsea F.C.,Y,yes,Played together Jan–May 2019 in Premier League and domestic cups.
+Q1911,Q483846,Q9616,2019,Olivier Giroud,Gonzalo Higuaín,Chelsea F.C.,Y,yes,Played together Jan–May 2019 in Premier League and EFL Cup final squad.
+Q313316,Q17499,Q9616,2014,Romelu Lukaku,Cesc Fàbregas,Chelsea F.C.,N,yes,"Fàbregas signed Jun 12, 2014; Lukaku sold to Everton Jul 30, 2014 before 2014–15 competitive games."
+Q313316,Q459707,Q9616,2014,Romelu Lukaku,Diego Costa,Chelsea F.C.,N,yes,"Costa signed Jul 15, 2014; Lukaku sold to Everton Jul 30, 2014 before 2014–15 competitive games."
+Q83456,Q173972,Q9616,1998,John Terry,Ruud Gullit,Chelsea F.C.,N,yes,"Gullit left Feb 1998; Terry debuted competitively Oct 28, 1998 vs Aston Villa (League Cup)."
+Q160206,Q659634,Q9616,2008,Hernán Crespo,Deco,Chelsea F.C.,N,yes,"Crespo was on loan at Inter Milan (2006–08) and released Jul 3, 2008; Deco signed Jun 30, 2008."
+Q160206,Q1939,Q9616,2008,Hernán Crespo,Nicolas Anelka,Chelsea F.C.,N,yes,"Crespo was on loan at Inter Milan all of 2007–08 and released Jul 3, 2008; Anelka signed Jan 11, 2008."
+Q16665941,Q483846,Q9616,2019,N'Golo Kanté,Gonzalo Higuaín,Chelsea F.C.,Y,yes,Played together Jan–May 2019 in Premier League and domestic cups.
+Q483846,Q193706,Q9616,2019,Gonzalo Higuaín,David Luiz,Chelsea F.C.,Y,yes,Played together Jan–May 2019 in Premier League and domestic cups.
+Q1354960,Q45766,Q2052,2015,Mohamed Salah,Mario Gómez,ACF Fiorentina,Y,yes,"Played together Feb–May 2015 in Serie A, Coppa Italia, and Europa League."
+Q43729,Q168740,Q844271,2023,Andrés Iniesta,Juan Mata,Vissel Kobe,N,yes,"Iniesta played his final match Jul 1, 2023; Mata signed Sep 3, 2023."
+Q151260,Q58441,Q50602,2010,Jérôme Boateng,Robinho,Manchester City F.C.,N,yes,Robinho returned from Santos loan Aug 2010 and exited Aug 31 without playing; Boateng debuted Sep 2010.
+Q58441,Q184277,Q50602,2010,Robinho,Yaya Touré,Manchester City F.C.,N,yes,"Robinho returned from Santos loan Aug 2010, left out of competitive squads, and sold to AC Milan Aug 31."
+Q58441,Q161069,Q50602,2010,Robinho,David Silva,Manchester City F.C.,N,yes,"Robinho returned from Santos loan Aug 2010, left out of competitive squads, and sold to AC Milan Aug 31."
+Q58441,Q46347,Q50602,2010,Robinho,Patrick Vieira,Manchester City F.C.,N,yes,Vieira missed Jan 2010 with a calf injury (debuted Feb 6); Robinho's final City game was Jan 24 vs Scunthorpe.
+Q80471,Q11948,Q8466,1999,Miroslav Klose,Michael Ballack,1. FC Kaiserslautern,N,yes,Ballack joined Bayer Leverkusen Jul 1999; Klose joined summer 1999 (debuted Apr 2000).
+Q485697,Q659634,Q128446,2004,Pepe,Deco,FC Porto,N,yes,"Deco sold to Barcelona Jul 6, 2004; Pepe joined Jul 2004 before 2004–05 competitive games."
+Q616664,Q483577,Q38568,2011,Casemiro,Rivaldo,São Paulo FC,Y,yes,Played together during the 2011 season (Paulistão & Brasileirão Série A).
+Q208104,Q185572,Q10315,2004,Xabi Alonso,Mikel Arteta,Real Sociedad,N,yes,"Arteta signed Jul 2004, but Alonso sold to Liverpool Aug 20, 2004 before 2004–05 La Liga opener."
+Q164038,Q43926,Q6651,2001,Pep Guardiola,Andrea Pirlo,Brescia Calcio,N,yes,Pirlo's loan ended Jun 2001 (joined AC Milan); Guardiola signed Sep 2001.
+Q45766,Q58377,Q101859,2016,Mario Gómez,André Schürrle,VfL Wolfsburg,N,yes,"Schürrle sold to Dortmund Jul 22, 2016; Gómez signed Aug 17, 2016."
+Q161054,Q58377,Q101859,2015,Ivan Perišić,André Schürrle,VfL Wolfsburg,Y,yes,"Played together Feb–Aug 2015, winning the 2014–15 DFB-Pokal and 2015 DFL-Supercup."
+Q1918,Q487459,Q495299,2005,Franck Ribéry,Arda Turan,Galatasaray S.K.,Y,yes,"Both played in Galatasaray 4–0 Denizlispor, Süper Lig, May 28, 2005 (Ribéry's final match)."
+Q168740,Q487459,Q495299,2022,Juan Mata,Arda Turan,Galatasaray S.K.,N,yes,"Arda Turan exited Jun 2022 (retired Sep 12); Mata signed Sep 8, 2022."
+Q22951255,Q311872,Q18711,2025,Marcus Rashford,Philippe Coutinho,Aston Villa F.C.,N,yes,Coutinho was on loan at Vasco da Gama all of 2024–25 (permanent Jul 2025); Rashford's loan was Feb–May 2025.
+Q969423,Q213427,Q1143000,2025,Keylor Navas,Aaron Ramsey,Pumas UNAM,Y,yes,"Both in squad/played in Pumas UNAM 0–0 Club Puebla, Liga MX Apertura, Aug 24, 2025."
+Q489039,Q163666,Q1120838,2024,Raphaël Varane,Pepe Reina,Como 1907,Y,yes,"Both started Sampdoria vs Como, Coppa Italia, Aug 11, 2024."
+Q163666,Q48770,Q1120838,2025,Pepe Reina,Álvaro Morata,Como 1907,N,yes,Reina retired May 2025 after 2024–25 season; Morata joined summer 2025.
+Q131234,Q11948,Q104761,2010,Toni Kroos,Michael Ballack,Bayer 04 Leverkusen,N,yes,Kroos's loan ended May 2010; Ballack joined Jun 2010.
+Q11948,Q127452,Q104761,2012,Michael Ballack,Dani Carvajal,Bayer 04 Leverkusen,N,yes,Ballack left May/Jun 2012; Carvajal signed Jul 2012.
+Q439722,Q58377,Q104761,2013,Son Heung-min,André Schürrle,Bayer 04 Leverkusen,N,yes,"Both transferred Jun 13, 2013 (Schürrle to Chelsea, Son to Leverkusen)."
+Q439722,Q127452,Q104761,2013,Son Heung-min,Dani Carvajal,Bayer 04 Leverkusen,N,yes,"Carvajal returned to Real Madrid Jun 3, 2013; Son signed Jun 13, 2013."
+Q192671,Q58377,Q104761,2011,Arturo Vidal,André Schürrle,Bayer 04 Leverkusen,N,yes,"Vidal sold to Juventus Jul 22, 2011; Schürrle debuted competitively Jul/Aug 2011."
+Q178649,Q215890,Q5014111,1987,Romário,Dunga,CR Vasco da Gama,Y,yes,"Played together at Vasco da Gama in 1987, winning the Campeonato Carioca."
+Q115453,Q161054,Q181216,2024,Ivan Rakitić,Ivan Perišić,HNK Hajduk Split,Y,yes,"Both subbed on in Ružomberok 0–0 Hajduk Split, UEFA Conference League Q3, Aug 8, 2024."
+Q151260,Q439722,Q51974,2010,Jérôme Boateng,Son Heung-min,Hamburger SV,N,yes,Boateng sold to Man City Jun 2010; Son debuted competitively Oct 2010.
+Q151260,Q45626,Q51974,2010,Jérôme Boateng,Ruud van Nistelrooy,Hamburger SV,Y,yes,Played together Jan–May 2010 in Bundesliga and Europa League.
+Q483846,Q180553,Q15799,2007,Gonzalo Higuaín,Alexis Sánchez,Club Atlético River Plate,N,yes,Higuaín sold to Real Madrid Jan 2007; Sánchez joined on loan Aug 2007.
+Q483846,Q161571,Q15799,2005,Gonzalo Higuaín,Javier Mascherano,Club Atlético River Plate,N,no,"Higuaín debuted May 29, 2005 vs Gimnasia; Mascherano left Jul 2005 — verify May–Jun 2005 matchday sheets."
+Q128725,Q1939,Q19451,2006,Hidetoshi Nakata,Nicolas Anelka,Bolton Wanderers F.C.,N,yes,"Nakata retired Jul 2006; Anelka signed Aug 25, 2006."

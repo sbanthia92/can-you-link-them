@@ -1,14 +1,16 @@
 name: Data audit
 
-# Fetches English Wikipedia facts for the top players (clubs, years, months) and
-# commits pipeline/raw/wikipedia-audit.json.gz. Used only to measure and correct
-# our Wikidata stints; no article text is stored.
+# Fetches English Wikipedia facts for the top players (clubs, years, months), then
+# the club season pages for pairs that share only one year, and commits
+# pipeline/raw/wikipedia-audit.json.gz and pipeline/raw/season-transfers.json.gz.
+# Only facts are stored, no article text.
 on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
     paths:
       - "pipeline/src/audit/fetch/**"
+      - "pipeline/src/audit/seasons.ts"
       - ".github/workflows/data-audit.yml"
 
 permissions:
@@ -21,7 +23,9 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 340
+    env:
+      AUDIT_TOP: 5000
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -31,12 +35,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @cylt/pipeline audit:fetch
+      - run: pnpm --filter @cylt/pipeline seasons:fetch
+      - run: pnpm --filter @cylt/pipeline seasons
       - name: Commit audit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/raw/wikipedia-audit.json.gz
+          git add pipeline/raw/wikipedia-audit.json.gz pipeline/raw/season-transfers.json.gz
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Data audit: Wikipedia facts for top players"
+          git commit -m "Data audit: Wikipedia facts and season transfers for top $AUDIT_TOP players"
           git pull --rebase
           git push

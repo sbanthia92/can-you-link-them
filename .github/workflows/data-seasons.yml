@@ -3,14 +3,9 @@ name: Data seasons
 # Fetches Wikipedia club season pages for pairs that share only one calendar year
 # and commits pipeline/raw/season-transfers.json.gz (dated transfer rows only; no
 # article text). Used by the season-page check (pnpm --filter @cylt/pipeline seasons).
+# The Data audit job also runs this after a fresh audit; use this to re-run seasons alone.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths:
-      - "pipeline/src/audit/fetch/seasons.ts"
-      - "pipeline/src/audit/seasons.ts"
-      - ".github/workflows/data-seasons.yml"
 
 permissions:
   contents: write
