@@ -1,0 +1,42 @@
+name: Data audit
+
+# Fetches English Wikipedia facts for the top players (clubs, years, months) and
+# commits pipeline/raw/wikipedia-audit.json.gz. Used only to measure and correct
+# our Wikidata stints; no article text is stored.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "pipeline/src/audit/fetch/**"
+      - ".github/workflows/data-audit.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cylt/pipeline audit:fetch
+      - name: Commit audit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/raw/wikipedia-audit.json.gz
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Data audit: Wikipedia facts for top players"
+          git pull --rebase
+          git push
