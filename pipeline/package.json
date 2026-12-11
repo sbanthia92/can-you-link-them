@@ -8,7 +8,9 @@
     "data:pull": "tsx src/wikidata/pull.ts",
     "spike": "tsx src/spike/run.ts",
     "audit:fetch": "tsx src/audit/fetch/fetch.ts",
-    "audit": "tsx src/audit/report.ts"
+    "audit": "tsx src/audit/report.ts",
+    "seasons:fetch": "tsx src/audit/fetch/seasons.ts",
+    "seasons": "tsx src/audit/seasons-report.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"
