@@ -319,7 +319,22 @@ async function main() {
     log();
     for (let i = 0; i < wantIds.length; i += 20) {
       const batch = wantIds.slice(i, i + 20);
-      const rows = (await api.get<LineupRow>("/fixtures", { ids: batch.join("-") })).response;
+      let rows: LineupRow[] = [];
+      try {
+        rows = (await api.get<LineupRow>("/fixtures", { ids: batch.join("-") })).response;
+      } catch (e) {
+        if (e instanceof BudgetSpent) throw e;
+        // the API sometimes fails a batch; fetch one by one and skip any that still fail
+        console.warn(`batch failed (${(e as Error).message.slice(0, 80)}); retrying one by one`);
+        for (const id of batch) {
+          try {
+            rows.push(...(await api.get<LineupRow>("/fixtures", { id })).response);
+          } catch (e2) {
+            if (e2 instanceof BudgetSpent) throw e2;
+            console.warn(`fixture ${id} skipped`);
+          }
+        }
+      }
       for (const r of rows) {
         const m = fixtureMeta.get(r.fixture.id);
         if (!m) continue;
