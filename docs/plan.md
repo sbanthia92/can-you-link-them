@@ -19,6 +19,18 @@ Can You Link Them? is a free, ad-free daily football puzzle: connect two famous 
 - One shared engine powers both the web app and the iOS app. All UI follows the style guide at github.com/sbanthia92/Style-guide: read its CLAUDE.md, link ui.css, use only its tokens, and pass its check script.
 - v1 ships in about 2 weeks: daily puzzle, search, link checks, hints, share card, stats.
 
+## Decisions (Dec 12, 2026)
+
+These replace anything below that disagrees with them.
+
+1. **Teammate rule:** two players link only if both were in the same men's senior club match-day squad (starting XI or bench) for one competitive game. National teams never count.
+2. **Every link must be sure.** The game never answers "can't confirm". Unsure pairs are settled before launch or left out.
+3. **One-time clean list:** API-Football line-ups settle pairs from about 2005 on (to be confirmed by the coverage check). Older pairs: an AI agent finds a match source offline, and the owner approves.
+4. **Answer checking (open):** check the whole chain once at submit with 1 lifeline and 1 hint, or another option the owner proposed. Not decided yet; the engine API change needs a yes.
+5. **Weekly refresh:** a GitHub Actions job pulls new API-Football line-ups; AI only for player reports and odd cases.
+6. **On-device data:** the game ships only linked pairs plus a small player list. The weekly job publishes a versioned data file; the web game and the app download a newer one in the background. No app store update needed.
+7. **No live AI judge.** AI is used only offline, at build time.
+
 ## Game rules
 
 One puzzle a day, par 3 or 4, up to 6 links, 3 wrong guesses, 2 hints.
