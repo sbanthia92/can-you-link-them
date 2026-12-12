@@ -49,6 +49,7 @@ jobs:
             echo "AF_MAX_CALLS=${{ inputs.max_calls }}" >> "$GITHUB_ENV"
           else
             grep -E '^AF_(STEP|MAX_CALLS)=[A-Za-z0-9]+$' pipeline/apifootball-run.env >> "$GITHUB_ENV"
+            grep -E '^AF_DEBUG=' pipeline/apifootball-run.env >> "$GITHUB_ENV" || true
           fi
       - name: Restore API cache
         uses: actions/cache/restore@v4

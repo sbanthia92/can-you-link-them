@@ -305,6 +305,32 @@ async function main() {
       arr.push(s);
       byTeamSeason.set(k, arr);
     }
+    // AF_DEBUG="Name A|Name B": print why one pair got its verdict (counts only).
+    const dbg = process.env.AF_DEBUG?.split("|");
+    if (dbg?.length === 2) {
+      const ia = P.findIndex((p) => p.name === dbg[0]);
+      const ib = P.findIndex((p) => p.name === dbg[1]);
+      const xa = afId.get(ia);
+      const xb = afId.get(ib);
+      console.log(`debug ${dbg[0]} -> ${xa}, ${dbg[1]} -> ${xb}`);
+      console.log(`debug teams A ${JSON.stringify(teamsOf.get(ia))}`);
+      console.log(`debug teams B ${JSON.stringify(teamsOf.get(ib))}`);
+      const s =
+        shared.get(`${Math.min(ia, ib)}|${Math.max(ia, ib)}`) ??
+        shared.get(`${ia}|${ib}`) ??
+        shared.get(`${ib}|${ia}`);
+      console.log(`debug shared ${JSON.stringify(s)}`);
+      for (const x of s ?? []) {
+        const g = byTeamSeason.get(`${x.teamId}|${x.season}`) ?? [];
+        const withA = g.filter((y) => xa !== undefined && y.squad?.includes(xa)).length;
+        const withB = g.filter((y) => xb !== undefined && y.squad?.includes(xb)).length;
+        const noBench = g.filter((y) => y.benchMissing).length;
+        const sample = g.find((y) => y.squad)?.squad?.length;
+        console.log(
+          `debug ${x.teamId}/${x.season}: games ${g.length}, with A ${withA}, with B ${withB}, no bench ${noBench}, squad size ${sample}`,
+        );
+      }
+    }
     const verdicts: [string, string, MatchdayVerdict["kind"], string][] = [];
     const counts = new Map<string, number>();
     for (const { a, b } of pairs) {
