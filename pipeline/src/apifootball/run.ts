@@ -167,10 +167,13 @@ async function main() {
   try {
     // 1. map players
     const afId = new Map<number, number>();
+    const missWhy = new Map<number, string>();
     for (const [i, idx] of involved.entries()) {
       const p = P[idx]!;
       const found: AfProfile[] = [];
-      for (const term of searchTerms(p.name)) {
+      const terms = searchTerms(p.name);
+      if (terms.length === 0) missWhy.set(idx, "name too short to search (API needs 4+ letters)");
+      for (const term of terms) {
         let rows: ProfileRow[] = [];
         try {
           rows = await api.getAll<ProfileRow>("/players/profiles", { search: term });
@@ -193,6 +196,21 @@ async function main() {
           afId.set(idx, pick.id);
           break;
         }
+      }
+      if (!afId.has(idx) && !missWhy.has(idx)) {
+        const born = p.birth.slice(0, 10);
+        const sameDay = found.filter((f) => f.birth?.slice(0, 10) === born).length;
+        const sameYear = found.filter((f) => f.birth?.startsWith(born.slice(0, 4))).length;
+        missWhy.set(
+          idx,
+          found.length === 0
+            ? `no search results for ${terms.map((t) => `"${t}"`).join(", ")}`
+            : sameDay > 1
+              ? `${sameDay} people share the birth date; name did not decide`
+              : sameYear > 0
+                ? `${found.length} results, ${sameYear} born the same year but none on ${born}`
+                : `${found.length} results, none born in ${born.slice(0, 4)}`,
+        );
       }
       if (i % 500 === 0) {
         console.log(`map ${i}/${involved.length}: ${afId.size} found`);
@@ -225,7 +243,18 @@ async function main() {
     for (const idx of involved) {
       if (afId.has(idx)) continue;
       const p = P[idx]!;
-      for (const ts of rosterSeasons(p.clubs, clubTeam, NOW)) {
+      const tries = rosterSeasons(p.clubs, clubTeam, NOW);
+      const last = Math.max(...p.clubs.map((c) => c.to ?? NOW));
+      missWhy.set(
+        idx,
+        `${missWhy.get(idx)}; ` +
+          (last < 2008
+            ? "career ended before 2008 (no squad lists to check)"
+            : tries.length === 0
+              ? "none of his clubs could be matched to an API-Football team"
+              : `not in ${tries.length} squad list(s) checked`),
+      );
+      for (const ts of tries) {
         let rows: ProfileRow[] = [];
         try {
           rows = await api.getAll<ProfileRow>("/players", { team: ts.teamId, season: ts.season });
@@ -246,6 +275,7 @@ async function main() {
         );
         if (pick) {
           afId.set(idx, pick.id);
+          missWhy.delete(idx);
           rosterHits++;
           break;
         }

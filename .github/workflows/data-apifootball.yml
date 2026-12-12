@@ -69,6 +69,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pipeline/review/apifootball-report.md
+          [ -f pipeline/review/apifootball-unmatched.csv ] && git add pipeline/review/apifootball-unmatched.csv
           [ -f pipeline/raw/matchday-verdicts.json.gz ] && git add pipeline/raw/matchday-verdicts.json.gz
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Match-day squads: API-Football check ($AF_STEP)"
