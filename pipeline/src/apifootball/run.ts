@@ -359,6 +359,15 @@ async function main() {
       }
     }
 
+    // games the API never returned count as having no line-up, so they block "not linked"
+    const got = new Set(squads.map((x) => x.fixtureId));
+    for (const id of wantIds) {
+      if (got.has(id)) continue;
+      const m = fixtureMeta.get(id)!;
+      for (const team of m.teams)
+        squads.push({ fixtureId: id, teamId: team, season: m.season, squad: null });
+    }
+
     // 5. settle
     const byTeamSeason = new Map<string, AfSquad[]>();
     for (const s of squads) {
