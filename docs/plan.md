@@ -30,6 +30,8 @@ These replace anything below that disagrees with them.
 5. **Weekly refresh:** a GitHub Actions job pulls new API-Football line-ups; AI only for player reports and odd cases.
 6. **On-device data:** the game ships only linked pairs plus a small player list. The weekly job publishes a versioned data file; the web game and the app download a newer one in the background. No app store update needed.
 7. **No live AI judge.** AI is used only offline, at build time.
+8. **Daily puzzle:** one puzzle a day, the same for everyone (this is what makes sharing work).
+9. **Demo:** a fixed set of 5 puzzles, the same for everyone, playable once. Results are saved on the device only (clearing browser data resets it, which is fine for a demo). Unlimited practice mode waits for v1.1, and only if players ask.
 
 ## Game rules
 
