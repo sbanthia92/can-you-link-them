@@ -190,3 +190,55 @@ describe("isFinished", () => {
     expect(isFinished("PST")).toBe(false);
   });
 });
+
+import { clubTeamVotes, rosterSeasons } from "./match";
+
+describe("normName extra letters", () => {
+  it("handles æ, đ and ı", () => {
+    expect(normName("Simon Kjær")).toBe("simon kjaer");
+    expect(normName("Đorđe")).toBe("dorde");
+    expect(normName("Çalhanoğlu Kılıç")).toBe("calhanoglu kilic");
+  });
+});
+
+describe("clubTeamVotes", () => {
+  const stint = (club: string, from: number, to: number | null) => ({ club, from, to });
+  it("maps a club to the team most found players were at", () => {
+    const found = [
+      { clubs: [stint("Q7156", 2010, 2014)], teams: [{ teamId: 529, seasons: [2011, 2012] }] },
+      {
+        clubs: [stint("Q7156", 2015, 2018)],
+        teams: [
+          { teamId: 529, seasons: [2016] },
+          { teamId: 26, seasons: [2016] },
+        ],
+      },
+      { clubs: [stint("Q7156", 2019, null)], teams: [{ teamId: 529, seasons: [2020] }] },
+    ];
+    expect(clubTeamVotes(found, 2026).get("Q7156")).toBe(529);
+  });
+  it("leaves a club out with fewer than 2 votes", () => {
+    const found = [{ clubs: [stint("Q1", 2010, 2012)], teams: [{ teamId: 5, seasons: [2011] }] }];
+    expect(clubTeamVotes(found, 2026).has("Q1")).toBe(false);
+  });
+});
+
+describe("rosterSeasons", () => {
+  it("tries the last two seasons of mapped stints, newest first, 2008 on", () => {
+    const clubs = [
+      { club: "A", from: 2005, to: 2009 },
+      { club: "B", from: 2015, to: 2020 },
+      { club: "C", from: 2021, to: null },
+    ];
+    const map = new Map([
+      ["A", 1],
+      ["B", 2],
+    ]);
+    expect(rosterSeasons(clubs, map, 2026)).toEqual([
+      { teamId: 2, season: 2019 },
+      { teamId: 2, season: 2020 },
+      { teamId: 1, season: 2008 },
+      { teamId: 1, season: 2009 },
+    ]);
+  });
+});

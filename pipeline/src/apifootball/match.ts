@@ -39,8 +39,12 @@ export function normName(s: string): string {
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/ø/gi, "o")
+    .replace(/æ/gi, "ae")
     .replace(/ß/g, "ss")
     .replace(/ł/gi, "l")
+    .replace(/[đð]/gi, "d")
+    .replace(/þ/gi, "th")
+    .replace(/ı/g, "i")
     .toLowerCase()
     .replace(/[^a-z ]+/g, " ")
     .replace(/\s+/g, " ")
@@ -186,4 +190,54 @@ export function pairWindow(
 /** Finished fixtures only: a line-up for a game not yet played proves nothing. */
 export function isFinished(statusShort: string): boolean {
   return ["FT", "AET", "PEN", "AWD", "WO"].includes(statusShort);
+}
+
+/**
+ * Map our clubs to API-Football team ids from players we already found:
+ * each found player votes for the API team whose seasons overlap their stint
+ * at our club. A club gets a team only with 2+ votes and a clear majority.
+ */
+export function clubTeamVotes(
+  found: { clubs: PackClub[]; teams: AfPlayerTeam[] }[],
+  nowYear: number,
+): Map<string, number> {
+  const votes = new Map<string, Map<number, number>>();
+  for (const f of found)
+    for (const c of f.clubs) {
+      const to = c.to ?? nowYear;
+      const hits = f.teams.filter((t) => t.seasons.some((s) => s >= c.from - 1 && s <= to));
+      if (hits.length === 0) continue;
+      const v = votes.get(c.club) ?? new Map<number, number>();
+      for (const t of hits) v.set(t.teamId, (v.get(t.teamId) ?? 0) + 1 / hits.length);
+      votes.set(c.club, v);
+    }
+  const out = new Map<string, number>();
+  for (const [club, v] of votes) {
+    const ranked = [...v.entries()].sort((x, y) => y[1] - x[1]);
+    const [best, second] = ranked;
+    if (best && best[1] >= 2 && best[1] >= 2 * (second?.[1] ?? 0)) out.set(club, best[0]);
+  }
+  return out;
+}
+
+/**
+ * Team seasons whose squad list may hold this player: the last two seasons of
+ * each stint at a mapped club, newest stint first, 2008 on (API-Football's
+ * squad lists are thin before that).
+ */
+export function rosterSeasons(
+  clubs: PackClub[],
+  clubTeam: Map<string, number>,
+  nowYear: number,
+): { teamId: number; season: number }[] {
+  const out: { teamId: number; season: number }[] = [];
+  for (const c of [...clubs].sort((x, y) => (y.to ?? nowYear) - (x.to ?? nowYear))) {
+    const teamId = clubTeam.get(c.club);
+    if (teamId === undefined) continue;
+    const to = Math.min(c.to ?? nowYear, nowYear);
+    for (const s of [to - 1, to])
+      if (s >= 2008 && s >= c.from - 1 && !out.some((o) => o.teamId === teamId && o.season === s))
+        out.push({ teamId, season: s });
+  }
+  return out.slice(0, 4);
 }

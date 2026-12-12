@@ -18,10 +18,12 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import { ApiFootball, BudgetSpent, errorText } from "./client";
 import type { AfPlayerTeam, AfProfile, AfSquad, MatchdayVerdict, PackClub } from "./match";
 import {
+  clubTeamVotes,
   isCompetitive,
   isFinished,
   pairWindow,
   pickProfile,
+  rosterSeasons,
   searchTerms,
   settlePair,
   sharedTeamSeasons,
@@ -168,17 +170,62 @@ async function main() {
         log();
       }
     }
-    console.log(`mapped ${afId.size} of ${involved.length} players`);
+    console.log(`mapped ${afId.size} of ${involved.length} players by name search`);
 
     // 2. teams per player, and which teams are national
     const teamsOf = new Map<number, AfPlayerTeam[]>();
-    for (const [idx, id] of afId) {
-      const rows = (await api.get<PlayerTeamRow>("/players/teams", { player: id })).response;
-      teamsOf.set(
-        idx,
-        rows.map((r) => ({ teamId: r.team.id, seasons: r.seasons })),
-      );
+    const loadTeams = async () => {
+      for (const [idx, id] of afId) {
+        if (teamsOf.has(idx)) continue;
+        const rows = (await api.get<PlayerTeamRow>("/players/teams", { player: id })).response;
+        teamsOf.set(
+          idx,
+          rows.map((r) => ({ teamId: r.team.id, seasons: r.seasons })),
+        );
+      }
+    };
+    await loadTeams();
+
+    // 1b. players the name search missed: look in their clubs' squad lists, match by birth date
+    const clubTeam = clubTeamVotes(
+      [...teamsOf.entries()].map(([idx, teams]) => ({ clubs: P[idx]!.clubs, teams })),
+      NOW,
+    );
+    console.log(`${clubTeam.size} of our clubs mapped to API-Football teams`);
+    let rosterHits = 0;
+    for (const idx of involved) {
+      if (afId.has(idx)) continue;
+      const p = P[idx]!;
+      for (const ts of rosterSeasons(p.clubs, clubTeam, NOW)) {
+        let rows: ProfileRow[] = [];
+        try {
+          rows = await api.getAll<ProfileRow>("/players", { team: ts.teamId, season: ts.season });
+        } catch (e) {
+          if (e instanceof BudgetSpent) throw e;
+          console.warn(`squad ${ts.teamId}/${ts.season} failed: ${(e as Error).message}`);
+          continue;
+        }
+        const pick = pickProfile(
+          rows.map((r) => ({
+            id: r.player.id,
+            name: r.player.name,
+            firstname: r.player.firstname,
+            lastname: r.player.lastname,
+            birth: r.player.birth.date,
+          })),
+          p,
+        );
+        if (pick) {
+          afId.set(idx, pick.id);
+          rosterHits++;
+          break;
+        }
+      }
     }
+    console.log(
+      `found ${rosterHits} more in squad lists; ${afId.size} of ${involved.length} mapped`,
+    );
+    await loadTeams();
     const national = new Map<number, boolean>();
     const neededTeams = new Set<number>();
     const shared = new Map<string, { teamId: number; season: number }[]>();
@@ -241,7 +288,7 @@ async function main() {
       "",
       `Built ${new Date().toISOString().slice(0, 10)}. Derived counts only; no API-Football data is stored in this repo.`,
       "",
-      `- Unsure pairs: ${pairs.length}; players involved: ${involved.length}; found in API-Football: ${afId.size}`,
+      `- Unsure pairs: ${pairs.length}; players involved: ${involved.length}; found in API-Football: ${afId.size} (${rosterHits} via club squad lists)`,
       `- Shared team seasons: ${teamSeasons.size} (line-ups flagged: ${coverage.yes}, not flagged: ${coverage.no}, unknown: ${coverage.unknown})`,
       "",
       "| Seasons | Team seasons | Line-ups flagged | Share |",
