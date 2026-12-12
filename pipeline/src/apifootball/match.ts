@@ -52,21 +52,31 @@ export function normName(s: string): string {
 }
 
 /**
- * Search words to try for a player name: last word, then first word.
- * API-Football only accepts letters, digits and spaces ,
- * with at least 4 characters, so accents and punctuation are dropped.
+ * Search terms to try for a player name. API-Football matches part of a name,
+ * accepts only letters, digits and spaces, and needs 4+ characters. It does
+ * not ignore accents, so for "Ødegaard" we also try the plain run "degaard".
+ * Short surnames use the last words together ("van der sar", "emre can").
  */
 export function searchTerms(name: string): string[] {
   const clean = name.replace(/\s*\(.*?\)\s*/g, " ").trim();
-  const words = clean
-    .split(/\s+/)
-    .map(normName)
-    .filter((w) => w.length >= 4);
+  const raw = clean.split(/\s+/).filter(Boolean);
+  const plain = raw.map(normName);
   const out = new Set<string>();
-  const last = words.at(-1);
-  if (last) out.add(last);
-  if (words.length > 1 && words[0]) out.add(words[0]);
-  return [...out];
+  const last = plain.at(-1) ?? "";
+  if (last.length >= 4) out.add(last);
+  else if (plain.length > 1) {
+    const tail = plain.slice(-2).join(" ");
+    out.add(tail.length >= 4 ? tail : plain.join(" "));
+    if (plain.length > 2) out.add(plain.slice(-3).join(" "));
+  }
+  const lastRaw = raw.at(-1) ?? "";
+  if (/[^A-Za-z'-]/.test(lastRaw)) {
+    const runs = lastRaw.split(/[^A-Za-z]+/).filter((r) => r.length >= 4);
+    const longest = runs.sort((x, y) => y.length - x.length)[0];
+    if (longest) out.add(longest.toLowerCase());
+  }
+  if (plain.length > 1 && (plain[0] ?? "").length >= 4) out.add(plain[0]!);
+  return [...out].filter((t) => t.length >= 4);
 }
 
 /**
@@ -81,13 +91,22 @@ export function pickProfile(
   const birth = player.birth.slice(0, 10);
   const sameBirth = uniqueById(candidates.filter((c) => c.birth?.slice(0, 10) === birth));
   if (sameBirth.length <= 1) return sameBirth[0] ?? null;
-  const ours = new Set(normName(player.name).split(" "));
-  const named = sameBirth.filter((c) =>
-    normName([c.name, c.firstname, c.lastname].filter(Boolean).join(" "))
-      .split(" ")
-      .some((w) => w.length >= 3 && ours.has(w)),
-  );
-  return named.length === 1 ? (named[0] ?? null) : null;
+  // tie: the one whose names share the most words with ours (first name counts double)
+  const ours = normName(player.name)
+    .split(" ")
+    .filter((w) => w.length >= 2);
+  const first = ours[0];
+  const score = (c: AfProfile) => {
+    const theirs = new Set(
+      normName([c.name, c.firstname, c.lastname].filter(Boolean).join(" ")).split(" "),
+    );
+    let n = 0;
+    for (const w of ours) if (theirs.has(w)) n += w === first ? 2 : 1;
+    return n;
+  };
+  const ranked = sameBirth.map((c) => ({ c, n: score(c) })).sort((x, y) => y.n - x.n);
+  const [top, next] = ranked;
+  return top && top.n > 0 && top.n > (next?.n ?? 0) ? top.c : null;
 }
 
 function uniqueById<T extends { id: number }>(xs: T[]): T[] {

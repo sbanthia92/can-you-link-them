@@ -254,6 +254,8 @@ async function main() {
               ? "none of his clubs could be matched to an API-Football team"
               : `not in ${tries.length} squad list(s) checked`),
       );
+      const probing = (process.env.AF_PROBE ?? "").split("|").includes(p.name);
+      if (probing) console.log(`probe ${p.name}: squad lists to check ${JSON.stringify(tries)}`);
       for (const ts of tries) {
         let rows: ProfileRow[] = [];
         try {
@@ -273,6 +275,10 @@ async function main() {
           })),
           p,
         );
+        if (probing)
+          console.log(
+            `probe   ${ts.teamId}/${ts.season}: ${rows.length} players, same birth date: ${rows.filter((r) => r.player.birth.date === p.birth.slice(0, 10)).length}, picked ${pick?.id ?? "none"}`,
+          );
         if (pick) {
           afId.set(idx, pick.id);
           missWhy.delete(idx);
@@ -283,6 +289,23 @@ async function main() {
     }
     console.log(
       `found ${rosterHits} more in squad lists; ${afId.size} of ${involved.length} mapped`,
+    );
+    const csv = (x: string) => (/[",]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x);
+    mkdirSync("review", { recursive: true });
+    writeFileSync(
+      "review/apifootball-unmatched.csv",
+      [
+        "rank,player,born,career_end,why_not_found",
+        ...[...missWhy.entries()]
+          .sort(([a], [b]) => a - b)
+          .map(([idx, why]) => {
+            const p = P[idx]!;
+            const end = Math.max(...p.clubs.map((c) => c.to ?? NOW));
+            return [String(idx + 1), p.name, p.birth.slice(0, 10), String(end), why]
+              .map(csv)
+              .join(",");
+          }),
+      ].join("\n") + "\n",
     );
     await loadTeams();
     const national = new Map<number, boolean>();

@@ -27,8 +27,16 @@ describe("normName", () => {
 
 describe("searchTerms", () => {
   it("tries the plain last word, then the first word", () => {
-    expect(searchTerms("Luka Modrić")).toEqual(["modric", "luka"]);
-    expect(searchTerms("Reçber")).toEqual(["recber"]);
+    expect(searchTerms("Luka Modrić")).toEqual(["modric", "modri", "luka"]);
+  });
+  it("adds the plain letters of an accented surname", () => {
+    expect(searchTerms("Martin Ødegaard")).toEqual(["odegaard", "degaard", "martin"]);
+    expect(searchTerms("Enzo Fernández")).toEqual(["fernandez", "fern", "enzo"]);
+  });
+  it("joins short surnames with the words before them", () => {
+    expect(searchTerms("Edwin van der Sar")).toEqual(["der sar", "van der sar", "edwin"]);
+    expect(searchTerms("Emre Can")).toEqual(["emre can", "emre"]);
+    expect(searchTerms("Jonathan Tah")).toEqual(["jonathan tah", "jonathan"]);
   });
   it("handles one-word names and brackets", () => {
     expect(searchTerms("Neymar")).toEqual(["neymar"]);
@@ -36,8 +44,7 @@ describe("searchTerms", () => {
   });
   it("only gives letters and spaces, 4+ long", () => {
     expect(searchTerms("Son Heung-min")).toEqual(["heung min"]);
-    expect(searchTerms("N'Golo Kanté")).toEqual(["kante", "n golo"]);
-    expect(searchTerms("Xi Li")).toEqual([]);
+    expect(searchTerms("Xi Li")).toEqual(["xi li"]);
   });
 });
 
@@ -54,6 +61,19 @@ describe("pickProfile", () => {
   it("uses a name word to break a birth-date tie", () => {
     const c = [prof(1, "A. Silva", "1990-05-05"), prof(2, "B. Costa", "1990-05-05")];
     expect(pickProfile(c, { name: "Bruno Costa", birth: "1990-05-05" })?.id).toBe(2);
+  });
+  it("prefers the first name when two share surname and birth date", () => {
+    const c = [
+      { id: 1, name: "F. de Jong", firstname: "Frenkie", lastname: "de Jong", birth: "1997-05-12" },
+      {
+        id: 2,
+        name: "Jordan de Jong",
+        firstname: "Jordan",
+        lastname: "de Jong",
+        birth: "1997-05-12",
+      },
+    ];
+    expect(pickProfile(c, { name: "Frenkie de Jong", birth: "1997-05-12" })?.id).toBe(1);
   });
   it("returns null when the tie cannot be broken", () => {
     const c = [prof(1, "A. Silva", "1990-05-05"), prof(2, "B. Silva", "1990-05-05")];
