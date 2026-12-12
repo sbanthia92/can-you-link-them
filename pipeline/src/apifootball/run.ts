@@ -121,9 +121,38 @@ async function fetchStatus(): Promise<unknown> {
   return res.json();
 }
 
+/** AF_STEP=probe, AF_PROBE="Name A|Name B": show why name search misses players (log only). */
+async function probe(api: ApiFootball) {
+  const pack = loadGz<Pack>("links.json.gz");
+  for (const name of (process.env.AF_PROBE ?? "").split("|").filter(Boolean)) {
+    const p = pack.players.find((x) => x.name === name);
+    if (!p) {
+      console.log(`probe ${name}: not in our data`);
+      continue;
+    }
+    console.log(
+      `probe ${name}: born ${p.birth.slice(0, 10)}, terms ${JSON.stringify(searchTerms(name))}`,
+    );
+    for (const term of searchTerms(name)) {
+      try {
+        const rows = await api.getAll<ProfileRow>("/players/profiles", { search: term });
+        const year = p.birth.slice(0, 4);
+        const near = rows.filter((r) => r.player.birth.date?.startsWith(year)).slice(0, 6);
+        console.log(
+          `probe   "${term}": ${rows.length} results; born ${year}: ${near.map((r) => `${r.player.name} (${r.player.firstname} / ${r.player.lastname}) ${r.player.birth.date}`).join("; ")}`,
+        );
+      } catch (e) {
+        console.log(`probe   "${term}": error ${(e as Error).message.slice(0, 120)}`);
+      }
+    }
+  }
+}
+
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   if (STEP === "status") return status(api);
+  if (process.env.AF_PROBE) await probe(api);
+  if (STEP === "probe") return;
   const pack = loadGz<Pack>("links.json.gz");
   const P = pack.players;
   const pairs = pack.unsure
