@@ -93,9 +93,11 @@ function uniqueById<T extends { id: number }>(xs: T[]): T[] {
 }
 
 /**
- * Team seasons where both players are listed, limited to seasons that touch
- * the calendar years [from, to]. A season starting in year S runs into S+1,
- * so seasons from-1 .. to can matter. National teams are dropped.
+ * Team seasons to check for a pair: every season from-1 .. to (a season
+ * starting in year S runs into S+1) of each club team both players are
+ * listed for at any time. API-Football's per-player season lists have gaps,
+ * so we don't trust them to say when a player was there; the line-ups decide.
+ * National teams are dropped.
  */
 export function sharedTeamSeasons(
   a: AfPlayerTeam[],
@@ -105,22 +107,19 @@ export function sharedTeamSeasons(
   isNational: (teamId: number) => boolean,
 ): { teamId: number; season: number }[] {
   const out: { teamId: number; season: number }[] = [];
-  for (const ta of a) {
-    if (isNational(ta.teamId)) continue;
-    const tb = b.find((t) => t.teamId === ta.teamId);
-    if (!tb) continue;
-    for (const s of ta.seasons)
-      if (s >= from - 1 && s <= to && tb.seasons.includes(s))
-        out.push({ teamId: ta.teamId, season: s });
+  const teams = new Set(a.map((t) => t.teamId));
+  for (const t of [...new Set(b.map((x) => x.teamId))].sort((x, y) => x - y)) {
+    if (!teams.has(t) || isNational(t)) continue;
+    for (let s = from - 1; s <= to; s++) out.push({ teamId: t, season: s });
   }
-  return out.sort((x, y) => x.teamId - y.teamId || x.season - y.season);
+  return out;
 }
 
 /**
  * Settle one pair from the squads of the team seasons they share.
  * Linked: some fixture lists both. Not linked: every fixture of every shared
- * team season has a line-up and none lists both, and the players are known
- * in API-Football. Anything else stays unsure.
+ * team season has a full line-up, none lists both, and each player shows up
+ * in at least one of them (proof the data covers them). Otherwise unsure.
  */
 export function settlePair(
   aId: number,
@@ -128,21 +127,26 @@ export function settlePair(
   shared: { teamId: number; season: number }[],
   squads: AfSquad[],
 ): MatchdayVerdict {
+  if (shared.length === 0) return { kind: "unsure", why: "no shared team season in API-Football" };
   let missing = 0;
-  let total = 0;
+  let emptySeasons = 0;
+  let seenA = false;
+  let seenB = false;
   for (const ts of shared) {
     const games = squads.filter((s) => s.teamId === ts.teamId && s.season === ts.season);
-    if (games.length === 0) return { kind: "unsure", why: "no fixtures for a shared team season" };
+    if (games.length === 0) emptySeasons++;
     for (const g of games) {
-      total++;
-      if (g.squad?.includes(aId) && g.squad.includes(bId))
-        return { kind: "linked", fixtureId: g.fixtureId };
+      const hasA = g.squad?.includes(aId) ?? false;
+      const hasB = g.squad?.includes(bId) ?? false;
+      if (hasA && hasB) return { kind: "linked", fixtureId: g.fixtureId };
+      seenA ||= hasA;
+      seenB ||= hasB;
       if (!g.squad || g.benchMissing) missing++;
     }
   }
-  if (shared.length === 0) return { kind: "unsure", why: "no shared team season in API-Football" };
-  if (missing > 0)
-    return { kind: "unsure", why: `${missing} of ${total} fixtures have no line-up` };
+  if (emptySeasons > 0) return { kind: "unsure", why: "no fixtures for a shared team season" };
+  if (missing > 0) return { kind: "unsure", why: "some fixtures have no full line-up" };
+  if (!seenA || !seenB) return { kind: "unsure", why: "a player never appears in these line-ups" };
   return { kind: "not linked" };
 }
 

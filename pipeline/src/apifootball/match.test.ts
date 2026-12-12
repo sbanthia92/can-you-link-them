@@ -67,12 +67,14 @@ describe("pickProfile", () => {
 
 describe("sharedTeamSeasons", () => {
   const none = () => false;
-  it("keeps seasons both share that touch the years", () => {
-    const a = [{ teamId: 529, seasons: [2008, 2009, 2010, 2011] }];
-    const b = [{ teamId: 529, seasons: [2009, 2010] }];
-    expect(sharedTeamSeasons(a, b, 2010, 2010, none)).toEqual([
-      { teamId: 529, season: 2009 },
-      { teamId: 529, season: 2010 },
+  it("checks every season in the years at clubs both are listed for", () => {
+    const a = [{ teamId: 529, seasons: [2014, 2015, 2016, 2017, 2018] }];
+    // API-Football's list for B misses his second spell (2017)
+    const b = [{ teamId: 529, seasons: [2014] }];
+    expect(sharedTeamSeasons(a, b, 2017, 2018, none)).toEqual([
+      { teamId: 529, season: 2016 },
+      { teamId: 529, season: 2017 },
+      { teamId: 529, season: 2018 },
     ]);
   });
   it("drops national teams and other clubs", () => {
@@ -104,6 +106,14 @@ describe("settlePair", () => {
   });
   it("is not linked when every fixture has a line-up and none lists both", () => {
     expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, [20])])).toEqual({ kind: "not linked" });
+  });
+  it("stays unsure when a player never shows up in the line-ups", () => {
+    expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, [10])]).kind).toBe("unsure");
+  });
+  it("a season with no games does not hide a link found in another", () => {
+    const two = [...shared, { teamId: 1, season: 2011 }];
+    expect(settlePair(10, 20, two, [sq(1, [10, 20])]).kind).toBe("linked");
+    expect(settlePair(10, 20, two, [sq(1, [10]), sq(2, [20])]).kind).toBe("unsure");
   });
   it("stays unsure when a line-up is missing", () => {
     expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, null)]).kind).toBe("unsure");
