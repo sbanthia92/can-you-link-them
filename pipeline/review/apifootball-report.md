@@ -2,7 +2,7 @@
 
 Built 2026-12-12. Derived counts only; no API-Football data is stored in this repo.
 
-- Unsure pairs: 85927; players involved: 4893; found in API-Football: 3775 (198 via club squad lists)
+- Unsure pairs: 85927; players involved: 4893; found in API-Football: 3776 (154 via club squad lists)
 - Shared team seasons: 10912 (line-ups flagged: 6921, not flagged: 53, unknown: 3938)
 
 | Seasons | Team seasons | Line-ups flagged | Share |
@@ -19,9 +19,9 @@ Built 2026-12-12. Derived counts only; no API-Football data is stored in this re
 
 | Verdict | Pairs |
 |---|---:|
-| linked | 22828 |
+| linked | 22830 |
 | not linked | 19634 |
-| unsure: player not found in API-Football | 16755 |
+| unsure: player not found in API-Football | 16753 |
 | unsure: no fixtures for a shared team season | 12162 |
 | unsure: a player never appears in these line-ups | 5098 |
 | unsure: no shared team season in API-Football | 4917 |
