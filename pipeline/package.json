@@ -10,7 +10,9 @@
     "audit:fetch": "tsx src/audit/fetch/fetch.ts",
     "audit": "tsx src/audit/report.ts",
     "seasons:fetch": "tsx src/audit/fetch/seasons.ts",
-    "seasons": "tsx src/audit/seasons-report.ts"
+    "seasons": "tsx src/audit/seasons-report.ts",
+    "links": "tsx src/audit/build-links.ts",
+    "matchday": "tsx src/apifootball/run.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"

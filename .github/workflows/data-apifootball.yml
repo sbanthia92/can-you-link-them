@@ -1,0 +1,64 @@
+name: Data match-day squads
+
+# Settles unsure teammate pairs with API-Football line-ups (same match-day squad).
+# Needs the repo secret API_FOOTBALL_KEY. Raw API answers stay in the Actions
+# cache only (never committed: the repo is public and their terms forbid sharing
+# raw data). Commits only derived yes/no verdicts and a counts report.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "coverage = stop after the coverage report; all = settle pairs"
+        type: choice
+        options: [coverage, all]
+        default: coverage
+      max_calls:
+        description: "Most API calls this run (Ultra allows 75,000 a day)"
+        default: "70000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-apifootball
+  cancel-in-progress: false
+
+jobs:
+  matchday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      AF_STEP: ${{ inputs.step }}
+      AF_MAX_CALLS: ${{ inputs.max_calls }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Restore API cache
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-${{ github.run_id }}
+          restore-keys: apifootball-
+      - run: pnpm --filter @cylt/pipeline matchday
+      - name: Save API cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-${{ github.run_id }}
+      - name: Commit derived results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/review/apifootball-report.md
+          [ -f pipeline/raw/matchday-verdicts.json.gz ] && git add pipeline/raw/matchday-verdicts.json.gz
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Match-day squads: API-Football check ($AF_STEP)"
+          git pull --rebase
+          git push

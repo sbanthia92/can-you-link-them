@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RawStint, RawTeam } from "../wikidata/raw";
-import { compareClubs } from "./compare";
+import { compareClubs, isYouthName } from "./compare";
 
 const team = (id: string, name: string, extra: Partial<RawTeam> = {}): [string, RawTeam] => [
   id,
@@ -62,5 +62,31 @@ describe("compareClubs", () => {
     const stints = [stint("Q5", "2009-07-01", "2013-07-01", 11)];
     const rows = [{ years: "2009–2013", clubText: "Real Madrid", clubQid: "Q5", loan: false }];
     expect(compareClubs(stints, rows, [], teams, 1982)).toEqual([]);
+  });
+});
+
+describe("isYouthName", () => {
+  it("flags youth and B sides", () => {
+    for (const n of [
+      "Barcelona B",
+      "Jong Ajax",
+      "Real Madrid Castilla",
+      "Bayern Munich II",
+      "Manchester United reserves",
+      "Pachuca Juniors",
+    ]) {
+      expect(isYouthName(n)).toBe(true);
+    }
+  });
+  it("keeps senior clubs with youth-like names", () => {
+    for (const n of [
+      "Boca Juniors",
+      "Argentinos Juniors",
+      "Atlético Junior",
+      "Chacarita Juniors",
+      "Barcelona",
+    ]) {
+      expect(isYouthName(n)).toBe(false);
+    }
   });
 });

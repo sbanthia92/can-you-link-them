@@ -1,0 +1,304 @@
+/**
+ * Settle unsure pairs with API-Football line-ups (same match-day squad rule).
+ * Runs in GitHub Actions (.github/workflows/data-apifootball.yml).
+ *
+ * Steps, each resumable from the on-disk cache:
+ *   1. map       find each player of an unsure pair in API-Football (birth date must match)
+ *   2. teams     list each mapped player's teams and seasons; flag national teams
+ *   3. coverage  per team: which league seasons say they have line-ups (report only)
+ *   4. pull      fixtures of every shared team season, then line-ups 20 games per call
+ *   5. settle    linked / not linked / unsure per pair
+ * AF_STEP=coverage stops after step 3. AF_MAX_CALLS caps calls per run.
+ *
+ * Writes only derived results (never raw API data):
+ *   pipeline/raw/matchday-verdicts.json.gz and pipeline/review/apifootball-report.md
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { loadGz, saveGz } from "../wikidata/raw";
+import { ApiFootball, BudgetSpent } from "./client";
+import type { AfPlayerTeam, AfProfile, AfSquad, MatchdayVerdict, PackClub } from "./match";
+import {
+  isCompetitive,
+  isFinished,
+  pairWindow,
+  pickProfile,
+  searchTerms,
+  settlePair,
+  sharedTeamSeasons,
+} from "./match";
+
+interface PackPlayer {
+  id: string;
+  name: string;
+  birth: string;
+  clubs: PackClub[];
+}
+interface Pack {
+  players: PackPlayer[];
+  unsure: [number, number][];
+}
+
+const CACHE = process.env.AF_CACHE ?? ".cache/apifootball";
+const STEP = process.env.AF_STEP ?? "all";
+const NOW = new Date().getUTCFullYear();
+
+interface ProfileRow {
+  player: {
+    id: number;
+    name: string;
+    firstname: string | null;
+    lastname: string | null;
+    birth: { date: string | null };
+  };
+}
+interface PlayerTeamRow {
+  team: { id: number; name: string };
+  seasons: number[];
+}
+interface TeamRow {
+  team: { id: number; name: string; national: boolean };
+}
+interface LeagueRow {
+  league: { id: number; name: string; type: string };
+  seasons: { year: number; coverage?: { fixtures?: { lineups?: boolean } } }[];
+}
+interface FixtureRow {
+  fixture: { id: number; status: { short: string } };
+  league: { name: string; season: number };
+  teams: { home: { id: number }; away: { id: number } };
+}
+interface LineupRow {
+  fixture: { id: number };
+  lineups?: {
+    team: { id: number };
+    startXI: { player: { id: number } }[];
+    substitutes: { player: { id: number } }[];
+  }[];
+}
+
+async function main() {
+  const pack = loadGz<Pack>("links.json.gz");
+  const api = ApiFootball.fromEnv(CACHE);
+  const P = pack.players;
+  const pairs = pack.unsure
+    .map(([a, b]) => ({ a, b, win: pairWindow(P[a]!.clubs, P[b]!.clubs, NOW) }))
+    .filter(
+      (p): p is { a: number; b: number; win: { from: number; to: number } } => p.win !== null,
+    );
+  const involved = [...new Set(pairs.flatMap((p) => [p.a, p.b]))];
+  console.log(`${pairs.length} unsure pairs, ${involved.length} players`);
+
+  const log = () => console.log(`  calls ${api.calls}, cached ${api.cached}`);
+  try {
+    // 1. map players
+    const afId = new Map<number, number>();
+    for (const [i, idx] of involved.entries()) {
+      const p = P[idx]!;
+      const found: AfProfile[] = [];
+      for (const term of searchTerms(p.name)) {
+        const rows = await api.getAll<ProfileRow>("/players/profiles", { search: term });
+        found.push(
+          ...rows.map((r) => ({
+            id: r.player.id,
+            name: r.player.name,
+            firstname: r.player.firstname,
+            lastname: r.player.lastname,
+            birth: r.player.birth.date,
+          })),
+        );
+        const pick = pickProfile(found, p);
+        if (pick) {
+          afId.set(idx, pick.id);
+          break;
+        }
+      }
+      if (i % 500 === 0) {
+        console.log(`map ${i}/${involved.length}: ${afId.size} found`);
+        log();
+      }
+    }
+    console.log(`mapped ${afId.size} of ${involved.length} players`);
+
+    // 2. teams per player, and which teams are national
+    const teamsOf = new Map<number, AfPlayerTeam[]>();
+    for (const [idx, id] of afId) {
+      const rows = (await api.get<PlayerTeamRow>("/players/teams", { player: id })).response;
+      teamsOf.set(
+        idx,
+        rows.map((r) => ({ teamId: r.team.id, seasons: r.seasons })),
+      );
+    }
+    const national = new Map<number, boolean>();
+    const neededTeams = new Set<number>();
+    const shared = new Map<string, { teamId: number; season: number }[]>();
+    // national flags are needed before shared seasons, so fetch for teams both players list
+    for (const { a, b } of pairs) {
+      const ta = teamsOf.get(a);
+      const tb = teamsOf.get(b);
+      if (!ta || !tb) continue;
+      for (const t of ta) if (tb.some((u) => u.teamId === t.teamId)) neededTeams.add(t.teamId);
+    }
+    for (const t of neededTeams) {
+      const row = (await api.get<TeamRow>("/teams", { id: t })).response[0];
+      national.set(t, row?.team.national ?? false);
+    }
+    const teamSeasons = new Map<string, { teamId: number; season: number }>();
+    for (const { a, b, win } of pairs) {
+      const ta = teamsOf.get(a);
+      const tb = teamsOf.get(b);
+      if (!ta || !tb) continue;
+      const s = sharedTeamSeasons(ta, tb, win.from, win.to, (t) => national.get(t) ?? false);
+      shared.set(`${a}|${b}`, s);
+      for (const x of s) teamSeasons.set(`${x.teamId}|${x.season}`, x);
+    }
+    console.log(`${teamSeasons.size} shared team seasons to pull`);
+    log();
+
+    // 3. coverage report from league flags
+    const coverage = { yes: 0, no: 0, unknown: 0 };
+    const coveredTeams = new Set([...teamSeasons.values()].map((x) => x.teamId));
+    const flags = new Map<string, boolean>();
+    for (const t of coveredTeams) {
+      const rows = (await api.get<LeagueRow>("/leagues", { team: t })).response;
+      for (const r of rows)
+        for (const s of r.seasons)
+          if (s.coverage?.fixtures?.lineups) flags.set(`${t}|${s.year}`, true);
+          else if (!flags.has(`${t}|${s.year}`)) flags.set(`${t}|${s.year}`, false);
+    }
+    for (const k of teamSeasons.keys()) {
+      const f = flags.get(k);
+      if (f === true) coverage.yes++;
+      else if (f === false) coverage.no++;
+      else coverage.unknown++;
+    }
+    const byDecade = new Map<number, { yes: number; all: number }>();
+    for (const [k, x] of teamSeasons) {
+      const d = Math.floor(x.season / 5) * 5;
+      const e = byDecade.get(d) ?? { yes: 0, all: 0 };
+      e.all++;
+      if (flags.get(k)) e.yes++;
+      byDecade.set(d, e);
+    }
+    const covLines = [...byDecade.entries()]
+      .sort(([a], [b]) => a - b)
+      .map(
+        ([d, e]) =>
+          `| ${d}–${d + 4} | ${e.all} | ${e.yes} | ${Math.round((100 * e.yes) / e.all)}% |`,
+      );
+    const head = [
+      "# API-Football line-up check",
+      "",
+      `Built ${new Date().toISOString().slice(0, 10)}. Derived counts only; no API-Football data is stored in this repo.`,
+      "",
+      `- Unsure pairs: ${pairs.length}; players involved: ${involved.length}; found in API-Football: ${afId.size}`,
+      `- Shared team seasons: ${teamSeasons.size} (line-ups flagged: ${coverage.yes}, not flagged: ${coverage.no}, unknown: ${coverage.unknown})`,
+      "",
+      "| Seasons | Team seasons | Line-ups flagged | Share |",
+      "|---|---:|---:|---:|",
+      ...covLines,
+    ];
+    writeReport(head);
+    log();
+    if (STEP === "coverage") return;
+
+    // 4. fixtures, then line-ups 20 games per call
+    const squads: AfSquad[] = [];
+    const wantIds: number[] = [];
+    const fixtureMeta = new Map<number, { season: number; teams: number[] }>();
+    for (const x of teamSeasons.values()) {
+      const rows = (await api.get<FixtureRow>("/fixtures", { team: x.teamId, season: x.season }))
+        .response;
+      for (const r of rows) {
+        if (!isFinished(r.fixture.status.short) || !isCompetitive(r.league.name)) continue;
+        const m = fixtureMeta.get(r.fixture.id) ?? { season: r.league.season, teams: [] };
+        if (!m.teams.includes(x.teamId)) m.teams.push(x.teamId);
+        if (!fixtureMeta.has(r.fixture.id)) wantIds.push(r.fixture.id);
+        fixtureMeta.set(r.fixture.id, m);
+      }
+    }
+    wantIds.sort((a, b) => a - b);
+    console.log(`${wantIds.length} fixtures; ${Math.ceil(wantIds.length / 20)} line-up calls`);
+    log();
+    for (let i = 0; i < wantIds.length; i += 20) {
+      const batch = wantIds.slice(i, i + 20);
+      const rows = (await api.get<LineupRow>("/fixtures", { ids: batch.join("-") })).response;
+      for (const r of rows) {
+        const m = fixtureMeta.get(r.fixture.id);
+        if (!m) continue;
+        for (const team of m.teams) {
+          const l = r.lineups?.find((x) => x.team.id === team);
+          const ids = l ? [...l.startXI, ...l.substitutes].map((p) => p.player.id) : [];
+          squads.push({
+            fixtureId: r.fixture.id,
+            teamId: team,
+            season: m.season,
+            squad: ids.length ? ids : null,
+          });
+        }
+      }
+      if ((i / 20) % 500 === 0) {
+        console.log(`line-ups ${i}/${wantIds.length}`);
+        log();
+      }
+    }
+
+    // 5. settle
+    const byTeamSeason = new Map<string, AfSquad[]>();
+    for (const s of squads) {
+      const k = `${s.teamId}|${s.season}`;
+      const arr = byTeamSeason.get(k) ?? [];
+      arr.push(s);
+      byTeamSeason.set(k, arr);
+    }
+    const verdicts: [string, string, MatchdayVerdict["kind"], string][] = [];
+    const counts = new Map<string, number>();
+    for (const { a, b } of pairs) {
+      const ia = afId.get(a);
+      const ib = afId.get(b);
+      let v: MatchdayVerdict;
+      if (ia === undefined || ib === undefined)
+        v = { kind: "unsure", why: "player not found in API-Football" };
+      else {
+        const s = shared.get(`${a}|${b}`) ?? [];
+        const games = s.flatMap((x) => byTeamSeason.get(`${x.teamId}|${x.season}`) ?? []);
+        v = settlePair(ia, ib, s, games);
+      }
+      const why = v.kind === "unsure" ? v.why.replace(/^\d+ of \d+ /, "some ") : "";
+      verdicts.push([P[a]!.id, P[b]!.id, v.kind, why]);
+      const key = v.kind === "unsure" ? `unsure: ${why}` : v.kind;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    saveGz("matchday-verdicts.json.gz", {
+      meta: {
+        rule: "Same men's senior club match-day squad (starting XI or bench) in one competitive game.",
+        built: new Date().toISOString().slice(0, 10),
+        source: "Derived from API-Football line-ups; yes/no facts only.",
+      },
+      verdicts,
+    });
+    writeReport([
+      ...head,
+      "",
+      "## Results",
+      "",
+      "| Verdict | Pairs |",
+      "|---|---:|",
+      ...[...counts.entries()].sort((x, y) => y[1] - x[1]).map(([k, n]) => `| ${k} | ${n} |`),
+    ]);
+    log();
+  } catch (e) {
+    if (e instanceof BudgetSpent) {
+      console.log(e.message);
+      log();
+      return;
+    }
+    throw e;
+  }
+}
+
+function writeReport(lines: string[]) {
+  mkdirSync("review", { recursive: true });
+  writeFileSync("review/apifootball-report.md", lines.join("\n") + "\n");
+}
+
+await main();

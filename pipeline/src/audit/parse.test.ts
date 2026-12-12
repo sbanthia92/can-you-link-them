@@ -45,3 +45,28 @@ describe("isFootballBio", () => {
     expect(isFootballBio("")).toBe(false);
   });
 });
+
+describe("parseYears", () => {
+  it("reads common forms", () => {
+    expect(parseYears("1999–2001")).toEqual([1999, 2001]);
+    expect(parseYears("2022–")).toEqual([2022, null]);
+    expect(parseYears("2012")).toEqual([2012, 2012]);
+    expect(parseYears("2001–02")).toEqual([2001, 2002]);
+  });
+  it("reads HTML dashes, minus signs and hyphens", () => {
+    expect(parseYears("1995&ndash;1996")).toEqual([1995, 1996]);
+    expect(parseYears("2011−2024")).toEqual([2011, 2024]);
+    expect(parseYears("2003-2005")).toEqual([2003, 2005]);
+    expect(parseYears("2024&ndash;")).toEqual([2024, null]);
+  });
+  it("ignores comments", () => {
+    expect(parseYears("2004–2006<!-- DO NOT REMOVE LOAN -->")).toEqual([2004, 2006]);
+  });
+  it("returns null for unknown or bad years", () => {
+    expect(parseYears("2005–????")).toBeNull();
+    expect(parseYears("????–1992")).toBeNull();
+    expect(parseYears("1975–?")).toBeNull();
+    expect(parseYears("")).toBeNull();
+    expect(parseYears("2010–2008")).toBeNull();
+  });
+});

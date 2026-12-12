@@ -1,0 +1,171 @@
+import { describe, expect, it } from "vitest";
+import type { AfProfile, AfSquad } from "./match";
+import {
+  isCompetitive,
+  normName,
+  pickProfile,
+  searchTerms,
+  settlePair,
+  sharedTeamSeasons,
+} from "./match";
+
+const prof = (id: number, name: string, birth: string | null): AfProfile => ({
+  id,
+  name,
+  firstname: null,
+  lastname: null,
+  birth,
+});
+
+describe("normName", () => {
+  it("drops accents and punctuation", () => {
+    expect(normName("Luka Modrić")).toBe("luka modric");
+    expect(normName("Martin Ødegaard")).toBe("martin odegaard");
+    expect(normName("N'Golo Kanté")).toBe("n golo kante");
+  });
+});
+
+describe("searchTerms", () => {
+  it("tries the last word, its plain form, then the first word", () => {
+    expect(searchTerms("Luka Modrić")).toEqual(["Modrić", "modric", "Luka"]);
+  });
+  it("handles one-word names and brackets", () => {
+    expect(searchTerms("Neymar")).toEqual(["Neymar", "neymar"]);
+    expect(searchTerms("Rodri (footballer, born 1996)")).toEqual(["Rodri", "rodri"]);
+  });
+  it("skips words shorter than 3 letters", () => {
+    expect(searchTerms("Son Heung-min")).toEqual(["Heung-min", "heung min", "Son"]);
+  });
+});
+
+describe("pickProfile", () => {
+  it("picks the one profile with the same birth date", () => {
+    const c = [prof(1, "L. Messi", "1987-06-24"), prof(2, "M. Messi", "1990-01-01")];
+    expect(pickProfile(c, { name: "Lionel Messi", birth: "1987-06-24" })?.id).toBe(1);
+  });
+  it("returns null when no birth date matches", () => {
+    expect(
+      pickProfile([prof(1, "X", "1980-01-01")], { name: "X", birth: "1987-06-24" }),
+    ).toBeNull();
+  });
+  it("uses a name word to break a birth-date tie", () => {
+    const c = [prof(1, "A. Silva", "1990-05-05"), prof(2, "B. Costa", "1990-05-05")];
+    expect(pickProfile(c, { name: "Bruno Costa", birth: "1990-05-05" })?.id).toBe(2);
+  });
+  it("returns null when the tie cannot be broken", () => {
+    const c = [prof(1, "A. Silva", "1990-05-05"), prof(2, "B. Silva", "1990-05-05")];
+    expect(pickProfile(c, { name: "Carlos Silva", birth: "1990-05-05" })).toBeNull();
+  });
+  it("counts the same profile twice as one", () => {
+    const c = [prof(1, "L. Messi", "1987-06-24"), prof(1, "L. Messi", "1987-06-24")];
+    expect(pickProfile(c, { name: "Lionel Messi", birth: "1987-06-24" })?.id).toBe(1);
+  });
+});
+
+describe("sharedTeamSeasons", () => {
+  const none = () => false;
+  it("keeps seasons both share that touch the years", () => {
+    const a = [{ teamId: 529, seasons: [2008, 2009, 2010, 2011] }];
+    const b = [{ teamId: 529, seasons: [2009, 2010] }];
+    expect(sharedTeamSeasons(a, b, 2010, 2010, none)).toEqual([
+      { teamId: 529, season: 2009 },
+      { teamId: 529, season: 2010 },
+    ]);
+  });
+  it("drops national teams and other clubs", () => {
+    const a = [
+      { teamId: 26, seasons: [2010] },
+      { teamId: 1, seasons: [2010] },
+    ];
+    const b = [
+      { teamId: 26, seasons: [2010] },
+      { teamId: 2, seasons: [2010] },
+    ];
+    expect(sharedTeamSeasons(a, b, 2010, 2010, (t) => t === 26)).toEqual([]);
+  });
+});
+
+describe("settlePair", () => {
+  const shared = [{ teamId: 1, season: 2010 }];
+  const sq = (fixtureId: number, squad: number[] | null): AfSquad => ({
+    fixtureId,
+    teamId: 1,
+    season: 2010,
+    squad,
+  });
+  it("links when one fixture lists both, bench included", () => {
+    expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, [10, 20])])).toEqual({
+      kind: "linked",
+      fixtureId: 2,
+    });
+  });
+  it("is not linked when every fixture has a line-up and none lists both", () => {
+    expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, [20])])).toEqual({ kind: "not linked" });
+  });
+  it("stays unsure when a line-up is missing", () => {
+    expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, null)]).kind).toBe("unsure");
+  });
+  it("stays unsure with no shared team season or no fixtures", () => {
+    expect(settlePair(10, 20, [], []).kind).toBe("unsure");
+    expect(settlePair(10, 20, shared, []).kind).toBe("unsure");
+  });
+});
+
+describe("isCompetitive", () => {
+  it("drops friendlies", () => {
+    expect(isCompetitive("Friendlies Clubs")).toBe(false);
+    expect(isCompetitive("La Liga")).toBe(true);
+    expect(isCompetitive("UEFA Champions League")).toBe(true);
+  });
+});
+
+import { errorText } from "./client";
+
+describe("errorText", () => {
+  it("reads both error shapes", () => {
+    expect(errorText([])).toBe("");
+    expect(errorText({})).toBe("");
+    expect(errorText({ rateLimit: "Too many requests" })).toBe("Too many requests");
+    expect(errorText(["bad"])).toBe("bad");
+  });
+});
+
+import { isFinished, pairWindow } from "./match";
+
+describe("pairWindow", () => {
+  it("spans the overlap at shared clubs", () => {
+    const a = [{ club: "Q1", from: 2005, to: 2010 }];
+    const b = [{ club: "Q1", from: 2010, to: 2012 }];
+    expect(pairWindow(a, b, 2026)).toEqual({ from: 2010, to: 2010 });
+  });
+  it("treats an open stint as running to now", () => {
+    expect(
+      pairWindow(
+        [{ club: "Q1", from: 2024, to: null }],
+        [{ club: "Q1", from: 2020, to: null }],
+        2026,
+      ),
+    ).toEqual({
+      from: 2024,
+      to: 2026,
+    });
+  });
+  it("is null with no overlap", () => {
+    expect(
+      pairWindow(
+        [{ club: "Q1", from: 2000, to: 2001 }],
+        [{ club: "Q1", from: 2003, to: 2004 }],
+        2026,
+      ),
+    ).toBeNull();
+  });
+});
+
+describe("isFinished", () => {
+  it("keeps played games only", () => {
+    expect(isFinished("FT")).toBe(true);
+    expect(isFinished("PEN")).toBe(true);
+    expect(isFinished("NS")).toBe(false);
+    expect(isFinished("PST")).toBe(false);
+  });
+});

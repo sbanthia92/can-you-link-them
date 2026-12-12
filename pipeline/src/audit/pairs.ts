@@ -5,7 +5,7 @@
  */
 import type { Span } from "../spike/dates";
 import { YEAR, dateRange } from "../spike/dates";
-import { YOUTH_NAME } from "./compare";
+import { isYouthName } from "./compare";
 import type { AuditPage } from "./fetch/fetch";
 import { parseYears } from "./parse";
 
@@ -34,7 +34,7 @@ export function wikiStints(pages: AuditPage[]): WikiStint[] {
   for (const page of pages) {
     for (const r of page.rows) {
       const years = parseYears(r.years);
-      if (!years || !r.clubQid || !r.clubTitle || YOUTH_NAME.test(r.clubText)) continue;
+      if (!years || !r.clubQid || !r.clubTitle || isYouthName(r.clubText)) continue;
       out.push({
         player: page.player,
         clubQid: r.clubQid,

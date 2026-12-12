@@ -67,13 +67,23 @@ export function parseSeniorRows(wikitext: string): InfoboxRow[] {
   return rows;
 }
 
-/** "1999–2001" → [1999, 2001]; "2022–" → [2022, null]; "2012" → [2012, 2012]. */
+/**
+ * "1999–2001" → [1999, 2001]; "2022–" → [2022, null] (still there); "2012" → [2012, 2012];
+ * "2001–02" → [2001, 2002]. Any "?" (unknown year) → null, so it can never prove a link.
+ */
 export function parseYears(s: string): [number, number | null] | null {
-  const m = s.match(/(\d{4})\s*(?:([–\-—])\s*(\d{4})?)?/);
+  const t = s
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/&ndash;|&mdash;|[−—‐-]/g, "–")
+    .trim();
+  if (t.includes("?")) return null;
+  const m = t.match(/^(\d{4})\s*(?:(–)\s*(\d{4}|\d{2})?)?$/);
   if (!m) return null;
   const start = Number(m[1]);
   if (!m[2]) return [start, start];
-  return [start, m[3] ? Number(m[3]) : null];
+  if (!m[3]) return [start, null];
+  const end = m[3].length === 2 ? Math.floor(start / 100) * 100 + Number(m[3]) : Number(m[3]);
+  return end >= start ? [start, end] : null;
 }
 
 /** Article body without the infobox, refs, templates and comments. */

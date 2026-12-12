@@ -1,5 +1,25 @@
 # M1 data spike: results
 
+## Top 5,000 (Dec 12, 2026)
+
+Top 5,000 footballers by fame (football biography infobox with clubs). Build:
+`pnpm --filter @cylt/pipeline links` writes `pipeline/raw/links.json.gz`: players with
+club history, birth, nationality, position, plus linked and unsure pairs. Any pair not
+listed is not linked.
+
+| | Count |
+| --- | ---: |
+| Players kept (one connected group) | 4,945 |
+| Players dropped (no sure link; mostly managers) | 55 |
+| Linked pairs | 146,265 |
+| Unsure pairs (never count) | 90,084 |
+| Not linked | all other pairs |
+
+A full shared season is unsure when loans away (either player) could cover every
+shared year. Years with an unknown part ("2005–?") are dropped.
+
+## Top 200 (Dec 11, 2026)
+
 Dec 11, 2026. Top 200 players by fame, clubs and years from English Wikipedia.
 
 ## Link rule

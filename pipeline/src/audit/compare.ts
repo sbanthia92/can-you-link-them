@@ -34,6 +34,15 @@ const NATIONAL_NAME = /national|\bU-?\d{2}\b|under-?\d{2}|olympic/i;
 export const YOUTH_NAME =
   /\b(B|C|II|III)$|\bB team\b|reserves?\b|youth|juniors?|academy|primavera|castilla|atl[eè]tic\b|\bjong\b|amateurs?\b|\bU\d{2}\b|under-\d{2}|\bsub-\d{2}\b/i;
 
+/** Senior clubs whose names look like youth teams ("Boca Juniors"). */
+const SENIOR_NAMES =
+  /^(Boca Juniors|Argentinos Juniors|Atl[eé]tico Junior|Junior|Chacarita Juniors|Rampla Juniors|Juniors OÖ|Beith Juniors)$/i;
+
+/** True for youth, reserve, B and amateur sides, judged by the club name as shown. */
+export function isYouthName(name: string): boolean {
+  return YOUTH_NAME.test(name) && !SENIOR_NAMES.test(name.trim());
+}
+
 const year = (d: string | null) => (d ? Number(d.slice(0, 4)) : null);
 
 export function isNationalTeam(t: RawTeam | undefined): boolean {
@@ -59,7 +68,7 @@ export function compareClubs(
     const t = teams.get(s.team);
     return !isNationalTeam(t) && !YOUTH_NAME.test(t?.name ?? "");
   });
-  const wiki = rows.filter((r) => r.clubQid && !YOUTH_NAME.test(r.clubText) && parseYears(r.years));
+  const wiki = rows.filter((r) => r.clubQid && !isYouthName(r.clubText) && parseYears(r.years));
 
   const matchesWiki = (s: RawStint) => wiki.some((r) => sameClub(s.team, teams).has(r.clubQid!));
   const matchesOurs = (r: WikiRow) => ours.some((s) => sameClub(s.team, teams).has(r.clubQid!));
