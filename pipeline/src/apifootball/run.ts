@@ -15,7 +15,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { loadGz, saveGz } from "../wikidata/raw";
-import { ApiFootball, BudgetSpent } from "./client";
+import { ApiFootball, BudgetSpent, errorText } from "./client";
 import type { AfPlayerTeam, AfProfile, AfSquad, MatchdayVerdict, PackClub } from "./match";
 import {
   isCompetitive,
@@ -76,9 +76,53 @@ interface LineupRow {
   }[];
 }
 
+interface StatusRow {
+  subscription?: { plan?: string; active?: boolean };
+  requests?: { current?: number; limit_day?: number };
+}
+
+/** AF_STEP=status: check the key and plan, and that one known player is found. Few calls. */
+async function status(api: ApiFootball) {
+  const raw = (await fetchStatus()) as { errors: unknown; response: StatusRow | StatusRow[] };
+  const s = Array.isArray(raw.response) ? raw.response[0] : raw.response;
+  const errs = errorText(raw.errors);
+  const rows = await api.getAll<ProfileRow>("/players/profiles", { search: "Messi" });
+  const messi = pickProfile(
+    rows.map((r) => ({
+      id: r.player.id,
+      name: r.player.name,
+      firstname: r.player.firstname,
+      lastname: r.player.lastname,
+      birth: r.player.birth.date,
+    })),
+    { name: "Lionel Messi", birth: "1987-06-24" },
+  );
+  const lines = [
+    "# API-Football connection test",
+    "",
+    `Run ${new Date().toISOString().slice(0, 16)}Z. No API data is stored here, only this summary.`,
+    "",
+    `- Key accepted: ${errs ? "no (" + errs + ")" : "yes"}`,
+    `- Plan: ${s?.subscription?.plan ?? "unknown"}, active: ${s?.subscription?.active ?? "unknown"}`,
+    `- Calls used today: ${s?.requests?.current ?? "?"} of ${s?.requests?.limit_day ?? "?"}`,
+    `- Test search "Messi": ${rows.length} profiles, Lionel Messi found by birth date: ${messi ? "yes" : "no"}`,
+  ];
+  writeReport(lines);
+  console.log(lines.join("\n"));
+}
+
+async function fetchStatus(): Promise<unknown> {
+  const base = process.env.AF_BASE ?? "https://v3.football.api-sports.io";
+  const res = await fetch(`${base}/status`, {
+    headers: { "x-apisports-key": process.env.API_FOOTBALL_KEY ?? "" },
+  });
+  return res.json();
+}
+
 async function main() {
-  const pack = loadGz<Pack>("links.json.gz");
   const api = ApiFootball.fromEnv(CACHE);
+  if (STEP === "status") return status(api);
+  const pack = loadGz<Pack>("links.json.gz");
   const P = pack.players;
   const pairs = pack.unsure
     .map(([a, b]) => ({ a, b, win: pairWindow(P[a]!.clubs, P[b]!.clubs, NOW) }))
