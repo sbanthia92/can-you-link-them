@@ -140,7 +140,14 @@ async function main() {
       const p = P[idx]!;
       const found: AfProfile[] = [];
       for (const term of searchTerms(p.name)) {
-        const rows = await api.getAll<ProfileRow>("/players/profiles", { search: term });
+        let rows: ProfileRow[] = [];
+        try {
+          rows = await api.getAll<ProfileRow>("/players/profiles", { search: term });
+        } catch (e) {
+          if (e instanceof BudgetSpent) throw e;
+          console.warn(`search "${term}" failed: ${(e as Error).message}`);
+          continue;
+        }
         found.push(
           ...rows.map((r) => ({
             id: r.player.id,

@@ -26,15 +26,18 @@ describe("normName", () => {
 });
 
 describe("searchTerms", () => {
-  it("tries the last word, its plain form, then the first word", () => {
-    expect(searchTerms("Luka Modrić")).toEqual(["Modrić", "modric", "Luka"]);
+  it("tries the plain last word, then the first word", () => {
+    expect(searchTerms("Luka Modrić")).toEqual(["modric", "luka"]);
+    expect(searchTerms("Reçber")).toEqual(["recber"]);
   });
   it("handles one-word names and brackets", () => {
-    expect(searchTerms("Neymar")).toEqual(["Neymar", "neymar"]);
-    expect(searchTerms("Rodri (footballer, born 1996)")).toEqual(["Rodri", "rodri"]);
+    expect(searchTerms("Neymar")).toEqual(["neymar"]);
+    expect(searchTerms("Rodri (footballer, born 1996)")).toEqual(["rodri"]);
   });
-  it("skips words shorter than 3 letters", () => {
-    expect(searchTerms("Son Heung-min")).toEqual(["Heung-min", "heung min", "Son"]);
+  it("only gives letters and spaces, 3+ long", () => {
+    expect(searchTerms("Son Heung-min")).toEqual(["heung min", "son"]);
+    expect(searchTerms("N'Golo Kanté")).toEqual(["kante", "n golo"]);
+    expect(searchTerms("Xi Li")).toEqual([]);
   });
 });
 
