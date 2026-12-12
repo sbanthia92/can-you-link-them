@@ -34,8 +34,8 @@ describe("searchTerms", () => {
     expect(searchTerms("Neymar")).toEqual(["neymar"]);
     expect(searchTerms("Rodri (footballer, born 1996)")).toEqual(["rodri"]);
   });
-  it("only gives letters and spaces, 3+ long", () => {
-    expect(searchTerms("Son Heung-min")).toEqual(["heung min", "son"]);
+  it("only gives letters and spaces, 4+ long", () => {
+    expect(searchTerms("Son Heung-min")).toEqual(["heung min"]);
     expect(searchTerms("N'Golo Kanté")).toEqual(["kante", "n golo"]);
     expect(searchTerms("Xi Li")).toEqual([]);
   });

@@ -47,15 +47,15 @@ export function normName(s: string): string {
 
 /**
  * Search words to try for a player name: last word, then first word.
- * API-Football only accepts letters, digits and spaces (3+ characters),
- * so accents and punctuation are dropped.
+ * API-Football only accepts letters, digits and spaces ,
+ * with at least 4 characters, so accents and punctuation are dropped.
  */
 export function searchTerms(name: string): string[] {
   const clean = name.replace(/\s*\(.*?\)\s*/g, " ").trim();
   const words = clean
     .split(/\s+/)
     .map(normName)
-    .filter((w) => w.length >= 3);
+    .filter((w) => w.length >= 4);
   const out = new Set<string>();
   const last = words.at(-1);
   if (last) out.add(last);
