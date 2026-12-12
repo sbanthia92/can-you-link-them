@@ -277,8 +277,12 @@ async function main() {
         const m = fixtureMeta.get(r.fixture.id);
         if (!m) continue;
         for (const team of m.teams) {
-          const l = r.lineups?.find((x) => x.team.id === team);
-          const ids = l ? [...l.startXI, ...l.substitutes].map((p) => p.player.id) : [];
+          const l = r.lineups?.find((x) => x.team?.id === team);
+          const xi = l?.startXI ?? [];
+          const bench = l?.substitutes ?? [];
+          const ids = [...xi, ...bench]
+            .map((p) => p?.player?.id)
+            .filter((id): id is number => typeof id === "number");
           squads.push({
             fixtureId: r.fixture.id,
             teamId: team,

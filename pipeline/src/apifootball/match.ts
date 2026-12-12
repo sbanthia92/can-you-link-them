@@ -26,6 +26,8 @@ export interface AfSquad {
   season: number;
   /** Player ids in the starting XI and on the bench; null if no line-up. */
   squad: number[] | null;
+  /** True if the line-up has no bench list, so it can prove a link but not rule one out. */
+  benchMissing?: boolean;
 }
 
 export type MatchdayVerdict =
@@ -133,12 +135,9 @@ export function settlePair(
     if (games.length === 0) return { kind: "unsure", why: "no fixtures for a shared team season" };
     for (const g of games) {
       total++;
-      if (!g.squad) {
-        missing++;
-        continue;
-      }
-      if (g.squad.includes(aId) && g.squad.includes(bId))
+      if (g.squad?.includes(aId) && g.squad.includes(bId))
         return { kind: "linked", fixtureId: g.fixtureId };
+      if (!g.squad || g.benchMissing) missing++;
     }
   }
   if (shared.length === 0) return { kind: "unsure", why: "no shared team season in API-Football" };

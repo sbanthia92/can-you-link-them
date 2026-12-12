@@ -108,6 +108,14 @@ describe("settlePair", () => {
   it("stays unsure when a line-up is missing", () => {
     expect(settlePair(10, 20, shared, [sq(1, [10]), sq(2, null)]).kind).toBe("unsure");
   });
+  it("a line-up without a bench can prove a link but not rule one out", () => {
+    const noBench = (id: number, squad: number[]): AfSquad => ({
+      ...sq(id, squad),
+      benchMissing: true,
+    });
+    expect(settlePair(10, 20, shared, [noBench(1, [10, 20])]).kind).toBe("linked");
+    expect(settlePair(10, 20, shared, [noBench(1, [10])]).kind).toBe("unsure");
+  });
   it("stays unsure with no shared team season or no fixtures", () => {
     expect(settlePair(10, 20, [], []).kind).toBe("unsure");
     expect(settlePair(10, 20, shared, []).kind).toBe("unsure");
