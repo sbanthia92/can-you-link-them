@@ -4,7 +4,12 @@ name: Data match-day squads
 # Needs the repo secret API_FOOTBALL_KEY. Raw API answers stay in the Actions
 # cache only (never committed: the repo is public and their terms forbid sharing
 # raw data). Commits only derived yes/no verdicts and a counts report.
+# Start it by running it from the Actions tab (once on main), or by pushing a change
+# to pipeline/apifootball-run.env (works on any branch; holds AF_STEP and AF_MAX_CALLS).
 on:
+  push:
+    branches-ignore: [main]
+    paths: [pipeline/apifootball-run.env]
   workflow_dispatch:
     inputs:
       step:
@@ -29,8 +34,6 @@ jobs:
     timeout-minutes: 350
     env:
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-      AF_STEP: ${{ inputs.step }}
-      AF_MAX_CALLS: ${{ inputs.max_calls }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -39,6 +42,14 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Pick step and call budget
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "AF_STEP=${{ inputs.step }}" >> "$GITHUB_ENV"
+            echo "AF_MAX_CALLS=${{ inputs.max_calls }}" >> "$GITHUB_ENV"
+          else
+            grep -E '^AF_(STEP|MAX_CALLS)=[A-Za-z0-9]+$' pipeline/apifootball-run.env >> "$GITHUB_ENV"
+          fi
       - name: Restore API cache
         uses: actions/cache/restore@v4
         with:
