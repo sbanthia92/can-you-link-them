@@ -1,8 +1,15 @@
-# API-Football connection test
+# API-Football line-up check
 
-Run 2026-12-12T12:32Z. No API data is stored here, only this summary.
+Built 2026-12-12. Derived counts only; no API-Football data is stored in this repo.
 
-- Key accepted: yes
-- Plan: Ultra, active: true
-- Calls used today: 0 of 75000
-- Test search "Messi": 90 profiles, Lionel Messi found by birth date: yes
+- Unsure pairs: 85926; players involved: 4893; found in API-Football: 3576
+- Shared team seasons: 2995 (line-ups flagged: 2370, not flagged: 4, unknown: 621)
+
+| Seasons | Team seasons | Line-ups flagged | Share |
+|---|---:|---:|---:|
+| 2000–2004 | 37 | 0 | 0% |
+| 2005–2009 | 399 | 0 | 0% |
+| 2010–2014 | 754 | 599 | 79% |
+| 2015–2019 | 857 | 823 | 96% |
+| 2020–2024 | 665 | 665 | 100% |
+| 2025–2029 | 283 | 283 | 100% |
