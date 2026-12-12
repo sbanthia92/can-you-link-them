@@ -21,7 +21,9 @@ import {
   clubTeamVotes,
   isCompetitive,
   isFinished,
+  normName,
   pairWindow,
+  pickTeamByName,
   pickProfile,
   rosterSeasons,
   searchTerms,
@@ -238,7 +240,33 @@ async function main() {
       [...teamsOf.entries()].map(([idx, teams]) => ({ clubs: P[idx]!.clubs, teams })),
       NOW,
     );
-    console.log(`${clubTeam.size} of our clubs mapped to API-Football teams`);
+    console.log(`${clubTeam.size} of our clubs mapped to API-Football teams by votes`);
+    // clubs with too few found players to vote: look them up by name
+    let byName = 0;
+    const wanted = new Map<string, string>();
+    for (const idx of involved) {
+      if (afId.has(idx)) continue;
+      for (const c of P[idx]!.clubs)
+        if ((c.to ?? NOW) >= 2008 && !clubTeam.has(c.club) && c.name) wanted.set(c.club, c.name);
+    }
+    for (const [club, name] of wanted) {
+      const term = normName(name);
+      if (term.length < 3) continue;
+      try {
+        const rows = (await api.get<TeamRow>("/teams", { search: term })).response;
+        const id = pickTeamByName(
+          rows.map((r) => ({ id: r.team.id, name: r.team.name, national: r.team.national })),
+          name,
+        );
+        if (id !== null) {
+          clubTeam.set(club, id);
+          byName++;
+        }
+      } catch (e) {
+        if (e instanceof BudgetSpent) throw e;
+      }
+    }
+    console.log(`${byName} more clubs mapped by name`);
     let rosterHits = 0;
     for (const idx of involved) {
       if (afId.has(idx)) continue;

@@ -262,3 +262,54 @@ describe("rosterSeasons", () => {
     ]);
   });
 });
+
+import { pickTeamByName } from "./match";
+
+describe("pickProfile fallback on birth year", () => {
+  const c = (id: number, first: string, last: string, birth: string): AfProfile => ({
+    id,
+    name: `${first[0]}. ${last}`,
+    firstname: first,
+    lastname: last,
+    birth,
+  });
+  it("accepts the same year and exact full name when only one fits", () => {
+    const cands = [
+      c(1, "Gianluigi", "Buffon", "1978-01-28"),
+      c(2, "Lorenzo", "Buffon", "1978-05-01"),
+    ];
+    expect(pickProfile(cands, { name: "Gianluigi Buffon", birth: "1978-01-21" })?.id).toBe(1);
+  });
+  it("refuses a different year or a partial name", () => {
+    expect(
+      pickProfile([c(1, "Gianluigi", "Buffon", "1979-01-28")], {
+        name: "Gianluigi Buffon",
+        birth: "1978-01-21",
+      }),
+    ).toBeNull();
+    expect(
+      pickProfile([c(1, "Gigi", "Buffon", "1978-01-28")], {
+        name: "Gianluigi Buffon",
+        birth: "1978-01-21",
+      }),
+    ).toBeNull();
+  });
+});
+
+describe("pickTeamByName", () => {
+  it("picks the one club with the same plain name", () => {
+    const cands = [
+      { id: 1, name: "Hammarby FF", national: false },
+      { id: 2, name: "Hammarby IF", national: false },
+    ];
+    expect(pickTeamByName(cands, "Hammarby IF")).toBe(2);
+  });
+  it("refuses national teams and ties", () => {
+    expect(pickTeamByName([{ id: 1, name: "Valur", national: true }], "Valur")).toBeNull();
+    const two = [
+      { id: 1, name: "Aurora", national: false },
+      { id: 2, name: "Aurora", national: false },
+    ];
+    expect(pickTeamByName(two, "Aurora")).toBeNull();
+  });
+});

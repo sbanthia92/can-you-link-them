@@ -90,7 +90,8 @@ export function pickProfile(
 ): AfProfile | null {
   const birth = player.birth.slice(0, 10);
   const sameBirth = uniqueById(candidates.filter((c) => c.birth?.slice(0, 10) === birth));
-  if (sameBirth.length <= 1) return sameBirth[0] ?? null;
+  if (sameBirth.length === 0) return sameYearFullName(candidates, player);
+  if (sameBirth.length === 1) return sameBirth[0] ?? null;
   // tie: the one whose names share the most words with ours (first name counts double)
   const ours = normName(player.name)
     .split(" ")
@@ -107,6 +108,26 @@ export function pickProfile(
   const ranked = sameBirth.map((c) => ({ c, n: score(c) })).sort((x, y) => y.n - x.n);
   const [top, next] = ranked;
   return top && top.n > 0 && top.n > (next?.n ?? 0) ? top.c : null;
+}
+
+/**
+ * Fallback when no birth date matches (our date can be off, or only a year):
+ * same birth year and the full name matches exactly, and only one person fits.
+ */
+function sameYearFullName(
+  candidates: AfProfile[],
+  player: { name: string; birth: string },
+): AfProfile | null {
+  const year = player.birth.slice(0, 4);
+  const ours = normName(player.name.replace(/\s*\(.*?\)\s*/g, " "));
+  const fits = uniqueById(
+    candidates.filter((c) => {
+      if (!c.birth?.startsWith(year)) return false;
+      const full = normName(`${c.firstname ?? ""} ${c.lastname ?? ""}`);
+      return full === ours || normName(c.name) === ours;
+    }),
+  );
+  return fits.length === 1 ? (fits[0] ?? null) : null;
 }
 
 function uniqueById<T extends { id: number }>(xs: T[]): T[] {
@@ -181,6 +202,7 @@ export function isCompetitive(leagueName: string): boolean {
 /** A club stint as stored in links.json.gz. */
 export interface PackClub {
   club: string;
+  name?: string;
   from: number;
   to: number | null;
 }
@@ -259,4 +281,14 @@ export function rosterSeasons(
         out.push({ teamId, season: s });
   }
   return out.slice(0, 4);
+}
+
+/** Pick the API team for a club by name: exactly one club (not a national team) with the same plain name. */
+export function pickTeamByName(
+  candidates: { id: number; name: string; national: boolean }[],
+  clubName: string,
+): number | null {
+  const ours = normName(clubName);
+  const fits = candidates.filter((c) => !c.national && normName(c.name) === ours);
+  return fits.length === 1 ? (fits[0]?.id ?? null) : null;
 }
