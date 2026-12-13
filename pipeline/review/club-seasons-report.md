@@ -1,37 +1,34 @@
-# Club season-page check
+# Club season-page check (rule: same senior squad at the same time)
 
-Built 2026-12-13. Unsure pairs (after API-Football) checked against Wikipedia season pages.
+Built 2026-12-13. 1055 clubs, 6462 season pages read.
+Pairs redone: 62915 (everything API-Football did not prove linked).
 
-| Club | Pages found | Unsure pairs there | Now not linked | Apart here, but they share another club |
-|---|---:|---:|---:|---:|
-| Chelsea F.C. | 37 | 1668 | 140 | 6 |
+| Result | Pairs |
+|---|---:|
+| Linked | 5067 |
+| Not linked | 1776 |
+| Unsure | 56072 |
 
-Total now not linked: 140.
+## Moves from the old result
+
+| Old → new | Pairs |
+|---|---:|
+| unsure → unsure | 39320 |
+| not linked → unsure | 16752 |
+| unsure → linked | 3221 |
+| not linked → linked | 1846 |
+| not linked → not linked | 1200 |
+| unsure → not linked | 576 |
+
+## Why pairs stay unsure
+
+- dates on season pages too loose: 53651
+- no season pages: 2421
 
 ## Examples
 
-- Mohamed Salah – Thorgan Hazard
-- Mario Pašalić – Didier Drogba
-- Didier Drogba – Thorgan Hazard
-- Samuel Eto'o – Thorgan Hazard
-- Mineiro – Andriy Shevchenko
-- Raul Meireles – Thibaut Courtois
-- Thorgan Hazard – Thibaut Courtois
-- Jeffrey Bruma – Thibaut Courtois
-- Sam Hutchinson – Thibaut Courtois
-- Cesc Fàbregas – Thorgan Hazard
-- Tiemoué Bakayoko – Raheem Sterling
-- Diego Costa – Thorgan Hazard
-- Baba Rahman – Pierre-Emerick Aubameyang
-- Radamel Falcao – Tomáš Kalas
-- Radamel Falcao – Kenneth Omeruo
-- Thorgan Hazard – Willian
-- Eduardo Carvalho – Mateo Kovačić
-- Raul Meireles – Jeffrey Bruma
-- Raul Meireles – Tomáš Kalas
-- Daniel Sturridge – Miroslav Stoch
-- Tiemoué Bakayoko – Marc Hagit Cucurella
-- Yuri Zhirkov – Miroslav Stoch
-- Filipe Luís – Thorgan Hazard
-- Nemanja Matić – Miroslav Stoch
-- Nemanja Matić – Thorgan Hazard
+**linked:** Samuel Umtiti – Robert Lewandowski (surely at Barcelona together); Robert Lewandowski – Sergiño Dest (surely at Barcelona together); Robert Lewandowski – Clément Lenglet (surely at Barcelona together); Nicolás González Iglesias – Robert Lewandowski (surely at Barcelona together); Antoine Griezmann – Rafinha (surely at Barcelona together); Rey Manaj – Ousmane Dembélé (surely at Barcelona together); Arturo Vidal – Paco Alcácer (surely at Barcelona together); Arturo Vidal – Rafinha (surely at Barcelona together)
+
+**not linked:** Daniel Alves – Antoine Griezmann (never at a shared club at the same time); Daniel Alves – Francisco Trincão (never at a shared club at the same time); Daniel Alves – Rey Manaj (never at a shared club at the same time); Clément Lenglet – Wojciech Szczęsny (never at a shared club at the same time); Héctor Bellerín – Clément Lenglet (never at a shared club at the same time); Ryan Shawcross – Carlos Tevez (never at a shared club at the same time); Martin Dúbravka – Amad Diallo (never at a shared club at the same time); Eric Bailly – Martin Dúbravka (never at a shared club at the same time)
+
+**unsure:** Juan Román Riquelme – Lionel Messi (Barcelona: dates on season pages too loose); Rüştü Reçber – Lionel Messi (Barcelona: dates on season pages too loose); Martín Cáceres – Lionel Messi (Barcelona: dates on season pages too loose); Sergio García de la Fuente – Lionel Messi (Barcelona: dates on season pages too loose); Fernando Navarro – Lionel Messi (Barcelona: dates on season pages too loose); Henrique – Lionel Messi (Barcelona: dates on season pages too loose); Emerson Royal – Lionel Messi (Barcelona: dates on season pages too loose); Alberto Botía – Lionel Messi (Barcelona: dates on season pages too loose)
