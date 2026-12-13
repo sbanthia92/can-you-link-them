@@ -57,6 +57,22 @@ for (const [key, rows] of !useWikidata
 }
 console.log(`Wikidata rows: ${wdRows}`);
 
+// AI date pass: dates read from player articles, each checked against a quote on the page.
+let aiRows = 0;
+const aiPlayed: [string, string, string][] = [];
+if (existsSync("raw/ai-dates.json.gz")) {
+  const ai = loadGz<{ rows: [string, ClubRow][]; played: [string, string, string][] }>(
+    "ai-dates.json.gz",
+  );
+  for (const [club, row] of ai.rows) {
+    const key = `${club}|${row.player}`;
+    rowsAt.set(key, [...(rowsAt.get(key) ?? []), row]);
+  }
+  aiRows = ai.rows.length;
+  aiPlayed.push(...ai.played);
+  console.log(`AI date rows: ${aiRows}, debut days: ${ai.played.length}`);
+}
+
 // API-Football facts from the match-day job's cache (not committed: raw data stays private).
 const AF = ".cache/af-dated.json.gz";
 const spansAt = new Map<string, Days[]>(); // "club|player" → days surely at the club
@@ -91,6 +107,13 @@ if (existsSync(AF)) {
   }
   afMoves = af.moves.length;
   console.log(`API-Football facts: ${af.spans.length} squad spans, ${af.moves.length} moves`);
+}
+{
+  const day = (iso: string) => dateRange(iso, DAY)![0];
+  for (const [player, club, date] of aiPlayed) {
+    const key = `${club}|${player}`;
+    spansAt.set(key, [...(spansAt.get(key) ?? []), [day(date), day(date)]]);
+  }
 }
 
 const loansOf = (p: PackPlayer): LoanAway[] =>
@@ -170,7 +193,7 @@ const lines = [
   "",
   `Built ${now.toISOString().slice(0, 10)}. ${clubs.length} clubs, ${clubs.reduce((n, c) => n + c.seasons.filter((s) => s.found).length, 0)} season pages read.`,
   `Pairs redone: ${out.length} (everything API-Football did not prove linked).`,
-  `Wikidata dated rows used: ${wdRows}.`,
+  `Wikidata dated rows used: ${wdRows}. AI date rows used: ${aiRows}.`,
   `API-Football facts used: ${spansAt.size ? `${spansAt.size} player-club squad records, ${afMoves} transfer moves` : "none (run the match-day job to add them)"}.`,
   "",
   "| Result | Pairs |",
