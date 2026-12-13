@@ -1,7 +1,8 @@
 name: Data club seasons
 
-# Settles unsure pairs with Wikipedia club season pages: transfer and loan dates
-# show when each player was at the club. Commits only derived facts
+# Redoes every pair API-Football did not prove linked under the Dec 13 rule (same
+# senior squad at the same time), using transfer and loan dates from Wikipedia club
+# season pages. Commits only derived facts
 # (pipeline/raw/club-seasons.json.gz, pipeline/raw/club-verdicts.json.gz) and a
 # report (pipeline/review/club-seasons-report.md); no article text.
 # Start it by pushing a change to pipeline/club-seasons-run.env (CLUB_QIDS=...),
@@ -13,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       clubs:
-        description: "Wikidata ids of clubs, comma-separated"
+        description: "Wikidata ids of clubs, comma-separated, or all"
         default: "Q9616"
 
 permissions:
@@ -26,7 +27,7 @@ concurrency:
 jobs:
   club-seasons:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -40,7 +41,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "CLUB_QIDS=${{ inputs.clubs }}" >> "$GITHUB_ENV"
           else
-            grep -E '^CLUB_QIDS=Q[0-9]+(,Q[0-9]+)*$' pipeline/club-seasons-run.env >> "$GITHUB_ENV"
+            grep -E '^CLUB_QIDS=(all|Q[0-9]+(,Q[0-9]+)*)$' pipeline/club-seasons-run.env >> "$GITHUB_ENV"
           fi
       - run: pnpm --filter @cylt/pipeline club-seasons:fetch
       - run: pnpm --filter @cylt/pipeline club-seasons

@@ -1,8 +1,9 @@
 /**
  * Time at a club, from Wikipedia season pages. A player's time at a club runs from
- * his signing to his sale, minus loans away. Two players whose times at a club
- * never meet during a season (off-season gaps do not count) were never in the same
- * match-day squad there. Pure functions; day numbers are days since 1970-01-01.
+ * his signing to his sale, minus loans away. Teammate rule (Dec 13, 2026): two
+ * players link when both were in the club's senior squad at the same time.
+ * `presence` is the widest reading (for "never together"); `surePresence` is the
+ * narrowest (for "surely together"). Day numbers are days since 1970-01-01.
  */
 import { DAY, dateRange } from "../spike/dates";
 import type { KnownDate } from "./pairs";
@@ -136,4 +137,80 @@ export function neverTogether(a: Days[], b: Days[], off: Days[]): boolean {
   let shared = intersect(a, b);
   for (const gap of off) shared = subtract(shared, gap);
   return shared.length === 0;
+}
+
+/** A loan away from the club, as in the player's own career list (years only). */
+export interface LoanAway {
+  from: number;
+  to: number | null;
+}
+
+/** 30 June ending the season a day falls in (July starts a new season). */
+function seasonEnd(dayNumber: number): number {
+  const iso = new Date(dayNumber * 86_400_000).toISOString();
+  const y = Number(iso.slice(0, 4));
+  const m = Number(iso.slice(5, 7));
+  return dateRange(`${m >= 7 ? y + 1 : y}-06-30`, DAY)![0];
+}
+
+/**
+ * Narrowest time a player was surely at the club. Each stint runs from the
+ * latest dated arrival in its first year (else 31 December of that year) to the
+ * earliest dated departure in its last year (else 1 January). Every loan away is
+ * cut out at its widest: dated loans from the start day to the end day (or, with
+ * no end day, to the end of the matching career-list loan, else to the end of that
+ * season); career-list loans with no dated row starting in their first year lose
+ * their whole years.
+ */
+export function surePresence(
+  stints: YearStint[],
+  rows: ClubRow[],
+  loans: LoanAway[],
+  today: number,
+): Days[] {
+  let out: Days[] = [];
+  for (const s of stints) {
+    const ins = rows.filter((r) => r.dir === "in" && r.date && year(r.date) === s.from);
+    const start = ins.length ? Math.max(...ins.map((r) => hi(r.date!))) : yearEnd(s.from);
+    const ends: number[] = [];
+    if (s.to !== null) {
+      for (const r of rows) {
+        if (r.dir === "out" && !r.loan && r.date && year(r.date) === s.to) ends.push(lo(r.date));
+        if (s.loan && r.dir === "in" && r.loan && r.until && year(r.until) === s.to) {
+          ends.push(lo(r.until));
+        }
+      }
+    }
+    const end = s.to === null ? today : ends.length ? Math.min(...ends) : yearStart(s.to);
+    if (start <= end) out.push([start, end]);
+  }
+  const dated = rows.filter((r) => r.dir === "out" && r.loan && r.date);
+  for (const r of dated) {
+    const from = lo(r.date!);
+    const match = loans.find((l) => l.from === year(r.date!));
+    const to = r.until ? hi(r.until) : match ? yearEnd(match.to ?? year(r.date!)) : seasonEnd(from);
+    out = subtract(out, [from, Math.max(from, to)]);
+  }
+  for (const l of loans) {
+    const covered = dated.some((r) => year(r.date!) === l.from);
+    if (covered) continue;
+    out = subtract(out, [yearStart(l.from), yearEnd(l.to ?? l.from)]);
+  }
+  return out;
+}
+
+export type Together = "linked" | "not linked" | "unsure";
+
+/** Fewest days two players must surely share at a club to count as teammates. */
+export const MIN_SHARED_DAYS = 7;
+
+/**
+ * Linked if surely at the club together for at least a week (a same-day swap,
+ * one arriving as the other leaves, does not count); not linked if never possibly.
+ */
+export function together(sureA: Days[], sureB: Days[], wideA: Days[], wideB: Days[]): Together {
+  const shared = intersect(sureA, sureB).reduce((n, [s, e]) => n + e - s + 1, 0);
+  if (shared >= MIN_SHARED_DAYS) return "linked";
+  if (!intersect(wideA, wideB).length) return "not linked";
+  return "unsure";
 }

@@ -1,14 +1,16 @@
 /**
- * Settle unsure pairs with club season pages: a pair is "not linked" when, at
- * every club they share, their times there never meet during a season. Writes
+ * Redo pairs under the Dec 13, 2026 teammate rule: both in the club's senior squad
+ * at the same time. Every pair API-Football did not prove linked is checked with
+ * club season pages: linked if surely at a shared club together, not linked if
+ * never possibly together at any shared club, else unsure. Writes
  * raw/club-verdicts.json.gz (yes/no facts) and review/club-seasons-report.md.
  * Run: pnpm --filter @cylt/pipeline club-seasons (after club-seasons:fetch).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { DAY, dateRange } from "../spike/dates";
 import { loadGz, saveGz } from "../wikidata/raw";
-import type { Days } from "./club-presence";
-import { neverTogether, offSeasons, presence } from "./club-presence";
+import type { ClubRow, Days, LoanAway, Together } from "./club-presence";
+import { presence, surePresence, together } from "./club-presence";
 import type { PackPlayer } from "./club-pairs";
 import { sharedClubs, stintsAt } from "./club-pairs";
 import type { ClubSeasons } from "./fetch/club-seasons";
@@ -23,84 +25,120 @@ const now = new Date();
 const nowYear = now.getUTCFullYear();
 const today = dateRange(now.toISOString().slice(0, 10), DAY)![0];
 
-const byClub = new Map(
-  clubs.map((c) => {
-    const rows = c.seasons.flatMap((s) => s.rows);
-    return [c.club, { title: c.clubTitle, rows, off: offSeasons(c.seasons) }] as const;
-  }),
-);
-const cache = new Map<string, Days[]>();
+const rowsAt = new Map<string, ClubRow[]>(); // "club|player" → rows
+const fetched = new Set<string>();
+for (const c of clubs) {
+  if (c.seasons.some((s) => s.found)) fetched.add(c.club);
+  for (const s of c.seasons) {
+    for (const r of s.rows) {
+      const key = `${c.club}|${r.player}`;
+      rowsAt.set(key, [...(rowsAt.get(key) ?? []), r]);
+    }
+  }
+}
+const loansOf = (p: PackPlayer): LoanAway[] =>
+  p.clubs.filter((c) => c.loan).map((c) => ({ from: c.from, to: c.to }));
+
+const cache = new Map<string, { sure: Days[]; wide: Days[] }>();
 const timeAt = (p: PackPlayer, club: string) => {
-  const key = `${p.id}|${club}`;
+  const key = `${club}|${p.id}`;
   if (!cache.has(key)) {
-    const c = byClub.get(club)!;
-    cache.set(
-      key,
-      presence(
-        stintsAt(p, club),
-        c.rows.filter((r) => r.player === p.id),
-        today,
-      ),
+    const rows = rowsAt.get(key) ?? [];
+    const stints = stintsAt(p, club);
+    const loans = loansOf(p).filter(
+      (l) => !p.clubs.some((c) => c.club === club && c.loan && c.from === l.from),
     );
+    cache.set(key, {
+      sure: surePresence(stints, rows, loans, today),
+      wide: presence(stints, rows, today),
+    });
   }
   return cache.get(key)!;
 };
 
-const settled: [string, string, string, string][] = [];
-const perClub = new Map<string, { unsure: number; ruledOut: number; otherClub: number }>();
-for (const [a, b, kind] of verdicts) {
-  if (kind !== "unsure") continue;
+const out: [string, string, Together, string][] = [];
+const moves = new Map<string, number>(); // "old → new"
+for (const [a, b, kind, oldWhy] of verdicts) {
+  if (kind === "linked") continue;
   const pa = byId.get(a)!;
   const pb = byId.get(b)!;
   const shared = sharedClubs(pa, pb, nowYear);
-  const fetched = shared.filter((c) => byClub.has(c));
-  for (const c of fetched) {
-    const s = perClub.get(c) ?? { unsure: 0, ruledOut: 0, otherClub: 0 };
-    s.unsure++;
-    const apart = neverTogether(timeAt(pa, c), timeAt(pb, c), byClub.get(c)!.off);
-    if (apart && fetched.length === shared.length) s.ruledOut++;
-    else if (apart) s.otherClub++;
-    perClub.set(c, s);
+  let verdict: Together = "not linked";
+  let why = "never at a shared club at the same time";
+  for (const c of shared) {
+    const ta = timeAt(pa, c);
+    const tb = timeAt(pb, c);
+    const t = together(ta.sure, tb.sure, ta.wide, tb.wide);
+    const name = pa.clubs.find((x) => x.club === c)!.name;
+    if (t === "linked") {
+      verdict = "linked";
+      why = `surely at ${name} together`;
+      break;
+    }
+    if (t === "unsure") {
+      verdict = "unsure";
+      why = fetched.has(c)
+        ? `${name}: dates on season pages too loose`
+        : `${name}: no season pages`;
+    }
   }
-  if (!fetched.length || fetched.length < shared.length) continue;
-  if (fetched.every((c) => neverTogether(timeAt(pa, c), timeAt(pb, c), byClub.get(c)!.off))) {
-    settled.push([
-      a,
-      b,
-      "not linked",
-      `never at ${fetched.map((c) => byClub.get(c)!.title).join(", ")} at the same time (season pages)`,
-    ]);
-  }
+  out.push([a, b, verdict, why]);
+  const k = `${kind} → ${verdict}`;
+  moves.set(k, (moves.get(k) ?? 0) + 1);
+  void oldWhy;
 }
 
 saveGz("club-verdicts.json.gz", {
   meta: {
-    rule: "Not linked when, at every shared club, their times there never meet during a season.",
+    rule: "Same men's senior club squad at the same time (overlapping dates, neither away on loan).",
     built: now.toISOString().slice(0, 10),
-    source: "Derived from Wikipedia club season pages (CC BY-SA): transfer, loan and match dates.",
+    source:
+      "Derived from Wikipedia club season pages (CC BY-SA): transfer and loan dates. Pairs API-Football proved linked are not included and stay linked.",
   },
-  verdicts: settled,
+  verdicts: out,
 });
 
+const count = (v: Together) => out.filter((x) => x[2] === v).length;
+const reasons = new Map<string, number>();
+for (const x of out) {
+  if (x[2] !== "unsure") continue;
+  const r = x[3].replace(/^[^:]+: /, "");
+  reasons.set(r, (reasons.get(r) ?? 0) + 1);
+}
 const name = (q: string) => byId.get(q)?.name ?? q;
 const lines = [
-  "# Club season-page check",
+  "# Club season-page check (rule: same senior squad at the same time)",
   "",
-  `Built ${now.toISOString().slice(0, 10)}. Unsure pairs (after API-Football) checked against Wikipedia season pages.`,
+  `Built ${now.toISOString().slice(0, 10)}. ${clubs.length} clubs, ${clubs.reduce((n, c) => n + c.seasons.filter((s) => s.found).length, 0)} season pages read.`,
+  `Pairs redone: ${out.length} (everything API-Football did not prove linked).`,
   "",
-  "| Club | Pages found | Unsure pairs there | Now not linked | Apart here, but they share another club |",
-  "|---|---:|---:|---:|---:|",
-  ...clubs.map((c) => {
-    const s = perClub.get(c.club) ?? { unsure: 0, ruledOut: 0, otherClub: 0 };
-    return `| ${c.clubTitle} | ${c.seasons.filter((x) => x.found).length} | ${s.unsure} | ${s.ruledOut} | ${s.otherClub} |`;
-  }),
+  "| Result | Pairs |",
+  "|---|---:|",
+  `| Linked | ${count("linked")} |`,
+  `| Not linked | ${count("not linked")} |`,
+  `| Unsure | ${count("unsure")} |`,
   "",
-  `Total now not linked: ${settled.length}.`,
+  "## Moves from the old result",
+  "",
+  "| Old → new | Pairs |",
+  "|---|---:|",
+  ...[...moves].sort((x, y) => y[1] - x[1]).map(([k, n]) => `| ${k} | ${n} |`),
+  "",
+  "## Why pairs stay unsure",
+  "",
+  ...[...reasons].sort((x, y) => y[1] - x[1]).map(([r, n]) => `- ${r}: ${n}`),
   "",
   "## Examples",
   "",
-  ...settled.slice(0, 25).map(([a, b]) => `- ${name(a)} – ${name(b)}`),
-  "",
+  ...(["linked", "not linked", "unsure"] as Together[]).flatMap((v) => [
+    `**${v}:** ` +
+      out
+        .filter((x) => x[2] === v)
+        .slice(0, 8)
+        .map(([a, b, , w]) => `${name(a)} – ${name(b)} (${w})`)
+        .join("; "),
+    "",
+  ]),
 ];
 mkdirSync("review", { recursive: true });
 writeFileSync("review/club-seasons-report.md", lines.join("\n"));

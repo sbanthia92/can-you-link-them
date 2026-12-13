@@ -23,7 +23,7 @@ Can You Link Them? is a free, ad-free daily football puzzle: connect two famous 
 
 These replace anything below that disagrees with them.
 
-1. **Teammate rule:** two players link only if both were in the same men's senior club match-day squad (starting XI or bench) for one competitive game. National teams never count.
+1. **Teammate rule (changed Dec 13):** two players link only if both were in the same men's senior club squad at the same time: signed to the club on overlapping dates, with neither away on loan. National teams never count. (This replaces the Dec 12 match-day-squad rule; pairs API-Football proved shared a match-day squad stay linked.)
 2. **Every link must be sure.** The game never answers "can't confirm". Unsure pairs are settled before launch or left out.
 3. **One-time clean list:** API-Football line-ups settle pairs from about 2005 on (to be confirmed by the coverage check). Older pairs: an AI agent finds a match source offline, and the owner approves.
 4. **Answer checking (open):** check the whole chain once at submit with 1 lifeline and 1 hint, or another option the owner proposed. Not decided yet; the engine API change needs a yes.

@@ -2,7 +2,7 @@
  * Fetch every Wikipedia season page of chosen clubs that the unsure pairs need,
  * and save only facts: dated transfer and loan rows (player id, in/out, loan,
  * dates) and the first and last day with a listed match. No article text.
- * Clubs come from CLUB_QIDS (comma-separated Wikidata ids; default Chelsea).
+ * Clubs come from CLUB_QIDS (comma-separated Wikidata ids, or "all"; default Chelsea).
  * Needs the internet: runs in GitHub Actions (.github/workflows/data-club-seasons.yml).
  */
 import { loadGz, saveGz } from "../../wikidata/raw";
@@ -26,21 +26,40 @@ function startYear(title: string): number | null {
 }
 
 async function main() {
-  const clubs = (process.env.CLUB_QIDS || "Q9616").split(",").map((s) => s.trim());
   const pack = loadGz<{ players: PackPlayer[] }>("links.json.gz");
   const byId = new Map(pack.players.map((p) => [p.id, p]));
-  const unsure = loadGz<{ verdicts: [string, string, string, string][] }>(
-    "matchday-verdicts.json.gz",
-  )
-    .verdicts.filter((v) => v[2] === "unsure")
+  // Pairs to redo under the Dec 13 rule: everything API-Football did not prove linked.
+  const redo = loadGz<{ verdicts: [string, string, string, string][] }>("matchday-verdicts.json.gz")
+    .verdicts.filter((v) => v[2] !== "linked")
     .map(([a, b]) => [byId.get(a)!, byId.get(b)!] as [PackPlayer, PackPlayer]);
   const nowYear = new Date().getUTCFullYear();
+  const pairsAt = new Map<string, [PackPlayer, PackPlayer][]>();
+  for (const pair of redo) {
+    for (const c of sharedClubs(pair[0], pair[1], nowYear)) {
+      const list = pairsAt.get(c) ?? [];
+      list.push(pair);
+      pairsAt.set(c, list);
+    }
+  }
+  // CLUB_QIDS: comma-separated Wikidata ids, or "all" for every club the pairs share.
+  const wanted = process.env.CLUB_QIDS || "Q9616";
+  const clubs =
+    wanted === "all"
+      ? [...pairsAt.keys()].sort((x, y) => pairsAt.get(y)!.length - pairsAt.get(x)!.length)
+      : wanted.split(",").map((c) => c.trim());
+  const clubSet = new Set(clubs);
+  // Titles an earlier season fetch found missing are not asked for again.
+  const missing = new Set(
+    loadGz<{ title: string; found: boolean }[]>("season-transfers.json.gz")
+      .filter((p) => !p.found)
+      .map((p) => p.title),
+  );
 
   // Club title as Wikipedia player pages link it (most common spelling).
   const titleCount = new Map<string, Map<string, number>>();
   for (const page of loadGz<AuditPage[]>("wikipedia-audit.json.gz")) {
     for (const r of page.rows) {
-      if (!r.clubQid || !r.clubTitle || !clubs.includes(r.clubQid)) continue;
+      if (!r.clubQid || !r.clubTitle || !clubSet.has(r.clubQid)) continue;
       const m = titleCount.get(r.clubQid) ?? new Map<string, number>();
       m.set(r.clubTitle, (m.get(r.clubTitle) ?? 0) + 1);
       titleCount.set(r.clubQid, m);
@@ -49,18 +68,22 @@ async function main() {
 
   const known = new Set(pack.players.map((p) => p.id));
   const out: ClubSeasons[] = [];
-  for (const club of clubs) {
+  const qidCache = new Map<string, string>(); // link title → Wikidata id ("" if none)
+  for (const [i, club] of clubs.entries()) {
+    if (i && i % 50 === 0) saveGz("club-seasons.json.gz", out); // keep progress
     const counts = titleCount.get(club);
     if (!counts) {
       console.warn(`${club}: no club title found; skipped`);
       continue;
     }
     const clubTitle = [...counts].sort((a, b) => b[1] - a[1])[0]![0];
-    const pairs = unsure.filter(([a, b]) => sharedClubs(a, b, nowYear).includes(club));
+    const pairs = pairsAt.get(club) ?? [];
     const titles = [
       ...new Set(yearsNeeded(pairs, club, nowYear).flatMap((y) => seasonTitles(clubTitle, y))),
-    ];
-    console.log(`${clubTitle}: ${pairs.length} unsure pairs → ${titles.length} season titles`);
+    ].filter((t) => !missing.has(t));
+    console.log(
+      `${clubTitle}: ${pairs.length} pairs to redo → ${titles.length} season titles to ask for`,
+    );
     const texts = await wikitexts(titles);
     const parsed = titles.map((title) => {
       const text = texts.get(title) ?? "";
@@ -74,9 +97,11 @@ async function main() {
         rows: parseTransfers(text, sy ? sy + 1 : undefined),
       };
     });
-    const qids = await titleQids([
-      ...new Set(parsed.flatMap((p) => p.rows.flatMap((r) => r.links))),
-    ]);
+    const links = [...new Set(parsed.flatMap((p) => p.rows.flatMap((r) => r.links)))];
+    const newLinks = links.filter((l) => !qidCache.has(l));
+    for (const [t, q] of await titleQids(newLinks)) qidCache.set(t, q);
+    for (const l of newLinks) if (!qidCache.has(l)) qidCache.set(l, "");
+    const qids = new Map([...qidCache].filter(([, q]) => q));
     const seasons: ClubSeason[] = parsed.map((p) => ({
       title: p.title,
       startYear: p.sy,

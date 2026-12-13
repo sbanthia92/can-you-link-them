@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { DAY, dateRange } from "../spike/dates";
 import type { ClubRow, ClubSeason, Days } from "./club-presence";
-import { intersect, neverTogether, offSeasons, presence, subtract } from "./club-presence";
+import {
+  intersect,
+  neverTogether,
+  offSeasons,
+  presence,
+  subtract,
+  surePresence,
+  together,
+} from "./club-presence";
 
 const day = (iso: string) => dateRange(iso, DAY)![0];
 const d = (date: string, precision = DAY) => ({ date, precision });
@@ -132,5 +140,70 @@ describe("neverTogether", () => {
       neverTogether(a, [range("2014-06-30", "2014-07-04")], [range("2014-06-01", "2014-07-19")]),
     ).toBe(true);
     expect(neverTogether(a, [range("2016-01-01", "2016-02-01")], [])).toBe(true);
+  });
+});
+
+describe("surePresence", () => {
+  it("keeps only the inside years when no dates are known", () => {
+    expect(surePresence([{ from: 2012, to: 2015, loan: false }], [], [], TODAY)).toEqual([
+      range("2012-12-31", "2015-01-01"),
+    ]);
+  });
+  it("narrows to the latest arrival and earliest departure in the end years", () => {
+    const rows: ClubRow[] = [
+      { player: "A", dir: "in", loan: false, date: d("2014-01-26") },
+      { player: "A", dir: "out", loan: false, date: d("2015-02-02") },
+    ];
+    expect(surePresence([{ from: 2014, to: 2015, loan: false }], rows, [], TODAY)).toEqual([
+      range("2014-01-26", "2015-02-02"),
+    ]);
+  });
+  it("cuts dated loans whole, including both end days", () => {
+    const rows: ClubRow[] = [
+      { player: "A", dir: "out", loan: true, date: d("2013-07-24"), until: d("2014-06-30") },
+    ];
+    const loans = [{ from: 2013, to: 2014 }];
+    expect(surePresence([{ from: 2012, to: 2016, loan: false }], rows, loans, TODAY)).toEqual([
+      range("2012-12-31", "2013-07-23"),
+      range("2014-07-01", "2016-01-01"),
+    ]);
+  });
+  it("cuts a loan with no end day to the end of its career-list loan, else the season", () => {
+    const rows: ClubRow[] = [{ player: "A", dir: "out", loan: true, date: d("2013-08-01") }];
+    expect(
+      surePresence(
+        [{ from: 2012, to: 2017, loan: false }],
+        rows,
+        [{ from: 2013, to: 2014 }],
+        TODAY,
+      ),
+    ).toEqual([range("2012-12-31", "2013-07-31"), range("2015-01-01", "2017-01-01")]);
+    expect(surePresence([{ from: 2012, to: 2017, loan: false }], rows, [], TODAY)).toEqual([
+      range("2012-12-31", "2013-07-31"),
+      range("2014-07-01", "2017-01-01"),
+    ]);
+  });
+  it("cuts whole years for a career-list loan with no dated row", () => {
+    expect(
+      surePresence([{ from: 2010, to: 2016, loan: false }], [], [{ from: 2012, to: 2013 }], TODAY),
+    ).toEqual([range("2010-12-31", "2011-12-31"), range("2014-01-01", "2016-01-01")]);
+  });
+});
+
+describe("together", () => {
+  const a = [range("2014-01-26", "2015-02-02")];
+  it("is linked when sure times meet", () => {
+    expect(together(a, [range("2014-08-01", "2014-09-01")], [], [])).toBe("linked");
+  });
+  it("is not linked when even the widest times never meet", () => {
+    expect(together([], [], a, [range("2016-01-01", "2016-02-01")])).toBe("not linked");
+  });
+  it("needs a week together, so a same-day swap is not a link", () => {
+    const swap = [range("2015-02-02", "2015-08-01")];
+    expect(together(a, swap, a, swap)).toBe("unsure");
+    expect(together(a, [range("2015-01-27", "2015-08-01")], [], [])).toBe("linked");
+  });
+  it("is unsure otherwise", () => {
+    expect(together([], [], a, [range("2015-01-01", "2015-03-01")])).toBe("unsure");
   });
 });
