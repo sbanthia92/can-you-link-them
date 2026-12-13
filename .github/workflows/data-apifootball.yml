@@ -58,7 +58,11 @@ jobs:
           path: pipeline/.cache/apifootball
           key: apifootball-${{ github.run_id }}
           restore-keys: apifootball-
-      - run: pnpm --filter @cylt/pipeline matchday
+      - if: env.AF_STEP != 'season'
+        run: pnpm --filter @cylt/pipeline matchday
+      # Dec 13 rule: same club, same season (top 5 leagues, 2005-06 on).
+      - if: env.AF_STEP == 'season'
+        run: pnpm --filter @cylt/pipeline season-rule
       # AI date pass over player articles (build time only), when AI_TOP is set.
       - name: AI dates from player articles
         if: env.AF_STEP == 'all' && env.AI_TOP != ''
@@ -81,7 +85,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/review/apifootball-report.md
+          [ -f pipeline/review/apifootball-report.md ] && git add pipeline/review/apifootball-report.md
+          [ -f pipeline/raw/season-links.json.gz ] && git add pipeline/raw/season-links.json.gz
+          [ -f pipeline/review/season-rule-report.md ] && git add pipeline/review/season-rule-report.md
           [ -f pipeline/review/apifootball-unmatched.csv ] && git add pipeline/review/apifootball-unmatched.csv
           [ -f pipeline/raw/matchday-verdicts.json.gz ] && git add pipeline/raw/matchday-verdicts.json.gz
           [ -f pipeline/raw/club-verdicts.json.gz ] && git add pipeline/raw/club-verdicts.json.gz

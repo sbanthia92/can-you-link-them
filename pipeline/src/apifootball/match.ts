@@ -34,8 +34,47 @@ export type MatchdayVerdict =
   { kind: "linked"; fixtureId: number } | { kind: "not linked" } | { kind: "unsure"; why: string };
 
 /** Lower case, no accents, letters and spaces only. */
+/** Greek and Cyrillic letters that look Latin (data sometimes has "Αrda" with a Greek Alpha). */
+const LOOKALIKE: Record<string, string> = {
+  Α: "A",
+  Β: "B",
+  Ε: "E",
+  Ζ: "Z",
+  Η: "H",
+  Ι: "I",
+  Κ: "K",
+  Μ: "M",
+  Ν: "N",
+  Ο: "O",
+  Ρ: "P",
+  Τ: "T",
+  Υ: "Y",
+  Χ: "X",
+  ο: "o",
+  ν: "v",
+  А: "A",
+  В: "B",
+  Е: "E",
+  К: "K",
+  М: "M",
+  Н: "H",
+  О: "O",
+  Р: "P",
+  С: "C",
+  Т: "T",
+  Х: "X",
+  а: "a",
+  е: "e",
+  о: "o",
+  р: "p",
+  с: "c",
+  у: "y",
+  х: "x",
+};
+
 export function normName(s: string): string {
   return s
+    .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => LOOKALIKE[ch] ?? ch)
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/ø/gi, "o")

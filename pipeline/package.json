@@ -15,7 +15,8 @@
     "matchday": "tsx src/apifootball/run.ts",
     "club-seasons:fetch": "tsx src/audit/fetch/club-seasons.ts",
     "club-seasons": "tsx src/audit/club-settle.ts",
-    "ai-dates": "tsx src/ai/run.ts"
+    "ai-dates": "tsx src/ai/run.ts",
+    "season-rule": "tsx src/apifootball/season-run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

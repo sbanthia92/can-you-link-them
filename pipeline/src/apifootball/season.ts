@@ -1,0 +1,132 @@
+/**
+ * Same club, same season rule (Dec 13, 2026), pure parts. Two players are
+ * teammates when both are in one club's season squad list (API-Football,
+ * top 5 leagues, 2005-06 onward, a club counted only in its top-flight seasons).
+ */
+import type { AfProfile } from "./match";
+import { normName, pickProfile } from "./match";
+
+/** Top 5 leagues by API-Football id. */
+export const TOP5 = {
+  39: "Premier League",
+  140: "La Liga",
+  135: "Serie A",
+  78: "Bundesliga",
+  61: "Ligue 1",
+} as const;
+export const FIRST_SEASON = 2005;
+
+/** One club's squad list for one season (season = start year: 2006 is 2006-07). */
+export interface SeasonSquad {
+  teamId: number;
+  season: number;
+  players: AfProfile[];
+}
+
+export interface OurPlayer {
+  id: string;
+  name: string;
+  birth: string;
+}
+
+/** Name words of 3+ letters; a short-only name like "Jô" keeps its short words. */
+const words = (s: string) => {
+  const all = normName(s).split(" ").filter(Boolean);
+  const long = all.filter((w) => w.length >= 3);
+  return long.length ? long : all;
+};
+const theirWords = (af: AfProfile) =>
+  new Set([af.name, af.firstname ?? "", af.lastname ?? ""].flatMap((n) => normName(n).split(" ")));
+
+/** True when an API profile shares at least one name word with our name. */
+export function namesMeet(af: AfProfile, ours: string): boolean {
+  const t = theirWords(af);
+  return words(ours).some((w) => t.has(w));
+}
+
+/** True when every word of our name is somewhere in the API profile's names. */
+export function namesCover(af: AfProfile, ours: string): boolean {
+  const t = theirWords(af);
+  return words(ours).every((w) => t.has(w));
+}
+
+/** "1985-10-24" → "1985-24-10" (some sources swap day and month); null when not a valid swap. */
+export function swapDayMonth(d: string): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+  if (!m || m[2] === m[3] || Number(m[3]) > 12) return null;
+  return `${m[1]}-${m[3]}-${m[2]}`;
+}
+
+/**
+ * Our players found in the squad lists. Tries, in order: same birth day and a
+ * shared name word; day and month swapped and a shared name word; same birth
+ * year and every word of our name. A tie that names can't break finds nobody.
+ * Returns our id → API id, and our id → "team|season" keys.
+ */
+export function memberships(
+  squads: SeasonSquad[],
+  ours: OurPlayer[],
+): { apiId: Map<string, number>; seasons: Map<string, Set<string>> } {
+  const byBirth = new Map<string, AfProfile[]>();
+  const byYear = new Map<string, AfProfile[]>();
+  const keysOf = new Map<number, Set<string>>();
+  for (const sq of squads)
+    for (const p of sq.players) {
+      if (!keysOf.has(p.id)) {
+        keysOf.set(p.id, new Set());
+        const b = p.birth?.slice(0, 10);
+        if (b) {
+          byBirth.set(b, [...(byBirth.get(b) ?? []), p]);
+          byYear.set(b.slice(0, 4), [...(byYear.get(b.slice(0, 4)) ?? []), p]);
+        }
+      }
+      keysOf.get(p.id)!.add(`${sq.teamId}|${sq.season}`);
+    }
+  const find = (o: OurPlayer): AfProfile | null => {
+    const day = o.birth.slice(0, 10);
+    for (const d of [day, swapDayMonth(day)]) {
+      if (!d) continue;
+      const c = (byBirth.get(d) ?? []).filter((x) => namesMeet(x, o.name));
+      if (c.length) return pickProfile(c, { ...o, birth: d });
+    }
+    const y = (byYear.get(day.slice(0, 4)) ?? []).filter((x) => namesCover(x, o.name));
+    return y.length === 1 ? y[0]! : null;
+  };
+  const apiId = new Map<string, number>();
+  const seasons = new Map<string, Set<string>>();
+  const taken = new Map<number, string>();
+  const contested = new Set<number>();
+  for (const o of ours) {
+    const pick = find(o);
+    if (!pick || contested.has(pick.id)) continue;
+    // One API player can be only one of ours; if two claim him, neither gets him.
+    const other = taken.get(pick.id);
+    if (other !== undefined) {
+      apiId.delete(other);
+      seasons.delete(other);
+      contested.add(pick.id);
+      continue;
+    }
+    taken.set(pick.id, o.id);
+    apiId.set(o.id, pick.id);
+    seasons.set(o.id, keysOf.get(pick.id)!);
+  }
+  return { apiId, seasons };
+}
+
+/** Every pair of our players sharing a team season, with the first one they shared. */
+export function seasonLinks(seasons: Map<string, Set<string>>): Map<string, string> {
+  const at = new Map<string, string[]>();
+  for (const [id, keys] of seasons) for (const k of keys) at.set(k, [...(at.get(k) ?? []), id]);
+  const links = new Map<string, string>();
+  const order = [...at.keys()].sort((a, b) => Number(a.split("|")[1]) - Number(b.split("|")[1]));
+  for (const k of order) {
+    const ids = [...at.get(k)!].sort();
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++) {
+        const key = `${ids[i]}|${ids[j]}`;
+        if (!links.has(key)) links.set(key, k);
+      }
+  }
+  return links;
+}
