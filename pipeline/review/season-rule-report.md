@@ -3,14 +3,16 @@
 Built 2026-12-13. Top 5 leagues, seasons 2005-06 to 2026-27.
 
 - Club seasons: 1671; squad lists under 18 players: 0; failed to load: 0
-- Players found: 2934 of 4945
-- Linked pairs: 113018. Every other pair among these players is not linked. Unsure: 0.
-- Players the Wikipedia data puts at a top 5 club after 2005 but not found here: 363
+- Rule: appeared for the same club in the same season (1+ appearance). Listed but never appeared, left out: 17058
+- Club seasons with no appearance numbers at all: 0
+- Players found: 2923 of 4945
+- Linked pairs: 98100. Every other pair among these players is not linked. Unsure: 0.
+- Players the Wikipedia data puts at a top 5 club after 2005 but not found here: 373
 
 ## Checks against the Wikipedia data
 
-- Pairs Wikipedia shows together for 2+ full seasons at a top 5 club since 2006: 34118; also linked here: 31684 (93%)
-- Linked here but never at the same club in the Wikipedia data: 825
+- Pairs Wikipedia shows together for 2+ full seasons at a top 5 club since 2006: 34006; also linked here: 30822 (91%)
+- Linked here but never at the same club in the Wikipedia data: 377
 
 Missed (sample):
 - Zlatan Ibrahimović – Lionel Messi (Barcelona)
@@ -19,6 +21,7 @@ Missed (sample):
 - Gianluca Zambrotta – Lionel Messi (Barcelona)
 - Eiður Guðjohnsen – Lionel Messi (Barcelona)
 - Aliaksandr Hleb – Lionel Messi (Barcelona)
+- Oier Olazábal – Lionel Messi (Barcelona)
 - Andrés Iniesta – Zlatan Ibrahimović (Barcelona)
 - Xavi Hernández – Zlatan Ibrahimović (Barcelona)
 - Gerard Piqué – Zlatan Ibrahimović (Manchester United)
@@ -27,24 +30,23 @@ Missed (sample):
 - Carles Puyol – Zlatan Ibrahimović (Barcelona)
 - Zlatan Ibrahimović – Víctor Valdés (Barcelona)
 - Eric Abidal – Zlatan Ibrahimović (Barcelona)
-- Thiago Alcântara – Zlatan Ibrahimović (Barcelona)
 
 Linked here, no shared club in Wikipedia (sample):
-- Toni Kroos – Nicola Sansone (Bayern München 2010)
-- Ivica Olić – Nicola Sansone (Bayern München 2010)
-- Martín Demichelis – Nicola Sansone (Bayern München 2010)
-- Holger Badstuber – Nicola Sansone (Bayern München 2010)
-- Mark van Bommel – Nicola Sansone (Bayern München 2010)
-- Hans-Jörg Butt – Nicola Sansone (Bayern München 2010)
-- Danijel Pranjić – Nicola Sansone (Bayern München 2010)
-- Diego Contento – Nicola Sansone (Bayern München 2010)
-- Franck Ribéry – Nicola Sansone (Bayern München 2010)
-- Edson Braafheid – Nicola Sansone (Bayern München 2010)
-- José Sosa – Nicola Sansone (Bayern München 2010)
-- David Alaba – Nicola Sansone (Bayern München 2010)
-- Luiz Gustavo – Nicola Sansone (Bayern München 2010)
-- Thomas Müller – Nicola Sansone (Bayern München 2010)
-- Philipp Lahm – Nicola Sansone (Bayern München 2010)
+- Mike Hanke – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Marco Reus – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Marc-André ter Stegen – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Michael Bradley – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Roman Neustädter – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Karim Matmour – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Juan Arango – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Håvard Nordtveit – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
+- Marcelo Martins Moreno – Patrick Herrmann (Borussia Mönchengladbach 2010)
+- Marcelo Martins Moreno – Dante (Borussia Mönchengladbach 2010)
+- Mathew Leckie – Marcelo Martins Moreno (Borussia Mönchengladbach 2011)
+- Marcelo Martins Moreno – Joshua King (Borussia Mönchengladbach 2011)
+- Marcelo Martins Moreno – Amin Younes (Borussia Mönchengladbach 2011)
+- Marcelo Martins Moreno – Yuki Otsu (Borussia Mönchengladbach 2011)
+- Marcelo Martins Moreno – Oscar Wendt (Borussia Mönchengladbach 2011)
 
 Failed squad lists (re-run to retry; cached ones cost nothing):
 
