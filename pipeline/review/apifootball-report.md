@@ -1,6 +1,6 @@
 # API-Football line-up check
 
-Built 2026-12-12. Derived counts only; no API-Football data is stored in this repo.
+Built 2026-12-13. Derived counts only; no API-Football data is stored in this repo.
 
 - Unsure pairs: 85927; players involved: 4893; found in API-Football: 3834 (157 via club squad lists)
 - Shared team seasons: 10985 (line-ups flagged: 6936, not flagged: 55, unknown: 3994)
