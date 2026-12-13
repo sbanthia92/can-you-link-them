@@ -170,8 +170,8 @@ function seasonEnd(dayNumber: number): number {
  * earliest dated departure in its last year (else 1 January). Every loan away is
  * cut out at its widest: dated loans from the start day to the end day (or, with
  * no end day, to the end of the matching career-list loan, else to the end of that
- * season); career-list loans with no dated row starting in their first year lose
- * their whole years.
+ * season); career-list loans are cut whole, from their first dated day (else
+ * 1 January) to their last (else 31 December).
  */
 export function surePresence(
   stints: YearStint[],
@@ -202,10 +202,16 @@ export function surePresence(
     const to = r.until ? hi(r.until) : match ? yearEnd(match.to ?? year(r.date!)) : seasonEnd(from);
     out = subtract(out, [from, Math.max(from, to)]);
   }
+  // Each career-list loan is cut whole: from its dated start in its first year
+  // (else 1 January) to its dated end in its last year (else 31 December), so a
+  // dated row for one part of a long or extended loan never leaves the rest in.
   for (const l of loans) {
-    const covered = dated.some((r) => year(r.date!) === l.from);
-    if (covered) continue;
-    out = subtract(out, [yearStart(l.from), yearEnd(l.to ?? l.from)]);
+    const last = l.to ?? year({ date: new Date(today * 86_400_000).toISOString(), precision: DAY });
+    const starts = dated.filter((r) => year(r.date!) === l.from).map((r) => lo(r.date!));
+    const ends = dated.filter((r) => r.until && year(r.until) === last).map((r) => hi(r.until!));
+    const from = starts.length ? Math.min(...starts) : yearStart(l.from);
+    const to = l.to === null ? today : ends.length ? Math.max(...ends) : yearEnd(last);
+    out = subtract(out, [from, Math.max(from, to)]);
   }
   return out;
 }

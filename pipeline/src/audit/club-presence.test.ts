@@ -207,6 +207,19 @@ describe("surePresence", () => {
       range("2014-07-01", "2017-01-01"),
     ]);
   });
+  it("cuts a long career-list loan whole when a dated row covers only its first part", () => {
+    const rows: ClubRow[] = [
+      { player: "A", dir: "out", loan: true, date: d("2018-01-12"), until: d("2018-06-30") },
+    ];
+    expect(
+      surePresence(
+        [{ from: 2015, to: 2020, loan: false }],
+        rows,
+        [{ from: 2018, to: 2020 }],
+        TODAY,
+      ),
+    ).toEqual([range("2015-12-31", "2018-01-11")]);
+  });
   it("cuts whole years for a career-list loan with no dated row", () => {
     expect(
       surePresence([{ from: 2010, to: 2016, loan: false }], [], [{ from: 2012, to: 2013 }], TODAY),

@@ -17,6 +17,8 @@ import { presence, surePresence, together } from "./club-presence";
 import type { PackPlayer } from "./club-pairs";
 import { sharedClubs, stintsAt } from "./club-pairs";
 import type { ClubSeasons } from "./fetch/club-seasons";
+import type { RawStint, RawTeam } from "../wikidata/raw";
+import { wikidataRows } from "./wikidata-rows";
 
 const pack = loadGz<{ players: PackPlayer[] }>("links.json.gz");
 const byId = new Map(pack.players.map((p) => [p.id, p]));
@@ -39,6 +41,22 @@ for (const c of clubs) {
     }
   }
 }
+// Wikidata exact join, leave and loan dates.
+let wdRows = 0;
+const useWikidata = process.env.CLUB_WIKIDATA !== "0"; // "0" to compare without it
+for (const [key, rows] of !useWikidata
+  ? []
+  : wikidataRows(
+      pack.players,
+      loadGz<RawStint[]>("stints.json.gz"),
+      new Map(loadGz<RawTeam[]>("teams.json.gz").map((t) => [t.id, t])),
+      nowYear,
+    )) {
+  rowsAt.set(key, [...(rowsAt.get(key) ?? []), ...rows]);
+  wdRows += rows.length;
+}
+console.log(`Wikidata rows: ${wdRows}`);
+
 // API-Football facts from the match-day job's cache (not committed: raw data stays private).
 const AF = ".cache/af-dated.json.gz";
 const spansAt = new Map<string, Days[]>(); // "club|player" → days surely at the club
@@ -152,6 +170,7 @@ const lines = [
   "",
   `Built ${now.toISOString().slice(0, 10)}. ${clubs.length} clubs, ${clubs.reduce((n, c) => n + c.seasons.filter((s) => s.found).length, 0)} season pages read.`,
   `Pairs redone: ${out.length} (everything API-Football did not prove linked).`,
+  `Wikidata dated rows used: ${wdRows}.`,
   `API-Football facts used: ${spansAt.size ? `${spansAt.size} player-club squad records, ${afMoves} transfer moves` : "none (run the match-day job to add them)"}.`,
   "",
   "| Result | Pairs |",
