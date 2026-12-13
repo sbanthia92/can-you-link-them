@@ -31,6 +31,7 @@ quote must be copied word for word from the article (one sentence or less) and m
 If the article gives no month for something, leave it out. An empty list is fine.`;
 
 async function main() {
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set (repo secret)");
   const pack = loadGz<{ players: PackPlayer[] & { wikipedia?: string }[] }>("links.json.gz");
   const players = pack.players as (PackPlayer & { wikipedia?: string })[];
   const rank = new Map(players.map((p, i) => [p.id, i]));
