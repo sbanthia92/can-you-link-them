@@ -1,12 +1,15 @@
 /**
  * Redo pairs under the Dec 13, 2026 teammate rule: both in the club's senior squad
  * at the same time. Every pair API-Football did not prove linked is checked with
- * club season pages: linked if surely at a shared club together, not linked if
+ * club season pages, plus (when the match-day job left them in its cache)
+ * API-Football transfer dates and match-day squad days: linked if surely at a
+ * shared club together, not linked if
  * never possibly together at any shared club, else unsure. Writes
  * raw/club-verdicts.json.gz (yes/no facts) and review/club-seasons-report.md.
  * Run: pnpm --filter @cylt/pipeline club-seasons (after club-seasons:fetch).
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { DAY, dateRange } from "../spike/dates";
 import { loadGz, saveGz } from "../wikidata/raw";
 import type { ClubRow, Days, LoanAway, Together } from "./club-presence";
@@ -36,6 +39,42 @@ for (const c of clubs) {
     }
   }
 }
+// API-Football facts from the match-day job's cache (not committed: raw data stays private).
+const AF = ".cache/af-dated.json.gz";
+const spansAt = new Map<string, Days[]>(); // "club|player" → days surely at the club
+let afMoves = 0;
+if (existsSync(AF)) {
+  const af = JSON.parse(gunzipSync(readFileSync(AF)).toString()) as {
+    spans: [string, string, string, string][];
+    moves: {
+      player: string;
+      club: string;
+      dir: "in" | "out";
+      loan: boolean;
+      date: string;
+      until?: string;
+    }[];
+  };
+  const day = (iso: string) => dateRange(iso, DAY)![0];
+  for (const [player, club, from, to] of af.spans) {
+    const key = `${club}|${player}`;
+    spansAt.set(key, [...(spansAt.get(key) ?? []), [day(from), day(to)]]);
+  }
+  for (const m of af.moves) {
+    const key = `${m.club}|${m.player}`;
+    const row: ClubRow = {
+      player: m.player,
+      dir: m.dir,
+      loan: m.loan,
+      date: { date: m.date, precision: DAY },
+      ...(m.until ? { until: { date: m.until, precision: DAY } } : {}),
+    };
+    rowsAt.set(key, [...(rowsAt.get(key) ?? []), row]);
+  }
+  afMoves = af.moves.length;
+  console.log(`API-Football facts: ${af.spans.length} squad spans, ${af.moves.length} moves`);
+}
+
 const loansOf = (p: PackPlayer): LoanAway[] =>
   p.clubs.filter((c) => c.loan).map((c) => ({ from: c.from, to: c.to }));
 
@@ -48,9 +87,11 @@ const timeAt = (p: PackPlayer, club: string) => {
     const loans = loansOf(p).filter(
       (l) => !p.clubs.some((c) => c.club === club && c.loan && c.from === l.from),
     );
+    // Days in a match-day squad are sure days at the club, under either reading.
+    const played = spansAt.get(key) ?? [];
     cache.set(key, {
-      sure: surePresence(stints, rows, loans, today),
-      wide: presence(stints, rows, today),
+      sure: [...surePresence(stints, rows, loans, today), ...played],
+      wide: [...presence(stints, rows, today), ...played],
     });
   }
   return cache.get(key)!;
@@ -111,6 +152,7 @@ const lines = [
   "",
   `Built ${now.toISOString().slice(0, 10)}. ${clubs.length} clubs, ${clubs.reduce((n, c) => n + c.seasons.filter((s) => s.found).length, 0)} season pages read.`,
   `Pairs redone: ${out.length} (everything API-Football did not prove linked).`,
+  `API-Football facts used: ${spansAt.size ? `${spansAt.size} player-club squad records, ${afMoves} transfer moves` : "none (run the match-day job to add them)"}.`,
   "",
   "| Result | Pairs |",
   "|---|---:|",

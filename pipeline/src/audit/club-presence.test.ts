@@ -3,6 +3,7 @@ import { DAY, dateRange } from "../spike/dates";
 import type { ClubRow, ClubSeason, Days } from "./club-presence";
 import {
   intersect,
+  merge,
   neverTogether,
   offSeasons,
   presence,
@@ -29,6 +30,29 @@ describe("subtract and intersect", () => {
   it("finds shared days", () => {
     expect(intersect([[1, 10]], [[5, 20]])).toEqual([[5, 10]]);
     expect(intersect([[1, 4]], [[5, 20]])).toEqual([]);
+  });
+});
+
+describe("merge", () => {
+  it("joins overlapping and touching ranges so days count once", () => {
+    expect(
+      merge([
+        [10, 20],
+        [1, 5],
+        [6, 8],
+        [15, 30],
+      ]),
+    ).toEqual([
+      [1, 8],
+      [10, 30],
+    ]);
+  });
+  it("lets together count a day once when two sources overlap", () => {
+    const a: Days[] = [
+      [1, 4],
+      [1, 4],
+    ];
+    expect(together(a, [[1, 4]], a, [[1, 4]])).toBe("unsure");
   });
 });
 

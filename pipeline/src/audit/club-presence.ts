@@ -60,6 +60,17 @@ export function subtract(list: Days[], cut: Days): Days[] {
   return out;
 }
 
+/** Ranges sorted and joined where they overlap or touch, so no day counts twice. */
+export function merge(list: Days[]): Days[] {
+  const out: Days[] = [];
+  for (const [a, b] of [...list].sort((x, y) => x[0] - y[0])) {
+    const last = out.at(-1);
+    if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b);
+    else out.push([a, b]);
+  }
+  return out;
+}
+
 /** Days two range lists share. */
 export function intersect(a: Days[], b: Days[]): Days[] {
   const out: Days[] = [];
@@ -209,7 +220,7 @@ export const MIN_SHARED_DAYS = 7;
  * one arriving as the other leaves, does not count); not linked if never possibly.
  */
 export function together(sureA: Days[], sureB: Days[], wideA: Days[], wideB: Days[]): Together {
-  const shared = intersect(sureA, sureB).reduce((n, [s, e]) => n + e - s + 1, 0);
+  const shared = intersect(merge(sureA), merge(sureB)).reduce((n, [s, e]) => n + e - s + 1, 0);
   if (shared >= MIN_SHARED_DAYS) return "linked";
   if (!intersect(wideA, wideB).length) return "not linked";
   return "unsure";

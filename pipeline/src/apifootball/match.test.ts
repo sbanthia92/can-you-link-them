@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { AfProfile, AfSquad } from "./match";
 import {
+  appearanceSpans,
+  teamMoves,
   isCompetitive,
   normName,
   pickProfile,
@@ -311,5 +313,51 @@ describe("pickTeamByName", () => {
       { id: 2, name: "Aurora", national: false },
     ];
     expect(pickTeamByName(two, "Aurora")).toBeNull();
+  });
+});
+
+describe("appearanceSpans", () => {
+  it("joins match days close together and splits on long gaps", () => {
+    expect(
+      appearanceSpans(["2014-09-01", "2014-08-18", "2014-09-20", "2015-01-20", "2015-01-20"]),
+    ).toEqual([
+      ["2014-08-18", "2014-09-20"],
+      ["2015-01-20", "2015-01-20"],
+    ]);
+  });
+});
+
+describe("teamMoves", () => {
+  const T = (date: string, type: string | null, inTeam: number, outTeam: number) => ({
+    date,
+    type,
+    inTeam,
+    outTeam,
+  });
+  it("ends a loan away on the next move back", () => {
+    const moves = teamMoves(
+      [
+        T("2013-07-24", "Loan", 2, 1),
+        T("2014-06-30", "Back from Loan", 1, 2),
+        T("2014-07-05", "Loan", 3, 1),
+        T("2015-07-01", "€ 8M", 3, 1),
+        T("2012-01-03", "€ 1M", 1, 9),
+        T("bad", "Free", 1, 2),
+      ],
+      1,
+    );
+    expect(moves).toEqual([
+      { dir: "in", loan: false, date: "2012-01-03" },
+      { dir: "out", loan: true, date: "2013-07-24", until: "2014-06-30" },
+      { dir: "in", loan: false, date: "2014-06-30" },
+      { dir: "out", loan: true, date: "2014-07-05" },
+      { dir: "out", loan: false, date: "2015-07-01" },
+    ]);
+  });
+  it("ends a loan here on the next move out", () => {
+    expect(teamMoves([T("2018-08-08", "Loan", 1, 5), T("2019-06-30", "N/A", 5, 1)], 1)).toEqual([
+      { dir: "in", loan: true, date: "2018-08-08", until: "2019-06-30" },
+      { dir: "out", loan: false, date: "2019-06-30" },
+    ]);
   });
 });

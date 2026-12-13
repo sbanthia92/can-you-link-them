@@ -292,3 +292,74 @@ export function pickTeamByName(
   const fits = candidates.filter((c) => !c.national && normName(c.name) === ours);
   return fits.length === 1 ? (fits[0]?.id ?? null) : null;
 }
+
+/**
+ * Stretches of time a player was surely at a team, from the days he was in its
+ * match-day squad: days within `maxGap` of each other join into one stretch (a
+ * longer gap may hide a loan away). ISO dates in, inclusive [first, last] out.
+ */
+export function appearanceSpans(days: string[], maxGap = 45): [string, string][] {
+  const sorted = [...new Set(days)].sort();
+  const out: [string, string][] = [];
+  const dayNo = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86_400_000;
+  for (const d of sorted) {
+    const last = out.at(-1);
+    if (last && dayNo(d) - dayNo(last[1]) <= maxGap) last[1] = d;
+    else out.push([d, d]);
+  }
+  return out;
+}
+
+/** One transfer from API-Football's /transfers. */
+export interface AfTransfer {
+  date: string;
+  type: string | null;
+  inTeam: number;
+  outTeam: number;
+}
+
+/** A dated move at one team, in the shape the club season-page check uses. */
+export interface TeamMove {
+  dir: "in" | "out";
+  loan: boolean;
+  date: string;
+  until?: string;
+}
+
+const isLoan = (t: string | null) => /^\s*loan\b/i.test(t ?? "");
+const isReturn = (t: string | null) => /back|return|end of loan/i.test(t ?? "");
+
+/**
+ * Moves at one team from a player's transfer list. A loan away ends on the date
+ * of his next move back to the team; a loan here ends on his next move out of it.
+ * Loan returns count as arrivals or departures but not as loans. Bad dates are
+ * dropped.
+ */
+export function teamMoves(transfers: AfTransfer[], teamId: number): TeamMove[] {
+  const list = transfers
+    .filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(t.date))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const out: TeamMove[] = [];
+  list.forEach((t, i) => {
+    const later = list.slice(i + 1);
+    if (t.outTeam === teamId) {
+      const loan = isLoan(t.type) && !isReturn(t.type);
+      const move: TeamMove = { dir: "out", loan, date: t.date };
+      if (loan) {
+        const back = later.find((x) => x.inTeam === teamId);
+        if (back) move.until = back.date;
+      }
+      out.push(move);
+    }
+    if (t.inTeam === teamId) {
+      const loan = isLoan(t.type) && !isReturn(t.type);
+      const move: TeamMove = { dir: "in", loan, date: t.date };
+      if (loan) {
+        const gone = later.find((x) => x.outTeam === teamId);
+        if (gone) move.until = gone.date;
+      }
+      out.push(move);
+    }
+  });
+  return out;
+}

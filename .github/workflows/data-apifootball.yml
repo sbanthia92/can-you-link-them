@@ -58,6 +58,11 @@ jobs:
           key: apifootball-${{ github.run_id }}
           restore-keys: apifootball-
       - run: pnpm --filter @cylt/pipeline matchday
+      # Dec 13 rule: redo pairs with club season pages plus the dated API-Football
+      # facts the match-day step left in the cache (never committed).
+      - name: Club check with API-Football dates
+        if: env.AF_STEP == 'all' && hashFiles('pipeline/raw/club-seasons.json.gz') != ''
+        run: pnpm --filter @cylt/pipeline club-seasons
       - name: Save API cache
         if: always()
         uses: actions/cache/save@v4
@@ -71,6 +76,8 @@ jobs:
           git add pipeline/review/apifootball-report.md
           [ -f pipeline/review/apifootball-unmatched.csv ] && git add pipeline/review/apifootball-unmatched.csv
           [ -f pipeline/raw/matchday-verdicts.json.gz ] && git add pipeline/raw/matchday-verdicts.json.gz
+          [ -f pipeline/raw/club-verdicts.json.gz ] && git add pipeline/raw/club-verdicts.json.gz
+          [ -f pipeline/review/club-seasons-report.md ] && git add pipeline/review/club-seasons-report.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Match-day squads: API-Football check ($AF_STEP)"
           git pull --rebase

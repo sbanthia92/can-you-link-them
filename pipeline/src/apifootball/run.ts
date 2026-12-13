@@ -14,10 +14,20 @@
  *   pipeline/raw/matchday-verdicts.json.gz and pipeline/review/apifootball-report.md
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { loadGz, saveGz } from "../wikidata/raw";
 import { ApiFootball, BudgetSpent, errorText } from "./client";
-import type { AfPlayerTeam, AfProfile, AfSquad, MatchdayVerdict, PackClub } from "./match";
+import type {
+  AfPlayerTeam,
+  AfProfile,
+  AfSquad,
+  AfTransfer,
+  MatchdayVerdict,
+  PackClub,
+  TeamMove,
+} from "./match";
 import {
+  appearanceSpans,
   clubTeamVotes,
   isCompetitive,
   isFinished,
@@ -29,6 +39,7 @@ import {
   searchTerms,
   settlePair,
   sharedTeamSeasons,
+  teamMoves,
 } from "./match";
 
 interface PackPlayer {
@@ -67,7 +78,7 @@ interface LeagueRow {
   seasons: { year: number; coverage?: { fixtures?: { lineups?: boolean } } }[];
 }
 interface FixtureRow {
-  fixture: { id: number; status: { short: string } };
+  fixture: { id: number; date?: string; status: { short: string } };
   league: { name: string; season: number };
   teams: { home: { id: number }; away: { id: number } };
 }
@@ -77,6 +88,14 @@ interface LineupRow {
     team: { id: number };
     startXI: { player: { id: number } }[];
     substitutes: { player: { id: number } }[];
+  }[];
+}
+
+interface TransferRow {
+  transfers?: {
+    date: string;
+    type: string | null;
+    teams: { in: { id: number | null }; out: { id: number | null } };
   }[];
 }
 
@@ -412,13 +431,17 @@ async function main() {
     // 4. fixtures, then line-ups 20 games per call
     const squads: AfSquad[] = [];
     const wantIds: number[] = [];
-    const fixtureMeta = new Map<number, { season: number; teams: number[] }>();
+    const fixtureMeta = new Map<number, { season: number; teams: number[]; date?: string }>();
     for (const x of teamSeasons.values()) {
       const rows = (await api.get<FixtureRow>("/fixtures", { team: x.teamId, season: x.season }))
         .response;
       for (const r of rows) {
         if (!isFinished(r.fixture.status.short) || !isCompetitive(r.league.name)) continue;
-        const m = fixtureMeta.get(r.fixture.id) ?? { season: r.league.season, teams: [] };
+        const m = fixtureMeta.get(r.fixture.id) ?? {
+          season: r.league.season,
+          teams: [],
+          date: r.fixture.date?.slice(0, 10),
+        };
         if (!m.teams.includes(x.teamId)) m.teams.push(x.teamId);
         if (!fixtureMeta.has(r.fixture.id)) wantIds.push(r.fixture.id);
         fixtureMeta.set(r.fixture.id, m);
@@ -547,6 +570,54 @@ async function main() {
       "|---|---:|",
       ...[...counts.entries()].sort((x, y) => y[1] - x[1]).map(([k, n]) => `| ${k} | ${n} |`),
     ]);
+    log();
+
+    // 6. dated facts for the club check (Dec 13 rule: same squad at the same time).
+    // Kept in the Actions cache only, never committed (raw API data stays private).
+    const teamClub = new Map<number, string | null>();
+    for (const [club, team] of clubTeam) teamClub.set(team, teamClub.has(team) ? null : club);
+    const playerIdx = new Map<number, number>();
+    for (const [idx, id] of afId) playerIdx.set(id, idx);
+    const daysAt = new Map<string, string[]>(); // "qid|club" → match-day squad days
+    for (const sq of squads) {
+      const club = teamClub.get(sq.teamId);
+      const date = fixtureMeta.get(sq.fixtureId)?.date;
+      if (!club || !date || !sq.squad) continue;
+      for (const id of sq.squad) {
+        const idx = playerIdx.get(id);
+        if (idx === undefined) continue;
+        const key = `${P[idx]!.id}|${club}`;
+        daysAt.set(key, [...(daysAt.get(key) ?? []), date]);
+      }
+    }
+    const spans: [string, string, string, string][] = [];
+    for (const [key, days] of daysAt) {
+      const [qid, club] = key.split("|") as [string, string];
+      for (const [from, to] of appearanceSpans(days)) spans.push([qid, club, from, to]);
+    }
+    const moves: (TeamMove & { player: string; club: string })[] = [];
+    for (const [idx, id] of afId) {
+      let rows: TransferRow[] = [];
+      try {
+        rows = (await api.get<TransferRow>("/transfers", { player: id })).response;
+      } catch (e) {
+        if (e instanceof BudgetSpent) throw e;
+        continue;
+      }
+      const list: AfTransfer[] = (rows[0]?.transfers ?? []).map((t) => ({
+        date: t.date,
+        type: t.type,
+        inTeam: t.teams.in.id ?? -1,
+        outTeam: t.teams.out.id ?? -1,
+      }));
+      for (const c of new Set(P[idx]!.clubs.map((x) => x.club))) {
+        const team = clubTeam.get(c);
+        if (team === undefined || teamClub.get(team) !== c) continue;
+        for (const m of teamMoves(list, team)) moves.push({ ...m, player: P[idx]!.id, club: c });
+      }
+    }
+    writeFileSync(`${CACHE}/../af-dated.json.gz`, gzipSync(JSON.stringify({ spans, moves })));
+    console.log(`dated facts: ${spans.length} squad spans, ${moves.length} transfer moves`);
     log();
   } catch (e) {
     if (e instanceof BudgetSpent) {
