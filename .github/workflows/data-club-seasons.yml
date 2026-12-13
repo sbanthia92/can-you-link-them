@@ -1,0 +1,55 @@
+name: Data club seasons
+
+# Settles unsure pairs with Wikipedia club season pages: transfer and loan dates
+# show when each player was at the club. Commits only derived facts
+# (pipeline/raw/club-seasons.json.gz, pipeline/raw/club-verdicts.json.gz) and a
+# report (pipeline/review/club-seasons-report.md); no article text.
+# Start it by pushing a change to pipeline/club-seasons-run.env (CLUB_QIDS=...),
+# or from the Actions tab once this file is on main.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [pipeline/club-seasons-run.env]
+  workflow_dispatch:
+    inputs:
+      clubs:
+        description: "Wikidata ids of clubs, comma-separated"
+        default: "Q9616"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-club-seasons
+  cancel-in-progress: false
+
+jobs:
+  club-seasons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Pick clubs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "CLUB_QIDS=${{ inputs.clubs }}" >> "$GITHUB_ENV"
+          else
+            grep -E '^CLUB_QIDS=Q[0-9]+(,Q[0-9]+)*$' pipeline/club-seasons-run.env >> "$GITHUB_ENV"
+          fi
+      - run: pnpm --filter @cylt/pipeline club-seasons:fetch
+      - run: pnpm --filter @cylt/pipeline club-seasons
+      - name: Commit derived results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/raw/club-seasons.json.gz pipeline/raw/club-verdicts.json.gz pipeline/review/club-seasons-report.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Club seasons: season-page check ($CLUB_QIDS)"
+          git pull --rebase
+          git push

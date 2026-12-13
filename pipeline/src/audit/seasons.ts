@@ -17,6 +17,8 @@ export interface TransferRow {
   /** Link targets in the row, in order (the player is normally first). */
   links: string[];
   date: KnownDate | null;
+  /** For loans: the day the loan ended, when the row gives it. */
+  until?: KnownDate;
 }
 
 const MONTHS = [
@@ -117,7 +119,7 @@ function stripNoise(wikitext: string): string {
  * or table caption inside a "Transfers" or "Loans" section; a date cell with
  * rowspan carries over to the rows it spans.
  */
-export function parseTransfers(wikitext: string): TransferRow[] {
+export function parseTransfers(wikitext: string, seasonEndYear?: number): TransferRow[] {
   const rows: TransferRow[] = [];
   const TOPIC = /transfer|loan|signing|arrival|departure|player movement/i;
   let stack: { level: number; title: string }[] = [];
@@ -154,7 +156,12 @@ export function parseTransfers(wikitext: string): TransferRow[] {
       date = carry.date;
       carry.rows--;
     }
-    rows.push({ dir: dir.dir, loan: dir.loan, links, date });
+    const row: TransferRow = { dir: dir.dir, loan: dir.loan, links, date };
+    if (dir.loan) {
+      const until = loanEnd(text, seasonEndYear);
+      if (until) row.until = until;
+    }
+    rows.push(row);
   };
 
   for (const line of stripNoise(wikitext).split("\n")) {
@@ -256,4 +263,57 @@ export function bestResult(results: CheckResult[]): CheckResult {
   if (results.includes("proven")) return "proven";
   if (results.length && results.every((r) => r === "none")) return "none";
   return "unproven";
+}
+
+/** Table cells of one row (cells split on "||"; any "attr |" prefix dropped). */
+function rowCells(text: string): string[] {
+  return text
+    .split(/\n|\|\|/)
+    .map((c) => c.replace(/^\s*\|/, ""))
+    .map((c) => (/^[^[{|]*=[^[{|]*\|(?!\|)/.test(c) ? c.slice(c.indexOf("|") + 1) : c))
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
+
+/**
+ * End day of a loan row. Only a row with two day-exact date cells (start, then
+ * end) or a day-exact start plus "end of season" counts; anything else, such as a
+ * row whose start date is carried by rowspan, gives nothing.
+ */
+export function loanEnd(text: string, seasonEndYear?: number): KnownDate | undefined {
+  const cells = rowCells(text);
+  const dates = cells.map((c) => parseDate(c)).filter((d): d is KnownDate => d !== null);
+  if (dates.length >= 2 && dates.every((d) => d.precision === DAY)) {
+    const [start, end] = [dates[0]!, dates.at(-1)!];
+    return end.date > start.date ? end : undefined;
+  }
+  if (
+    dates.length === 1 &&
+    dates[0]!.precision === DAY &&
+    seasonEndYear &&
+    cells.some((c) => /end of (the )?season/i.test(c))
+  ) {
+    return { date: `${seasonEndYear}-06-30`, precision: DAY };
+  }
+  return undefined;
+}
+
+/**
+ * Days of every match listed in football box templates on a season page
+ * (friendlies too: they only make the season window wider). ISO dates, sorted.
+ */
+export function matchDays(wikitext: string): string[] {
+  const out = new Set<string>();
+  let inBox = false;
+  for (const line of stripNoise(wikitext).split("\n")) {
+    if (/\{\{\s*foot(?:ball)?\s*box/i.test(line)) inBox = true;
+    if (!inBox) continue;
+    const m = line.match(/\|\s*date\s*=\s*(.+)/i);
+    if (m) {
+      const d = parseDate(m[1]!);
+      if (d?.precision === DAY) out.add(d.date);
+      inBox = false;
+    }
+  }
+  return [...out].sort();
 }

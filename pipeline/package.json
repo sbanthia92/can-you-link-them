@@ -12,7 +12,9 @@
     "seasons:fetch": "tsx src/audit/fetch/seasons.ts",
     "seasons": "tsx src/audit/seasons-report.ts",
     "links": "tsx src/audit/build-links.ts",
-    "matchday": "tsx src/apifootball/run.ts"
+    "matchday": "tsx src/apifootball/run.ts",
+    "club-seasons:fetch": "tsx src/audit/fetch/club-seasons.ts",
+    "club-seasons": "tsx src/audit/club-settle.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"

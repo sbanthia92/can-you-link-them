@@ -5,6 +5,8 @@ import {
   bestResult,
   checkTouch,
   headingDirection,
+  loanEnd,
+  matchDays,
   parseDate,
   parseTransfers,
   rowLinks,
@@ -227,5 +229,39 @@ describe("bestResult", () => {
     expect(bestResult(["none", "none"])).toBe("none");
     expect(bestResult(["none", "unproven"])).toBe("unproven");
     expect(bestResult([])).toBe("unproven");
+  });
+});
+
+describe("loanEnd", () => {
+  it("reads a day-exact start and end", () => {
+    expect(loanEnd("| 5 July 2014 || MF || [[A]] || [[B]] || 30 June 2015")).toEqual(
+      d("2015-06-30"),
+    );
+  });
+  it("reads end of season with the season's end year", () => {
+    expect(loanEnd("| 1 Aug 2014 || [[A]] || [[B]] || End of season", 2015)).toEqual(
+      d("2015-06-30"),
+    );
+    expect(loanEnd("| 1 Aug 2014 || [[A]] || [[B]] || End of season")).toBeUndefined();
+  });
+  it("gives nothing for a single date, month dates or an end before the start", () => {
+    expect(loanEnd("| MF || [[A]] || [[B]] || 30 June 2015")).toBeUndefined();
+    expect(loanEnd("| July 2014 || [[A]] || June 2015")).toBeUndefined();
+    expect(loanEnd("| 5 July 2014 || [[A]] || 1 July 2014")).toBeUndefined();
+  });
+  it("is added to loan rows by parseTransfers", () => {
+    const page = "==Loans out==\n{|\n|-\n| 5 July 2014 || [[A]] || [[B]] || 30 June 2015\n|}";
+    expect(parseTransfers(page)[0]).toMatchObject({ loan: true, until: d("2015-06-30") });
+  });
+});
+
+describe("matchDays", () => {
+  it("lists day-exact dates of football boxes only, sorted", () => {
+    const page = [
+      "{{Football box collapsible\n|date = 24 May 2015\n|team1 = A}}",
+      "{{footballbox\n| date = {{Start date|2014|8|18}}\n}}",
+      "| date = 1 January 2015",
+    ].join("\n");
+    expect(matchDays(page)).toEqual(["2014-08-18", "2015-05-24"]);
   });
 });
