@@ -2,7 +2,7 @@
 
 Built 2026-12-13. 1055 clubs, 6462 season pages read.
 Pairs redone: 62915 (everything API-Football did not prove linked).
-Wikidata dated rows used: 13752.
+Wikidata dated rows used: 13752. AI date rows used: 0.
 API-Football facts used: 13805 player-club squad records, 35617 transfer moves.
 
 | Result | Pairs |
