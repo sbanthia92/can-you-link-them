@@ -2,30 +2,30 @@
 
 Built 2026-12-13. 1055 clubs, 6462 season pages read.
 Pairs redone: 62915 (everything API-Football did not prove linked).
-Wikidata dated rows used: 13752. AI date rows used: 0.
-API-Football facts used: 13805 player-club squad records, 35617 transfer moves.
+Wikidata dated rows used: 13752. AI date rows used: 4119.
+API-Football facts used: 14208 player-club squad records, 35617 transfer moves.
 
 | Result | Pairs |
 |---|---:|
-| Linked | 9619 |
-| Not linked | 8560 |
-| Unsure | 44736 |
+| Linked | 9780 |
+| Not linked | 8920 |
+| Unsure | 44215 |
 
 ## Moves from the old result
 
 | Old → new | Pairs |
 |---|---:|
-| unsure → unsure | 34523 |
-| not linked → unsure | 10213 |
-| unsure → linked | 5449 |
-| not linked → not linked | 5415 |
-| not linked → linked | 4170 |
-| unsure → not linked | 3145 |
+| unsure → unsure | 34131 |
+| not linked → unsure | 10084 |
+| unsure → linked | 5631 |
+| not linked → not linked | 5565 |
+| not linked → linked | 4149 |
+| unsure → not linked | 3355 |
 
 ## Why pairs stay unsure
 
-- dates on season pages too loose: 42934
-- no season pages: 1802
+- dates on season pages too loose: 42420
+- no season pages: 1795
 
 ## Examples
 
