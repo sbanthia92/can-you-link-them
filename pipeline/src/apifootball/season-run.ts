@@ -9,8 +9,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { loadGz, saveGz } from "../wikidata/raw";
 import { ApiFootball, BudgetSpent } from "./client";
 import type { AfProfile } from "./match";
-import type { OurPlayer, SeasonSquad } from "./season";
-import { FIRST_SEASON, TOP5, memberships, seasonLinks } from "./season";
+import type { OurPlayer, SeasonSquad, SeasonStat } from "./season";
+import { FIRST_SEASON, TOP5, appearances, memberships, seasonLinks } from "./season";
 
 const CACHE = process.env.AF_CACHE ?? ".cache/apifootball";
 const now = new Date();
@@ -27,6 +27,7 @@ interface ProfileRow {
     lastname: string | null;
     birth: { date: string | null };
   };
+  statistics?: SeasonStat[];
 }
 interface PackPlayer extends OurPlayer {
   clubs: { club: string; name: string; from: number; to: number | null; loan: boolean }[];
@@ -56,6 +57,8 @@ async function main() {
   const squads: SeasonSquad[] = [];
   const thin: string[] = [];
   const failed: string[] = []; // one bad squad list must not stop the run
+  const noApps: string[] = []; // squad lists with no appearance numbers at all
+  let dropped = 0;
   for (const [i, ts] of teamSeasons.entries()) {
     let rows: ProfileRow[];
     try {
@@ -65,7 +68,11 @@ async function main() {
       failed.push(`${teamName.get(ts.teamId)} ${ts.season}: ${(e as Error).message.slice(0, 100)}`);
       continue;
     }
-    const list: AfProfile[] = rows.map((r) => ({
+    // Rule: appeared for the club that season (at least one appearance).
+    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId) > 0);
+    if (rows.length && !appeared.length) noApps.push(`${teamName.get(ts.teamId)} ${ts.season}`);
+    dropped += rows.length - appeared.length;
+    const list: AfProfile[] = appeared.map((r) => ({
       id: r.player.id,
       name: r.player.name,
       firstname: r.player.firstname,
@@ -142,7 +149,7 @@ async function main() {
   saveGz("season-links.json.gz", {
     meta: {
       built: now.toISOString().slice(0, 10),
-      rule: "Same club, same season: both in a top 5 league club's squad list for the same season, 2005-06 onward.",
+      rule: "Appeared for the same club in the same season (top 5 leagues; API-Football has these from 2010-11).",
       source: "Derived from API-Football season squad lists (yes/no only; no raw API data stored).",
     },
     players: pool.map((p) => p.id),
@@ -161,6 +168,8 @@ async function main() {
       `Built ${now.toISOString().slice(0, 10)}. Top 5 leagues, seasons ${FIRST_SEASON}-${String(FIRST_SEASON + 1).slice(2)} to ${LAST}-${String(LAST + 1).slice(2)}.`,
       "",
       `- Club seasons: ${teamSeasons.length}; squad lists under 18 players: ${thin.length}; failed to load: ${failed.length}`,
+      `- Rule: appeared for the same club in the same season (1+ appearance). Listed but never appeared, left out: ${dropped}`,
+      `- Club seasons with no appearance numbers at all: ${noApps.length}${noApps.length ? ` (${noApps.slice(0, 10).join(", ")})` : ""}`,
       `- Players found: ${pool.length} of ${players.length}`,
       `- Linked pairs: ${lr}. Every other pair among these players is not linked. Unsure: 0.`,
       `- Players the Wikipedia data puts at a top 5 club after 2005 but not found here: ${notFound.length}`,

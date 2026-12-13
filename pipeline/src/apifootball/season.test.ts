@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { memberships, namesCover, namesMeet, seasonLinks, swapDayMonth } from "./season";
+import {
+  appearances,
+  memberships,
+  namesCover,
+  namesMeet,
+  seasonLinks,
+  swapDayMonth,
+} from "./season";
 
 const af = (id: number, name: string, birth: string, firstname = "", lastname = "") => ({
   id,
@@ -106,5 +113,19 @@ describe("seasonLinks", () => {
     expect(l.get("Q1|Q2")).toBe("33|2006");
     expect(l.get("Q2|Q3")).toBe("33|2005");
     expect(l.has("Q1|Q3")).toBe(false);
+  });
+});
+
+describe("appearances", () => {
+  it("adds appearances for this team over all competitions, null as 0", () => {
+    const stats = [
+      { team: { id: 50 }, games: { appearences: 3 } },
+      { team: { id: 50 }, games: { appearences: null } },
+      { team: { id: 51 }, games: { appearences: 9 } },
+      { team: { id: 50 }, games: { appearences: 1 } },
+    ];
+    expect(appearances(stats, 50)).toBe(4);
+    expect(appearances(stats, 52)).toBe(0);
+    expect(appearances(undefined, 50)).toBe(0);
   });
 });

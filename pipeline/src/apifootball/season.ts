@@ -23,6 +23,19 @@ export interface SeasonSquad {
   players: AfProfile[];
 }
 
+/** One competition line of a player's season statistics (API-Football /players). */
+export interface SeasonStat {
+  team?: { id: number } | null;
+  games?: { appearences?: number | null } | null;
+}
+
+/** Appearances for this team that season, over every competition listed. */
+export function appearances(stats: SeasonStat[] | undefined, teamId: number): number {
+  return (stats ?? [])
+    .filter((st) => st.team?.id === teamId)
+    .reduce((n, st) => n + (st.games?.appearences ?? 0), 0);
+}
+
 export interface OurPlayer {
   id: string;
   name: string;
