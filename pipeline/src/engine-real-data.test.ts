@@ -2,7 +2,16 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { checkLink, findAnswer, loadPack, search, shortestPath, type PackFile } from "@cylt/engine";
+import {
+  checkLink,
+  findAnswer,
+  loadPack,
+  search,
+  shortestPath,
+  type PackFile,
+  type PackManifest,
+  type SquadPackFile,
+} from "@cylt/engine";
 
 const file = JSON.parse(
   gunzipSync(readFileSync(new URL("../raw/season-links.json.gz", import.meta.url))).toString(),
@@ -46,5 +55,21 @@ describe("engine on the real pack", () => {
     const a = id("Cristiano Ronaldo");
     const b = id("Erling Haaland");
     expect(fastest(() => findAnswer(pack, a, b))).toBeLessThan(50);
+  });
+});
+
+describe("the published game pack", () => {
+  const dir = new URL("../../apps/web/public/data/", import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL("latest.json", dir), "utf8")) as PackManifest;
+  const squadFile = JSON.parse(readFileSync(new URL(manifest.file, dir), "utf8")) as SquadPackFile;
+  const sp = loadPack(squadFile);
+
+  it("matches latest.json", () => {
+    expect(squadFile.meta.version).toBe(manifest.version);
+    expect(squadFile.players.length).toBe(manifest.players);
+  });
+  it("gives exactly the same linked pairs and first seasons as the pair list", () => {
+    expect(sp.nbrs.length).toBe(pack.nbrs.length);
+    for (const [a, b, , season] of file.links) expect(checkLink(sp, a, b)?.season).toBe(season);
   });
 });
