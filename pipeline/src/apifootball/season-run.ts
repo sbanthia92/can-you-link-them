@@ -11,6 +11,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { RawPlayer } from "../wikidata/raw";
 import { loadGz, saveGz } from "../wikidata/raw";
+import type { Build } from "./changes";
+import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
 import type { AfProfile } from "./names";
 import type { SeasonSquad, SeasonStat } from "./season";
@@ -108,7 +110,14 @@ async function main() {
     )
     .slice(0, 60);
 
-  saveGz("season-links.json.gz", {
+  // the last build, to log who was added and removed
+  let prev: Build | null = null;
+  try {
+    prev = loadGz<Build>("season-links.json.gz");
+  } catch {
+    console.log("No earlier build found: every player counts as added.");
+  }
+  const out = {
     meta: {
       built: now.toISOString().slice(0, 10),
       rule: "Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).",
@@ -123,8 +132,13 @@ async function main() {
       const [t, s] = ts.split("|");
       return [a, b, teamName.get(Number(t)) ?? "", Number(s)];
     }),
-  });
+  };
+  saveGz("season-links.json.gz", out);
   mkdirSync("review", { recursive: true });
+  const changes = diffBuilds(prev, out as unknown as Build);
+  const changesMd = changesMarkdown(changes, now.toISOString().slice(0, 10));
+  writeFileSync("review/changes.md", changesMd);
+  console.log(changesMd);
   // every well-known player not found, with the reason, to check matching by hand
   const csv = (v: string) => `"${v.replace(/"/g, '""')}"`;
   writeFileSync(
