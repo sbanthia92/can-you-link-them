@@ -1,0 +1,10 @@
+// Deploys the website (apps/web) as a Cloudflare Worker with static assets.
+// Cloudflare builds with `pnpm --filter @cylt/web build`, then runs `npx wrangler deploy`.
+{
+  "name": "can-you-link-them",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/web/dist",
+    "not_found_handling": "single-page-application",
+  },
+}
