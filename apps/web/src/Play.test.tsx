@@ -76,9 +76,12 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: /^Hint$/ }));
     expect(screen.getByRole("note").textContent).toContain("Dortmund in 2012-13");
-    expect((screen.getByRole("button", { name: /Hint used/ }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
+    const used = screen.getByRole("button", { name: /Hint used/ });
+    expect(used.getAttribute("aria-disabled")).toBe("true");
+    expect(used.title).toBe("Hint used: one per puzzle");
+    await user.click(used);
+    expect(screen.getAllByRole("note")).toHaveLength(1);
+    expect(screen.getByText("Hint used: one per puzzle")).toBeTruthy();
   });
 
   it("asks before giving up", async () => {
@@ -114,6 +117,46 @@ describe("Play", () => {
     cleanup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByText("Alpha Ace")).toBeTruthy();
+  });
+
+  it("resumes the hint and lifeline after reopening", async () => {
+    const m = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    await user.click(screen.getByRole("button", { name: /^Hint$/ }));
+    await pick(user, 1, "mid man", "Mid Man");
+    await pick(user, 2, "alpha ace", "Alpha Ace");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    cleanup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(screen.getByRole("button", { name: /Hint used/ })).toBeTruthy();
+    expect(screen.getByRole("note").textContent).toContain("Dortmund");
+    expect(screen.getByText("Lifeline used")).toBeTruthy();
+    expect(screen.getByText(/Not quite/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Submit again" })).toBeTruthy();
+  });
+
+  it("shows a finished game as finished after reopening", async () => {
+    const m = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    cleanup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(screen.getByText("Linked!")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
   });
 });
 
