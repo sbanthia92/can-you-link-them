@@ -4,8 +4,8 @@ Built 2026-12-14. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fres
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
 - Players who appeared: 13935; listed but never appeared (left out): 17058
-- Found in the Wikidata player list: 12097 of 13935
-- Linked pairs: 484469. Every other pair is not linked. Unsure: 0.
+- Found in the Wikidata player list: 12130 of 13935
+- Linked pairs: 487175. Every other pair is not linked. Unsure: 0.
 - API calls this run: 199 (cached: 4081)
 
 Failed lists (a re-run retries them):
@@ -16,9 +16,6 @@ Most famous players born 1988 or later not found (check for matching problems):
 - Joao Grimaldo (born 2003-02-20, 84 languages)
 - Percy Liza (born 2000-04-10, 82 languages)
 - Alan Dzagoev (born 1990-06-17, 66 languages)
-- Nacho (born 1990-01-18, 64 languages)
-- Emiliano Martínez (born 1992-09-02, 63 languages)
-- Rui Patrício (born 1988-02-15, 60 languages)
 - Benedikt Höwedes (born 1988-02-29, 60 languages)
 - Artem Dzyuba (born 1988-08-22, 58 languages)
 - Shōgo Taniguchi (born 1991-07-15, 58 languages)
@@ -43,7 +40,6 @@ Most famous players born 1988 or later not found (check for matching problems):
 - Mário Fernandes (born 1990-09-19, 49 languages)
 - Mitchell Duke (born 1991-01-18, 49 languages)
 - Yusuke Minagawa (born 1991-10-09, 49 languages)
-- Joe Allen (born 1990-03-14, 48 languages)
 - Naoki Yamada (born 1990-07-04, 48 languages)
 - Ryota Morioka (born 1991-04-12, 48 languages)
 - Taishi Taguchi (born 1991-03-16, 48 languages)
@@ -53,3 +49,7 @@ Most famous players born 1988 or later not found (check for matching problems):
 - Takashi Kawanishi (born 2000-01-01, 48 languages)
 - Jhilmar Lora (born 2000-10-24, 48 languages)
 - Matthew Spiranovic (born 1988-06-27, 47 languages)
+- Ryōta Nagaki (born 1988-06-04, 47 languages)
+- Kengo Kawamata (born 1989-10-14, 47 languages)
+- Tatsuya Sakai (born 1990-11-19, 47 languages)
+- Daniel Schmidt (born 1992-02-03, 47 languages)
