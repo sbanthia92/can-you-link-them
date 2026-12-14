@@ -4,8 +4,8 @@ Built 2026-12-14. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fres
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
 - Players who appeared: 13935; listed but never appeared (left out): 17058
-- Found in the Wikidata player list: 12220 of 13935
-- Linked pairs: 493034. Every other pair is not linked. Unsure: 0.
+- Found in the Wikidata player list: 12302 of 13935
+- Linked pairs: 498183. Every other pair is not linked. Unsure: 0.
 - API calls this run: 199 (cached: 4081)
 
 Failed lists (a re-run retries them):
@@ -36,7 +36,7 @@ Most famous players not found whose last name is in API-Football (check for matc
 - Daisuke Suzuki (born 1990-01-29, 53 languages): API players born that day have other names: G. Krychowiak, Isma López; same last name in API: Z. Suzuki 2002-08-21, Y. Suzuki 2001-10-25
 - Guti (born 1976-10-31, 52 languages): no API player born that day or with this full name; same last name in API: Raúl Guti 1996-12-30
 - Makoto Tanaka (born 1975-08-08, 52 languages): no API player born that day or with this full name; same last name in API: A. Tanaka 1998-09-10, S. Tanaka 2002-08-13
-- Lucas Neill (born 1978-03-09, 52 languages): no API player born that day or with this full name; same last name in API: K. Dowell 1997-10-10, A. O&apos;Neill 1998-07-04, C. O’Neill 2008-04-10
+- Lucas Neill (born 1978-03-09, 52 languages): no API player born that day or with this full name; same last name in API: A. O&apos;Neill 1998-07-04
 - Pablo Aimar (born 1979-11-03, 52 languages): no API player born that day or with this full name; same last name in API: A. Sher 2002-12-20, Aimar Oroz 2001-11-27, Aimar Blázquez 2006-03-19
 - Hisato Sato (born 1982-03-12, 52 languages): API players born that day have other names: Tobias Schweinsteiger; same last name in API: R. Sato 2006-10-16
 - Keita Suzuki (born 1981-07-08, 52 languages): no API player born that day or with this full name; same last name in API: Z. Suzuki 2002-08-21, Y. Suzuki 2001-10-25
@@ -66,10 +66,10 @@ Most famous players not found whose last name is in API-Football (check for matc
 - Vladimir Stojković (born 1983-07-28, 48 languages): API players born that day have other names: Nenê, Peña; same last name in API: S. StojkoviÄ 2007-03-08
 - Oribe Peralta (born 1984-01-12, 48 languages): API players born that day have other names: N. Yattara; same last name in API: Rubén Miño 1989-01-18, Iván Alejo 1995-02-10
 - Naoyuki Fujita (born 1987-06-22, 48 languages): API players born that day have other names: E. Seka, N. Rukavytsya; same last name in API: J. Fujita 2002-02-16
-- Rafinha (born 1993-02-12, 48 languages): API players born that day have other names: B. Afobe, K. Pusch, P. Faragò; same last name in API: Rafinha 1992-02-12, Rafinha 1985-09-07
 - Jhilmar Lora (born 2000-10-24, 48 languages): API players born that day have other names: Fer Niño; same last name in API: Lora 1987-03-25
 - Roger Machado (born 1975-04-25, 47 languages): no API player born that day or with this full name; same last name in API: Rodrigo 1991-03-06, Vitinha 2000-02-13, Trincão 1999-12-29
 - Naoshi Nakamura (born 1979-01-27, 47 languages): no API player born that day or with this full name; same last name in API: Keito Nakamura 2000-07-28, S. Nakamura 2002-10-15
 - Maxi Pereira (born 1984-06-08, 47 languages): API players born that day have other names: J. Mascherano; same last name in API: Rafael 1990-07-09, Fábio 1990-07-09, Denílson Pereira Neves 1988-02-16
 - Thiago Neves (born 1985-02-27, 47 languages): API players born that day have other names: Diniyar Bilyaletdinov, Roberto Santamaría; same last name in API: Denílson Pereira Neves 1988-02-16, Rúben Neves 1997-03-13, Ivan Cavaleiro 1993-10-18
 - Tatsuya Sakai (born 1990-11-19, 47 languages): no API player born that day or with this full name; same last name in API: H. Sakai 1990-04-12, G. Sakai 1991-03-14
+- Daniel Schmidt (born 1992-02-03, 47 languages): API players born that day have other names: Unai García, Sergio Marcos; same last name in API: I. Schmidt 1999-12-07, R. Nicolaisen 1997-03-16, N. Schmidt 1998-03-01

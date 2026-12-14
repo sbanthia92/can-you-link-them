@@ -51,21 +51,28 @@ const LOOKALIKE: Record<string, string> = {
 };
 
 export function normName(s: string): string {
-  return s
-    .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => LOOKALIKE[ch] ?? ch)
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/ø/gi, "o")
-    .replace(/æ/gi, "ae")
-    .replace(/ß/g, "ss")
-    .replace(/ł/gi, "l")
-    .replace(/[đð]/gi, "d")
-    .replace(/þ/gi, "th")
-    .replace(/ı/g, "i")
-    .toLowerCase()
-    .replace(/[^a-z ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    s
+      .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => LOOKALIKE[ch] ?? ch)
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/ø/gi, "o")
+      .replace(/æ/gi, "ae")
+      .replace(/ß/g, "ss")
+      .replace(/ł/gi, "l")
+      .replace(/[đð]/gi, "d")
+      .replace(/þ/gi, "th")
+      .replace(/ı/g, "i")
+      .toLowerCase()
+      // spelling variants: Dutch "ij" = "y" (Kuijt, Kuyt); German "oe/ue/ae" = "o/u/a" (Hoewedes)
+      .replace(/ij/g, "y")
+      .replace(/([oua])e/g, "$1")
+      // "M'Bia" = "Mbia", "N'Golo" = "Ngolo"
+      .replace(/['’`]/g, "")
+      .replace(/[^a-z ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /**
