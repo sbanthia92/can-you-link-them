@@ -6,7 +6,7 @@ Built 2026-12-14. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fres
 - Players who appeared: 13935; listed but never appeared (left out): 17058
 - Found in the Wikidata player list: 12302 of 13935
 - Linked pairs: 498183. Every other pair is not linked. Unsure: 0.
-- API calls this run: 4280 (cached: 0)
+- API calls this run: 199 (cached: 4081)
 
 Failed lists (a re-run retries them):
 
