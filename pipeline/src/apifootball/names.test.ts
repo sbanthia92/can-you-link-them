@@ -14,7 +14,10 @@ describe("normName", () => {
   it("drops accents and punctuation", () => {
     expect(normName("Luka Modrić")).toBe("luka modric");
     expect(normName("Martin Ødegaard")).toBe("martin odegaard");
-    expect(normName("N'Golo Kanté")).toBe("n golo kante");
+    expect(normName("N'Golo Kanté")).toBe("ngolo kante");
+    expect(normName("Stéphane M'Bia")).toBe(normName("Stéphane Mbia"));
+    expect(normName("Dirk Kuijt")).toBe(normName("Dirk Kuyt"));
+    expect(normName("Benedikt Hoewedes")).toBe(normName("Benedikt Höwedes"));
   });
 });
 
@@ -57,7 +60,7 @@ describe("pickProfile", () => {
 
 describe("normName extra letters", () => {
   it("handles æ, đ and ı", () => {
-    expect(normName("Simon Kjær")).toBe("simon kjaer");
+    expect(normName("Simon Kjær")).toBe("simon kjar");
     expect(normName("Đorđe")).toBe("dorde");
     expect(normName("Çalhanoğlu Kılıç")).toBe("calhanoglu kilic");
   });

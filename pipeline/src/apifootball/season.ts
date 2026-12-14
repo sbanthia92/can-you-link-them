@@ -41,6 +41,8 @@ export interface OurPlayer {
   id: string;
   name: string;
   birth: string;
+  /** Wikipedia language count; breaks a tie between two of ours with the same name and birth. */
+  sitelinks?: number;
 }
 
 /** Name words of 3+ letters; a short-only name like "Jô" keeps its short words. */
@@ -49,8 +51,41 @@ const words = (s: string) => {
   const long = all.filter((w) => w.length >= 3);
   return long.length ? long : all;
 };
+/** Their name words, plus each pair of neighbours joined ("El Mohamady" also gives "elmohamady"). */
 const theirWords = (af: AfProfile) =>
-  new Set([af.name, af.firstname ?? "", af.lastname ?? ""].flatMap((n) => normName(n).split(" ")));
+  new Set(
+    [af.name, af.firstname ?? "", af.lastname ?? ""].flatMap((n) => {
+      const w = normName(n).split(" ").filter(Boolean);
+      return [...w, ...w.slice(1).map((x, i) => w[i] + x)];
+    }),
+  );
+
+/** Edit distance between two short words. */
+export function editDistance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++)
+      cur[j] = Math.min(
+        prev[j]! + 1,
+        cur[j - 1]! + 1,
+        prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    prev = cur;
+  }
+  return prev[b.length]!;
+}
+
+/**
+ * Same word allowing a transliteration slip: 1 letter off for 4+ letters, 2 for 6+
+ * ("Kuzyayev"/"Kuzyaev", "Hegazi"/"Hegazy", "Bojinov"/"Bozhinov").
+ */
+export function closeWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  const n = Math.min(a.length, b.length);
+  if (n < 4) return false;
+  return editDistance(a, b) <= (n >= 6 ? 2 : 1);
+}
 
 /**
  * True when an API profile fits our name well enough: our last name word is in
@@ -68,6 +103,12 @@ export function namesCover(af: AfProfile, ours: string): boolean {
   const t = theirWords(af);
   return words(ours).every((w) => t.has(w));
 }
+
+/**
+ * Hand-checked cases where API-Football's birth date differs from Wikidata's: our id → API date.
+ * Rafinha (Barcelona, Inter): born 12 Feb 1993 (Wikipedia, FC Barcelona); API-Football says 1992.
+ */
+export const API_BIRTH: Record<string, string> = { Q455611: "1992-02-12" };
 
 /** Dates 1 to 3 days either side of "1988-02-29" (not the day itself). */
 export function nearDays(d: string): string[] {
@@ -124,6 +165,7 @@ export function memberships(
     const day = o.birth.slice(0, 10);
     for (const [tier, d] of [
       [200, day],
+      [200, API_BIRTH[o.id] ?? null],
       [100, swapDayMonth(day)],
     ] as const) {
       if (!d) continue;
@@ -135,6 +177,17 @@ export function memberships(
         return null;
       }
     }
+    // Same birth day, last name spelled a little differently (transliteration).
+    const last = words(o.name).at(-1) ?? "";
+    // ...and the same first initial when we have a first name ("Daler" / "D. Kuzyaev").
+    const ourWords = words(o.name);
+    const initial = (x: AfProfile) =>
+      ourWords.length < 2 ||
+      [x.firstname ?? "", x.name].some((f) => normName(f).startsWith(ourWords[0]![0]!));
+    const spelt = (byBirth.get(day) ?? []).filter(
+      (x) => initial(x) && [...theirWords(x)].some((w) => closeWord(w, last)),
+    );
+    if (spelt.length === 1) return { pick: spelt[0]!, tier: 50 };
     // A birth date a few days off (typos, 29 February) with a matching name.
     const near = nearDays(day)
       .flatMap((d) => byBirth.get(d) ?? [])
@@ -158,7 +211,6 @@ export function memberships(
         : [];
     if (off.length === 1) return { pick: off[0]!, tier: -150 };
     const sameDay = byBirth.get(day) ?? [];
-    const last = words(o.name).at(-1) ?? "";
     const surname = (byWord.get(last) ?? [])
       .slice(0, 3)
       .map((x) => `${x.name} ${x.birth?.slice(0, 10) ?? "no birth date"}`)
@@ -178,27 +230,46 @@ export function memberships(
   const fit = (af: AfProfile, ours: string) => {
     const t = theirWords(af);
     const w = words(ours);
-    const hit = w.filter((x) => t.has(x)).length;
+    const hit = w.filter((x) => t.has(x) || [...t].some((y) => closeWord(x, y))).length;
     return hit + (hit === w.length ? 10 : 0);
   };
   // One API player can be only one of ours: the best name fit wins; a tie gives him to nobody.
-  const claims = new Map<number, { id: string; score: number }[]>();
+  const claims = new Map<number, { id: string; score: number; o: OurPlayer }[]>();
   for (const o of ours) {
     const found = find(o);
     if (!found) continue;
     const { pick, tier } = found;
     claims.set(pick.id, [
       ...(claims.get(pick.id) ?? []),
-      { id: o.id, score: tier + fit(pick, o.name) },
+      { id: o.id, score: tier + fit(pick, o.name), o },
     ]);
   }
   const apiId = new Map<string, number>();
   const seasons = new Map<string, Set<string>>();
   for (const [afId, list] of claims) {
     const ranked = [...list].sort((a, b) => b.score - a.score);
+    // Same name and birth day (likely one person listed twice in Wikidata): the better known wins.
+    const same = (a: OurPlayer, b: OurPlayer) =>
+      normName(a.name) === normName(b.name) && a.birth.slice(0, 10) === b.birth.slice(0, 10);
+    const best = ranked.filter((c) => c.score === ranked[0]!.score);
+    if (best.length > 1 && best.every((c) => same(c.o, best[0]!.o))) {
+      best.sort((a, b) => (b.o.sitelinks ?? 0) - (a.o.sitelinks ?? 0));
+      if ((best[0]!.o.sitelinks ?? 0) > (best[1]!.o.sitelinks ?? 0))
+        ranked.splice(
+          0,
+          best.length,
+          ...best.map((c, i) => (i ? { ...c, score: c.score - 1 } : c)),
+        );
+    }
     const [top, next] = ranked;
     if (!top || (next && next.score === top.score)) {
-      for (const c of list) why.set(c.id, `tie with another of ours for API player ${afId}`);
+      for (const c of list) {
+        const rivals = list
+          .filter((r) => r.id !== c.id && r.score === top?.score)
+          .map((r) => `${r.o.name} (${r.id})`)
+          .join(", ");
+        why.set(c.id, `tie with ${rivals || "another of ours"} for API player ${afId}`);
+      }
       continue;
     }
     for (const c of ranked.slice(1))
