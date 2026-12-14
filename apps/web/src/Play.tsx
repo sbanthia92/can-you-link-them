@@ -13,6 +13,7 @@ import {
   type Pack,
   type Puzzle,
 } from "@cylt/engine";
+import { dayLink } from "./admin";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
 import { copyText, shareResult, whatsappUrl, xUrl } from "./share";
@@ -26,6 +27,10 @@ interface Props {
   store?: Pick<Storage, "getItem" | "setItem">;
   now?: () => Date;
   shareUrl?: string;
+  /** Admin mode: replay and jump between days (see admin.ts). */
+  admin?: boolean;
+  /** Every puzzle date, for the admin day links. */
+  dates?: string[];
 }
 
 const dayName = (date: string) =>
@@ -35,7 +40,16 @@ const dayName = (date: string) =>
     day: "numeric",
   });
 
-export function Play({ pack, puzzle, preview, store, now = () => new Date(), shareUrl }: Props) {
+export function Play({
+  pack,
+  puzzle,
+  preview,
+  store,
+  now = () => new Date(),
+  shareUrl,
+  admin,
+  dates = [],
+}: Props) {
   const [game, setGame] = useState<Game>(
     () => (store && loadGame(store, puzzle)) || newGame(puzzle),
   );
@@ -64,7 +78,7 @@ export function Play({ pack, puzzle, preview, store, now = () => new Date(), sha
       <header className="top">
         <div>
           <h1 className="brand">
-            Can You Link <span>Them?</span>
+            Five-a-Side <span>Link</span>
           </h1>
           <div className="small">
             #{puzzle.number} · {dayName(puzzle.date)}
@@ -72,6 +86,18 @@ export function Play({ pack, puzzle, preview, store, now = () => new Date(), sha
           </div>
         </div>
       </header>
+
+      {admin && (
+        <AdminBar
+          puzzle={puzzle}
+          dates={dates}
+          onReplay={() => {
+            setGame(newGame(puzzle));
+            setActive(null);
+            setConfirmGiveUp(false);
+          }}
+        />
+      )}
 
       {over ? (
         <Result game={game} />
@@ -337,6 +363,32 @@ function SearchBox(props: {
           {results.length ? "Every player is listed, not only correct ones." : "No player found."}
         </div>
       )}
+    </div>
+  );
+}
+
+function AdminBar(props: { puzzle: Puzzle; dates: string[]; onReplay: () => void }) {
+  const { puzzle, dates, onReplay } = props;
+  const i = dates.indexOf(puzzle.date);
+  const prev = i > 0 ? dates[i - 1] : undefined;
+  const next = i >= 0 && i < dates.length - 1 ? dates[i + 1] : undefined;
+  const q = location.search;
+  return (
+    <div className="admin" role="region" aria-label="Admin">
+      <span className="admin-label">Admin</span>
+      <button className="btn" onClick={onReplay}>
+        Play again
+      </button>
+      {prev ? (
+        <a className="btn" href={dayLink(prev, q)}>
+          Prev day
+        </a>
+      ) : null}
+      {next ? (
+        <a className="btn" href={dayLink(next, q)}>
+          Next day
+        </a>
+      ) : null}
     </div>
   );
 }

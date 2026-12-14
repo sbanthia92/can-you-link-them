@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { loadData, pickPuzzle, type GameData } from "./data";
 import { Play } from "./Play";
 
-export function App() {
+export function App({ admin = false }: { admin?: boolean }) {
   const [data, setData] = useState<GameData | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -36,6 +36,8 @@ export function App() {
       preview={picked.preview}
       store={localStorage}
       shareUrl={location.origin + location.pathname}
+      admin={admin}
+      dates={data.puzzles.map((p) => p.date)}
     />
   );
 }
