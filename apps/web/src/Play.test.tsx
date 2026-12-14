@@ -129,4 +129,26 @@ describe("search keys", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("combobox")).toBeNull();
   });
+
+  it("hides the admin bar for players", () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    expect(screen.queryByRole("region", { name: "Admin" })).toBeNull();
+  });
+
+  it("admin can play the same puzzle again and jump between days", async () => {
+    const user = userEvent.setup();
+    const dates = ["2026-12-31", "2027-01-01", "2027-01-02"];
+    render(<Play pack={pack} puzzle={puzzle} now={now} admin dates={dates} />);
+    await user.click(screen.getByRole("button", { name: "Give up" }));
+    await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
+    expect(screen.getByText("Gave up")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Play again" }));
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
+    expect(screen.getByRole("link", { name: "Prev day" }).getAttribute("href")).toBe(
+      "?date=2026-12-31",
+    );
+    expect(screen.getByRole("link", { name: "Next day" }).getAttribute("href")).toBe(
+      "?date=2027-01-02",
+    );
+  });
 });
