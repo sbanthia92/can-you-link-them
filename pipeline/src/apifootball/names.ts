@@ -13,7 +13,7 @@ export interface AfProfile {
 }
 
 /** Greek and Cyrillic letters that look Latin (data sometimes has "Αrda" with a Greek Alpha). */
-const LOOKALIKE: Record<string, string> = {
+export const LOOKALIKE: Record<string, string> = {
   Α: "A",
   Β: "B",
   Ε: "E",

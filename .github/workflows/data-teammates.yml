@@ -49,7 +49,7 @@ jobs:
       - run: pnpm --filter @cylt/pipeline teammates
       - name: Show who was added
         if: success()
-        run: cat pipeline/review/changes.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat pipeline/review/changes.md pipeline/review/name-fixes.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save API cache
         if: always()
         uses: actions/cache/save@v4
@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/raw/season-links.json.gz pipeline/review/season-rule-report.md pipeline/review/not-found.csv pipeline/review/changes.md
+          git add pipeline/raw/season-links.json.gz pipeline/review/season-rule-report.md pipeline/review/not-found.csv pipeline/review/changes.md pipeline/review/name-fixes.md
           git add -A apps/web/public/data
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Data teammates: refresh links from API-Football" -m "$(sed -n 3,4p pipeline/review/changes.md)"
