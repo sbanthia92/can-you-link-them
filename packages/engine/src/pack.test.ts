@@ -23,6 +23,14 @@ describe("loadPack", () => {
   });
 });
 
+describe("season span", () => {
+  it("comes from shared seasons in a pair-list pack", () => {
+    const s = pack.index.get("S")!;
+    expect([pack.firstSeason[s], pack.lastSeason[s]]).toEqual([2010, 2011]);
+    expect(pack.firstSeason[pack.index.get("L")!]).toBe(0);
+  });
+});
+
 describe("getPlayer", () => {
   it("finds a player by id", () => expect(getPlayer(pack, "X")?.name).toBe("Xavi Short"));
   it("returns null for an unknown id", () => expect(getPlayer(pack, "nope")).toBeNull());

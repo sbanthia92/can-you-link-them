@@ -15,6 +15,7 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
+import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
 import type { SeasonSquad, SeasonStat } from "./season";
@@ -101,9 +102,20 @@ async function main() {
   const appearedIds = new Set(squads.flatMap((s) => s.players.map((p) => p.id)));
 
   // 3. our players in those lists, and the links
-  const { seasons, why } = memberships(squads, players);
+  const { apiId, seasons, why } = memberships(squads, players);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
+  // names to show: odd Wikidata labels cleaned, or API-Football's name if still wrong
+  const profile = new Map<number, AfProfile>();
+  for (const sq of squads) for (const p of sq.players) profile.set(p.id, p);
+  const nameFixes: string[] = [];
+  const shown = new Map<string, string>();
+  for (const p of pool) {
+    const api = apiId.has(p.id) ? profile.get(apiId.get(p.id)!) : undefined;
+    const r = displayName(p.name, api);
+    shown.set(p.id, r.name);
+    if (r.why) nameFixes.push(`- ${p.id}: "${p.name}" -> "${r.name}" (${r.why})`);
+  }
   console.log(`${pool.length} players found; ${links.size} linked pairs`);
   // sanity check: famous recent players not found (a matching problem would show here)
   const notFound = players
@@ -127,7 +139,7 @@ async function main() {
         "Derived from API-Football season player lists (yes/no only; no raw API data stored) and Wikidata (CC0).",
     },
     // most famous first: [Wikidata id, name, Wikipedia language count]
-    players: pool.map((p) => [p.id, p.name, p.sitelinks]),
+    players: pool.map((p) => [p.id, shown.get(p.id)!, p.sitelinks]),
     // [id, id, club, first season shared (start year)]
     links: [...links].map(([k, ts]) => {
       const [a, b] = k.split("|");
@@ -140,7 +152,7 @@ async function main() {
   const published = publishPack(
     "../apps/web/public/data",
     now.toISOString().slice(0, 10),
-    pool.map((p) => ({ id: p.id, name: p.name, fame: p.sitelinks })),
+    pool.map((p) => ({ id: p.id, name: shown.get(p.id)!, fame: p.sitelinks })),
     squadsFrom(seasons, teamName),
   );
   console.log(`Game pack ${published.manifest.file}: ${published.changed ? "new" : "no change"}`);
@@ -148,6 +160,17 @@ async function main() {
   const changes = diffBuilds(prev, out as unknown as Build);
   const changesMd = changesMarkdown(changes, now.toISOString().slice(0, 10));
   writeFileSync("review/changes.md", changesMd);
+  writeFileSync(
+    "review/name-fixes.md",
+    [
+      "# Player names changed for the game",
+      "",
+      "Wikidata names with odd characters are cleaned; names that still look wrong use API-Football's name.",
+      "",
+      ...(nameFixes.length ? nameFixes : ["None."]),
+      "",
+    ].join("\n"),
+  );
   console.log(changesMd);
   // every well-known player not found, with the reason, to check matching by hand
   const csv = (v: string) => `"${v.replace(/"/g, '""')}"`;
