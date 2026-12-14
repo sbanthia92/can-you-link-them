@@ -1,0 +1,50 @@
+/** The engine on the real teammate pack: known links, valid answers and speed. */
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import { checkLink, findAnswer, loadPack, search, shortestPath, type PackFile } from "@cylt/engine";
+
+const file = JSON.parse(
+  gunzipSync(readFileSync(new URL("../raw/season-links.json.gz", import.meta.url))).toString(),
+) as PackFile;
+const pack = loadPack(file);
+const id = (name: string) => search(pack, name, 1)[0]!.id;
+
+/** Best of 20 runs, in ms. */
+function fastest(fn: () => unknown): number {
+  let best = Infinity;
+  for (let i = 0; i < 20; i++) {
+    const t = performance.now();
+    fn();
+    best = Math.min(best, performance.now() - t);
+  }
+  return best;
+}
+
+describe("engine on the real pack", () => {
+  it("loads every player and link", () => {
+    expect(pack.players.length).toBe(file.players.length);
+    expect(pack.nbrs.length).toBe(file.links.length * 2);
+  });
+  it("knows famous teammates", () => {
+    expect(checkLink(pack, id("Lionel Messi"), id("Neymar"))?.club).toBe("Barcelona");
+  });
+  it("finds a 3-player answer between famous players", () => {
+    const a = id("Lionel Messi");
+    const b = id("Harry Kane");
+    const ans = findAnswer(pack, a, b)!;
+    const chain = [a, ...ans, b];
+    expect(new Set(chain).size).toBe(5);
+    for (let k = 0; k < 4; k++) expect(checkLink(pack, chain[k]!, chain[k + 1]!)).not.toBeNull();
+  });
+  it("runs a shortest path in under 5 ms", () => {
+    const a = id("Lionel Messi");
+    const b = pack.players[pack.players.length - 1]!.id; // least famous player
+    expect(fastest(() => shortestPath(pack, a, b))).toBeLessThan(5);
+  });
+  it("finds an answer in under 50 ms", () => {
+    const a = id("Cristiano Ronaldo");
+    const b = id("Erling Haaland");
+    expect(fastest(() => findAnswer(pack, a, b))).toBeLessThan(50);
+  });
+});
