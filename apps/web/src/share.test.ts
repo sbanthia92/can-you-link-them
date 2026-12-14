@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { copyText, shareResult, whatsappUrl, xUrl } from "./share";
+import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 
 describe("shareResult", () => {
   it("uses the share sheet when there is one", async () => {
@@ -33,5 +33,13 @@ describe("share links", () => {
   it("encode the text", () => {
     expect(whatsappUrl("a b")).toBe("https://wa.me/?text=a%20b");
     expect(xUrl("#1")).toBe("https://twitter.com/intent/tweet?text=%231");
+  });
+});
+
+describe("redditUrl", () => {
+  it("sends the first line as the title, and the link", () => {
+    expect(redditUrl("Five-a-Side Link #1 ⭐\n🟦🟦", "https://a.b/")).toBe(
+      "https://www.reddit.com/submit?url=https%3A%2F%2Fa.b%2F&title=Five-a-Side%20Link%20%231%20%E2%AD%90",
+    );
   });
 });

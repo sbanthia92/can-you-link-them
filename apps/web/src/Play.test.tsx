@@ -160,6 +160,52 @@ describe("Play", () => {
   });
 });
 
+describe("Play: help and stats", () => {
+  const memory = () => {
+    const m = new Map<string, string>();
+    return {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+  };
+
+  it("shows how to play on the first visit only, and it can be reopened", async () => {
+    const store = memory();
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    const help = screen.getByRole("dialog", { name: "How to play" });
+    expect(help.textContent).toContain("National teams don't count");
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    cleanup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "How to play" }));
+    expect(screen.getByRole("dialog", { name: "How to play" })).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("counts a win in the stats and offers Reddit", async () => {
+    const store = memory();
+    store.setItem("fsl:help-seen", "1");
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} shareUrl="https://x.test/" />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(JSON.parse(store.getItem("fsl:results")!)).toEqual({ 1: 3 });
+    expect(screen.getByRole("link", { name: "Reddit" }).getAttribute("href")).toContain(
+      "reddit.com/submit?url=https%3A%2F%2Fx.test%2F",
+    );
+    await user.click(screen.getByRole("button", { name: "Stats" }));
+    const stats = screen.getByRole("dialog", { name: "Stats" });
+    expect(stats.textContent).toContain("Played");
+    expect(stats.textContent).toContain("100");
+  });
+});
+
 describe("search keys", () => {
   it("picks with the arrow keys and Enter, closes with Escape", async () => {
     const user = userEvent.setup();

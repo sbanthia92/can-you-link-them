@@ -16,7 +16,10 @@ import {
 import { dayLink } from "./admin";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
-import { copyText, shareResult, whatsappUrl, xUrl } from "./share";
+import { HowToPlay, StatsPanel, StatsRow } from "./Panels";
+import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
+import { Sheet } from "./Sheet";
+import { computeStats, loadResults, recordResult } from "./stats";
 import { loadGame, saveGame } from "./storage";
 import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
 
@@ -32,6 +35,22 @@ interface Props {
   /** Every puzzle date, for the admin day links. */
   dates?: string[];
 }
+
+const HELP_SEEN = "fsl:help-seen";
+const safeGet = (store: Pick<Storage, "getItem">, key: string) => {
+  try {
+    return store.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const safeSet = (store: Pick<Storage, "setItem">, key: string, value: string) => {
+  try {
+    store.setItem(key, value);
+  } catch {
+    // storage blocked: how to play will show again next time
+  }
+};
 
 const dayName = (date: string) =>
   new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
@@ -57,12 +76,25 @@ export function Play({
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [toast, setToast] = useState("");
   const [notice, setNotice] = useState("");
+  // How to play opens by itself on the first visit only.
+  const [panel, setPanel] = useState<"help" | "stats" | null>(() =>
+    store && !safeGet(store, HELP_SEEN) ? "help" : null,
+  );
+  const [results, setResults] = useState(() => (store ? loadResults(store) : {}));
+  const stats = computeStats(results, preview ? undefined : puzzle.number);
   const hintRef = useRef<HTMLDivElement>(null);
   const hadHint = useRef(game.hint !== null);
 
   useEffect(() => {
-    if (store) saveGame(store, game);
+    if (!store) return;
+    saveGame(store, game);
+    if (game.status !== "playing") setResults(recordResult(store, game));
   }, [game, store]);
+
+  const closePanel = () => {
+    if (panel === "help" && store) safeSet(store, HELP_SEEN, "1");
+    setPanel(null);
+  };
 
   // Show the hint when it is given: its card is at the top, often out of view.
   useEffect(() => {
@@ -102,7 +134,26 @@ export function Play({
             {preview ? " · preview" : ""}
           </div>
         </div>
+        <div className="top-actions">
+          <button className="icon-btn" aria-label="How to play" onClick={() => setPanel("help")}>
+            <Icon name="help" size={22} />
+          </button>
+          <button className="icon-btn" aria-label="Stats" onClick={() => setPanel("stats")}>
+            <Icon name="chart" size={22} />
+          </button>
+        </div>
       </header>
+
+      {panel === "help" && (
+        <Sheet title="How to play" onClose={closePanel}>
+          <HowToPlay onStart={closePanel} />
+        </Sheet>
+      )}
+      {panel === "stats" && (
+        <Sheet title="Stats" onClose={closePanel}>
+          <StatsPanel stats={stats} />
+        </Sheet>
+      )}
 
       {admin && (
         <AdminBar
@@ -204,7 +255,10 @@ export function Play({
 
       <div className="bottom">
         {over ? (
-          <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
+          <>
+            {store && <StatsRow stats={stats} />}
+            <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
+          </>
         ) : confirmGiveUp ? (
           <div className="confirm" role="alertdialog" aria-label="Give up?">
             <p style={{ margin: "0 0 10px" }}>Give up and see an answer? This counts as a loss.</p>
@@ -477,6 +531,14 @@ function ShareBox(props: {
         </a>
         <a className="btn" href={xUrl(text)} target="_blank" rel="noreferrer">
           X
+        </a>
+        <a
+          className="btn"
+          href={redditUrl(shareText(game), shareUrl ?? "")}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Reddit
         </a>
       </div>
       <div className="small center">
