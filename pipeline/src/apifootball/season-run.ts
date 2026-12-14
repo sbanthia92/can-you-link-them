@@ -102,7 +102,11 @@ async function main() {
   const pool = players.filter((p) => seasons.has(p.id));
   console.log(`${pool.length} players found; ${links.size} linked pairs`);
   // sanity check: famous recent players not found (a matching problem would show here)
-  const notFound = players.filter((p) => !seasons.has(p.id) && p.birth >= "1988").slice(0, 40);
+  const notFound = players
+    .filter(
+      (p) => !seasons.has(p.id) && p.birth >= "1975" && /same last name/.test(why.get(p.id) ?? ""),
+    )
+    .slice(0, 60);
 
   saveGz("season-links.json.gz", {
     meta: {
@@ -140,7 +144,7 @@ async function main() {
       "Lists with no appearance numbers:",
       ...noApps.slice(0, 20).map((m) => `- ${m}`),
       "",
-      "Most famous players born 1988 or later not found (check for matching problems):",
+      "Most famous players not found whose last name is in API-Football (check for matching problems):",
       ...notFound.map(
         (p) =>
           `- ${p.name} (born ${p.birth.slice(0, 10)}, ${p.sitelinks} languages): ${why.get(p.id) ?? "?"}`,

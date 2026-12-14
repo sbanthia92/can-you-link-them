@@ -69,6 +69,13 @@ export function namesCover(af: AfProfile, ours: string): boolean {
   return words(ours).every((w) => t.has(w));
 }
 
+/** Dates 1 to 3 days either side of "1988-02-29" (not the day itself). */
+export function nearDays(d: string): string[] {
+  const t = Date.parse(`${d.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(t)) return [];
+  return [-3, -2, -1, 1, 2, 3].map((k) => new Date(t + k * 86400000).toISOString().slice(0, 10));
+}
+
 /** "1985-10-24" → "1985-24-10" (some sources swap day and month); null when not a valid swap. */
 export function swapDayMonth(d: string): string | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
@@ -91,10 +98,12 @@ export function memberships(
   const noBirth: AfProfile[] = [];
   const byYear = new Map<string, AfProfile[]>();
   const keysOf = new Map<number, Set<string>>();
+  const byWord = new Map<string, AfProfile[]>();
   for (const sq of squads)
     for (const p of sq.players) {
       if (!keysOf.has(p.id)) {
         keysOf.set(p.id, new Set());
+        for (const w of theirWords(p)) byWord.set(w, [...(byWord.get(w) ?? []), p]);
         const b = p.birth?.slice(0, 10);
         if (b) {
           byBirth.set(b, [...(byBirth.get(b) ?? []), p]);
@@ -126,6 +135,11 @@ export function memberships(
         return null;
       }
     }
+    // A birth date a few days off (typos, 29 February) with a matching name.
+    const near = nearDays(day)
+      .flatMap((d) => byBirth.get(d) ?? [])
+      .filter((x) => namesMeet(x, o.name));
+    if (near.length === 1) return { pick: near[0]!, tier: 150 };
     const y = (byYear.get(day.slice(0, 4)) ?? []).filter((x) => namesCover(x, o.name));
     if (y.length === 1) return { pick: y[0]!, tier: 0 };
     if (y.length > 1) {
@@ -134,7 +148,21 @@ export function memberships(
     }
     const n = words(o.name).length >= 2 ? noBirth.filter((x) => namesCover(x, o.name)) : [];
     if (n.length === 1) return { pick: n[0]!, tier: -100 };
+    // Birth year one off (a wrong year in one source) with the full name of 2+ words.
+    const yr = Number(day.slice(0, 4));
+    const off =
+      words(o.name).length >= 2
+        ? [yr - 1, yr + 1]
+            .flatMap((v) => byYear.get(String(v)) ?? [])
+            .filter((x) => namesCover(x, o.name))
+        : [];
+    if (off.length === 1) return { pick: off[0]!, tier: -150 };
     const sameDay = byBirth.get(day) ?? [];
+    const last = words(o.name).at(-1) ?? "";
+    const surname = (byWord.get(last) ?? [])
+      .slice(0, 3)
+      .map((x) => `${x.name} ${x.birth?.slice(0, 10) ?? "no birth date"}`)
+      .join(", ");
     why.set(
       o.id,
       n.length > 1
@@ -143,6 +171,7 @@ export function memberships(
           ? `API players born that day have other names: ${show(sameDay)}`
           : "no API player born that day or with this full name",
     );
+    if (surname) why.set(o.id, `${why.get(o.id)}; same last name in API: ${surname}`);
     return null;
   };
   // How well our name fits a profile: matched words, plus a bonus when every word matches.

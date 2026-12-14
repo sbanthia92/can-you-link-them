@@ -3,6 +3,7 @@ import {
   appearances,
   memberships,
   namesCover,
+  nearDays,
   namesMeet,
   seasonLinks,
   swapDayMonth,
@@ -131,6 +132,29 @@ describe("memberships", () => {
     expect(m.apiId.get("K")).toBe(50);
     expect(m.why.get("X")).toBe("no API player born that day or with this full name");
   });
+  it("matches a birth date a few days off, like 29 February", () => {
+    const sq = [
+      {
+        teamId: 1,
+        season: 2012,
+        players: [af(60, "B. Höwedes", "1988-02-28", "Benedikt", "Höwedes")],
+      },
+    ];
+    const m = memberships(sq, [{ id: "H", name: "Benedikt Höwedes", birth: "1988-02-29" }]);
+    expect(m.apiId.get("H")).toBe(60);
+  });
+  it("matches a birth year one off only on the full name", () => {
+    const sq = [
+      { teamId: 1, season: 2016, players: [af(61, "R. Holding", "1996-09-20", "Rob", "Holding")] },
+    ];
+    const m = memberships(sq, [
+      { id: "R", name: "Rob Holding", birth: "1995-09-20" },
+      { id: "S", name: "Holding", birth: "1995-01-01" },
+    ]);
+    expect(m.apiId.get("R")).toBe(61);
+    expect(m.apiId.has("S")).toBe(false);
+    expect(m.why.get("S")).toContain("same last name in API: R. Holding 1996-09-20");
+  });
   it("gives a contested API player to nobody on a tie", () => {
     const m = memberships(squads, [
       ...ours,
@@ -138,6 +162,20 @@ describe("memberships", () => {
     ]);
     expect(m.apiId.has("Q1")).toBe(false);
     expect(m.apiId.has("Q5")).toBe(false);
+  });
+});
+
+describe("nearDays", () => {
+  it("lists 3 days either side, across month ends", () => {
+    expect(nearDays("1988-02-29")).toEqual([
+      "1988-02-26",
+      "1988-02-27",
+      "1988-02-28",
+      "1988-03-01",
+      "1988-03-02",
+      "1988-03-03",
+    ]);
+    expect(nearDays("bad")).toEqual([]);
   });
 });
 
