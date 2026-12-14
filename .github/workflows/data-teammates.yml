@@ -60,6 +60,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pipeline/raw/season-links.json.gz pipeline/review/season-rule-report.md pipeline/review/not-found.csv pipeline/review/changes.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Data teammates: refresh links from API-Football" -m "$(head -5 pipeline/review/changes.md | tail -2)"
+          git commit -m "Data teammates: refresh links from API-Football" -m "$(sed -n 3,4p pipeline/review/changes.md)"
           git pull --rebase
           git push
