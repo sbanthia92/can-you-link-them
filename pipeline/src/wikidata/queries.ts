@@ -21,9 +21,11 @@ function values(ids: string[]): string {
 
 /** Name, nationality and position for a batch of players. */
 export function playerDetailsQuery(ids: string[]): string {
-  return `SELECT ?p (SAMPLE(?label) AS ?name) (SAMPLE(?nat) AS ?sportCountry) (SAMPLE(?cit) AS ?citizenship) (SAMPLE(?pos) AS ?position) WHERE {
+  // English label, else the multilingual ("mul") label Wikidata now uses for many names.
+  return `SELECT ?p (SAMPLE(COALESCE(?en, ?mul)) AS ?name) (SAMPLE(?nat) AS ?sportCountry) (SAMPLE(?cit) AS ?citizenship) (SAMPLE(?pos) AS ?position) WHERE {
   VALUES ?p { ${values(ids)} }
-  OPTIONAL { ?p rdfs:label ?label. FILTER(LANG(?label) = "en") }
+  OPTIONAL { ?p rdfs:label ?en. FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?p rdfs:label ?mul. FILTER(LANG(?mul) = "mul") }
   OPTIONAL { ?p wdt:P1532 ?natSport. ?natSport rdfs:label ?nat. FILTER(LANG(?nat) = "en") }
   OPTIONAL { ?p wdt:P27 ?citItem. ?citItem rdfs:label ?cit. FILTER(LANG(?cit) = "en") }
   OPTIONAL { ?p wdt:P413 ?posItem. ?posItem rdfs:label ?pos. FILTER(LANG(?pos) = "en") }
