@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   applyMove,
   getHint,
@@ -56,10 +56,27 @@ export function Play({
   const [active, setActive] = useState<number | null>(null);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [toast, setToast] = useState("");
+  const [notice, setNotice] = useState("");
+  const hintRef = useRef<HTMLDivElement>(null);
+  const hadHint = useRef(game.hint !== null);
 
   useEffect(() => {
     if (store) saveGame(store, game);
   }, [game, store]);
+
+  // Show the hint when it is given: its card is at the top, often out of view.
+  useEffect(() => {
+    if (game.hint && !hadHint.current)
+      hintRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    hadHint.current = game.hint !== null;
+  }, [game.hint]);
+
+  // A tap on a used hint explains why, for a few seconds.
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(""), 2500);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   const play = (next: Game) => {
     setGame(next);
@@ -104,17 +121,27 @@ export function Play({
       ) : (
         <>
           <div className="tags">
-            <span className={`tag${game.hint ? " used" : ""}`}>
+            <span
+              className={`tag${game.hint ? " used" : ""}`}
+              title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
+            >
               <Icon name="bulb" size={14} />
               {game.hint ? "Hint used" : "Hint: 1 left"}
             </span>
-            <span className={`tag${game.lifelineUsed ? " used" : ""}`}>
+            <span
+              className={`tag${game.lifelineUsed ? " used" : ""}`}
+              title={
+                game.lifelineUsed
+                  ? "Lifeline used: a wrong answer now ends the game"
+                  : "One wrong submit is allowed"
+              }
+            >
               <Icon name="heart" size={14} />
               {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
             </span>
           </div>
           {game.hint && (
-            <div className="note hint" role="note">
+            <div className="note hint" role="note" ref={hintRef}>
               <div className="note-title">
                 <Icon name="bulb" size={14} />
                 Hint
@@ -202,18 +229,22 @@ export function Play({
             >
               {game.lifelineUsed ? "Submit again" : "Submit"}
             </button>
-            <div className="small center">
-              {!filled
-                ? "Fill all 3 players to submit"
-                : game.lifelineUsed
-                  ? "Last try: a wrong answer ends the game"
-                  : "Links are checked when you submit"}
+            <div className="small center" role="status">
+              {notice ||
+                (!filled
+                  ? "Fill all 3 players to submit"
+                  : game.lifelineUsed
+                    ? "Last try: a wrong answer ends the game"
+                    : "Links are checked when you submit")}
             </div>
             <div className="row">
               <button
-                className="btn"
-                disabled={!!game.hint}
-                onClick={() => play(getHint(pack, game))}
+                className={`btn${game.hint ? " off" : ""}`}
+                aria-disabled={!!game.hint}
+                title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
+                onClick={() =>
+                  game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
+                }
               >
                 <Icon name="bulb" />
                 {game.hint ? "Hint used" : "Hint"}

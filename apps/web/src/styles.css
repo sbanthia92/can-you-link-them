@@ -269,6 +269,7 @@ a.btn {
   text-decoration: none;
   color: var(--ink);
 }
+.btn.off,
 .btn:disabled {
   opacity: 0.45;
   cursor: default;
