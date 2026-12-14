@@ -1,95 +1,55 @@
-# Same club, same season
+# Teammates: appeared for the same club in the same season
 
-Built 2026-12-13. Top 5 leagues, seasons 2005-06 to 2026-27.
+Built 2026-12-14. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
-- Club seasons: 1671; squad lists under 18 players: 0; failed to load: 0
-- Rule: appeared for the same club in the same season (1+ appearance). Listed but never appeared, left out: 17058
-- Club seasons with no appearance numbers at all: 0
-- Players found: 2923 of 4945
-- Linked pairs: 98100. Every other pair among these players is not linked. Unsure: 0.
-- Players the Wikipedia data puts at a top 5 club after 2005 but not found here: 373
+- Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
+- Players who appeared: 13935; listed but never appeared (left out): 17058
+- Found in the Wikidata player list: 11863 of 13935
+- Linked pairs: 461166. Every other pair is not linked. Unsure: 0.
+- API calls this run: 199 (cached: 4081)
 
-## Checks against the Wikipedia data
+Failed lists (a re-run retries them):
 
-- Pairs Wikipedia shows together for 2+ full seasons at a top 5 club since 2006: 34006; also linked here: 30822 (91%)
-- Linked here but never at the same club in the Wikipedia data: 377
+Lists with no appearance numbers:
 
-Missed (sample):
-- Zlatan Ibrahimović – Lionel Messi (Barcelona)
-- Thierry Henry – Lionel Messi (Barcelona)
-- Yaya Touré – Lionel Messi (Barcelona)
-- Gianluca Zambrotta – Lionel Messi (Barcelona)
-- Eiður Guðjohnsen – Lionel Messi (Barcelona)
-- Aliaksandr Hleb – Lionel Messi (Barcelona)
-- Oier Olazábal – Lionel Messi (Barcelona)
-- Andrés Iniesta – Zlatan Ibrahimović (Barcelona)
-- Xavi Hernández – Zlatan Ibrahimović (Barcelona)
-- Gerard Piqué – Zlatan Ibrahimović (Manchester United)
-- Daniel Alves – Zlatan Ibrahimović (Barcelona)
-- Zlatan Ibrahimović – Sergio Busquets (Barcelona)
-- Carles Puyol – Zlatan Ibrahimović (Barcelona)
-- Zlatan Ibrahimović – Víctor Valdés (Barcelona)
-- Eric Abidal – Zlatan Ibrahimović (Barcelona)
-
-Linked here, no shared club in Wikipedia (sample):
-- Mike Hanke – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Marco Reus – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Marc-André ter Stegen – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Michael Bradley – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Roman Neustädter – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Karim Matmour – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Juan Arango – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Håvard Nordtveit – Marcelo Martins Moreno (Borussia Mönchengladbach 2010)
-- Marcelo Martins Moreno – Patrick Herrmann (Borussia Mönchengladbach 2010)
-- Marcelo Martins Moreno – Dante (Borussia Mönchengladbach 2010)
-- Mathew Leckie – Marcelo Martins Moreno (Borussia Mönchengladbach 2011)
-- Marcelo Martins Moreno – Joshua King (Borussia Mönchengladbach 2011)
-- Marcelo Martins Moreno – Amin Younes (Borussia Mönchengladbach 2011)
-- Marcelo Martins Moreno – Yuki Otsu (Borussia Mönchengladbach 2011)
-- Marcelo Martins Moreno – Oscar Wendt (Borussia Mönchengladbach 2011)
-
-Failed squad lists (re-run to retry; cached ones cost nothing):
-
-Short squad lists (sample):
-
-Not found, most famous first (sample):
-- 5. Zinedine Zidane (born 1972-06-23)
-- 9. Ronaldo (born 1976-09-18)
-- 62. Andriy Shevchenko (born 1976-09-29)
-- 77. Fabio Cannavaro (born 1973-09-13)
-- 80. Paolo Maldini (born 1968-06-26)
-- 82. Roberto Carlos (born 1973-04-10)
-- 113. Dennis Bergkamp (born 1969-05-10)
-- 141. Lilian Thuram (born 1972-01-01)
-- 161. Hidetoshi Nakata (born 1977-01-22)
-- 184. Deco (born 1977-08-27)
-- 231. Ole Gunnar Solskjær (born 1973-02-26)
-- 233. Freddie Ljungberg (born 1977-04-16)
-- 256. Cafu (born 1970-06-07)
-- 257. Pavel Nedvěd (born 1972-08-30)
-- 259. Gennaro Gattuso (born 1978-01-09)
-- 263. Ricardo Quaresma (born 1983-09-26)
-- 284. Aleksandr Kerzhakov (born 1982-11-27)
-- 288. Fred (born 1983-10-03)
-- 306. Fabien Barthez (born 1971-06-28)
-- 330. Patrick Kluivert (born 1976-07-01)
-- 356. Shunsuke Nakamura (born 1978-06-24)
-- 357. Juan Román Riquelme (born 1978-06-24)
-- 360. Cacau (born 1981-03-27)
-- 386. Giovanni van Bronckhorst (born 1975-02-05)
-- 399. Benedikt Höwedes (born 1988-02-29)
-- 420. Henrik Larsson (born 1971-09-20)
-- 427. Milan Baroš (born 1981-10-28)
-- 431. Yoshito Okubo (born 1982-06-09)
-- 454. Rui Costa (born 1972-03-29)
-- 455. Jari Litmanen (born 1971-02-20)
-- 456. Edgar Davids (born 1973-03-13)
-- 463. Shinji Ono (born 1979-09-27)
-- 500. Junichi Inamoto (born 1979-09-18)
-- 541. Gareth Southgate (born 1970-09-03)
-- 543. Rüştü Reçber (born 1973-05-10)
-- 544. Juan Sebastián Verón (born 1975-03-09)
-- 551. Koji Nakata (born 1979-07-09)
-- 590. Dida (born 1973-10-07)
-- 591. Christian Vieri (born 1973-07-12)
-- 599. Masashi Oguro (born 1980-05-04)
+Most famous players born 1988 or later not found (check for matching problems):
+- Joao Grimaldo (born 2003-02-20, 84 languages)
+- Percy Liza (born 2000-04-10, 82 languages)
+- Juan Mata (born 1988-04-28, 74 languages)
+- Diogo Jota (born 1996-12-04, 73 languages)
+- Alan Dzagoev (born 1990-06-17, 66 languages)
+- Nacho (born 1990-01-18, 64 languages)
+- Emiliano Martínez (born 1992-09-02, 63 languages)
+- Nicolás Otamendi (born 1988-02-12, 62 languages)
+- Axel Witsel (born 1989-01-12, 62 languages)
+- Rui Patrício (born 1988-02-15, 60 languages)
+- Benedikt Höwedes (born 1988-02-29, 60 languages)
+- Daniel Sturridge (born 1989-09-01, 59 languages)
+- Carlos Vela (born 1989-03-01, 59 languages)
+- Artem Dzyuba (born 1988-08-22, 58 languages)
+- Douglas Costa (born 1990-09-14, 58 languages)
+- Shōgo Taniguchi (born 1991-07-15, 58 languages)
+- Tsukasa Shiotani (born 1988-12-05, 57 languages)
+- André Ayew (born 1989-12-17, 57 languages)
+- Shūichi Gonda (born 1989-03-03, 57 languages)
+- Javi Martínez (born 1988-09-02, 56 languages)
+- Hiroki Fujiharu (born 1988-11-28, 56 languages)
+- Kensuke Nagai (born 1989-03-05, 56 languages)
+- Yoichiro Kakitani (born 1990-01-03, 55 languages)
+- Giovani dos Santos (born 1989-05-11, 55 languages)
+- Kazuya Yamamura (born 1989-12-02, 54 languages)
+- Manabu Saito (born 1990-04-04, 54 languages)
+- Shū Kurata (born 1988-11-26, 53 languages)
+- Yūki Mutō (born 1988-11-07, 53 languages)
+- Luuk de Jong (born 1990-08-27, 53 languages)
+- Masato Kudō (born 1990-05-06, 53 languages)
+- Daisuke Suzuki (born 1990-01-29, 53 languages)
+- Ricardo Rodriguez (born 1992-08-25, 53 languages)
+- Takahiro Ogihara (born 1991-10-05, 53 languages)
+- Ryōta Ōshima (born 1993-01-23, 53 languages)
+- Lucas Moura (born 1992-08-13, 52 languages)
+- Yerry Mina (born 1994-09-23, 52 languages)
+- Junya Itō (born 1993-03-09, 52 languages)
+- Mario Pašalić (born 1995-02-09, 52 languages)
+- Ryan Gravenberch (born 2002-05-16, 52 languages)
+- Hiroki Yamada (born 1988-12-27, 51 languages)
