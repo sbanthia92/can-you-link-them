@@ -125,6 +125,21 @@ async function main() {
     }),
   });
   mkdirSync("review", { recursive: true });
+  // every well-known player not found, with the reason, to check matching by hand
+  const csv = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  writeFileSync(
+    "review/not-found.csv",
+    [
+      "qid,name,birth,languages,why",
+      ...players
+        .filter((p) => !seasons.has(p.id) && p.sitelinks >= 30 && p.birth >= "1975")
+        .map((p) =>
+          [p.id, csv(p.name), p.birth.slice(0, 10), p.sitelinks, csv(why.get(p.id) ?? "?")].join(
+            ",",
+          ),
+        ),
+    ].join("\n") + "\n",
+  );
   writeFileSync(
     "review/season-rule-report.md",
     [
