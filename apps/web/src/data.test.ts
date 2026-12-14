@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { packManifest } from "@cylt/engine";
+import { loadData, pickPuzzle, untilMidnight } from "./data";
+import { file, puzzle } from "./fixture.test-util";
+
+const puzzles = [puzzle, { ...puzzle, number: 2, date: "2027-01-02" }];
+
+describe("loadData", () => {
+  it("loads latest.json, the pack it names and the puzzles", async () => {
+    const files: Record<string, unknown> = {
+      "/d/latest.json": packManifest(file),
+      "/d/pack-3.json": file,
+      "/d/puzzles.json": puzzles,
+    };
+    const asked: string[] = [];
+    const d = await loadData("/d/", async (u) => (asked.push(u), files[u]));
+    expect(d.version).toBe(3);
+    expect(d.puzzles).toHaveLength(2);
+    expect(d.pack.players[0]!.nationality).toBe("Norway");
+    expect(asked).toContain("/d/pack-3.json");
+  });
+});
+
+describe("pickPuzzle", () => {
+  it("picks today's puzzle", () => {
+    expect(pickPuzzle(puzzles, new Date(2027, 0, 2, 9))).toEqual({
+      puzzle: puzzles[1],
+      preview: false,
+    });
+  });
+  it("shows puzzle #1 as a preview before launch", () => {
+    expect(pickPuzzle(puzzles, new Date(2026, 11, 14))).toEqual({
+      puzzle: puzzles[0],
+      preview: true,
+    });
+  });
+  it("takes ?date= for another day", () => {
+    expect(pickPuzzle(puzzles, new Date(2026, 11, 14), "?date=2027-01-02")?.puzzle.number).toBe(2);
+  });
+  it("is null after the last puzzle", () => {
+    expect(pickPuzzle(puzzles, new Date(2027, 5, 1))).toBeNull();
+  });
+});
+
+describe("untilMidnight", () => {
+  it("counts down to the device's midnight", () => {
+    expect(untilMidnight(new Date(2027, 0, 1, 22, 30, 5))).toBe("1:29:55");
+  });
+});

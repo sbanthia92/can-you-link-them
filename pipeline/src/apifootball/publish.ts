@@ -12,6 +12,7 @@ import {
   packManifest,
   samePackData,
   type PackManifest,
+  type Player,
   type Squad,
   type SquadPackFile,
 } from "@cylt/engine";
@@ -39,7 +40,7 @@ export function squadsFrom(
 export function publishPack(
   dir: string,
   built: string,
-  players: { id: string; name: string; fame: number }[],
+  players: Player[],
   squads: Squad[],
 ): { manifest: PackManifest; changed: boolean } {
   mkdirSync(dir, { recursive: true });

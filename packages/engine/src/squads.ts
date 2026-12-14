@@ -1,4 +1,4 @@
-import type { SquadPackFile } from "./pack";
+import type { Player, PlayerRow, SquadPackFile } from "./pack";
 
 export interface Squad {
   club: string;
@@ -15,7 +15,7 @@ export interface Squad {
  */
 export function buildSquadPack(
   meta: SquadPackFile["meta"],
-  players: { id: string; name: string; fame: number }[],
+  players: Player[],
   squads: Squad[],
 ): SquadPackFile {
   const sorted = [...players].sort((a, b) => b.fame - a.fame || (a.id < b.id ? -1 : 1));
@@ -42,7 +42,11 @@ export function buildSquadPack(
   const renum = new Map(keep.map((old, i) => [old, i]));
   return {
     meta,
-    players: sorted.map((p) => [p.id, p.name, p.fame]),
+    players: sorted.map((p): PlayerRow => {
+      if (p.position) return [p.id, p.name, p.fame, p.nationality ?? null, p.position];
+      if (p.nationality) return [p.id, p.name, p.fame, p.nationality];
+      return [p.id, p.name, p.fame];
+    }),
     clubs: keep.map((i) => clubs[i]!),
     squads: out.map(([c, s, m]) => [renum.get(c)!, s, m]),
   };
