@@ -92,7 +92,22 @@ describe("memberships", () => {
     expect(m.apiId.get("E")).toBe(20);
     expect(m.apiId.get("N")).toBe(21);
   });
-  it("gives a contested API player to nobody", () => {
+  it("gives a contested API player to the better name fit", () => {
+    const sq = [
+      {
+        teamId: 9,
+        season: 2012,
+        players: [af(30, "Juan Mata", "1988-04-28", "Juan Manuel", "Mata García")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "M", name: "Juan Mata", birth: "1988-04-28" },
+      { id: "P", name: "Juan Pérez", birth: "1988-04-28" },
+    ]);
+    expect(m.apiId.get("M")).toBe(30);
+    expect(m.apiId.has("P")).toBe(false);
+  });
+  it("gives a contested API player to nobody on a tie", () => {
     const m = memberships(squads, [
       ...ours,
       { id: "Q5", name: "Henrik Larsson", birth: "1971-09-20" },

@@ -52,10 +52,15 @@ const words = (s: string) => {
 const theirWords = (af: AfProfile) =>
   new Set([af.name, af.firstname ?? "", af.lastname ?? ""].flatMap((n) => normName(n).split(" ")));
 
-/** True when an API profile shares at least one name word with our name. */
+/**
+ * True when an API profile fits our name well enough: our last name word is in
+ * theirs, or two of our words are. One shared first name ("Manuel") is not enough.
+ */
 export function namesMeet(af: AfProfile, ours: string): boolean {
   const t = theirWords(af);
-  return words(ours).some((w) => t.has(w));
+  const w = words(ours);
+  const hit = w.filter((x) => t.has(x)).length;
+  return t.has(w[w.length - 1]!) || hit >= 2 || (hit === w.length && hit > 0);
 }
 
 /** True when every word of our name is somewhere in the API profile's names. */
@@ -74,7 +79,8 @@ export function swapDayMonth(d: string): string | null {
 /**
  * Our players found in the squad lists. Tries, in order: same birth day and a
  * shared name word; day and month swapped and a shared name word; same birth
- * year and every word of our name. A tie that names can't break finds nobody.
+ * year and every word of our name. If two of ours claim one API player, the
+ * better name fit wins; a tie gives him to nobody.
  * Returns our id → API id, and our id → "team|season" keys.
  */
 export function memberships(
@@ -106,24 +112,28 @@ export function memberships(
     const y = (byYear.get(day.slice(0, 4)) ?? []).filter((x) => namesCover(x, o.name));
     return y.length === 1 ? y[0]! : null;
   };
-  const apiId = new Map<string, number>();
-  const seasons = new Map<string, Set<string>>();
-  const taken = new Map<number, string>();
-  const contested = new Set<number>();
+  // How well our name fits a profile: matched words, plus a bonus when every word matches.
+  const fit = (af: AfProfile, ours: string) => {
+    const t = theirWords(af);
+    const w = words(ours);
+    const hit = w.filter((x) => t.has(x)).length;
+    return hit + (hit === w.length ? 10 : 0);
+  };
+  // One API player can be only one of ours: the best name fit wins; a tie gives him to nobody.
+  const claims = new Map<number, { id: string; score: number }[]>();
   for (const o of ours) {
     const pick = find(o);
-    if (!pick || contested.has(pick.id)) continue;
-    // One API player can be only one of ours; if two claim him, neither gets him.
-    const other = taken.get(pick.id);
-    if (other !== undefined) {
-      apiId.delete(other);
-      seasons.delete(other);
-      contested.add(pick.id);
-      continue;
-    }
-    taken.set(pick.id, o.id);
-    apiId.set(o.id, pick.id);
-    seasons.set(o.id, keysOf.get(pick.id)!);
+    if (!pick) continue;
+    claims.set(pick.id, [...(claims.get(pick.id) ?? []), { id: o.id, score: fit(pick, o.name) }]);
+  }
+  const apiId = new Map<string, number>();
+  const seasons = new Map<string, Set<string>>();
+  for (const [afId, list] of claims) {
+    const ranked = [...list].sort((a, b) => b.score - a.score);
+    const [top, next] = ranked;
+    if (!top || (next && next.score === top.score)) continue;
+    apiId.set(top.id, afId);
+    seasons.set(top.id, keysOf.get(afId)!);
   }
   return { apiId, seasons };
 }
