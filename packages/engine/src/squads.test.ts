@@ -93,3 +93,31 @@ describe("samePackData", () => {
     expect(samePackData(null, a)).toBe(false);
   });
 });
+
+describe("player details", () => {
+  it("stores nationality and position and loads them back", () => {
+    const f = buildSquadPack(
+      meta,
+      [
+        { id: "A", name: "A", fame: 3, nationality: "Norway", position: "Forward" },
+        { id: "B", name: "B", fame: 2, nationality: "Spain" },
+        { id: "C", name: "C", fame: 1, position: "Defender" },
+        { id: "D", name: "D", fame: 0 },
+      ],
+      [{ club: "X", season: 2020, players: ["A", "B", "C", "D"] }],
+    );
+    expect(f.players).toEqual([
+      ["A", "A", 3, "Norway", "Forward"],
+      ["B", "B", 2, "Spain"],
+      ["C", "C", 1, null, "Defender"],
+      ["D", "D", 0],
+    ]);
+    const p = loadPack(f);
+    expect(p.players.map((x) => [x.nationality, x.position])).toEqual([
+      ["Norway", "Forward"],
+      ["Spain", undefined],
+      [undefined, "Defender"],
+      [undefined, undefined],
+    ]);
+  });
+});

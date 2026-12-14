@@ -1,0 +1,132 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it } from "vitest";
+import { pack, puzzle } from "./fixture.test-util";
+import { Play } from "./Play";
+
+afterEach(cleanup);
+const now = () => new Date(2027, 0, 1, 12);
+
+async function pick(
+  user: ReturnType<typeof userEvent.setup>,
+  slot: number,
+  query: string,
+  name: string,
+) {
+  await user.click(screen.getByRole("button", { name: `Player ${slot} · tap to choose` }));
+  await user.type(screen.getByRole("combobox"), query);
+  await user.click(screen.getByRole("option", { name: new RegExp(name) }));
+}
+
+describe("Play", () => {
+  it("shows start, end, 3 empty slots, and what is left", () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    expect(screen.getByText("Start Striker")).toBeTruthy();
+    expect(screen.getByText("End Forward")).toBeTruthy();
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
+    expect(screen.getByText("Hint: 1 left")).toBeTruthy();
+    expect(screen.getByText("Lifeline: 1 left")).toBeTruthy();
+    expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+  });
+
+  it("search shows position and nationality only", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Player 1 · tap to choose" }));
+    await user.type(screen.getByRole("combobox"), "alpha");
+    const option = screen.getByRole("option", { name: /Alpha Ace/ });
+    expect(option.textContent).toBe("Alpha AceMidfielder · Germany");
+  });
+
+  it("wins with a good chain and offers sharing", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Linked!")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+    expect(screen.getByLabelText("Share preview").textContent).toBe(
+      "Can You Link Them? #1 ⭐⭐⭐\n🟦🟦🟦🟦",
+    );
+    expect(screen.getByRole("button", { name: /Share result/ })).toBeTruthy();
+  });
+
+  it("uses the lifeline on a wrong submit, then loses and shows an answer", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid two", "Mid Two");
+    await pick(user, 3, "carl two", "Carl Two");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
+    expect(screen.getByText("Never teammates")).toBeTruthy();
+    expect(screen.getByText("Lifeline used")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Submit again" }));
+    expect(screen.getByText("So close")).toBeTruthy();
+    expect(screen.getByText("Barcelona · 2022-23")).toBeTruthy();
+  });
+
+  it("gives the hint once", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: /^Hint$/ }));
+    expect(screen.getByRole("note").textContent).toContain("Dortmund in 2012-13");
+    expect((screen.getByRole("button", { name: /Hint used/ }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+  });
+
+  it("asks before giving up", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Give up" }));
+    await user.click(screen.getByRole("button", { name: "Keep playing" }));
+    expect(screen.queryByText("Gave up")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Give up" }));
+    await user.click(screen.getAllByRole("button", { name: "Give up" })[0]!);
+    expect(screen.getByText("Gave up")).toBeTruthy();
+  });
+
+  it("refuses a player already in the chain, and can clear and undo", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "alpha ace", "Alpha Ace");
+    expect(screen.getByRole("alert").textContent).toContain("already in your chain");
+    await user.click(screen.getByRole("button", { name: "Clear player 1" }));
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
+  });
+
+  it("resumes from storage", async () => {
+    const m = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    cleanup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(screen.getByText("Alpha Ace")).toBeTruthy();
+  });
+});
+
+describe("search keys", () => {
+  it("picks with the arrow keys and Enter, closes with Escape", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Player 1 · tap to choose" }));
+    await user.type(screen.getByRole("combobox"), "alpha");
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(screen.getByText("Alpha Two")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Player 2 · tap to choose" }));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("combobox")).toBeNull();
+  });
+});

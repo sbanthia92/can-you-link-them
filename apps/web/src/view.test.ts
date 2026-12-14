@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import { applyMove, getHint, giveUp, newGame, type Move } from "@cylt/engine";
+import { pack, puzzle } from "./fixture.test-util";
+import { detailLine, hintText, linkViews, shownChain } from "./view";
+
+const play = (moves: Move[], g = newGame(puzzle)) =>
+  moves.reduce((x, m) => applyMove(pack, x, m), g);
+const fill = (a: string, b: string, c: string): Move[] => [
+  { type: "set", slot: 0, player: a },
+  { type: "set", slot: 1, player: b },
+  { type: "set", slot: 2, player: c },
+];
+
+describe("linkViews", () => {
+  it("is blank before a submit", () => {
+    expect(linkViews(pack, newGame(puzzle)).map((l) => l.state)).toEqual([
+      "none",
+      "none",
+      "none",
+      "none",
+    ]);
+  });
+  it("shows each link's club and season, or a broken link, after a submit", () => {
+    const g = play([...fill("A", "M2", "C2"), { type: "submit" }]);
+    expect(linkViews(pack, g)).toEqual([
+      { state: "good", text: "Dortmund · 2019-20" },
+      { state: "bad", text: "Never teammates" },
+      { state: "good", text: "Roma · 2018-19" },
+      { state: "good", text: "Roma · 2020-21" },
+    ]);
+  });
+  it("blanks links whose players changed since the submit", () => {
+    const g = play([
+      ...fill("A", "M2", "C2"),
+      { type: "submit" },
+      { type: "set", slot: 1, player: "M" },
+    ]);
+    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "none", "none", "good"]);
+  });
+  it("shows the answer's links after a loss", () => {
+    const g = giveUp(pack, newGame(puzzle));
+    expect(shownChain(g)).toEqual(["S", "A", "M", "C", "E"]);
+    expect(linkViews(pack, g)[2]).toEqual({ state: "answer", text: "Barcelona · 2022-23" });
+  });
+});
+
+describe("hintText", () => {
+  it("names clubs and seasons, not players", () => {
+    const g = getHint(pack, newGame(puzzle));
+    expect(hintText(g.hint!)).toBe(
+      "In one answer, Player 2 played with Player 1 at Dortmund in 2012-13, and with Player 3 at Barcelona in 2022-23.",
+    );
+  });
+});
+
+describe("detailLine", () => {
+  it("joins what is known", () => {
+    expect(detailLine({ position: "Forward", nationality: "Norway" })).toBe("Forward · Norway");
+    expect(detailLine({ nationality: "Spain" })).toBe("Spain");
+    expect(detailLine({})).toBe("");
+  });
+});

@@ -1,0 +1,404 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  applyMove,
+  getHint,
+  getPlayer,
+  giveUp,
+  newGame,
+  score,
+  search,
+  shareText,
+  undo,
+  type Game,
+  type Pack,
+  type Puzzle,
+} from "@cylt/engine";
+import { untilMidnight } from "./data";
+import { Icon, Stars } from "./icons";
+import { copyText, shareResult, whatsappUrl, xUrl } from "./share";
+import { loadGame, saveGame } from "./storage";
+import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
+
+interface Props {
+  pack: Pack;
+  puzzle: Puzzle;
+  preview?: boolean;
+  store?: Pick<Storage, "getItem" | "setItem">;
+  now?: () => Date;
+  shareUrl?: string;
+}
+
+const dayName = (date: string) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+  });
+
+export function Play({ pack, puzzle, preview, store, now = () => new Date(), shareUrl }: Props) {
+  const [game, setGame] = useState<Game>(
+    () => (store && loadGame(store, puzzle)) || newGame(puzzle),
+  );
+  const [active, setActive] = useState<number | null>(null);
+  const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    if (store) saveGame(store, game);
+  }, [game, store]);
+
+  const play = (next: Game) => {
+    setGame(next);
+    setActive(null);
+  };
+  const over = game.status !== "playing";
+  const chain = shownChain(game);
+  const links = linkViews(pack, game);
+  const s = score(game);
+  const filled = game.slots.every((x) => x !== null);
+  const lastWrong =
+    !over && game.submissions.length > 0 && !game.submissions[game.submissions.length - 1]!.ok;
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div>
+          <h1 className="brand">
+            Can You Link <span>Them?</span>
+          </h1>
+          <div className="small">
+            #{puzzle.number} · {dayName(puzzle.date)}
+            {preview ? " · preview" : ""}
+          </div>
+        </div>
+      </header>
+
+      {over ? (
+        <Result game={game} />
+      ) : (
+        <>
+          <div className="tags">
+            <span className={`tag${game.hint ? " used" : ""}`}>
+              <Icon name="bulb" size={14} />
+              {game.hint ? "Hint used" : "Hint: 1 left"}
+            </span>
+            <span className={`tag${game.lifelineUsed ? " used" : ""}`}>
+              <Icon name="heart" size={14} />
+              {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
+            </span>
+          </div>
+          {game.hint && (
+            <div className="note hint" role="note">
+              <div className="note-title">
+                <Icon name="bulb" size={14} />
+                Hint
+              </div>
+              {hintText(game.hint)}
+            </div>
+          )}
+          {lastWrong && (
+            <div className="note bad" role="status">
+              <div className="note-title">
+                <Icon name="heart" size={14} />
+                Not quite. Lifeline used.
+              </div>
+              A link is broken. Change a player and submit again. This is your last try.
+            </div>
+          )}
+          {!game.hint && !lastWrong && (
+            <p className="intro">
+              Link them with 3 players. Each one played for the same club, in the same season, as
+              the one before.
+            </p>
+          )}
+        </>
+      )}
+
+      <div className="chain">
+        {chain.map((id, k) => (
+          <div key={k}>
+            {k === 0 || k === 4 ? (
+              <PlayerCard pack={pack} id={id!} label={k === 0 ? "Start" : "End"} />
+            ) : active === k - 1 && !over ? (
+              <SearchBox
+                pack={pack}
+                slot={k - 1}
+                onPick={(player) =>
+                  play(applyMove(pack, game, { type: "set", slot: k - 1, player }))
+                }
+                onClose={() => setActive(null)}
+              />
+            ) : (
+              <Slot
+                pack={pack}
+                id={id}
+                n={k}
+                over={over}
+                good={game.status === "won"}
+                onOpen={() => setActive(k - 1)}
+                onClear={() => play(applyMove(pack, game, { type: "clear", slot: k - 1 }))}
+              />
+            )}
+            {k < 4 && <LinkLine view={links[k]!} />}
+          </div>
+        ))}
+      </div>
+      {game.error === "already-used" && (
+        <p className="intro" role="alert">
+          That player is already in your chain.
+        </p>
+      )}
+
+      <div className="bottom">
+        {over ? (
+          <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
+        ) : confirmGiveUp ? (
+          <div className="confirm" role="alertdialog" aria-label="Give up?">
+            <p style={{ margin: "0 0 10px" }}>Give up and see an answer? This counts as a loss.</p>
+            <div className="row">
+              <button className="btn" onClick={() => setConfirmGiveUp(false)}>
+                Keep playing
+              </button>
+              <button
+                className="btn"
+                onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
+              >
+                Give up
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <button
+              className="btn primary"
+              disabled={!filled}
+              onClick={() => play(applyMove(pack, game, { type: "submit" }))}
+            >
+              {game.lifelineUsed ? "Submit again" : "Submit"}
+            </button>
+            <div className="small center">
+              {!filled
+                ? "Fill all 3 players to submit"
+                : game.lifelineUsed
+                  ? "Last try: a wrong answer ends the game"
+                  : "Links are checked when you submit"}
+            </div>
+            <div className="row">
+              <button
+                className="btn"
+                disabled={!!game.hint}
+                onClick={() => play(getHint(pack, game))}
+              >
+                <Icon name="bulb" />
+                {game.hint ? "Hint used" : "Hint"}
+              </button>
+              <button
+                className="btn"
+                disabled={game.history.length === 0}
+                onClick={() => play(undo(game))}
+              >
+                Undo
+              </button>
+              <button className="btn ghost" onClick={() => setConfirmGiveUp(true)}>
+                Give up
+              </button>
+            </div>
+          </>
+        )}
+        <div className="sr-only" aria-live="polite">
+          {toast}
+          {s.result === "won" ? " Solved." : ""}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label: string }) {
+  const p = getPlayer(pack, id);
+  return (
+    <div className="card">
+      <div>
+        <div className="name">{p?.name ?? id}</div>
+        <div className="small">{p ? detailLine(p) : ""}</div>
+      </div>
+      <span className="end-label">{label}</span>
+    </div>
+  );
+}
+
+function Slot(props: {
+  pack: Pack;
+  id: string | null;
+  n: number;
+  over: boolean;
+  good: boolean;
+  onOpen: () => void;
+  onClear: () => void;
+}) {
+  const { pack, id, n, over, good, onOpen, onClear } = props;
+  if (!id)
+    return (
+      <button className="card empty" onClick={onOpen} disabled={over}>
+        Player {n} · tap to choose
+      </button>
+    );
+  const p = getPlayer(pack, id);
+  if (over)
+    return (
+      <div className={`card${good ? " good" : ""}`}>
+        <div>
+          <div className="name">{p?.name}</div>
+          <div className="small">{p ? detailLine(p) : ""}</div>
+        </div>
+      </div>
+    );
+  return (
+    <div className="row" style={{ alignItems: "stretch" }}>
+      <button className="card" onClick={onOpen} aria-label={`Player ${n}: ${p?.name}. Change`}>
+        <div>
+          <div className="name">{p?.name}</div>
+          <div className="small">{p ? detailLine(p) : ""}</div>
+        </div>
+        <span className="small">Change</span>
+      </button>
+      <button className="icon-btn" onClick={onClear} aria-label={`Clear player ${n}`}>
+        <Icon name="cross" />
+      </button>
+    </div>
+  );
+}
+
+function LinkLine({ view }: { view: LinkView }) {
+  return (
+    <div className={`link ${view.state === "answer" ? "" : view.state}`}>
+      {view.state === "good" && <Icon name="check" size={13} />}
+      {view.state === "bad" && <Icon name="cross" size={13} />}
+      {view.text}
+    </div>
+  );
+}
+
+function SearchBox(props: {
+  pack: Pack;
+  slot: number;
+  onPick: (id: string) => void;
+  onClose: () => void;
+}) {
+  const { pack, slot, onPick, onClose } = props;
+  const [q, setQ] = useState("");
+  const [sel, setSel] = useState(0);
+  const results = useMemo(() => search(pack, q), [pack, q]);
+  const id = `q${slot}`;
+  return (
+    <div className="search">
+      <label htmlFor={id}>Player {slot + 1}</label>
+      <div className="search-row">
+        <Icon name="search" />
+        <input
+          id={id}
+          autoFocus
+          autoComplete="off"
+          placeholder="Type a name"
+          value={q}
+          role="combobox"
+          aria-expanded={results.length > 0}
+          aria-controls={`${id}-list`}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setSel(0);
+          }}
+          onKeyDown={(e) => {
+            const n = Math.max(1, results.length);
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              setSel((sel + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
+            }
+            if (e.key === "Enter" && results[sel]) onPick(results[sel].id);
+            if (e.key === "Escape") onClose();
+          }}
+        />
+        <button className="icon-btn" onClick={onClose} aria-label="Close search">
+          <Icon name="cross" />
+        </button>
+      </div>
+      <ul className="results" id={`${id}-list`} role="listbox">
+        {results.map((p, i) => (
+          <li key={p.id}>
+            <button role="option" aria-selected={i === sel} onClick={() => onPick(p.id)}>
+              <div className="name">{p.name}</div>
+              <div className="small">{detailLine(p)}</div>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {q.trim().length >= 2 && (
+        <div className="small" style={{ padding: "8px 14px", borderTop: "1px solid var(--line)" }}>
+          {results.length ? "Every player is listed, not only correct ones." : "No player found."}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Result({ game }: { game: Game }) {
+  const s = score(game);
+  const won = s.result === "won";
+  return (
+    <div className="result">
+      <div>
+        <p className={`big${won ? " win" : ""}`}>
+          {won ? "Linked!" : game.gaveUp ? "Gave up" : "So close"}
+        </p>
+        <div className="small" style={{ marginTop: 6 }}>
+          {won
+            ? `Solved on try ${s.tries}${s.lifelineUsed ? " · lifeline used" : ""}${s.hintUsed ? " · hint used" : ""}`
+            : "Here is one answer:"}
+        </div>
+      </div>
+      {won && <Stars count={s.stars} />}
+    </div>
+  );
+}
+
+function ShareBox(props: {
+  game: Game;
+  shareUrl?: string;
+  now: () => Date;
+  setToast: (t: string) => void;
+}) {
+  const { game, shareUrl, now, setToast } = props;
+  const text = shareText(game, shareUrl);
+  const [left, setLeft] = useState(untilMidnight(now()));
+  useEffect(() => {
+    const t = setInterval(() => setLeft(untilMidnight(now())), 1000);
+    return () => clearInterval(t);
+  }, [now]);
+  const said = (r: string) => setToast(r === "copied" ? "Copied" : r === "shared" ? "Shared" : "");
+  return (
+    <>
+      <pre className="share" aria-label="Share preview">
+        {shareText(game)}
+      </pre>
+      <button className="btn primary" onClick={async () => said(await shareResult(text))}>
+        <Icon name="share" size={18} />
+        Share result
+      </button>
+      <div className="row">
+        <button className="btn" onClick={async () => said(await copyText(text))}>
+          <Icon name="copy" />
+          Copy
+        </button>
+        <a className="btn" href={whatsappUrl(text)} target="_blank" rel="noreferrer">
+          WhatsApp
+        </a>
+        <a className="btn" href={xUrl(text)} target="_blank" rel="noreferrer">
+          X
+        </a>
+      </div>
+      <div className="small center">
+        Next puzzle in <b style={{ color: "var(--ink)" }}>{left}</b>
+      </div>
+    </>
+  );
+}

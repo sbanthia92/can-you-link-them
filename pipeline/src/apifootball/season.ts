@@ -27,7 +27,7 @@ export interface SeasonSquad {
 /** One competition line of a player's season statistics (API-Football /players). */
 export interface SeasonStat {
   team?: { id: number } | null;
-  games?: { appearences?: number | null } | null;
+  games?: { appearences?: number | null; position?: string | null } | null;
 }
 
 /** Appearances for this team that season, over every competition listed. */

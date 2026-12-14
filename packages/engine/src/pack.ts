@@ -24,8 +24,11 @@ export interface SquadPackFile {
     /** Goes up by 1 each time the data changes. */
     version: number;
   };
-  /** Most famous first: [id, name, fame]. A player's place here is their index. */
-  players: [string, string, number][];
+  /**
+   * Most famous first: [id, name, fame, nationality, position]; the last two
+   * may be missing or null. A player's place here is their index.
+   */
+  players: PlayerRow[];
   clubs: string[];
   /**
    * [club index, season start year, players]. Players are indexes in increasing
@@ -34,10 +37,17 @@ export interface SquadPackFile {
   squads: [number, number, number[]][];
 }
 
+/** [id, name, fame, nationality, position] as stored in a squad pack. */
+export type PlayerRow = [string, string, number, (string | null)?, (string | null)?];
+
 export interface Player {
   id: string;
   name: string;
   fame: number;
+  /** Country the player plays for, e.g. "Norway". Shown in search. */
+  nationality?: string;
+  /** Goalkeeper, Defender, Midfielder or Forward. Shown in search. */
+  position?: string;
 }
 
 /** A loaded pack, ready for fast lookups. Treat as read-only. */
@@ -103,7 +113,12 @@ export function loadPack(file: PackFile | SquadPackFile): Pack {
 }
 
 function loadSquadPack(file: SquadPackFile): Pack {
-  const players = file.players.map(([id, name, fame]) => ({ id, name, fame }));
+  const players = file.players.map(([id, name, fame, nationality, position]) => {
+    const p: Player = { id, name, fame };
+    if (nationality) p.nationality = nationality;
+    if (position) p.position = position;
+    return p;
+  });
   const n = players.length;
   const index = new Map<string, number>();
   players.forEach((p, i) => {

@@ -7,7 +7,7 @@
 export const ENGINE_VERSION = "0.3.0";
 
 export { loadPack, getPlayer, normalize, seasonLabel } from "./pack";
-export type { Pack, PackFile, Player, SquadPackFile } from "./pack";
+export type { Pack, PackFile, Player, PlayerRow, SquadPackFile } from "./pack";
 export { buildSquadPack, isNewerPack, packManifest, samePackData } from "./squads";
 export type { PackManifest, Squad } from "./squads";
 export { search } from "./search";

@@ -15,6 +15,7 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
+import { DetailsCollector } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
@@ -37,6 +38,7 @@ interface ProfileRow {
     firstname: string | null;
     lastname: string | null;
     birth: { date: string | null };
+    nationality?: string | null;
   };
   statistics?: SeasonStat[];
 }
@@ -66,6 +68,7 @@ async function main() {
 
   // 2. each club season's players who appeared at least once
   const squads: SeasonSquad[] = [];
+  const details = new DetailsCollector(); // nationality and position for search results
   const failed: string[] = []; // one bad list must not stop the run
   const noApps: string[] = []; // lists with no appearance numbers at all
   let dropped = 0;
@@ -88,6 +91,8 @@ async function main() {
     if (rows.length && !appeared.length)
       noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
     dropped += rows.length - appeared.length;
+    for (const r of appeared)
+      details.add(r.player.id, ts.season, r.player.nationality ?? null, r.statistics);
     const list: AfProfile[] = appeared.map((r) => ({
       id: r.player.id,
       name: r.player.name,
@@ -152,7 +157,12 @@ async function main() {
   const published = publishPack(
     "../apps/web/public/data",
     now.toISOString().slice(0, 10),
-    pool.map((p) => ({ id: p.id, name: shown.get(p.id)!, fame: p.sitelinks })),
+    pool.map((p) => ({
+      id: p.id,
+      name: shown.get(p.id)!,
+      fame: p.sitelinks,
+      ...details.get(apiId.get(p.id)),
+    })),
     squadsFrom(seasons, teamName),
   );
   console.log(`Game pack ${published.manifest.file}: ${published.changed ? "new" : "no change"}`);
