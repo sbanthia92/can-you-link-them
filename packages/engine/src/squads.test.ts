@@ -44,6 +44,8 @@ describe("loadPack from squads", () => {
     expect(checkLink(p, "S", "E")).toEqual({ club: "Lazio", season: 2012 });
     expect(checkLink(p, "E", "X")).toEqual({ club: "Roma", season: 2015 });
     expect(checkLink(p, "S", "L")).toBeNull();
+    const s = p.index.get("S")!;
+    expect([p.firstSeason[s], p.lastSeason[s]]).toEqual([2012, 2015]);
   });
   it("rejects bad files", () => {
     const good = buildSquadPack(meta, players, pairSquads);

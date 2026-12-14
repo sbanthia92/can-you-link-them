@@ -18,6 +18,6 @@ describe("engine", () => {
       "shareText",
     ])
       expect(typeof (engine as Record<string, unknown>)[name]).toBe("function");
-    expect(engine.ENGINE_VERSION).toBe("0.2.0");
+    expect(engine.ENGINE_VERSION).toBe("0.3.0");
   });
 });

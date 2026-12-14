@@ -4,9 +4,9 @@ Dec 9, 2026 · @Shubham Banthia
 
 ## Overview
 
-Can You Link Them? is a free, ad-free daily football puzzle: connect two famous players through a chain of club teammates, in as few links as possible. It ships as a web app first and an iOS app second.
+Can You Link Them? is a free, ad-free daily football puzzle: connect two famous players through a chain of club teammates, with exactly 3 players in between. It ships as a web app first and an iOS app second.
 
-**How it plays.** Everyone gets the same two players each day, for example Erling Haaland and Thierry Henry. You add players one at a time. Each new player must have played at the same club, at the same time, as the player before. You win when the chain reaches the target. Your score is your number of links compared to par, the shortest possible chain.
+**How it plays.** Everyone gets the same two players each day, for example Erling Haaland and Luis Suárez. You fill in the 3 players between them, then submit. Each player must have played for the same club in the same season as the one before. The chain is checked link by link on submit. You get 1 lifeline (a second try) and 1 hint.
 
 **Who it's for.** Football fans who like Wordle-style daily games and want to share a score in a group chat.
 
@@ -15,7 +15,7 @@ Can You Link Them? is a free, ad-free daily football puzzle: connect two famous 
 - No backend. All data and puzzles ship with the app and work offline.
 - No ads, no accounts, no paywalls, no tracking beyond cookieless page-view analytics.
 - No club crests, logos or player photos. Player names and club names as plain text only.
-- Data comes from Wikidata (CC0). No Transfermarkt or other scraped data.
+- Data comes from API-Football season player lists and Wikidata (CC0). No Transfermarkt or other scraped data.
 - One shared engine powers both the web app and the iOS app. All UI follows the style guide at github.com/sbanthia92/Style-guide: read its CLAUDE.md, link ui.css, use only its tokens, and pass its check script.
 - v1 ships in about 2 weeks: daily puzzle, search, link checks, hints, share card, stats.
 
@@ -26,94 +26,63 @@ These replace anything below that disagrees with them.
 1. **Teammate rule (final, Dec 13):** teammates = appeared for the same club in the same season. Top 5 leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1), 2010-11 onward; national teams never count. Built from API-Football season player lists (1+ appearance), refreshed weekly by the "Data teammates" job. Every pair is a sure yes or no.
 2. **Every link must be sure.** The game never answers "can't confirm". Unsure pairs are settled before launch or left out.
 3. **One-time clean list:** API-Football line-ups settle pairs from about 2005 on (to be confirmed by the coverage check). Older pairs: an AI agent finds a match source offline, and the owner approves.
-4. **Answer checking (open):** check the whole chain once at submit with 1 lifeline and 1 hint, or another option the owner proposed. Not decided yet; the engine API change needs a yes.
+4. **Answer checking (decided Dec 14):** exactly 3 players between start and end, checked once on submit, link by link. 1 lifeline (one more try after a wrong submit) and 1 hint. Score: 3 stars, minus 1 for the hint and 1 for the lifeline.
 5. **Weekly refresh:** a GitHub Actions job pulls new API-Football line-ups; AI only for player reports and odd cases.
-6. **On-device data:** the game ships only linked pairs plus a small player list. The weekly job publishes a versioned data file; the web game and the app download a newer one in the background. No app store update needed.
+6. **On-device data:** the game ships who appeared for each club in each season (about 250 KB gzipped) and builds the links on load. The weekly job publishes a versioned data file; the web game and the app download a newer one in the background. No app store update needed.
 7. **No live AI judge.** AI is used only offline, at build time.
 8. **Daily puzzle:** one puzzle a day, the same for everyone (this is what makes sharing work).
 9. **Demo:** a fixed set of 5 puzzles, the same for everyone, playable once. Results are saved on the device only (clearing browser data resets it, which is fine for a demo). Unlimited practice mode waits for v1.1, and only if players ask.
 
 ## Game rules
 
-One puzzle a day, par 3 or 4, up to 6 links, 3 wrong guesses, 2 hints.
+One puzzle a day: link the start player to the end player with exactly 3 players in between (5 players, 4 links).
 
 **What counts as a link**
 
-- Two players link if both had a senior stint at the same club and their dates overlap.
-- Club links only in v1. National teams are off because they make most puzzles 1 or 2 links long and their squad dates are fuzzy.
-- Loans count. Youth, reserve and B teams do not.
-- A **sure** link has overlapping exact dates. An **unsure** link only overlaps by year.
-- Players can use unsure links; the game labels them "likely teammates". Par never uses them.
-- A player can appear only once in a chain.
+- Two players link if they appeared for the same club in the same season (top 5 leagues, 2010-11 on).
+- Club links only. National teams don't count, and the game says so.
+- Every link is a sure yes or no. There are no "likely" links.
 
 **Playing a puzzle**
 
-- The start and target players are fixed. You build the chain from the start player.
-- You type a player. If they link to the last player in your chain, they are added and the shared club and years are shown.
-- If they don't link, it's a wrong guess and they are not added.
-- You can remove the last player in your chain at any time, for free.
-- The puzzle is solved when your last player links to the target.
+- The start and end players are fixed. You fill the 3 slots in any order and can change or clear any slot before submitting.
+- A player can appear only once, and the start and end players can't be used in a slot.
+- Nothing is checked until you submit. Then all 4 links are checked in order, each showing its club and season, or a broken link.
 
 **Search**
 
-- Every player in the pool (\~5,000) is searchable, not just valid teammates, so search never gives the answer away.
-- Results start after 2 letters and show the top 6 matches.
-- Ranked by match quality first, then by fame.
+- Every player in the pack (about 12,000) is searchable, not just valid answers, so search never gives the answer away.
+- Results start after 2 letters and show the top 6, ranked by match quality, then fame. Accents and case are ignored.
 
-**Limits and scoring**
+**Lifeline, hint and scoring**
 
-- Up to 6 links per chain and 3 wrong guesses per puzzle.
-- Score = links used compared to par: Par, +1, +2.
-- Beating par is possible only through an unsure link and scores as a Birdie (−1).
-- Hints do not change the score. They show on the share card.
-
-**When you don't get it**
-
-- You lose on the 3rd wrong guess, when the chain reaches 6 links without the target, or when you tap Give up.
-- After a loss the game shows one shortest chain, with each club and years.
-- A loss resets your streak. You can still share a result card.
-
-**Hints**
-
-- 2 hints per puzzle, always based on where your chain ends right now.
-- To pick the hint: find every next player on some shortest sure path to the target, then take the most famous one. Same pick for everyone on a given day.
-- Hint 1 names that player's link club and years, for example "Try a Manchester City teammate from 2015–2017".
-- Hint 2 stays on the same player and adds his initials, nationality and position. Any other valid player from that club still counts.
-- Hints use sure links only.
-- If the chain changes after a hint, the next hint starts again from the new last player.
+- Lifeline: after a wrong submit you see which links broke and get one more try. A second wrong submit loses.
+- Hint (one per game): the two clubs and seasons of the middle player in a valid answer, with no name. It keeps the player's own correct picks where it can.
+- Score: 3 stars for a first-try win, minus 1 for using the hint, minus 1 for using the lifeline. A loss scores 0.
+- Give up: ends the game as a loss.
+- After a loss the game shows one valid answer, with each club and season.
 
 **Daily reset and stats**
 
 - A new puzzle unlocks at local midnight. The puzzle number counts days since launch.
 - A countdown shows the time to the next puzzle.
-- Stats kept on the device: games played, win rate, current and best streak, score spread (Birdie, Par, +1, +2, lost).
+- Stats kept on the device: games played, win rate, current and best streak, and how many games ended with 3, 2, 1 stars or lost.
 
 ## Player pool and puzzle generation
 
-About 5,000 well-known players from 1990 to today, pulled from Wikidata. Daily puzzles are pre-generated, checked by hand and bundled with the app.
-
 **Source data**
 
-- Pull every male footballer with club stints (Wikidata property P54) and start/end dates, 1990 onward.
-- Keep date precision: day, month or year. It decides sure vs unsure links.
-- Drop youth, reserve, B teams and age-group national teams. Keep loans.
-- Merge clubs that were renamed or appear twice in Wikidata.
+- Player list from Wikidata (names, birth dates, fame). Fame = number of Wikipedia language editions.
+- Club seasons from API-Football season player lists: top 5 leagues, 2010-11 on, 1+ appearance.
+- The weekly "Data teammates" job rebuilds the pack and publishes `pack-<version>.json` and `latest.json`; it also checks that upcoming puzzles still work.
 
-**Choosing the pool**
+**Making daily puzzles** (`pnpm --filter @cylt/pipeline puzzles`)
 
-- Fame score = the number of Wikipedia language editions that have a page on the player.
-- Pool = top \~5,000 by fame score who played in a top-flight league.
-- Search and par use the same pool, so par never depends on a player nobody can find.
-- Store stints, not teammate pairs: player, club, start, end. About 40k rows, target under 500 KB gzipped.
-
-**Making daily puzzles**
-
-- Start and target players come from the top \~500 by fame, so both are names people know.
-- Keep only pairs whose shortest sure path is 3 or 4 links.
-- Don't reuse a start or target player within 30 days.
-- At least one cross-era puzzle a week (one player active before 2005, one after 2015).
-- Generate 365 days at a time into one puzzle file. A review script lists the next 30 for a manual check.
-- Re-run the pipeline after each transfer window (February and September) and ship a data update.
+- Start and end players come from the 500 most famous players.
+- Every puzzle has a valid answer with 3 different players in between, and the two players were never teammates themselves.
+- No start or end player is reused within 30 days, and no pair is ever repeated.
+- The first of every 7 puzzles pairs an early player (last season 2015-16 or before) with a recent one (first season 2020-21 or later).
+- Puzzles go into `apps/web/public/data/puzzles.json`, 365 days at a time. `puzzles:review` prints the next 30 with an answer for a check by hand.
 
 ## Sharing
 
@@ -122,13 +91,15 @@ One Share button opens the phone's own share sheet, so WhatsApp, iMessage, X, Re
 **Share text (spoiler-free, no player names)**
 
 ```
-Can You Link Them? #42 — 4 links (Par 3, +1)
-🟩🟩🟨🟩  💡1  ❌1
+Can You Link Them? #42 ⭐⭐
+🟩🟩🟥🟩
+🟩🟩🟩🟩
+💡
 [link to today's puzzle]
 ```
 
-- One square per link: green = sure link, yellow = unsure link.
-- Bulb = hints used. Cross = wrong guesses. A loss shows a red square row and "X/6".
+- One row per try, one square per link: green = good link, red = broken.
+- Stars after the number; ❌ for a loss, 🏳️ for a give up. 💡 = hint used.
 - The link opens today's puzzle directly.
 
 **How sharing works**

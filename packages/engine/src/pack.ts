@@ -55,6 +55,25 @@ export interface Pack {
   edgeClub: Int32Array;
   edgeSeason: Int16Array;
   clubs: string[];
+  /**
+   * First and last season each player appeared in (0 if none). Exact for a
+   * squad pack; from first shared seasons only for a pair-list pack.
+   */
+  firstSeason: Int16Array;
+  lastSeason: Int16Array;
+}
+
+/** First and last season per player from neighbour seasons (pair-list packs). */
+function seasonSpan(n: number, offsets: Int32Array, edgeSeason: Int16Array) {
+  const firstSeason = new Int16Array(n);
+  const lastSeason = new Int16Array(n);
+  for (let i = 0; i < n; i++)
+    for (let k = offsets[i]!; k < offsets[i + 1]!; k++) {
+      const s = edgeSeason[k]!;
+      if (!firstSeason[i] || s < firstSeason[i]!) firstSeason[i] = s;
+      if (s > lastSeason[i]!) lastSeason[i] = s;
+    }
+  return { firstSeason, lastSeason };
 }
 
 /** Lowercase, accents and special letters removed: "Ødegaard" -> "odegaard". */
@@ -104,8 +123,14 @@ function loadSquadPack(file: SquadPackFile): Pack {
     })
     .sort((a, b) => a.season - b.season);
   const mine: number[][] = players.map(() => []);
+  const firstSeason = new Int16Array(n);
+  const lastSeason = new Int16Array(n);
   squads.forEach((sq, k) => {
-    for (const m of sq.members) mine[m]!.push(k);
+    for (const m of sq.members) {
+      mine[m]!.push(k);
+      if (!firstSeason[m]) firstSeason[m] = sq.season; // squads are in season order
+      lastSeason[m] = sq.season;
+    }
   });
 
   const offsets = new Int32Array(n + 1);
@@ -145,6 +170,8 @@ function loadSquadPack(file: SquadPackFile): Pack {
     edgeClub: Int32Array.from(cl),
     edgeSeason: Int16Array.from(se),
     clubs: file.clubs,
+    firstSeason,
+    lastSeason,
   };
 }
 
@@ -225,6 +252,7 @@ function loadLinkPack(file: PackFile): Pack {
     edgeClub,
     edgeSeason,
     clubs,
+    ...seasonSpan(n, offsets, edgeSeason),
   };
 }
 

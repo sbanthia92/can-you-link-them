@@ -2,7 +2,9 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { brokenPuzzles, loadGamePack, readPuzzles } from "./puzzles/puzzles";
 import {
+  addDays,
   checkLink,
   findAnswer,
   loadPack,
@@ -71,5 +73,22 @@ describe("the published game pack", () => {
   it("gives exactly the same linked pairs and first seasons as the pair list", () => {
     expect(sp.nbrs.length).toBe(pack.nbrs.length);
     for (const [a, b, , season] of file.links) expect(checkLink(sp, a, b)?.season).toBe(season);
+  });
+});
+
+describe("the daily puzzles", () => {
+  const game = loadGamePack();
+  const puzzles = readPuzzles(
+    new URL("../../apps/web/public/data/puzzles.json", import.meta.url).pathname,
+  );
+  it("are numbered one a day with no gaps", () => {
+    puzzles.forEach((p, k) => {
+      expect(p.number).toBe(k + 1);
+      if (k) expect(p.date).toBe(addDays(puzzles[k - 1]!.date, 1));
+    });
+  });
+  it("all still have a valid answer with the published pack", () => {
+    expect(puzzles.length).toBeGreaterThanOrEqual(365);
+    expect(brokenPuzzles(game, puzzles, "0000-01-01")).toEqual([]);
   });
 });

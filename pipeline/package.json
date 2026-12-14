@@ -6,7 +6,9 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "data:pull": "tsx src/wikidata/pull.ts",
-    "teammates": "tsx src/apifootball/season-run.ts"
+    "teammates": "tsx src/apifootball/season-run.ts",
+    "puzzles": "tsx src/puzzles/make.ts",
+    "puzzles:review": "tsx src/puzzles/review.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"

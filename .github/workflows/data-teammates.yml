@@ -66,3 +66,5 @@ jobs:
           git commit -m "Data teammates: refresh links from API-Football" -m "$(sed -n 3,4p pipeline/review/changes.md)"
           git pull --rebase
           git push
+      - name: Check upcoming puzzles still work
+        run: pnpm --filter @cylt/pipeline puzzles:review >> "$GITHUB_STEP_SUMMARY"
