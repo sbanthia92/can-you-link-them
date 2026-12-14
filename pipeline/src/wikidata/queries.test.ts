@@ -28,3 +28,12 @@ describe("queries", () => {
     expect(t).toContain("GROUP BY ?team");
   });
 });
+
+describe("playerDetailsQuery", () => {
+  it("falls back to the multilingual label when there is no English one", () => {
+    const q = playerDetailsQuery(["Q1"]);
+    expect(q).toContain('LANG(?en) = "en"');
+    expect(q).toContain('LANG(?mul) = "mul"');
+    expect(q).toContain("COALESCE(?en, ?mul)");
+  });
+});

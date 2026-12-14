@@ -8,7 +8,7 @@ import {
   swapDayMonth,
 } from "./season";
 
-const af = (id: number, name: string, birth: string, firstname = "", lastname = "") => ({
+const af = (id: number, name: string, birth: string | null, firstname = "", lastname = "") => ({
   id,
   name,
   firstname,
@@ -121,6 +121,15 @@ describe("memberships", () => {
     ]);
     expect(m.apiId.get("E")).toBe(40);
     expect(m.apiId.has("D")).toBe(false);
+  });
+  it("matches an API player without a birth date on a full name of 2+ words, and says why others fail", () => {
+    const sq = [{ teamId: 9, season: 2011, players: [af(50, "D. Kuyt", null, "Dirk", "Kuyt")] }];
+    const m = memberships(sq, [
+      { id: "K", name: "Dirk Kuyt", birth: "1980-07-22" },
+      { id: "X", name: "Xavi", birth: "1980-01-25" },
+    ]);
+    expect(m.apiId.get("K")).toBe(50);
+    expect(m.why.get("X")).toBe("no API player born that day or with this full name");
   });
   it("gives a contested API player to nobody on a tie", () => {
     const m = memberships(squads, [

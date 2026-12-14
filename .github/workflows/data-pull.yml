@@ -37,4 +37,5 @@ jobs:
           git add pipeline/raw
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Data pull: refresh pipeline/raw from Wikidata"
+          git pull --rebase
           git push

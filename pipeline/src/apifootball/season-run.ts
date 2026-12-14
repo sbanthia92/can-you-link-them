@@ -97,7 +97,7 @@ async function main() {
   const appearedIds = new Set(squads.flatMap((s) => s.players.map((p) => p.id)));
 
   // 3. our players in those lists, and the links
-  const { seasons } = memberships(squads, players);
+  const { seasons, why } = memberships(squads, players);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
   console.log(`${pool.length} players found; ${links.size} linked pairs`);
@@ -142,7 +142,8 @@ async function main() {
       "",
       "Most famous players born 1988 or later not found (check for matching problems):",
       ...notFound.map(
-        (p) => `- ${p.name} (born ${p.birth.slice(0, 10)}, ${p.sitelinks} languages)`,
+        (p) =>
+          `- ${p.name} (born ${p.birth.slice(0, 10)}, ${p.sitelinks} languages): ${why.get(p.id) ?? "?"}`,
       ),
       "",
     ].join("\n"),
