@@ -60,10 +60,14 @@ export class ApiFootball {
     return join(this.cacheDir, h.slice(0, 2), `${h}.json.gz`);
   }
 
-  /** GET one page. Cached answers cost nothing. */
-  async get<T>(path: string, params: Record<string, string | number>): Promise<Envelope<T>> {
+  /** GET one page. Cached answers cost nothing; fresh = ask again (for data that still changes). */
+  async get<T>(
+    path: string,
+    params: Record<string, string | number>,
+    fresh = false,
+  ): Promise<Envelope<T>> {
     const f = this.file(path, params);
-    if (existsSync(f)) {
+    if (!fresh && existsSync(f)) {
       this.cached++;
       return JSON.parse(gunzipSync(readFileSync(f)).toString()) as Envelope<T>;
     }
@@ -104,12 +108,16 @@ export class ApiFootball {
   }
 
   /** GET every page of a paged endpoint. */
-  async getAll<T>(path: string, params: Record<string, string | number>): Promise<T[]> {
-    const first = await this.get<T>(path, params);
+  async getAll<T>(
+    path: string,
+    params: Record<string, string | number>,
+    fresh = false,
+  ): Promise<T[]> {
+    const first = await this.get<T>(path, params, fresh);
     const out = [...first.response];
     const total = first.paging?.total ?? 1;
     for (let page = 2; page <= total; page++)
-      out.push(...(await this.get<T>(path, { ...params, page })).response);
+      out.push(...(await this.get<T>(path, { ...params, page }, fresh)).response);
     return out;
   }
 }

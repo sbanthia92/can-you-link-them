@@ -6,20 +6,9 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "data:pull": "tsx src/wikidata/pull.ts",
-    "spike": "tsx src/spike/run.ts",
-    "audit:fetch": "tsx src/audit/fetch/fetch.ts",
-    "audit": "tsx src/audit/report.ts",
-    "seasons:fetch": "tsx src/audit/fetch/seasons.ts",
-    "seasons": "tsx src/audit/seasons-report.ts",
-    "links": "tsx src/audit/build-links.ts",
-    "matchday": "tsx src/apifootball/run.ts",
-    "club-seasons:fetch": "tsx src/audit/fetch/club-seasons.ts",
-    "club-seasons": "tsx src/audit/club-settle.ts",
-    "ai-dates": "tsx src/ai/run.ts",
-    "season-rule": "tsx src/apifootball/season-run.ts"
+    "teammates": "tsx src/apifootball/season-run.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0",
     "@cylt/engine": "workspace:*"
   }
 }

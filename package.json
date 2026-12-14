@@ -13,8 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
-    "data:pull": "pnpm --filter @cylt/pipeline data:pull",
-    "spike": "pnpm --filter @cylt/pipeline spike"
+    "data:pull": "pnpm --filter @cylt/pipeline data:pull"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

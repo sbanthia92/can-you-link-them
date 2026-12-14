@@ -37,13 +37,6 @@ export interface RawTeam {
   replacedBy: string[];
 }
 
-/** One infobox row from a Wikipedia page, used for the M1 spot check. */
-export interface SpotCheckPage {
-  title: string;
-  wikidataId: string | null;
-  rows: { years: string; club: string }[];
-}
-
 export const RAW_DIR = new URL("../../raw/", import.meta.url);
 
 export function saveGz(name: string, data: unknown): void {

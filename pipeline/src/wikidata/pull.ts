@@ -7,7 +7,6 @@ import { playerDetailsQuery, playersQuery, stintsQuery, teamsQuery } from "./que
 import type { RawPlayer, RawStint, RawTeam } from "./raw";
 import { RAW_DIR, saveGz } from "./raw";
 import { chunk, entityId, isItemId, list, runQuery, val } from "./sparql";
-import { pullSpotCheck } from "./wikipedia";
 
 const MIN_SITELINKS = 5;
 const FIRST_BIRTH_YEAR = 1955; // players still active in 1990
@@ -101,12 +100,10 @@ async function main() {
   const players = await pullPlayers(ids);
   const stints = await pullStints([...ids.keys()]);
   const teams = await pullTeams([...new Set(stints.map((s) => s.team))]);
-  const spotCheck = await pullSpotCheck();
 
   saveGz("players.json.gz", players);
   saveGz("stints.json.gz", stints);
   saveGz("teams.json.gz", teams);
-  saveGz("spotcheck.json.gz", spotCheck);
   const meta = {
     pulledAt: new Date().toISOString(),
     minSitelinks: MIN_SITELINKS,

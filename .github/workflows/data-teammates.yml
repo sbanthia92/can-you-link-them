@@ -1,0 +1,62 @@
+name: Data teammates
+
+# Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).
+# Pulls API-Football season player lists and commits only derived links
+# (pipeline/raw/season-links.json.gz) and a report. Raw API answers stay in the
+# Actions cache (never committed: the repo is public and their terms forbid it).
+# Past seasons come from the cache; the current season is fetched fresh each run.
+# Needs the repo secret API_FOOTBALL_KEY.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC (runs on main)
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "pipeline/src/apifootball/**"
+      - ".github/workflows/data-teammates.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-teammates
+  cancel-in-progress: false
+
+jobs:
+  teammates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      AF_MAX_CALLS: "20000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Restore API cache
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-${{ github.run_id }}
+          restore-keys: apifootball-
+      - run: pnpm --filter @cylt/pipeline teammates
+      - name: Save API cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-${{ github.run_id }}
+      - name: Commit derived results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/raw/season-links.json.gz pipeline/review/season-rule-report.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Data teammates: refresh links from API-Football"
+          git pull --rebase
+          git push

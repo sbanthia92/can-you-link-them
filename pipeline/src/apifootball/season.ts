@@ -3,8 +3,8 @@
  * teammates when both are in one club's season squad list (API-Football,
  * top 5 leagues, 2005-06 onward, a club counted only in its top-flight seasons).
  */
-import type { AfProfile } from "./match";
-import { normName, pickProfile } from "./match";
+import type { AfProfile } from "./names";
+import { normName, pickProfile } from "./names";
 
 /** Top 5 leagues by API-Football id. */
 export const TOP5 = {
@@ -14,7 +14,8 @@ export const TOP5 = {
   78: "Bundesliga",
   61: "Ligue 1",
 } as const;
-export const FIRST_SEASON = 2005;
+/** API-Football season player lists start in 2010-11. */
+export const FIRST_SEASON = 2010;
 
 /** One club's squad list for one season (season = start year: 2006 is 2006-07). */
 export interface SeasonSquad {
