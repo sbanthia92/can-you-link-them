@@ -1,4 +1,4 @@
-# Can You Link Them?
+# Five-a-Side Link
 
 A free, offline daily football puzzle: connect two famous players through a chain of club teammates, in as few links as possible.
 

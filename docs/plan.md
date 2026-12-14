@@ -1,10 +1,10 @@
-# Can You Link Them? — Build Plan
+# Five-a-Side Link — Build Plan
 
 Dec 9, 2026 · @Shubham Banthia
 
 ## Overview
 
-Can You Link Them? is a free, ad-free daily football puzzle: connect two famous players through a chain of club teammates, with exactly 3 players in between. It ships as a web app first and an iOS app second.
+Five-a-Side Link is a free, ad-free daily football puzzle: connect two famous players through a chain of club teammates, with exactly 3 players in between. It ships as a web app first and an iOS app second.
 
 **How it plays.** Everyone gets the same two players each day, for example Erling Haaland and Luis Suárez. You fill in the 3 players between them, then submit. Each player must have played for the same club in the same season as the one before. The chain is checked link by link on submit. You get 1 lifeline (a second try) and 1 hint.
 
@@ -91,7 +91,7 @@ One Share button opens the phone's own share sheet, so WhatsApp, iMessage, X, Re
 **Share text (spoiler-free, no player names)**
 
 ```
-Can You Link Them? #42 ⭐⭐
+Five-a-Side Link #42 ⭐⭐
 🟩🟩🟥🟩
 🟩🟩🟩🟩
 💡

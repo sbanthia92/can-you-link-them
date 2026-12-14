@@ -1,5 +1,5 @@
 /**
- * Can You Link Them? game engine. Pure TypeScript, no DOM, no network.
+ * Five-a-Side Link game engine. Pure TypeScript, no DOM, no network.
  * Daily puzzle: link the start player to the end player through exactly
  * 3 players in between (4 links). Checked only on submit, link by link,
  * against the teammate links in the pack. 1 hint and 1 lifeline per game.
