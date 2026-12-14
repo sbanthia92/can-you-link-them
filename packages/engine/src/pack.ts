@@ -14,6 +14,26 @@ export interface PackFile {
   links: [string, string, string, number][];
 }
 
+/**
+ * The compact pack the game downloads: who appeared for each club in each
+ * season. Two players are teammates if they share a club season. Much smaller
+ * than a list of every pair.
+ */
+export interface SquadPackFile {
+  meta: PackFile["meta"] & {
+    /** Goes up by 1 each time the data changes. */
+    version: number;
+  };
+  /** Most famous first: [id, name, fame]. A player's place here is their index. */
+  players: [string, string, number][];
+  clubs: string[];
+  /**
+   * [club index, season start year, players]. Players are indexes in increasing
+   * order, stored as gaps: the first index, then the difference to the one before.
+   */
+  squads: [number, number, number[]][];
+}
+
 export interface Player {
   id: string;
   name: string;
@@ -58,8 +78,77 @@ export function seasonLabel(season: number): string {
   return `${season}-${String((season + 1) % 100).padStart(2, "0")}`;
 }
 
-/** Build a pack from its JSON. Throws if a link names an unknown player. */
-export function loadPack(file: PackFile): Pack {
+/** Build a pack from its JSON (either format). Throws on unknown players. */
+export function loadPack(file: PackFile | SquadPackFile): Pack {
+  return "squads" in file ? loadSquadPack(file) : loadLinkPack(file);
+}
+
+function loadSquadPack(file: SquadPackFile): Pack {
+  const players = file.players.map(([id, name, fame]) => ({ id, name, fame }));
+  const n = players.length;
+  const index = new Map<string, number>();
+  players.forEach((p, i) => {
+    if (index.has(p.id)) throw new Error(`Duplicate player ${p.id}`);
+    if (i > 0 && p.fame > players[i - 1]!.fame)
+      throw new Error("Players must be most famous first");
+    index.set(p.id, i);
+  });
+  // squads in season order, so the first shared season is found first
+  const squads = file.squads
+    .map(([club, season, gaps]) => {
+      if (!file.clubs[club]) throw new Error(`Unknown club ${club}`);
+      let x = -1;
+      const members = gaps.map((g, k) => (x = k === 0 ? g : x + g));
+      for (const m of members) if (m < 0 || m >= n) throw new Error(`Unknown player index ${m}`);
+      return { club, season, members };
+    })
+    .sort((a, b) => a.season - b.season);
+  const mine: number[][] = players.map(() => []);
+  squads.forEach((sq, k) => {
+    for (const m of sq.members) mine[m]!.push(k);
+  });
+
+  const offsets = new Int32Array(n + 1);
+  const nb: number[] = [];
+  const cl: number[] = [];
+  const se: number[] = [];
+  const stamp = new Int32Array(n).fill(-1);
+  const club = new Int32Array(n);
+  const season = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    const found: number[] = [];
+    for (const k of mine[i]!) {
+      const sq = squads[k]!;
+      for (const j of sq.members) {
+        if (j === i || stamp[j] === i) continue;
+        stamp[j] = i;
+        club[j] = sq.club;
+        season[j] = sq.season;
+        found.push(j);
+      }
+    }
+    found.sort((a, b) => a - b);
+    for (const j of found) {
+      nb.push(j);
+      cl.push(club[j]!);
+      se.push(season[j]!);
+    }
+    offsets[i + 1] = nb.length;
+  }
+  return {
+    meta: file.meta,
+    players,
+    index,
+    keys: players.map((p) => normalize(p.name)),
+    offsets,
+    nbrs: Int32Array.from(nb),
+    edgeClub: Int32Array.from(cl),
+    edgeSeason: Int16Array.from(se),
+    clubs: file.clubs,
+  };
+}
+
+function loadLinkPack(file: PackFile): Pack {
   const players = file.players
     .map(([id, name, fame]) => ({ id, name, fame }))
     .sort((a, b) => b.fame - a.fame);

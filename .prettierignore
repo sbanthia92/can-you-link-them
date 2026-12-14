@@ -3,3 +3,4 @@ pipeline/raw/
 packages/*/data/
 docs/
 pipeline/review/
+apps/web/public/data

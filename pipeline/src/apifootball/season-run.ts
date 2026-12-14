@@ -5,7 +5,8 @@
  * Wikidata player list, and links every pair in the same club season.
  * Past seasons come from the Actions cache; the current season is always
  * fetched again, so a re-run picks up new appearances and signings.
- * Commits only raw/season-links.json.gz (derived) and review/season-rule-report.md.
+ * Commits only raw/season-links.json.gz (derived), review/season-rule-report.md and
+ * the game pack in apps/web/public/data (who appeared for each club season).
  * Needs API_FOOTBALL_KEY. Run: AF_STEP=season.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -14,6 +15,7 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
+import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
 import type { SeasonSquad, SeasonStat } from "./season";
 import { FIRST_SEASON, TOP5, appearances, memberships, seasonLinks } from "./season";
@@ -134,6 +136,14 @@ async function main() {
     }),
   };
   saveGz("season-links.json.gz", out);
+  // the game pack the website serves (club seasons; much smaller than the pair list)
+  const published = publishPack(
+    "../apps/web/public/data",
+    now.toISOString().slice(0, 10),
+    pool.map((p) => ({ id: p.id, name: p.name, fame: p.sitelinks })),
+    squadsFrom(seasons, teamName),
+  );
+  console.log(`Game pack ${published.manifest.file}: ${published.changed ? "new" : "no change"}`);
   mkdirSync("review", { recursive: true });
   const changes = diffBuilds(prev, out as unknown as Build);
   const changesMd = changesMarkdown(changes, now.toISOString().slice(0, 10));
