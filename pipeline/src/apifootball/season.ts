@@ -80,7 +80,7 @@ export function swapDayMonth(d: string): string | null {
  * Our players found in the squad lists. Tries, in order: same birth day and a
  * shared name word; day and month swapped and a shared name word; same birth
  * year and every word of our name. If two of ours claim one API player, the
- * better name fit wins; a tie gives him to nobody.
+ * exact birth day wins, then the better name fit; a tie gives him to nobody.
  * Returns our id → API id, and our id → "team|season" keys.
  */
 export function memberships(
@@ -102,15 +102,21 @@ export function memberships(
       }
       keysOf.get(p.id)!.add(`${sq.teamId}|${sq.season}`);
     }
-  const find = (o: OurPlayer): AfProfile | null => {
+  // A match on the exact birth day beats one with day and month swapped, which beats birth year only.
+  const find = (o: OurPlayer): { pick: AfProfile; tier: number } | null => {
     const day = o.birth.slice(0, 10);
-    for (const d of [day, swapDayMonth(day)]) {
+    for (const [tier, d] of [
+      [200, day],
+      [100, swapDayMonth(day)],
+    ] as const) {
       if (!d) continue;
       const c = (byBirth.get(d) ?? []).filter((x) => namesMeet(x, o.name));
-      if (c.length) return pickProfile(c, { ...o, birth: d });
+      const pick = c.length ? pickProfile(c, { ...o, birth: d }) : null;
+      if (pick) return { pick, tier };
+      if (c.length) return null;
     }
     const y = (byYear.get(day.slice(0, 4)) ?? []).filter((x) => namesCover(x, o.name));
-    return y.length === 1 ? y[0]! : null;
+    return y.length === 1 ? { pick: y[0]!, tier: 0 } : null;
   };
   // How well our name fits a profile: matched words, plus a bonus when every word matches.
   const fit = (af: AfProfile, ours: string) => {
@@ -122,9 +128,13 @@ export function memberships(
   // One API player can be only one of ours: the best name fit wins; a tie gives him to nobody.
   const claims = new Map<number, { id: string; score: number }[]>();
   for (const o of ours) {
-    const pick = find(o);
-    if (!pick) continue;
-    claims.set(pick.id, [...(claims.get(pick.id) ?? []), { id: o.id, score: fit(pick, o.name) }]);
+    const found = find(o);
+    if (!found) continue;
+    const { pick, tier } = found;
+    claims.set(pick.id, [
+      ...(claims.get(pick.id) ?? []),
+      { id: o.id, score: tier + fit(pick, o.name) },
+    ]);
   }
   const apiId = new Map<string, number>();
   const seasons = new Map<string, Set<string>>();

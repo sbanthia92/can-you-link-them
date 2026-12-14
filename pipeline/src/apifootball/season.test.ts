@@ -107,6 +107,21 @@ describe("memberships", () => {
     expect(m.apiId.get("M")).toBe(30);
     expect(m.apiId.has("P")).toBe(false);
   });
+  it("prefers the exact birth day over a same-year full-name match", () => {
+    const sq = [
+      {
+        teamId: 9,
+        season: 2020,
+        players: [af(40, "E. Martínez", "1992-09-02", "Damián Emiliano", "Martínez")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "E", name: "Emiliano Martínez", birth: "1992-09-02" },
+      { id: "D", name: "Damián Martínez", birth: "1992-03-20" },
+    ]);
+    expect(m.apiId.get("E")).toBe(40);
+    expect(m.apiId.has("D")).toBe(false);
+  });
   it("gives a contested API player to nobody on a tie", () => {
     const m = memberships(squads, [
       ...ours,
