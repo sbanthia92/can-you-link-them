@@ -1,9 +1,10 @@
 name: Data teammates
 
 # Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).
-# Pulls API-Football season player lists and commits only derived links
-# (pipeline/raw/season-links.json.gz) and a report. Raw API answers stay in the
-# Actions cache (never committed: the repo is public and their terms forbid it).
+# Pulls API-Football season player lists and commits only derived data:
+# links (pipeline/raw/season-links.json.gz), a report, and the game pack
+# (apps/web/public/data: pack-<version>.json + latest.json, served by the website).
+# Raw API answers stay in the Actions cache (never committed: their terms forbid it).
 # Past seasons come from the cache; the current season is fetched fresh each run.
 # Needs the repo secret API_FOOTBALL_KEY.
 on:
@@ -14,6 +15,7 @@ on:
     branches-ignore: [main]
     paths:
       - "pipeline/src/apifootball/**"
+      - "packages/engine/src/squads.ts"
       - ".github/workflows/data-teammates.yml"
 
 permissions:
@@ -59,6 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pipeline/raw/season-links.json.gz pipeline/review/season-rule-report.md pipeline/review/not-found.csv pipeline/review/changes.md
+          git add -A apps/web/public/data
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Data teammates: refresh links from API-Football" -m "$(sed -n 3,4p pipeline/review/changes.md)"
           git pull --rebase

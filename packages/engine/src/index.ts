@@ -4,10 +4,12 @@
  * 3 players in between (4 links). Checked only on submit, link by link,
  * against the teammate links in the pack. 1 hint and 1 lifeline per game.
  */
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.2.0";
 
 export { loadPack, getPlayer, normalize, seasonLabel } from "./pack";
-export type { Pack, PackFile, Player } from "./pack";
+export type { Pack, PackFile, Player, SquadPackFile } from "./pack";
+export { buildSquadPack, isNewerPack, packManifest, samePackData } from "./squads";
+export type { PackManifest, Squad } from "./squads";
 export { search } from "./search";
 export { checkLink, shortestPath, findAnswer } from "./graph";
 export type { Link } from "./graph";
