@@ -182,10 +182,10 @@ describe("shareText", () => {
     ]);
     expect(shareText(getHint(pack, newGame(puzzle))).includes("💡")).toBe(true);
     expect(shareText(g, "https://x.test/7")).toBe(
-      "Can You Link Them? #7 ⭐⭐\n🟦🟧🟦🟦\n🟦🟦🟦🟦\nhttps://x.test/7",
+      "Five-a-Side Link #7 ⭐⭐\n🟦🟧🟦🟦\n🟦🟦🟦🟦\nhttps://x.test/7",
     );
   });
   it("marks a loss and a give up", () => {
-    expect(shareText(giveUp(pack, newGame(puzzle)))).toBe("Can You Link Them? #7 ❌\n🏳️");
+    expect(shareText(giveUp(pack, newGame(puzzle)))).toBe("Five-a-Side Link #7 ❌\n🏳️");
   });
 });

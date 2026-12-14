@@ -51,7 +51,7 @@ describe("Play", () => {
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
-      "Can You Link Them? #1 ⭐⭐⭐\n🟦🟦🟦🟦",
+      "Five-a-Side Link #1 ⭐⭐⭐\n🟦🟦🟦🟦",
     );
     expect(screen.getByRole("button", { name: /Share result/ })).toBeTruthy();
   });

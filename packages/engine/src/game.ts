@@ -186,14 +186,14 @@ export function score(game: Game): Score {
 /**
  * Spoiler-free share text, one row per try (blue = good link, orange = broken;
  * colour-blind safe):
- *   Can You Link Them? #42 ⭐⭐
+ *   Five-a-Side Link #42 ⭐⭐
  *   🟦🟧🟦🟦
  *   🟦🟦🟦🟦
  *   💡
  */
 export function shareText(game: Game, url?: string): string {
   const s = score(game);
-  const head = `Can You Link Them? #${game.puzzle.number} ${
+  const head = `Five-a-Side Link #${game.puzzle.number} ${
     s.result === "won" ? "⭐".repeat(s.stars) : s.result === "lost" ? "❌" : ""
   }`.trimEnd();
   const rows = game.submissions.map((sub) => sub.links.map((l) => (l.link ? "🟦" : "🟧")).join(""));
