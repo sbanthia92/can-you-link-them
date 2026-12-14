@@ -82,9 +82,8 @@ export function editDistance(a: string, b: string): number {
  */
 export function closeWord(a: string, b: string): boolean {
   if (a === b) return true;
-  const n = Math.min(a.length, b.length);
-  if (n < 4) return false;
-  return editDistance(a, b) <= (n >= 6 ? 2 : 1);
+  if (Math.min(a.length, b.length) < 4) return false;
+  return editDistance(a, b) <= (Math.max(a.length, b.length) >= 6 ? 2 : 1);
 }
 
 /**
@@ -109,6 +108,12 @@ export function namesCover(af: AfProfile, ours: string): boolean {
  * Rafinha (Barcelona, Inter): born 12 Feb 1993 (Wikipedia, FC Barcelona); API-Football says 1992.
  */
 export const API_BIRTH: Record<string, string> = { Q455611: "1992-02-12" };
+
+/**
+ * Hand-checked API player ids, for nicknames no rule can match: our id → API id.
+ * Cucho Hernández (Watford, Mallorca, Getafe) is Juan Camilo Hernández, API player 47582.
+ */
+export const API_ID: Record<string, number> = { Q27037962: 47582 };
 
 /** Dates 1 to 3 days either side of "1988-02-29" (not the day itself). */
 export function nearDays(d: string): string[] {
@@ -161,8 +166,17 @@ export function memberships(
       .join(", ");
   // Exact birth day beats day and month swapped, then birth year only, then (API has no
   // birth date) the full name of 2+ words.
+  const byId = new Map<number, AfProfile>();
+  for (const sq of squads) for (const p of sq.players) byId.set(p.id, p);
   const find = (o: OurPlayer): { pick: AfProfile; tier: number } | null => {
+    const hand = API_ID[o.id];
+    if (hand !== undefined && byId.has(hand)) return { pick: byId.get(hand)!, tier: 1000 };
     const day = o.birth.slice(0, 10);
+    // same first initial when we have a first name ("Daler" / "D. Kuzyaev")
+    const ourWords = words(o.name);
+    const initial = (x: AfProfile) =>
+      ourWords.length < 2 ||
+      [x.firstname ?? "", x.name].some((f) => normName(f).startsWith(ourWords[0]![0]!));
     for (const [tier, d] of [
       [200, day],
       [200, API_BIRTH[o.id] ?? null],
@@ -172,6 +186,9 @@ export function memberships(
       const c = (byBirth.get(d) ?? []).filter((x) => namesMeet(x, o.name));
       const pick = c.length ? pickProfile(c, { ...o, birth: d }) : null;
       if (pick) return { pick, tier };
+      // twins or brothers born the same day: the first initial decides (W. Keane, M. Keane)
+      const byInitial = c.filter(initial);
+      if (c.length > 1 && byInitial.length === 1) return { pick: byInitial[0]!, tier };
       if (c.length) {
         why.set(o.id, `several API players born ${d} fit the name: ${show(c)}`);
         return null;
@@ -179,11 +196,7 @@ export function memberships(
     }
     // Same birth day, last name spelled a little differently (transliteration).
     const last = words(o.name).at(-1) ?? "";
-    // ...and the same first initial when we have a first name ("Daler" / "D. Kuzyaev").
-    const ourWords = words(o.name);
-    const initial = (x: AfProfile) =>
-      ourWords.length < 2 ||
-      [x.firstname ?? "", x.name].some((f) => normName(f).startsWith(ourWords[0]![0]!));
+    // ...and the same first initial (see initial above).
     const spelt = (byBirth.get(day) ?? []).filter(
       (x) => initial(x) && [...theirWords(x)].some((w) => closeWord(w, last)),
     );
@@ -230,8 +243,16 @@ export function memberships(
   const fit = (af: AfProfile, ours: string) => {
     const t = theirWords(af);
     const w = words(ours);
-    const hit = w.filter((x) => t.has(x) || [...t].some((y) => closeWord(x, y))).length;
-    return hit + (hit === w.length ? 10 : 0);
+    // "Rob" counts for "Robert"; our last name as their last name beats a middle name.
+    const same = (x: string, y: string) =>
+      closeWord(x, y) || (x.length >= 3 && y.startsWith(x)) || (y.length >= 3 && x.startsWith(y));
+    const hit = w.filter((x) => t.has(x) || [...t].some((y) => same(x, y))).length;
+    const lastName =
+      normName(af.lastname || af.name)
+        .split(" ")
+        .at(-1) ?? "";
+    const lastBonus = w.length > 1 && w.at(-1) === lastName ? 5 : 0;
+    return hit + (hit === w.length ? 10 : 0) + lastBonus;
   };
   // One API player can be only one of ours: the best name fit wins; a tie gives him to nobody.
   const claims = new Map<number, { id: string; score: number; o: OurPlayer }[]>();

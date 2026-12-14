@@ -236,6 +236,61 @@ describe("memberships", () => {
     const m = memberships(sq, [{ id: "Q455611", name: "Rafinha", birth: "1993-02-12" }]);
     expect(m.apiId.get("Q455611")).toBe(90);
   });
+  it("prefers our last name as theirs over a middle name (Holding, not Samuel)", () => {
+    const sq = [
+      {
+        teamId: 42,
+        season: 2016,
+        players: [af(1440, "R. Holding", "1995-09-20", "Robert Samuel", "Holding")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "R", name: "Rob Holding", birth: "1995-09-20" },
+      { id: "S", name: "Alex Samuel", birth: "1995-09-20" },
+    ]);
+    expect(m.apiId.get("R")).toBe(1440);
+    expect(m.apiId.has("S")).toBe(false);
+  });
+  it("tells brothers born the same day apart by first initial", () => {
+    const sq = [
+      {
+        teamId: 1,
+        season: 2016,
+        players: [
+          af(1, "M. Keane", "1993-01-11", "", "Keane"),
+          af(2, "W. Keane", "1993-01-11", "", "Keane"),
+        ],
+      },
+    ];
+    const m = memberships(sq, [{ id: "W", name: "Will Keane", birth: "1993-01-11" }]);
+    expect(m.apiId.get("W")).toBe(2);
+  });
+  it("uses a hand-checked API id (Cucho Hernández)", () => {
+    const sq = [
+      {
+        teamId: 1,
+        season: 2021,
+        players: [af(47582, "J. Hernández", "1999-04-22", "Juan Camilo", "Hernández Suárez")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "Q27037962", name: "Cucho Hernández", birth: "1999-04-22" },
+      { id: "Q60736925", name: "José Guadalupe Hernández", birth: "1999-04-22" },
+    ]);
+    expect(m.apiId.get("Q27037962")).toBe(47582);
+    expect(m.apiId.has("Q60736925")).toBe(false);
+  });
+  it("matches a single-word name spelt 2 letters off on the same day (Savinho, Sávio)", () => {
+    const sq = [
+      {
+        teamId: 50,
+        season: 2024,
+        players: [af(3, "Sávio", "2004-04-10", "Sávio", "Moreira de Oliveira")],
+      },
+    ];
+    const m = memberships(sq, [{ id: "S", name: "Savinho", birth: "2004-04-10" }]);
+    expect(m.apiId.get("S")).toBe(3);
+  });
   it("gives a contested API player to nobody on a tie", () => {
     const m = memberships(squads, [
       ...ours,
@@ -253,6 +308,7 @@ describe("closeWord", () => {
     expect(closeWord("diop", "dioo")).toBe(true);
     expect(closeWord("diop", "dior")).toBe(true);
     expect(closeWord("sow", "saw")).toBe(false);
+    expect(closeWord("lunyov", "lunev")).toBe(true);
     expect(closeWord("silva", "salah")).toBe(false);
   });
 });
