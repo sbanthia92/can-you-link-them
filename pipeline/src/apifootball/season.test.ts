@@ -1,0 +1,161 @@
+import { describe, expect, it } from "vitest";
+import {
+  appearances,
+  memberships,
+  namesCover,
+  namesMeet,
+  seasonLinks,
+  swapDayMonth,
+} from "./season";
+
+const af = (id: number, name: string, birth: string, firstname = "", lastname = "") => ({
+  id,
+  name,
+  firstname,
+  lastname,
+  birth,
+});
+
+describe("namesMeet", () => {
+  it("matches on a shared name word, ignoring accents", () => {
+    expect(
+      namesMeet(af(1, "H. Larsson", "1971-09-20", "Henrik", "Larsson"), "Henrik Larsson"),
+    ).toBe(true);
+    expect(
+      namesMeet(af(2, "M. Ødegaard", "1998-12-17", "Martin", "Ødegaard"), "Martin Odegaard"),
+    ).toBe(true);
+    expect(namesMeet(af(3, "J. Smith", "1971-09-20", "John", "Smith"), "Henrik Larsson")).toBe(
+      false,
+    );
+  });
+});
+
+describe("special names", () => {
+  it("handles a Greek look-alike letter, a short-only name and word order", () => {
+    expect(namesMeet(af(1, "A. Güler", "2005-02-25", "Arda", "Güler"), "Αrda Güler")).toBe(true);
+    expect(namesMeet(af(2, "Jô", "1987-03-20", "João Alves", "de Assis Silva"), "Jô")).toBe(true);
+    expect(namesCover(af(3, "Ji-Sung Park", "1981-02-25", "Ji-Sung", "Park"), "Park Ji-sung")).toBe(
+      true,
+    );
+  });
+  it("swaps day and month only when valid", () => {
+    expect(swapDayMonth("1985-10-04")).toBe("1985-04-10");
+    expect(swapDayMonth("1985-10-24")).toBe(null);
+  });
+});
+
+describe("memberships", () => {
+  const squads = [
+    {
+      teamId: 33,
+      season: 2006,
+      players: [
+        af(10, "H. Larsson", "1971-09-20", "Henrik", "Larsson"),
+        af(11, "W. Rooney", "1985-10-24", "Wayne", "Rooney"),
+      ],
+    },
+    {
+      teamId: 33,
+      season: 2005,
+      players: [
+        af(11, "W. Rooney", "1985-10-24", "Wayne", "Rooney"),
+        af(12, "R. Keane", "1971-08-10", "Roy", "Keane"),
+      ],
+    },
+    { teamId: 50, season: 2005, players: [af(13, "J. Smith", "1971-09-20", "John", "Smith")] },
+  ];
+  const ours = [
+    { id: "Q1", name: "Henrik Larsson", birth: "1971-09-20T00:00:00Z" },
+    { id: "Q2", name: "Wayne Rooney", birth: "1985-10-24T00:00:00Z" },
+    { id: "Q3", name: "Roy Keane", birth: "1971-08-10T00:00:00Z" },
+    { id: "Q4", name: "Eric Cantona", birth: "1966-05-24T00:00:00Z" },
+  ];
+  it("finds players by birth day and name, with all their team seasons", () => {
+    const m = memberships(squads, ours);
+    expect(m.apiId.get("Q1")).toBe(10);
+    expect([...m.seasons.get("Q2")!].sort()).toEqual(["33|2005", "33|2006"]);
+    expect(m.apiId.has("Q4")).toBe(false);
+  });
+  it("falls back to a swapped birth date, then birth year with the full name", () => {
+    const sq = [
+      { teamId: 1, season: 2010, players: [af(20, "P. Evra", "1981-05-04", "Patrice", "Evra")] },
+      {
+        teamId: 1,
+        season: 2010,
+        players: [af(21, "Nani", "1986-11-17", "Luís Carlos", "Almeida da Cunha Nani")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "E", name: "Patrice Evra", birth: "1981-04-05" },
+      { id: "N", name: "Nani", birth: "1986-07-17" },
+    ]);
+    expect(m.apiId.get("E")).toBe(20);
+    expect(m.apiId.get("N")).toBe(21);
+  });
+  it("gives a contested API player to the better name fit", () => {
+    const sq = [
+      {
+        teamId: 9,
+        season: 2012,
+        players: [af(30, "Juan Mata", "1988-04-28", "Juan Manuel", "Mata García")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "M", name: "Juan Mata", birth: "1988-04-28" },
+      { id: "P", name: "Juan Pérez", birth: "1988-04-28" },
+    ]);
+    expect(m.apiId.get("M")).toBe(30);
+    expect(m.apiId.has("P")).toBe(false);
+  });
+  it("prefers the exact birth day over a same-year full-name match", () => {
+    const sq = [
+      {
+        teamId: 9,
+        season: 2020,
+        players: [af(40, "E. Martínez", "1992-09-02", "Damián Emiliano", "Martínez")],
+      },
+    ];
+    const m = memberships(sq, [
+      { id: "E", name: "Emiliano Martínez", birth: "1992-09-02" },
+      { id: "D", name: "Damián Martínez", birth: "1992-03-20" },
+    ]);
+    expect(m.apiId.get("E")).toBe(40);
+    expect(m.apiId.has("D")).toBe(false);
+  });
+  it("gives a contested API player to nobody on a tie", () => {
+    const m = memberships(squads, [
+      ...ours,
+      { id: "Q5", name: "Henrik Larsson", birth: "1971-09-20" },
+    ]);
+    expect(m.apiId.has("Q1")).toBe(false);
+    expect(m.apiId.has("Q5")).toBe(false);
+  });
+});
+
+describe("seasonLinks", () => {
+  it("links players in the same team season, keyed by first shared season", () => {
+    const s = new Map([
+      ["Q1", new Set(["33|2006"])],
+      ["Q2", new Set(["33|2005", "33|2006"])],
+      ["Q3", new Set(["33|2005"])],
+    ]);
+    const l = seasonLinks(s);
+    expect(l.get("Q1|Q2")).toBe("33|2006");
+    expect(l.get("Q2|Q3")).toBe("33|2005");
+    expect(l.has("Q1|Q3")).toBe(false);
+  });
+});
+
+describe("appearances", () => {
+  it("adds appearances for this team over all competitions, null as 0", () => {
+    const stats = [
+      { team: { id: 50 }, games: { appearences: 3 } },
+      { team: { id: 50 }, games: { appearences: null } },
+      { team: { id: 51 }, games: { appearences: 9 } },
+      { team: { id: 50 }, games: { appearences: 1 } },
+    ];
+    expect(appearances(stats, 50)).toBe(4);
+    expect(appearances(stats, 52)).toBe(0);
+    expect(appearances(undefined, 50)).toBe(0);
+  });
+});

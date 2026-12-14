@@ -1,0 +1,152 @@
+/**
+ * Teammates = appeared for the same club in the same season (top 5 leagues,
+ * 2010-11 on; API-Football's squad lists start there). Pulls every top 5 club
+ * season's player list, keeps players with 1+ appearance, finds them in the
+ * Wikidata player list, and links every pair in the same club season.
+ * Past seasons come from the Actions cache; the current season is always
+ * fetched again, so a re-run picks up new appearances and signings.
+ * Commits only raw/season-links.json.gz (derived) and review/season-rule-report.md.
+ * Needs API_FOOTBALL_KEY. Run: AF_STEP=season.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import type { RawPlayer } from "../wikidata/raw";
+import { loadGz, saveGz } from "../wikidata/raw";
+import { ApiFootball, BudgetSpent } from "./client";
+import type { AfProfile } from "./names";
+import type { SeasonSquad, SeasonStat } from "./season";
+import { FIRST_SEASON, TOP5, appearances, memberships, seasonLinks } from "./season";
+
+const CACHE = process.env.AF_CACHE ?? ".cache/apifootball";
+const now = new Date();
+/** Start year of the season in play: July on is the new season. */
+const LAST = now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+const label = (s: number) => `${s}-${String(s + 1).slice(2)}`;
+
+interface TeamRow {
+  team: { id: number; name: string };
+}
+interface ProfileRow {
+  player: {
+    id: number;
+    name: string;
+    firstname: string | null;
+    lastname: string | null;
+    birth: { date: string | null };
+  };
+  statistics?: SeasonStat[];
+}
+
+async function main() {
+  const api = ApiFootball.fromEnv(CACHE);
+  // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
+  const players = loadGz<RawPlayer[]>("players.json.gz")
+    .filter(
+      (p): p is RawPlayer & { name: string } => !!p.name && /^\d{4}-\d{2}-\d{2}/.test(p.birth),
+    )
+    .sort((a, b) => b.sitelinks - a.sitelinks);
+
+  // 1. clubs in each top 5 league season
+  const teamName = new Map<number, string>();
+  const teamSeasons: { teamId: number; season: number }[] = [];
+  for (const id of Object.keys(TOP5))
+    for (let s = FIRST_SEASON; s <= LAST; s++) {
+      const rows = (await api.get<TeamRow>("/teams", { league: id, season: s }, s === LAST))
+        .response;
+      for (const r of rows) {
+        teamName.set(r.team.id, r.team.name);
+        teamSeasons.push({ teamId: r.team.id, season: s });
+      }
+    }
+  console.log(`${teamSeasons.length} club seasons, ${label(FIRST_SEASON)} to ${label(LAST)}`);
+
+  // 2. each club season's players who appeared at least once
+  const squads: SeasonSquad[] = [];
+  const failed: string[] = []; // one bad list must not stop the run
+  const noApps: string[] = []; // lists with no appearance numbers at all
+  let dropped = 0;
+  for (const [i, ts] of teamSeasons.entries()) {
+    let rows: ProfileRow[];
+    try {
+      rows = await api.getAll<ProfileRow>(
+        "/players",
+        { team: ts.teamId, season: ts.season },
+        ts.season === LAST,
+      );
+    } catch (e) {
+      if (e instanceof BudgetSpent) throw e;
+      failed.push(
+        `${teamName.get(ts.teamId)} ${label(ts.season)}: ${(e as Error).message.slice(0, 100)}`,
+      );
+      continue;
+    }
+    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId) > 0);
+    if (rows.length && !appeared.length)
+      noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
+    dropped += rows.length - appeared.length;
+    const list: AfProfile[] = appeared.map((r) => ({
+      id: r.player.id,
+      name: r.player.name,
+      firstname: r.player.firstname,
+      lastname: r.player.lastname,
+      birth: r.player.birth.date,
+    }));
+    squads.push({ teamId: ts.teamId, season: ts.season, players: list });
+    if (i % 200 === 0)
+      console.log(`lists ${i}/${teamSeasons.length}; calls ${api.calls}, cached ${api.cached}`);
+  }
+  const appearedIds = new Set(squads.flatMap((s) => s.players.map((p) => p.id)));
+
+  // 3. our players in those lists, and the links
+  const { seasons } = memberships(squads, players);
+  const links = seasonLinks(seasons);
+  const pool = players.filter((p) => seasons.has(p.id));
+  console.log(`${pool.length} players found; ${links.size} linked pairs`);
+  // sanity check: famous recent players not found (a matching problem would show here)
+  const notFound = players.filter((p) => !seasons.has(p.id) && p.birth >= "1988").slice(0, 40);
+
+  saveGz("season-links.json.gz", {
+    meta: {
+      built: now.toISOString().slice(0, 10),
+      rule: "Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).",
+      source:
+        "Derived from API-Football season player lists (yes/no only; no raw API data stored) and Wikidata (CC0).",
+    },
+    // most famous first: [Wikidata id, name, Wikipedia language count]
+    players: pool.map((p) => [p.id, p.name, p.sitelinks]),
+    // [id, id, club, first season shared (start year)]
+    links: [...links].map(([k, ts]) => {
+      const [a, b] = k.split("|");
+      const [t, s] = ts.split("|");
+      return [a, b, teamName.get(Number(t)) ?? "", Number(s)];
+    }),
+  });
+  mkdirSync("review", { recursive: true });
+  writeFileSync(
+    "review/season-rule-report.md",
+    [
+      "# Teammates: appeared for the same club in the same season",
+      "",
+      `Built ${now.toISOString().slice(0, 10)}. Top 5 leagues, ${label(FIRST_SEASON)} to ${label(LAST)} (current season fetched fresh).`,
+      "",
+      `- Club seasons: ${teamSeasons.length}; lists that failed to load: ${failed.length}; with no appearance numbers: ${noApps.length}`,
+      `- Players who appeared: ${appearedIds.size}; listed but never appeared (left out): ${dropped}`,
+      `- Found in the Wikidata player list: ${pool.length} of ${appearedIds.size}`,
+      `- Linked pairs: ${links.size}. Every other pair is not linked. Unsure: 0.`,
+      `- API calls this run: ${api.calls} (cached: ${api.cached})`,
+      "",
+      "Failed lists (a re-run retries them):",
+      ...failed.slice(0, 20).map((m) => `- ${m}`),
+      "",
+      "Lists with no appearance numbers:",
+      ...noApps.slice(0, 20).map((m) => `- ${m}`),
+      "",
+      "Most famous players born 1988 or later not found (check for matching problems):",
+      ...notFound.map(
+        (p) => `- ${p.name} (born ${p.birth.slice(0, 10)}, ${p.sitelinks} languages)`,
+      ),
+      "",
+    ].join("\n"),
+  );
+}
+
+await main();
