@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
+import { buildSquadPack, loadPack } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
 import { Play } from "./Play";
 
@@ -14,7 +15,9 @@ async function pick(
   query: string,
   name: string,
 ) {
-  await user.click(screen.getByRole("button", { name: `Player ${slot} · tap to choose` }));
+  await user.click(
+    screen.getByRole("button", { name: new RegExp(`^Player ${slot} · tap to choose`) }),
+  );
   await user.type(screen.getByRole("combobox"), query);
   await user.click(screen.getByRole("option", { name: new RegExp(name) }));
 }
@@ -51,8 +54,10 @@ describe("Play", () => {
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
-      "Five-a-Side Link #1 ⭐⭐⭐\n🟦🟦🟦🟦",
+      "Five-a-Side Link #1 ⭐⭐⭐ ⚡\n🟦🟦🟦🟦",
     );
+    // the shortest link here needs 3 players
+    expect(screen.getByText(/Shortest link: 3 players/)).toBeTruthy();
     expect(screen.getByRole("button", { name: /Share result/ })).toBeTruthy();
   });
 
@@ -75,7 +80,7 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: /^Hint$/ }));
-    expect(screen.getByRole("note").textContent).toContain("Dortmund in 2012-13");
+    expect(screen.getByRole("note").textContent).toContain("at Dortmund (2019-20)");
     const used = screen.getByRole("button", { name: /Hint used/ });
     expect(used.getAttribute("aria-disabled")).toBe("true");
     expect(used.title).toBe("Hint used: one per puzzle");
@@ -157,6 +162,61 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
+  });
+});
+
+describe("Play: 2 or 3 players", () => {
+  // a pack where S and E link through 2 players (S-P-Q-E) or 3 (S-A-B-C-E)
+  const small = loadPack(
+    buildSquadPack(
+      { built: "x", rule: "r", source: "s", version: 1 },
+      ["S", "E", "P", "Q", "A", "B", "C"].map((id, i) => ({
+        id,
+        name: `Name ${id}`,
+        fame: 100 - i,
+      })),
+      [
+        { club: "One", season: 2012, players: ["S", "P"] },
+        { club: "Two", season: 2013, players: ["P", "Q"] },
+        { club: "Two", season: 2014, players: ["P", "Q"] },
+        { club: "Three", season: 2015, players: ["Q", "E"] },
+        { club: "Four", season: 2016, players: ["S", "A"] },
+        { club: "Five", season: 2017, players: ["A", "B"] },
+        { club: "Six", season: 2018, players: ["B", "C"] },
+        { club: "Seven", season: 2019, players: ["C", "E"] },
+      ],
+    ),
+  );
+  const pz = { number: 3, date: "2027-01-01", start: "S", end: "E" };
+
+  it("submits with 2 players, marks Player 3 optional, and gives the ⚡ badge", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={small} puzzle={pz} now={now} />);
+    expect(screen.getByRole("button", { name: /^Player 3 · tap to choose/ }).textContent).toContain(
+      "Optional",
+    );
+    await pick(user, 1, "name p", "Name P");
+    expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+    await pick(user, 2, "name q", "Name Q");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Linked!")).toBeTruthy();
+    expect(screen.getByText(/Solved on try 1 with 2 players/)).toBeTruthy();
+    expect(screen.getByText(/Shortest link: 2 players/)).toBeTruthy();
+    expect(screen.getByText("Two · 2013-14 to 2014-15")).toBeTruthy();
+    expect(screen.queryByText(/tap to choose/)).toBeNull();
+  });
+
+  it("a 3-player win gets no badge and says the shortest", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={small} puzzle={pz} now={now} />);
+    await pick(user, 1, "name a", "Name A");
+    await pick(user, 2, "name b", "Name B");
+    await pick(user, 3, "name c", "Name C");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText(/with 3 players · shortest is 2/)).toBeTruthy();
+    expect(screen.queryByText(/Shortest link/)).toBeNull();
   });
 });
 

@@ -39,8 +39,20 @@ describe("linkViews", () => {
   });
   it("shows the answer's links after a loss", () => {
     const g = giveUp(pack, newGame(puzzle));
-    expect(shownChain(g)).toEqual(["S", "A", "M", "C", "E"]);
+    expect(shownChain(g).map((x) => x.id)).toEqual(["S", "A", "M", "C", "E"]);
     expect(linkViews(pack, g)[2]).toEqual({ state: "answer", text: "Barcelona · 2022-23" });
+  });
+});
+
+describe("2 players", () => {
+  it("skips an empty slot on the links, and a win shows only the players used", () => {
+    const g = play([
+      { type: "set", slot: 0, player: "A" },
+      { type: "set", slot: 1, player: "M" },
+      { type: "submit" },
+    ]);
+    // S-A-M-E is not a chain in this pack: M and E were never teammates
+    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "good", "bad", "none"]);
   });
 });
 
@@ -48,7 +60,7 @@ describe("hintText", () => {
   it("names clubs and seasons, not players", () => {
     const g = getHint(pack, newGame(puzzle));
     expect(hintText(g.hint!)).toBe(
-      "In one answer, Player 2 played with Player 1 at Dortmund in 2012-13, and with Player 3 at Barcelona in 2022-23.",
+      "In a shortest answer, your first player played with the start player at Dortmund (2019-20), and your last player played with the end player at Barcelona (2017-18).",
     );
   });
 });

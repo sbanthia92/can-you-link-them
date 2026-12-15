@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { file, pack } from "./fixture.test-util";
-import { checkLink, findAnswer, shortestPath } from "./graph";
+import { bestAnswer, checkLink, findAnswer, shortestPath } from "./graph";
 import { loadPack } from "./pack";
 
 describe("checkLink", () => {
@@ -16,7 +16,8 @@ describe("checkLink", () => {
 });
 
 describe("shortestPath", () => {
-  it("finds a shortest chain", () => expect(shortestPath(pack, "S", "E")).toEqual(["S", "X", "E"]));
+  it("finds a shortest chain", () =>
+    expect(shortestPath(pack, "S", "E")).toEqual(["S", "X", "C2", "E"]));
   it("handles the same player", () => expect(shortestPath(pack, "S", "S")).toEqual(["S"]));
   it("is null with no chain or unknown players", () => {
     expect(shortestPath(pack, "S", "L")).toBeNull();
@@ -67,5 +68,15 @@ describe("findAnswer", () => {
       ],
     });
     expect(findAnswer(p, "S", "E")).toEqual(["A1", "M1", "C1"]);
+  });
+});
+
+describe("bestAnswer", () => {
+  it("gives a shortest answer's middle players", () => {
+    expect(bestAnswer(pack, "S", "E")).toEqual(["X", "C2"]);
+  });
+  it("falls back to a 3-player answer when the shortest has fewer than 2", () => {
+    expect(bestAnswer(pack, "S", "M1")).toBeNull(); // no 3-player answer to M1
+    expect(bestAnswer(pack, "S", "L")).toBeNull();
   });
 });

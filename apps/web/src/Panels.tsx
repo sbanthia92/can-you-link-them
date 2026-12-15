@@ -4,7 +4,7 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
   return (
     <div className="help">
       <p>
-        Link the <b>start</b> player to the <b>end</b> player with <b>3 players</b> in between.
+        Link the <b>start</b> player to the <b>end</b> player with <b>2 or 3 players</b> in between.
       </p>
       <p>
         Each player must be a <b>club teammate</b> of the one before: they appeared for the same
@@ -21,6 +21,9 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
           <b>1 hint:</b> it costs a star.
         </li>
         <li>3 stars for a clean win, minus 1 for the hint and 1 for the lifeline.</li>
+        <li>
+          <b>⚡ Shortest link:</b> win with the fewest players possible.
+        </li>
         <li>A new pair every day at midnight.</li>
       </ul>
       <button className="btn primary" onClick={onStart}>

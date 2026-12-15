@@ -1,47 +1,63 @@
 /** What the chain shows between players, and the hint and share wording. */
-import { checkLink, seasonLabel, type Game, type Hint, type Pack } from "@cylt/engine";
+import { checkLink, seasonsLabel, type Game, type Hint, type Link, type Pack } from "@cylt/engine";
 
 export interface LinkView {
   state: "none" | "good" | "bad" | "answer";
   text: string;
 }
 
-/** The chain as shown: start, the 3 slots (or the answer after a loss), end. */
-export function shownChain(game: Game): (string | null)[] {
-  if (game.status === "lost" && game.reveal) return game.reveal;
-  return [game.puzzle.start, ...game.slots, game.puzzle.end];
+/** One place in the chain as shown. `slot` is 0-2 for a middle slot, else null. */
+export interface ChainItem {
+  id: string | null;
+  slot: number | null;
 }
 
-const linkText = (club: string, season: number) => `${club} · ${seasonLabel(season)}`;
+/**
+ * The chain as shown: start, the 3 slots, end. After a win, only the filled
+ * slots; after a loss, the answer.
+ */
+export function shownChain(game: Game): ChainItem[] {
+  const { start, end } = game.puzzle;
+  if (game.status === "lost" && game.reveal) return game.reveal.map((id) => ({ id, slot: null }));
+  const slots = game.slots
+    .map((id, slot) => ({ id, slot }))
+    .filter((x) => game.status !== "won" || x.id !== null);
+  return [{ id: start, slot: null }, ...slots, { id: end, slot: null }];
+}
+
+const seasons = (l: Link) => seasonsLabel(l.seasons ?? [l.season]);
+const linkText = (l: Link) => `${l.club} · ${seasons(l)}`;
 
 /**
- * The 4 links. After a submit each shows its club and season, or "Never
- * teammates"; a link whose players changed since then goes blank again.
+ * The link under each place but the last, to the next filled place (empty
+ * slots are skipped, as on submit). After a submit each shows its club and
+ * seasons, or "Never teammates"; a link whose players changed goes blank again.
  * After a loss the answer's links are shown.
  */
 export function linkViews(pack: Pack, game: Game): LinkView[] {
   const chain = shownChain(game);
-  if (game.status === "lost" && game.reveal)
-    return chain.slice(1).map((to, k) => {
-      const l = checkLink(pack, chain[k]!, to!);
-      return { state: "answer", text: l ? linkText(l.club, l.season) : "" };
-    });
   const last = game.submissions[game.submissions.length - 1];
-  return chain.slice(1).map((to, k) => {
-    const from = chain[k];
-    const r = last?.links[k];
-    if (!r || r.from !== from || r.to !== to) return { state: "none", text: "" };
+  return chain.slice(0, -1).map((item, k) => {
+    const from = item.id;
+    const to = chain.slice(k + 1).find((x) => x.id !== null)?.id;
+    if (!from || !to) return { state: "none", text: "" };
+    if (game.status === "lost" && game.reveal) {
+      const l = checkLink(pack, from, to);
+      return { state: "answer", text: l ? linkText(l) : "" };
+    }
+    const r = last?.links.find((x) => x.from === from && x.to === to);
+    if (!r) return { state: "none", text: "" };
     return r.link
-      ? { state: "good", text: linkText(r.link.club, r.link.season) }
+      ? { state: "good", text: linkText(r.link) }
       : { state: "bad", text: "Never teammates" };
   });
 }
 
 export function hintText(h: Hint): string {
   return (
-    `In one answer, Player 2 played with Player 1 at ${h.withFirst.club} in ` +
-    `${seasonLabel(h.withFirst.season)}, and with Player 3 at ${h.withLast.club} in ` +
-    `${seasonLabel(h.withLast.season)}.`
+    `In a shortest answer, your first player played with the start player at ${h.withFirst.club} ` +
+    `(${seasons(h.withFirst)}), and your last player played with the end player at ` +
+    `${h.withLast.club} (${seasons(h.withLast)}).`
   );
 }
 

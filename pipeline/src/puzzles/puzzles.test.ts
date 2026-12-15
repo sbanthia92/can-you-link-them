@@ -65,7 +65,8 @@ describe("reviewText", () => {
   it("prints names and each link's club and season", () => {
     const text = reviewText(pack, list, "2027-01-02", 1);
     expect(text.startsWith("#2 2027-01-02: Name")).toBe(true);
-    expect(text.split("\n")).toHaveLength(5);
+    // the head line, then one line per link (3 or 4 links)
+    expect([4, 5]).toContain(text.split("\n").length);
     expect(text).toMatch(/Club\d (2011-12|2021-22)/);
   });
   it("flags a puzzle with no answer", () => {

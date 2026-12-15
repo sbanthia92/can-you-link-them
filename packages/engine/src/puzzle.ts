@@ -1,8 +1,8 @@
-import { findAnswer } from "./graph";
+import { shortestPath } from "./graph";
 import type { Pack } from "./pack";
+import { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS } from "./rules";
 
-/** Players to put between the start and end player. */
-export const MIDDLE_PLAYERS = 3;
+export { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS };
 
 export interface Puzzle {
   /** Puzzle number: 1 on launch day, then +1 a day. */
@@ -25,7 +25,13 @@ export function dailyPuzzle(puzzles: Puzzle[], now: Date = new Date()): Puzzle |
   return puzzles.find((p) => p.date === today) ?? null;
 }
 
-/** True if both players are in the pack, differ, and a 3-player answer exists. */
+/**
+ * True if the shortest link between the two needs 2 or 3 players in between:
+ * no shortcut with 0 or 1, and an answer within the 3 slots.
+ */
 export function isValidPuzzle(pack: Pack, puzzle: Pick<Puzzle, "start" | "end">): boolean {
-  return findAnswer(pack, puzzle.start, puzzle.end) !== null;
+  const path = shortestPath(pack, puzzle.start, puzzle.end);
+  if (!path) return false;
+  const middle = path.length - 2;
+  return middle >= MIN_MIDDLE_PLAYERS && middle <= MIDDLE_PLAYERS;
 }

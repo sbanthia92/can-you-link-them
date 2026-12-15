@@ -32,7 +32,7 @@ describe("loadPack from squads", () => {
     expect([...sp.nbrs]).toEqual([...pack.nbrs]);
     expect([...sp.offsets]).toEqual([...pack.offsets]);
     for (const [a, b, club, season] of file.links)
-      expect(checkLink(sp, a, b)).toEqual({ club, season });
+      expect(checkLink(sp, a, b)).toEqual({ club, season, seasons: [season] });
   });
   it("links everyone in a squad and keeps the first shared season", () => {
     const p = loadPack(
@@ -41,11 +41,26 @@ describe("loadPack from squads", () => {
         { club: "Lazio", season: 2012, players: ["S", "E"] },
       ]),
     );
-    expect(checkLink(p, "S", "E")).toEqual({ club: "Lazio", season: 2012 });
-    expect(checkLink(p, "E", "X")).toEqual({ club: "Roma", season: 2015 });
+    expect(checkLink(p, "S", "E")).toEqual({ club: "Lazio", season: 2012, seasons: [2012] });
+    expect(checkLink(p, "E", "X")).toEqual({ club: "Roma", season: 2015, seasons: [2015] });
     expect(checkLink(p, "S", "L")).toBeNull();
     const s = p.index.get("S")!;
     expect([p.firstSeason[s], p.lastSeason[s]]).toEqual([2012, 2015]);
+  });
+  it("lists every season shared, at the club where they shared the most", () => {
+    const p = loadPack(
+      buildSquadPack(meta, players, [
+        { club: "Roma", season: 2012, players: ["S", "E"] },
+        { club: "Lazio", season: 2014, players: ["S", "E"] },
+        { club: "Lazio", season: 2015, players: ["S", "E"] },
+        { club: "Lazio", season: 2017, players: ["S", "E"] },
+      ]),
+    );
+    expect(checkLink(p, "S", "E")).toEqual({
+      club: "Lazio",
+      season: 2014,
+      seasons: [2014, 2015, 2017],
+    });
   });
   it("rejects bad files", () => {
     const good = buildSquadPack(meta, players, pairSquads);

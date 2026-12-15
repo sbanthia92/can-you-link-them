@@ -16,8 +16,10 @@ describe("engine", () => {
       "getHint",
       "score",
       "shareText",
+      "bestAnswer",
+      "seasonsLabel",
     ])
       expect(typeof (engine as Record<string, unknown>)[name]).toBe("function");
-    expect(engine.ENGINE_VERSION).toBe("0.3.0");
+    expect(engine.ENGINE_VERSION).toBe("0.4.0");
   });
 });
