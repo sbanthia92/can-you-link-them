@@ -365,6 +365,7 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
         <button className="foot-btn" onClick={onAbout}>
           About and contact
         </button>
+        <a href="./privacy.html">Privacy</a>
       </p>
       <p>
         Player and squad data from{" "}

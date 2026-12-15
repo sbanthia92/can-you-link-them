@@ -107,6 +107,8 @@ export function About({ reportHref }: { reportHref: string }) {
       </a>
       <p className="small center">
         Anything else: <a href={contactLink()}>{CONTACT_EMAIL}</a>
+        <br />
+        <a href="./privacy.html">Privacy</a>
       </p>
     </div>
   );
