@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL, contactLink } from "./contact";
 import type { Stats } from "./stats";
 
 export function HowToPlay({ onStart }: { onStart: () => void }) {
@@ -83,6 +84,29 @@ export function StatsPanel({ stats }: { stats: Stats }) {
       </div>
       <p className="small" style={{ marginTop: 14 }}>
         Kept on this device only.
+      </p>
+    </div>
+  );
+}
+
+/** What the game is, who made the data, and how to get in touch. */
+export function About({ reportHref }: { reportHref: string }) {
+  return (
+    <div className="help">
+      <p>
+        Five-a-Side Link is a free daily football puzzle. Link two players through their club
+        teammates. There&apos;s a new puzzle every day at midnight.
+      </p>
+      <p>
+        Player and squad data come from API-Football and Wikidata, and are refreshed every week.
+        We&apos;re not affiliated with any club, league or player.
+      </p>
+      <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
+      <a className="btn primary" href={reportHref}>
+        Report a problem
+      </a>
+      <p className="small center">
+        Anything else: <a href={contactLink()}>{CONTACT_EMAIL}</a>
       </p>
     </div>
   );

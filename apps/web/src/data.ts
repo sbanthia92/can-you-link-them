@@ -34,6 +34,29 @@ export async function loadData(base = "./data/", get: FetchJson = fetchJson): Pr
 }
 
 /**
+ * loadData in a background worker where the browser has one, so building the
+ * teammate graph doesn't freeze the page. Falls back to the main thread.
+ */
+export function loadDataInBackground(
+  base = new URL("./data/", location.href).href,
+): Promise<GameData> {
+  if (typeof Worker === "undefined") return loadData(base);
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL("./data.worker.ts", import.meta.url), { type: "module" });
+    worker.onmessage = (e: MessageEvent<{ data?: GameData; error?: string }>) => {
+      worker.terminate();
+      if (e.data.data) resolve(e.data.data);
+      else reject(new Error(e.data.error ?? "Could not load the game data"));
+    };
+    worker.onerror = () => {
+      worker.terminate();
+      loadData(base).then(resolve, reject);
+    };
+    worker.postMessage(base);
+  });
+}
+
+/**
  * Today's puzzle by the device's date. `?date=YYYY-MM-DD` picks another day.
  * Before launch, puzzle #1 is shown as a preview.
  */

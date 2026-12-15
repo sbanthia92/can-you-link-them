@@ -15,9 +15,10 @@ import {
   type Puzzle,
 } from "@cylt/engine";
 import { dayLink } from "./admin";
+import { reportLink } from "./contact";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
-import { HowToPlay, StatsPanel, StatsRow } from "./Panels";
+import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Sheet } from "./Sheet";
 import { computeStats, loadResults, recordResult } from "./stats";
@@ -33,6 +34,8 @@ interface Props {
   shareUrl?: string;
   /** Admin mode: replay and jump between days (see admin.ts). */
   admin?: boolean;
+  /** Data pack version, for problem reports. */
+  dataVersion?: number;
   /** Every puzzle date, for the admin day links. */
   dates?: string[];
 }
@@ -68,6 +71,7 @@ export function Play({
   now = () => new Date(),
   shareUrl,
   admin,
+  dataVersion,
   dates = [],
 }: Props) {
   const [game, setGame] = useState<Game>(
@@ -78,7 +82,7 @@ export function Play({
   const [toast, setToast] = useState("");
   const [notice, setNotice] = useState("");
   // How to play opens by itself on the first visit only.
-  const [panel, setPanel] = useState<"help" | "stats" | null>(() =>
+  const [panel, setPanel] = useState<"help" | "stats" | "about" | null>(() =>
     store && !safeGet(store, HELP_SEEN) ? "help" : null,
   );
   const [results, setResults] = useState(() => (store ? loadResults(store) : {}));
@@ -120,6 +124,14 @@ export function Play({
   const links = linkViews(pack, game);
   const s = score(game);
   const picked = game.slots.filter((x) => x !== null).length;
+  const reportHref = reportLink({
+    puzzle: puzzle.number,
+    chain: [puzzle.start, ...game.slots.filter((x): x is string => x !== null), puzzle.end].map(
+      (id) => getPlayer(pack, id)?.name ?? id,
+    ),
+    device: typeof navigator === "undefined" ? "unknown" : navigator.userAgent,
+    dataVersion,
+  });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
   const lastWrong =
     !over && game.submissions.length > 0 && !game.submissions[game.submissions.length - 1]!.ok;
@@ -146,191 +158,228 @@ export function Play({
         </div>
       </header>
 
-      {panel === "help" && (
-        <Sheet title="How to play" onClose={closePanel}>
-          <HowToPlay onStart={closePanel} />
-        </Sheet>
-      )}
-      {panel === "stats" && (
-        <Sheet title="Stats" onClose={closePanel}>
-          <StatsPanel stats={stats} />
-        </Sheet>
-      )}
+      <main className="play">
+        {panel === "help" && (
+          <Sheet title="How to play" onClose={closePanel}>
+            <HowToPlay onStart={closePanel} />
+          </Sheet>
+        )}
+        {panel === "about" && (
+          <Sheet title="About" onClose={closePanel}>
+            <About reportHref={reportHref} />
+          </Sheet>
+        )}
+        {panel === "stats" && (
+          <Sheet title="Stats" onClose={closePanel}>
+            <StatsPanel stats={stats} />
+          </Sheet>
+        )}
 
-      {admin && (
-        <AdminBar
-          puzzle={puzzle}
-          dates={dates}
-          onReplay={() => {
-            setGame(newGame(puzzle));
-            setActive(null);
-            setConfirmGiveUp(false);
-          }}
-        />
-      )}
+        {admin && (
+          <AdminBar
+            puzzle={puzzle}
+            dates={dates}
+            onReplay={() => {
+              setGame(newGame(puzzle));
+              setActive(null);
+              setConfirmGiveUp(false);
+            }}
+          />
+        )}
 
-      {over ? (
-        <Result game={game} />
-      ) : (
-        <>
-          <div className="tags">
-            <span
-              className={`tag${game.hint ? " used" : ""}`}
-              title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
-            >
-              <Icon name="bulb" size={14} />
-              {game.hint ? "Hint used" : "Hint: 1 left"}
-            </span>
-            <span
-              className={`tag${game.lifelineUsed ? " used" : ""}`}
-              title={
-                game.lifelineUsed
-                  ? "Lifeline used: a wrong answer now ends the game"
-                  : "One wrong submit is allowed"
-              }
-            >
-              <Icon name="heart" size={14} />
-              {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
-            </span>
-          </div>
-          {game.hint && (
-            <div className="note hint" role="note" ref={hintRef}>
-              <div className="note-title">
-                <Icon name="bulb" size={14} />
-                Hint
-              </div>
-              {hintText(game.hint)}
-            </div>
-          )}
-          {lastWrong && (
-            <div className="note bad" role="status">
-              <div className="note-title">
-                <Icon name="heart" size={14} />
-                Not quite. Lifeline used.
-              </div>
-              A link is broken. Change a player and submit again. This is your last try.
-            </div>
-          )}
-          {!game.hint && !lastWrong && (
-            <p className="intro">
-              Link them with 2 or 3 players. Each one played for the same club, in the same season,
-              as the one before.
-            </p>
-          )}
-        </>
-      )}
-
-      <div className="chain">
-        {chain.map((item, k) => (
-          <div key={k}>
-            {item.slot === null ? (
-              <PlayerCard
-                pack={pack}
-                id={item.id!}
-                label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
-              />
-            ) : active === item.slot && !over ? (
-              <SearchBox
-                pack={pack}
-                slot={item.slot}
-                onPick={(player) =>
-                  play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
-                }
-                onClose={() => setActive(null)}
-              />
-            ) : (
-              <Slot
-                pack={pack}
-                id={item.id}
-                n={item.slot + 1}
-                optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
-                over={over}
-                good={game.status === "won"}
-                onOpen={() => setActive(item.slot)}
-                onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
-              />
-            )}
-            {k < chain.length - 1 && <LinkLine view={links[k]!} />}
-          </div>
-        ))}
-      </div>
-      {game.error === "already-used" && (
-        <p className="intro" role="alert">
-          That player is already in your chain.
-        </p>
-      )}
-
-      <div className="bottom">
         {over ? (
-          <>
-            {store && <StatsRow stats={stats} />}
-            <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
-          </>
-        ) : confirmGiveUp ? (
-          <div className="confirm" role="alertdialog" aria-label="Give up?">
-            <p style={{ margin: "0 0 10px" }}>Give up and see an answer? This counts as a loss.</p>
-            <div className="row">
-              <button className="btn" onClick={() => setConfirmGiveUp(false)}>
-                Keep playing
-              </button>
-              <button
-                className="btn"
-                onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
-              >
-                Give up
-              </button>
-            </div>
-          </div>
+          <Result game={game} />
         ) : (
           <>
-            <button
-              className="btn primary"
-              disabled={!filled}
-              onClick={() => play(applyMove(pack, game, { type: "submit" }))}
-            >
-              {game.lifelineUsed ? "Submit again" : "Submit"}
-            </button>
-            <div className="small center" role="status">
-              {notice ||
-                (!filled
-                  ? "Fill at least 2 players to submit"
-                  : game.lifelineUsed
-                    ? "Last try: a wrong answer ends the game"
-                    : picked < 3
-                      ? "Player 3 is optional. Links are checked when you submit"
-                      : "Links are checked when you submit")}
-            </div>
-            <div className="row">
-              <button
-                className={`btn${game.hint ? " off" : ""}`}
-                aria-disabled={!!game.hint}
-                title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
-                onClick={() =>
-                  game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
+            <div className="tags">
+              <span
+                className={`tag${game.hint ? " used" : ""}`}
+                title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
+              >
+                <Icon name="bulb" size={14} />
+                {game.hint ? "Hint used" : "Hint: 1 left"}
+              </span>
+              <span
+                className={`tag${game.lifelineUsed ? " used" : ""}`}
+                title={
+                  game.lifelineUsed
+                    ? "Lifeline used: a wrong answer now ends the game"
+                    : "One wrong submit is allowed"
                 }
               >
-                <Icon name="bulb" />
-                {game.hint ? "Hint used" : "Hint"}
-              </button>
-              <button
-                className="btn"
-                disabled={game.history.length === 0}
-                onClick={() => play(undo(game))}
-              >
-                Undo
-              </button>
-              <button className="btn ghost" onClick={() => setConfirmGiveUp(true)}>
-                Give up
-              </button>
+                <Icon name="heart" size={14} />
+                {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
+              </span>
             </div>
+            {game.hint && (
+              <div className="note hint" role="note" ref={hintRef}>
+                <div className="note-title">
+                  <Icon name="bulb" size={14} />
+                  Hint
+                </div>
+                {hintText(game.hint)}
+              </div>
+            )}
+            {lastWrong && (
+              <div className="note bad" role="status">
+                <div className="note-title">
+                  <Icon name="heart" size={14} />
+                  Not quite. Lifeline used.
+                </div>
+                A link is broken. Change a player and submit again. This is your last try.
+              </div>
+            )}
+            {!game.hint && !lastWrong && (
+              <p className="intro">
+                Link them with 2 or 3 players. Each one played for the same club, in the same
+                season, as the one before.
+              </p>
+            )}
           </>
         )}
-        <div className="sr-only" aria-live="polite">
-          {toast}
-          {s.result === "won" ? " Solved." : ""}
+
+        <div className="chain">
+          {chain.map((item, k) => (
+            <div key={k}>
+              {item.slot === null ? (
+                <PlayerCard
+                  pack={pack}
+                  id={item.id!}
+                  label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
+                />
+              ) : active === item.slot && !over ? (
+                <SearchBox
+                  pack={pack}
+                  slot={item.slot}
+                  onPick={(player) =>
+                    play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
+                  }
+                  onClose={() => setActive(null)}
+                />
+              ) : (
+                <Slot
+                  pack={pack}
+                  id={item.id}
+                  n={item.slot + 1}
+                  optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
+                  over={over}
+                  good={game.status === "won"}
+                  onOpen={() => setActive(item.slot)}
+                  onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
+                />
+              )}
+              {k < chain.length - 1 && <LinkLine view={links[k]!} />}
+            </div>
+          ))}
         </div>
-      </div>
+        {game.error === "already-used" && (
+          <p className="intro" role="alert">
+            That player is already in your chain.
+          </p>
+        )}
+
+        <div className="bottom">
+          {over ? (
+            <>
+              {store && <StatsRow stats={stats} />}
+              <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
+            </>
+          ) : confirmGiveUp ? (
+            <div className="confirm" role="alertdialog" aria-label="Give up?">
+              <p style={{ margin: "0 0 10px" }}>
+                Give up and see an answer? This counts as a loss.
+              </p>
+              <div className="row">
+                <button className="btn" onClick={() => setConfirmGiveUp(false)}>
+                  Keep playing
+                </button>
+                <button
+                  className="btn"
+                  onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
+                >
+                  Give up
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <button
+                className="btn primary"
+                disabled={!filled}
+                onClick={() => play(applyMove(pack, game, { type: "submit" }))}
+              >
+                {game.lifelineUsed ? "Submit again" : "Submit"}
+              </button>
+              <div className="small center" role="status">
+                {notice ||
+                  (!filled
+                    ? "Fill at least 2 players to submit"
+                    : game.lifelineUsed
+                      ? "Last try: a wrong answer ends the game"
+                      : picked < 3
+                        ? "Player 3 is optional. Links are checked when you submit"
+                        : "Links are checked when you submit")}
+              </div>
+              <div className="row">
+                <button
+                  className={`btn${game.hint ? " off" : ""}`}
+                  aria-disabled={!!game.hint}
+                  title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
+                  onClick={() =>
+                    game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
+                  }
+                >
+                  <Icon name="bulb" />
+                  {game.hint ? "Hint used" : "Hint"}
+                </button>
+                <button
+                  className="btn"
+                  disabled={game.history.length === 0}
+                  onClick={() => play(undo(game))}
+                >
+                  Undo
+                </button>
+                <button className="btn ghost" onClick={() => setConfirmGiveUp(true)}>
+                  Give up
+                </button>
+              </div>
+            </>
+          )}
+          <div className="sr-only" aria-live="polite">
+            {toast}
+            {s.result === "won" ? " Solved." : ""}
+          </div>
+        </div>
+      </main>
+      <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
     </div>
+  );
+}
+
+/** Data credits, and that the game has no link to any club or league. */
+export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: () => void }) {
+  return (
+    <footer className="foot">
+      <p className="foot-links">
+        <a href={reportHref}>Report a problem</a>
+        <span aria-hidden="true"> · </span>
+        <button className="link" onClick={onAbout}>
+          About and contact
+        </button>
+      </p>
+      <p>
+        Player and squad data from{" "}
+        <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">
+          API-Football
+        </a>{" "}
+        and{" "}
+        <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
+          Wikidata
+        </a>
+        .
+      </p>
+      <p>Not affiliated with any club, league or player.</p>
+    </footer>
   );
 }
 
@@ -446,7 +495,7 @@ function SearchBox(props: {
       </div>
       <ul className="results" id={`${id}-list`} role="listbox">
         {results.map((p, i) => (
-          <li key={p.id}>
+          <li key={p.id} role="none">
             <button role="option" aria-selected={i === sel} onClick={() => onPick(p.id)}>
               <div className="name">{p.name}</div>
               <div className="small">{detailLine(p)}</div>
