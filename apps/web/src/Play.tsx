@@ -82,6 +82,7 @@ export function Play({
     () => (store && loadGame(store, puzzle)) || newGame(puzzle),
   );
   const [active, setActive] = useState<number | null>(null);
+  const [addThird, setAddThird] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [toast, setToast] = useState("");
   const [notice, setNotice] = useState("");
@@ -128,8 +129,10 @@ export function Play({
   useEffect(() => {
     if (app && store?.getItem("fsl:reminder") === "1") void setReminder(true, over).catch(() => {});
   }, [app, store, over]);
-  const chain = shownChain(game);
-  const links = linkViews(pack, game);
+  // Player 3 is optional: hidden until asked for (or already filled).
+  const third = addThird || active === 2 || game.slots[2] !== null;
+  const chain = shownChain(game, third);
+  const links = linkViews(pack, game, third);
   const s = score(game);
   const picked = game.slots.filter((x) => x !== null).length;
   const reportHref = reportLink({
@@ -199,6 +202,7 @@ export function Play({
             onReplay={() => {
               setGame(newGame(puzzle));
               setActive(null);
+              setAddThird(false);
               setConfirmGiveUp(false);
             }}
           />
@@ -210,14 +214,18 @@ export function Play({
           <>
             <div className="tags">
               <span
-                className={`tag${game.hint ? " used" : ""}`}
+                className={`tag ${game.hint ? "used" : "on hint"}`}
+                role="img"
+                aria-label={game.hint ? "Hint used" : "Hint: 1 left"}
                 title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
               >
                 <Icon name="bulb" size={14} />
-                {game.hint ? "Hint used" : "Hint: 1 left"}
+                Hint
               </span>
               <span
-                className={`tag${game.lifelineUsed ? " warn" : ""}`}
+                className={`tag ${game.lifelineUsed ? "used" : "on"}`}
+                role="img"
+                aria-label={game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
                 title={
                   game.lifelineUsed
                     ? "Lifeline used: a wrong answer now ends the game"
@@ -225,7 +233,7 @@ export function Play({
                 }
               >
                 <Icon name="heart" size={14} />
-                {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
+                Lifeline
               </span>
             </div>
             {game.hint && (
@@ -267,7 +275,6 @@ export function Play({
                   pack={pack}
                   id={item.id!}
                   label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
-                  bad={links[k - 1]?.state === "bad"}
                 />
               ) : active === item.slot && !over ? (
                 <SearchBox
@@ -276,7 +283,10 @@ export function Play({
                   onPick={(player) =>
                     play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
                   }
-                  onClose={() => setActive(null)}
+                  onClose={() => {
+                    setActive(null);
+                    if (item.slot === 2) setAddThird(false);
+                  }}
                 />
               ) : (
                 <Slot
@@ -284,12 +294,23 @@ export function Play({
                   id={item.id}
                   n={item.slot + 1}
                   optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
-                  bad={links[k - 1]?.state === "bad"}
                   over={over}
                   good={game.status === "won"}
                   onOpen={() => setActive(item.slot)}
                   onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
                 />
+              )}
+              {!over && !third && item.slot === 1 && (
+                <button
+                  className={`add-third${links[k]?.state === "bad" ? " bad" : ""}`}
+                  onClick={() => {
+                    setAddThird(true);
+                    setActive(2);
+                  }}
+                >
+                  <Icon name="plus" size={14} />
+                  Add a 3rd player <span className="small">(optional)</span>
+                </button>
               )}
               {k < chain.length - 1 && <LinkLine view={links[k]!} />}
             </div>
@@ -411,20 +432,10 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
   );
 }
 
-function PlayerCard({
-  pack,
-  id,
-  label,
-  bad,
-}: {
-  pack: Pack;
-  id: string;
-  label?: string;
-  bad?: boolean;
-}) {
+function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label?: string }) {
   const p = getPlayer(pack, id);
   return (
-    <div className={`card${bad ? " bad" : ""}`}>
+    <div className="card">
       <div>
         <div className="name">{p?.name ?? id}</div>
         <div className="small">{p ? detailLine(p) : ""}</div>
@@ -441,11 +452,10 @@ function Slot(props: {
   optional: boolean;
   over: boolean;
   good: boolean;
-  bad?: boolean;
   onOpen: () => void;
   onClear: () => void;
 }) {
-  const { pack, id, n, optional, over, good, bad, onOpen, onClear } = props;
+  const { pack, id, n, optional, over, good, onOpen, onClear } = props;
   if (!id)
     return (
       <button className="card empty" onClick={onOpen} disabled={over}>
@@ -465,11 +475,7 @@ function Slot(props: {
     );
   return (
     <div className="row" style={{ alignItems: "stretch" }}>
-      <button
-        className={`card${bad ? " bad" : ""}`}
-        onClick={onOpen}
-        aria-label={`Player ${n}: ${p?.name}. Change`}
-      >
+      <button className="card" onClick={onOpen} aria-label={`Player ${n}: ${p?.name}. Change`}>
         <div>
           <div className="name">{p?.name}</div>
           <div className="small">{p ? detailLine(p) : ""}</div>
@@ -506,13 +512,7 @@ function LinkLine({ view }: { view: LinkView }) {
     <div className={`link ${view.state === "answer" ? "" : view.state}`}>
       {view.state === "good" && <Face happy />}
       {view.state === "bad" && <Face happy={false} />}
-      {view.state === "bad" ? (
-        <span>
-          <b>Broken link</b> · {view.text.toLowerCase()}
-        </span>
-      ) : (
-        view.text
-      )}
+      {view.text}
     </div>
   );
 }

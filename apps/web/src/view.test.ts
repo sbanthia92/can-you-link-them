@@ -51,9 +51,11 @@ describe("2 players", () => {
       { type: "set", slot: 1, player: "M" },
       { type: "submit" },
     ]);
-    // S-A-M-E is not a chain in this pack: M and E were never teammates. The
-    // broken line is drawn right above E, after the empty slot, not under M.
-    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "good", "none", "bad"]);
+    // S-A-M-E is not a chain in this pack: M and E were never teammates.
+    // With the 3rd slot hidden, the broken line runs from M to E...
+    expect(linkViews(pack, g, false).map((l) => l.state)).toEqual(["good", "good", "bad"]);
+    // ...and once an empty 3rd slot is opened between them, it goes away.
+    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "good", "none", "none"]);
   });
 });
 
