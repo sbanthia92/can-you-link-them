@@ -362,8 +362,7 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
     <footer className="foot">
       <p className="foot-links">
         <a href={reportHref}>Report a problem</a>
-        <span aria-hidden="true"> · </span>
-        <button className="link" onClick={onAbout}>
+        <button className="foot-btn" onClick={onAbout}>
           About and contact
         </button>
       </p>
