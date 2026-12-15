@@ -72,14 +72,15 @@ describe("the published game pack", () => {
   });
   it("gives exactly the same linked pairs as the pair list, with every shared season", () => {
     expect(sp.nbrs.length).toBe(pack.nbrs.length);
+    // one expect at the end: ~500k links, so the loop must stay cheap
+    const bad: string[] = [];
     for (const [a, b, , season] of file.links) {
       const l = checkLink(sp, a, b);
-      expect(l).not.toBeNull();
       // the link shows the club where they shared the most seasons; never before they first met
-      expect(l!.season).toBeGreaterThanOrEqual(season);
-      expect(l!.seasons!.length).toBeGreaterThan(0);
+      if (!l || l.season < season || !l.seasons?.length) bad.push(`${a}|${b}`);
     }
-  });
+    expect(bad.slice(0, 5)).toEqual([]);
+  }, 60_000);
 });
 
 describe("the daily puzzles", () => {
