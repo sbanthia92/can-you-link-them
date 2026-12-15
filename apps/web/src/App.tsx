@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { loadData, pickPuzzle, type GameData } from "./data";
+import { loadDataInBackground, pickPuzzle, type GameData } from "./data";
 import { Play } from "./Play";
 
 export function App({ admin = false }: { admin?: boolean }) {
   const [data, setData] = useState<GameData | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    loadData().then(setData, (e: Error) => setError(e.message));
+    loadDataInBackground().then(setData, (e: Error) => setError(e.message));
   }, []);
   if (error)
     return (
@@ -37,6 +37,7 @@ export function App({ admin = false }: { admin?: boolean }) {
       store={localStorage}
       shareUrl={location.origin + location.pathname}
       admin={admin}
+      dataVersion={data.version}
       dates={data.puzzles.map((p) => p.date)}
     />
   );
