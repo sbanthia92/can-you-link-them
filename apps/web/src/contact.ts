@@ -2,8 +2,8 @@
 export const CONTACT_EMAIL = "hello@fiveasidelink.com";
 
 export interface ReportInfo {
-  /** Puzzle number, e.g. 12. */
-  puzzle: number;
+  /** The puzzle's date, e.g. "2026-12-15". */
+  puzzle: string;
   /** Names in the player's chain so far, start to end (empty slots left out). */
   chain: string[];
   /** navigator.userAgent, so we know the device and browser. */
@@ -14,12 +14,12 @@ export interface ReportInfo {
 
 /** A mailto: link with the puzzle, chain and device filled in for the player. */
 export function reportLink(info: ReportInfo): string {
-  const lines = ["What went wrong?", "", "", "---", `Puzzle: #${info.puzzle}`];
+  const lines = ["What went wrong?", "", "", "---", `Puzzle: ${info.puzzle}`];
   lines.push(`Chain: ${info.chain.join(" > ") || "(empty)"}`);
   if (info.dataVersion !== undefined) lines.push(`Data: pack ${info.dataVersion}`);
   lines.push(`Device: ${info.device}`);
   const body = lines.join("\n");
-  const subject = `Problem report: puzzle #${info.puzzle}`;
+  const subject = `Problem report: puzzle ${info.puzzle}`;
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

@@ -23,6 +23,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* No rubber-band bounce when the page fits the screen (iPhone app and Safari). */
+html,
+body {
+  overscroll-behavior: none;
+}
 html,
 body {
   margin: 0;
@@ -75,18 +80,42 @@ input {
   padding: 14px 20px 6px;
 }
 .tag {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  padding: 4px 10px;
-  border-radius: 8px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
   border: 1px solid var(--good);
   color: var(--good);
+  background: rgba(76, 155, 255, 0.12);
 }
+/* Available: a filled chip with a filled icon. */
+.tag.on svg path:last-child {
+  fill: currentColor;
+}
+.tag.on.hint {
+  border-color: var(--hint);
+  color: var(--hint);
+  background: var(--hint-dim);
+}
+/* Used: grey, with one clean line through the whole chip. */
 .tag.used {
   border-color: var(--line-strong);
   color: var(--muted);
+  background: none;
+  font-weight: 400;
+}
+.tag.used::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 1.5px;
+  background: currentColor;
 }
 .intro {
   margin: 4px 20px 0;
@@ -146,13 +175,44 @@ button.card {
   border-left-color: var(--good);
   color: var(--ink);
 }
-.link.good svg {
+.link.good .face {
   color: var(--good);
 }
 .link.bad {
   border-left: 2px dashed var(--bad);
   color: var(--bad);
 }
+.link.good,
+.link.bad {
+  min-height: 30px;
+}
+.add-third {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 22px;
+  padding: 8px 0 8px 22px;
+  border: 0;
+  border-left: 2px solid var(--line-strong);
+  background: none;
+  color: var(--good);
+  font: 600 13px/1.4 var(--font);
+  cursor: pointer;
+}
+.add-third.bad {
+  border-left: 2px dashed var(--bad);
+}
+.add-third .small {
+  font-weight: 400;
+}
+/* The face sits on the chain line, centred on it. */
+.link .face {
+  flex: none;
+  margin-left: -34px;
+  margin-right: 2px;
+  color: var(--bad);
+}
+
 .note {
   margin: 10px 20px 0;
   padding: 12px 14px;

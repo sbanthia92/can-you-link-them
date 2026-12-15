@@ -29,4 +29,17 @@ describe("ReminderSwitch", () => {
     expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
     expect(screen.getByText(/Allow notifications/)).toBeTruthy();
   });
+  it("skips today when today's puzzle is done, and says it won't spam", async () => {
+    const calls: boolean[] = [];
+    render(
+      <ReminderSwitch
+        store={memory()}
+        playedToday
+        schedule={async (on, played) => (calls.push(played), on)}
+      />,
+    );
+    expect(screen.getByText(/No spam/)).toBeTruthy();
+    await userEvent.click(screen.getByRole("checkbox"));
+    expect(calls).toEqual([true]);
+  });
 });

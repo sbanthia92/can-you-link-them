@@ -1,5 +1,13 @@
 /** What the chain shows between players, and the hint and share wording. */
-import { checkLink, seasonsLabel, type Game, type Hint, type Link, type Pack } from "@cylt/engine";
+import {
+  checkLink,
+  MIN_MIDDLE_PLAYERS,
+  seasonsLabel,
+  type Game,
+  type Hint,
+  type Link,
+  type Pack,
+} from "@cylt/engine";
 
 export interface LinkView {
   state: "none" | "good" | "bad" | "answer";
@@ -16,12 +24,14 @@ export interface ChainItem {
  * The chain as shown: start, the 3 slots, end. After a win, only the filled
  * slots; after a loss, the answer.
  */
-export function shownChain(game: Game): ChainItem[] {
+export function shownChain(game: Game, third = true): ChainItem[] {
   const { start, end } = game.puzzle;
   if (game.status === "lost" && game.reveal) return game.reveal.map((id) => ({ id, slot: null }));
   const slots = game.slots
     .map((id, slot) => ({ id, slot }))
-    .filter((x) => game.status !== "won" || x.id !== null);
+    .filter((x) => game.status !== "won" || x.id !== null)
+    // The optional 3rd slot is hidden until the player asks for it.
+    .filter((x) => third || x.slot < MIN_MIDDLE_PLAYERS || x.id !== null);
   return [{ id: start, slot: null }, ...slots, { id: end, slot: null }];
 }
 
@@ -29,17 +39,19 @@ const seasons = (l: Link) => seasonsLabel(l.seasons ?? [l.season]);
 const linkText = (l: Link) => `${l.club} · ${seasons(l)}`;
 
 /**
- * The link under each place but the last, to the next filled place (empty
- * slots are skipped, as on submit). After a submit each shows its club and
+ * The link under each place but the last, to the next place when both are
+ * filled. After a submit each shows its club and
  * seasons, or "Never teammates"; a link whose players changed goes blank again.
  * After a loss the answer's links are shown.
  */
-export function linkViews(pack: Pack, game: Game): LinkView[] {
-  const chain = shownChain(game);
+export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
+  const chain = shownChain(game, third);
   const last = game.submissions[game.submissions.length - 1];
   return chain.slice(0, -1).map((item, k) => {
+    // A line is drawn only between two places side by side that are both
+    // filled; an empty slot in between (an open 3rd slot) blanks it.
     const from = item.id;
-    const to = chain.slice(k + 1).find((x) => x.id !== null)?.id;
+    const to = chain[k + 1]!.id;
     if (!from || !to) return { state: "none", text: "" };
     if (game.status === "lost" && game.reveal) {
       const l = checkLink(pack, from, to);
@@ -53,10 +65,10 @@ export function linkViews(pack: Pack, game: Game): LinkView[] {
   });
 }
 
-export function hintText(h: Hint): string {
+export function hintText(h: Hint, startName: string, endName: string): string {
   return (
-    `In a shortest answer, your first player played with the start player at ${h.withFirst.club} ` +
-    `(${seasons(h.withFirst)}), and your last player played with the end player at ` +
+    `In a shortest answer, the player after ${startName} played with him at ${h.withFirst.club} ` +
+    `(${seasons(h.withFirst)}), and the player before ${endName} played with him at ` +
     `${h.withLast.club} (${seasons(h.withLast)}).`
   );
 }

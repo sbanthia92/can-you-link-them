@@ -16,7 +16,7 @@ import {
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
-import { buzz } from "./native";
+import { buzz, setReminder } from "./native";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
 import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
@@ -82,6 +82,7 @@ export function Play({
     () => (store && loadGame(store, puzzle)) || newGame(puzzle),
   );
   const [active, setActive] = useState<number | null>(null);
+  const [addThird, setAddThird] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [toast, setToast] = useState("");
   const [notice, setNotice] = useState("");
@@ -124,12 +125,18 @@ export function Play({
     setActive(null);
   };
   const over = game.status !== "playing";
-  const chain = shownChain(game);
-  const links = linkViews(pack, game);
+  // App: keep the next two weeks of reminders queued, and drop today's once played.
+  useEffect(() => {
+    if (app && store?.getItem("fsl:reminder") === "1") void setReminder(true, over).catch(() => {});
+  }, [app, store, over]);
+  // Player 3 is optional: hidden until asked for (or already filled).
+  const third = addThird || active === 2 || game.slots[2] !== null;
+  const chain = shownChain(game, third);
+  const links = linkViews(pack, game, third);
   const s = score(game);
   const picked = game.slots.filter((x) => x !== null).length;
   const reportHref = reportLink({
-    puzzle: puzzle.number,
+    puzzle: puzzle.date,
     chain: [puzzle.start, ...game.slots.filter((x): x is string => x !== null), puzzle.end].map(
       (id) => getPlayer(pack, id)?.name ?? id,
     ),
@@ -137,8 +144,13 @@ export function Play({
     dataVersion,
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
+  // The "Not quite" banner stays only while a broken link from the last submit
+  // is still on screen; once those players are changed, the chip carries it.
   const lastWrong =
-    !over && game.submissions.length > 0 && !game.submissions[game.submissions.length - 1]!.ok;
+    !over &&
+    game.submissions.length > 0 &&
+    !game.submissions[game.submissions.length - 1]!.ok &&
+    links.some((l) => l.state === "bad");
 
   return (
     <div className="app">
@@ -148,7 +160,7 @@ export function Play({
             Five-a-Side <span>Link</span>
           </h1>
           <div className="small">
-            #{puzzle.number} · {dayName(puzzle.date)}
+            {dayName(puzzle.date)}
             {preview ? " · preview" : ""}
           </div>
         </div>
@@ -170,7 +182,11 @@ export function Play({
         )}
         {panel === "about" && (
           <Sheet title="About" onClose={closePanel}>
-            <About reportHref={reportHref} reminder={app && store ? store : undefined} />
+            <About
+              reportHref={reportHref}
+              reminder={app && store ? store : undefined}
+              playedToday={over}
+            />
           </Sheet>
         )}
         {panel === "stats" && (
@@ -186,6 +202,7 @@ export function Play({
             onReplay={() => {
               setGame(newGame(puzzle));
               setActive(null);
+              setAddThird(false);
               setConfirmGiveUp(false);
             }}
           />
@@ -197,14 +214,18 @@ export function Play({
           <>
             <div className="tags">
               <span
-                className={`tag${game.hint ? " used" : ""}`}
+                className={`tag ${game.hint ? "used" : "on hint"}`}
+                role="img"
+                aria-label={game.hint ? "Hint used" : "Hint: 1 left"}
                 title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
               >
                 <Icon name="bulb" size={14} />
-                {game.hint ? "Hint used" : "Hint: 1 left"}
+                Hint
               </span>
               <span
-                className={`tag${game.lifelineUsed ? " used" : ""}`}
+                className={`tag ${game.lifelineUsed ? "used" : "on"}`}
+                role="img"
+                aria-label={game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
                 title={
                   game.lifelineUsed
                     ? "Lifeline used: a wrong answer now ends the game"
@@ -212,7 +233,7 @@ export function Play({
                 }
               >
                 <Icon name="heart" size={14} />
-                {game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
+                Lifeline
               </span>
             </div>
             {game.hint && (
@@ -221,7 +242,11 @@ export function Play({
                   <Icon name="bulb" size={14} />
                   Hint
                 </div>
-                {hintText(game.hint)}
+                {hintText(
+                  game.hint,
+                  getPlayer(pack, puzzle.start)?.name ?? "the start player",
+                  getPlayer(pack, puzzle.end)?.name ?? "the end player",
+                )}
               </div>
             )}
             {lastWrong && (
@@ -258,7 +283,10 @@ export function Play({
                   onPick={(player) =>
                     play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
                   }
-                  onClose={() => setActive(null)}
+                  onClose={() => {
+                    setActive(null);
+                    if (item.slot === 2) setAddThird(false);
+                  }}
                 />
               ) : (
                 <Slot
@@ -271,6 +299,18 @@ export function Play({
                   onOpen={() => setActive(item.slot)}
                   onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
                 />
+              )}
+              {!over && !third && item.slot === 1 && (
+                <button
+                  className={`add-third${links[k]?.state === "bad" ? " bad" : ""}`}
+                  onClick={() => {
+                    setAddThird(true);
+                    setActive(2);
+                  }}
+                >
+                  <Icon name="plus" size={14} />
+                  Add a 3rd player <span className="small">(optional)</span>
+                </button>
               )}
               {k < chain.length - 1 && <LinkLine view={links[k]!} />}
             </div>
@@ -449,11 +489,29 @@ function Slot(props: {
   );
 }
 
+/** A round face on the chain line: a blue smile for a link, an orange frown for a broken one. */
+function Face({ happy }: { happy: boolean }) {
+  return (
+    <svg className="face" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="currentColor" />
+      <circle cx="8.5" cy="9.5" r="1.4" fill="var(--bg)" />
+      <circle cx="15.5" cy="9.5" r="1.4" fill="var(--bg)" />
+      <path
+        d={happy ? "M8 14.5c1.1 1.4 2.4 2 4 2s2.9-.6 4-2" : "M8 16.5c1.1-1.4 2.4-2 4-2s2.9.6 4 2"}
+        stroke="var(--bg)"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function LinkLine({ view }: { view: LinkView }) {
   return (
     <div className={`link ${view.state === "answer" ? "" : view.state}`}>
-      {view.state === "good" && <Icon name="check" size={13} />}
-      {view.state === "bad" && <Icon name="cross" size={13} />}
+      {view.state === "good" && <Face happy />}
+      {view.state === "bad" && <Face happy={false} />}
       {view.text}
     </div>
   );
@@ -505,7 +563,12 @@ function SearchBox(props: {
       <ul className="results" id={`${id}-list`} role="listbox">
         {results.map((p, i) => (
           <li key={p.id} role="none">
-            <button role="option" aria-selected={i === sel} onClick={() => onPick(p.id)}>
+            <button
+              role="option"
+              aria-selected={i === sel}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onPick(p.id)}
+            >
               <div className="name">{p.name}</div>
               <div className="small">{detailLine(p)}</div>
             </button>

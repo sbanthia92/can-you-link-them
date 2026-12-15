@@ -198,21 +198,29 @@ function won(game: Game): number {
 /**
  * Spoiler-free share text, one row per try (blue = good link, orange = broken;
  * colour-blind safe), ⚡ for a shortest-link win:
- *   Five-a-Side Link #42 ⭐⭐ ⚡
- *   🟦🟧🟦🟦
- *   🟦🟦🟦🟦
+ *   Five-a-Side Link · Dec 15 ⭐⭐ ⚡
+ *   🔵🟠🔵🔵
+ *   🔵🔵🔵🔵
  *   💡
  */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-12-15" -> "Dec 15". */
+function shortDate(date: string): string {
+  const [, m, d] = date.split("-").map(Number);
+  return `${MONTHS[(m ?? 1) - 1]} ${d}`;
+}
+
 export function shareText(game: Game, url?: string): string {
   const s = score(game);
-  const head = `Five-a-Side Link #${game.puzzle.number} ${
+  const head = `Five-a-Side Link · ${shortDate(game.puzzle.date)} ${
     s.result === "won"
       ? "⭐".repeat(s.stars) + (s.shortest ? " ⚡" : "")
       : s.result === "lost"
         ? "❌"
         : ""
   }`.trimEnd();
-  const rows = game.submissions.map((sub) => sub.links.map((l) => (l.link ? "🟦" : "🟧")).join(""));
+  const rows = game.submissions.map((sub) => sub.links.map((l) => (l.link ? "🔵" : "🟠")).join(""));
   if (game.gaveUp) rows.push("🏳️");
   const lines = [head, ...rows];
   if (s.hintUsed) lines.push("💡");

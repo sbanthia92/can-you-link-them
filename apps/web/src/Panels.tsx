@@ -18,7 +18,7 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         <li>National teams don&apos;t count.</li>
         <li>Links are checked only when you submit.</li>
         <li>
-          <b>1 lifeline:</b> one wrong submit is allowed. The broken links show in orange.
+          <b>1 lifeline:</b> one wrong submit is allowed. Broken links get an orange frown.
         </li>
         <li>
           <b>1 hint:</b> it costs a star.
@@ -95,10 +95,13 @@ export function StatsPanel({ stats }: { stats: Stats }) {
 export function About({
   reportHref,
   reminder,
+  playedToday = false,
 }: {
   reportHref: string;
   /** In the app: the store, to show the daily reminder switch. */
   reminder?: Pick<Storage, "getItem" | "setItem">;
+  /** Today's puzzle is done, so today's reminder is skipped. */
+  playedToday?: boolean;
 }) {
   return (
     <div className="help">
@@ -111,7 +114,7 @@ export function About({
         We&apos;re not affiliated with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
-      {reminder && <ReminderSwitch store={reminder} />}
+      {reminder && <ReminderSwitch store={reminder} playedToday={playedToday} />}
       <a className="btn primary" href={reportHref}>
         Report a problem
       </a>
@@ -129,10 +132,12 @@ const REMINDER = "fsl:reminder";
 /** App only: an opt-in daily reminder at 9 AM. */
 export function ReminderSwitch({
   store,
+  playedToday = false,
   schedule = setReminder,
 }: {
   store: Pick<Storage, "getItem" | "setItem">;
-  schedule?: (on: boolean) => Promise<boolean>;
+  playedToday?: boolean;
+  schedule?: (on: boolean, playedToday: boolean) => Promise<boolean>;
 }) {
   const [on, setOn] = useState(() => store.getItem(REMINDER) === "1");
   const [note, setNote] = useState("");
@@ -144,7 +149,7 @@ export function ReminderSwitch({
           checked={on}
           onChange={async (e) => {
             const want = e.target.checked;
-            const now = await schedule(want).catch(() => false);
+            const now = await schedule(want, playedToday).catch(() => false);
             setOn(now);
             store.setItem(REMINDER, now ? "1" : "0");
             setNote(want && !now ? "Allow notifications in Settings to get the reminder." : "");
@@ -152,6 +157,9 @@ export function ReminderSwitch({
         />{" "}
         Daily reminder at 9 AM
       </label>
+      <p className="small">
+        One nudge a day, and only if you haven't played yet. No spam, promise.
+      </p>
       {note && <p className="small">{note}</p>}
     </div>
   );

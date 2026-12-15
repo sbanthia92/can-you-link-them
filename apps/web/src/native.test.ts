@@ -1,6 +1,14 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { buzz, isApp, memoryStore, nativeShare, openStore, setReminder } from "./native";
+import {
+  buzz,
+  isApp,
+  memoryStore,
+  nativeShare,
+  openStore,
+  reminderTimes,
+  setReminder,
+} from "./native";
 
 describe("memoryStore", () => {
   it("reads from memory and writes through", () => {
@@ -23,5 +31,21 @@ describe("on the website", () => {
     expect(await nativeShare("x")).toBeNull();
     expect(await setReminder(true)).toBe(false);
     expect(() => buzz("won")).not.toThrow();
+  });
+});
+
+describe("reminderTimes", () => {
+  const hm = (d: Date) => `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${d.getMinutes()}`;
+  it("starts today at 9 AM when not played and it is early", () => {
+    const t = reminderTimes(new Date(2026, 11, 15, 6, 30), false, 3);
+    expect(t.map(hm)).toEqual(["12/15 9:0", "12/16 9:0", "12/17 9:0"]);
+  });
+  it("skips today once played", () => {
+    const t = reminderTimes(new Date(2026, 11, 15, 6, 30), true, 2);
+    expect(t.map(hm)).toEqual(["12/16 9:0", "12/17 9:0"]);
+  });
+  it("skips today after 9 AM, across a month end", () => {
+    const t = reminderTimes(new Date(2026, 11, 31, 10, 0), false, 2);
+    expect(t.map(hm)).toEqual(["1/1 9:0", "1/2 9:0"]);
   });
 });

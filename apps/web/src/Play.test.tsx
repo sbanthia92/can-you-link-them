@@ -15,21 +15,25 @@ async function pick(
   query: string,
   name: string,
 ) {
-  await user.click(
-    screen.getByRole("button", { name: new RegExp(`^Player ${slot} · tap to choose`) }),
-  );
+  const add = screen.queryByRole("button", { name: /Add a 3rd player/ });
+  if (slot === 3 && add) await user.click(add);
+  else
+    await user.click(
+      screen.getByRole("button", { name: new RegExp(`^Player ${slot} · tap to choose`) }),
+    );
   await user.type(screen.getByRole("combobox"), query);
   await user.click(screen.getByRole("option", { name: new RegExp(name) }));
 }
 
 describe("Play", () => {
-  it("shows start, end, 3 empty slots, and what is left", () => {
+  it("shows start, end, 2 empty slots, an optional 3rd, and what is left", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     expect(screen.getByText("Start Striker")).toBeTruthy();
     expect(screen.getByText("End Forward")).toBeTruthy();
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
-    expect(screen.getByText("Hint: 1 left")).toBeTruthy();
-    expect(screen.getByText("Lifeline: 1 left")).toBeTruthy();
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
+    expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
+    expect(screen.getByLabelText("Hint: 1 left")).toBeTruthy();
+    expect(screen.getByLabelText("Lifeline: 1 left")).toBeTruthy();
     expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
       true,
     );
@@ -54,7 +58,7 @@ describe("Play", () => {
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
-      "Five-a-Side Link #1 ⭐⭐⭐ ⚡\n🟦🟦🟦🟦",
+      "Five-a-Side Link · Jan 1 ⭐⭐⭐ ⚡\n🔵🔵🔵🔵",
     );
     // the shortest link here needs 3 players
     expect(screen.getByText(/Shortest link: 3 players/)).toBeTruthy();
@@ -70,10 +74,25 @@ describe("Play", () => {
     await user.click(screen.getByRole("button", { name: "Submit" }));
     expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
     expect(screen.getByText("Never teammates")).toBeTruthy();
-    expect(screen.getByText("Lifeline used")).toBeTruthy();
+    expect(screen.getByLabelText("Lifeline used")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Submit again" }));
     expect(screen.getByText("So close")).toBeTruthy();
     expect(screen.getByText("Barcelona · 2022-23")).toBeTruthy();
+  });
+
+  it("hides the lifeline banner once the broken links are changed", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid two", "Mid Two");
+    await pick(user, 3, "carl two", "Carl Two");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
+    for (const n of [1, 2, 3])
+      await user.click(screen.getByRole("button", { name: `Clear player ${n}` }));
+    expect(screen.queryByText("Not quite. Lifeline used.")).toBeNull();
+    expect(screen.queryByText("Never teammates")).toBeNull();
+    expect(screen.getByLabelText("Lifeline used").className).toContain("used");
   });
 
   it("gives the hint once", async () => {
@@ -107,7 +126,16 @@ describe("Play", () => {
     await pick(user, 2, "alpha ace", "Alpha Ace");
     expect(screen.getByRole("alert").textContent).toContain("already in your chain");
     await user.click(screen.getByRole("button", { name: "Clear player 1" }));
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
+  });
+
+  it("hides the 3rd slot again if search is closed without a pick", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: /Add a 3rd player/ }));
+    expect(screen.getByRole("combobox")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Close search" }));
+    expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
   });
 
   it("resumes from storage", async () => {
@@ -141,7 +169,7 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByRole("button", { name: /Hint used/ })).toBeTruthy();
     expect(screen.getByRole("note").textContent).toContain("Dortmund");
-    expect(screen.getByText("Lifeline used")).toBeTruthy();
+    expect(screen.getByLabelText("Lifeline used")).toBeTruthy();
     expect(screen.getByText(/Not quite/)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Submit again" })).toBeTruthy();
   });
@@ -192,8 +220,8 @@ describe("Play: 2 or 3 players", () => {
   it("submits with 2 players, marks Player 3 optional, and gives the ⚡ badge", async () => {
     const user = userEvent.setup();
     render(<Play pack={small} puzzle={pz} now={now} />);
-    expect(screen.getByRole("button", { name: /^Player 3 · tap to choose/ }).textContent).toContain(
-      "Optional",
+    expect(screen.getByRole("button", { name: /Add a 3rd player/ }).textContent).toContain(
+      "(optional)",
     );
     await pick(user, 1, "name p", "Name P");
     expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
@@ -292,7 +320,7 @@ describe("search keys", () => {
     await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
     expect(screen.getByText("Gave up")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Play again" }));
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(3);
+    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
     expect(screen.getByRole("link", { name: "Prev day" }).getAttribute("href")).toBe(
       "?date=2026-12-31",
     );
@@ -307,7 +335,7 @@ describe("search keys", () => {
     const report = screen.getAllByRole("link", { name: "Report a problem" })[0]!;
     const href = report.getAttribute("href")!;
     expect(href.startsWith("mailto:hello@fiveasidelink.com?")).toBe(true);
-    expect(decodeURIComponent(href)).toContain(`Puzzle: #${puzzle.number}`);
+    expect(decodeURIComponent(href)).toContain(`Puzzle: ${puzzle.date}`);
     expect(decodeURIComponent(href)).toContain("Data: pack 3");
     expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe(
       "./privacy.html",
