@@ -4,3 +4,5 @@ packages/*/data/
 docs/
 pipeline/review/
 apps/web/public/data
+apps/web/ios/
+apps/web/android/
