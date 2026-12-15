@@ -70,10 +70,17 @@ describe("the published game pack", () => {
     expect(squadFile.meta.version).toBe(manifest.version);
     expect(squadFile.players.length).toBe(manifest.players);
   });
-  it("gives exactly the same linked pairs and first seasons as the pair list", () => {
+  it("gives exactly the same linked pairs as the pair list, with every shared season", () => {
     expect(sp.nbrs.length).toBe(pack.nbrs.length);
-    for (const [a, b, , season] of file.links) expect(checkLink(sp, a, b)?.season).toBe(season);
-  });
+    // one expect at the end: ~500k links, so the loop must stay cheap
+    const bad: string[] = [];
+    for (const [a, b, , season] of file.links) {
+      const l = checkLink(sp, a, b);
+      // the link shows the club where they shared the most seasons; never before they first met
+      if (!l || l.season < season || !l.seasons?.length) bad.push(`${a}|${b}`);
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  }, 60_000);
 });
 
 describe("the daily puzzles", () => {
@@ -87,8 +94,9 @@ describe("the daily puzzles", () => {
       if (k) expect(p.date).toBe(addDays(puzzles[k - 1]!.date, 1));
     });
   });
-  it("all still have a valid answer with the published pack", () => {
+  it("all from #2 on still work with the published pack (2 or 3 players needed)", () => {
     expect(puzzles.length).toBeGreaterThanOrEqual(365);
-    expect(brokenPuzzles(game, puzzles, "0000-01-01")).toEqual([]);
+    // #1 (Dec 14, 2026) was made under the old rule, before 2-player links
+    expect(brokenPuzzles(game, puzzles, puzzles[1]!.date)).toEqual([]);
   });
 });

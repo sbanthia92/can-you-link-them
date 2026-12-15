@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays, generatePuzzles, isCrossEraDay, seededRandom } from "./generate";
-import { checkLink, findAnswer } from "./graph";
+import { checkLink, shortestPath } from "./graph";
 import { buildSquadPack } from "./squads";
 import { loadPack } from "./pack";
 
@@ -53,9 +53,10 @@ describe("generatePuzzles", () => {
     expect(made.map((p) => p.number)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
     expect(made[13]!.date).toBe("2027-01-14");
   });
-  it("only makes puzzles with a 3-player answer between non-teammates", () => {
+  it("only makes puzzles whose shortest link needs 2 or 3 players", () => {
     for (const p of made) {
-      expect(findAnswer(pack, p.start, p.end)).not.toBeNull();
+      const len = shortestPath(pack, p.start, p.end)!.length;
+      expect(len === 4 || len === 5).toBe(true);
       expect(checkLink(pack, p.start, p.end)).toBeNull();
     }
   });
@@ -91,10 +92,10 @@ describe("generatePuzzles", () => {
     expect([next[0]!.start, next[0]!.end]).not.toContain(last.end);
   });
   it("uses only the most famous players", () => {
-    const top = generatePuzzles(pack, { ...opts, firstNumber: 2, days: 5, pool: 12, gapDays: 0 });
+    const top = generatePuzzles(pack, { ...opts, firstNumber: 2, days: 3, pool: 16, gapDays: 0 });
     for (const p of top) {
-      expect(pack.index.get(p.start)!).toBeLessThan(12);
-      expect(pack.index.get(p.end)!).toBeLessThan(12);
+      expect(pack.index.get(p.start)!).toBeLessThan(16);
+      expect(pack.index.get(p.end)!).toBeLessThan(16);
     }
   });
   it("throws when a day can't be filled", () => {

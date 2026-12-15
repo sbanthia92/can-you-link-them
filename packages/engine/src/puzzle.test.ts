@@ -19,7 +19,12 @@ describe("dailyPuzzle", () => {
 });
 
 describe("isValidPuzzle", () => {
-  it("is true when a 3-player answer exists", () => expect(isValidPuzzle(pack, puzzle)).toBe(true));
+  it("is true when the shortest link needs 2 or 3 players", () =>
+    expect(isValidPuzzle(pack, puzzle)).toBe(true));
+  it("is false with a shortcut of 0 or 1 players", () => {
+    expect(isValidPuzzle(pack, { start: "S", end: "A1" })).toBe(false);
+    expect(isValidPuzzle(pack, { start: "S", end: "M1" })).toBe(false);
+  });
   it("is false otherwise", () => {
     expect(isValidPuzzle(pack, { start: "S", end: "L" })).toBe(false);
     expect(isValidPuzzle(pack, { start: "S", end: "S" })).toBe(false);

@@ -1,6 +1,7 @@
-import { checkLink, findAnswer, type Link } from "./graph";
+import { bestAnswer, checkLink, shortestPath, type Link } from "./graph";
 import type { Pack } from "./pack";
-import { MIDDLE_PLAYERS, type Puzzle } from "./puzzle";
+import type { Puzzle } from "./puzzle";
+import { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS } from "./rules";
 
 /** One link of a submitted chain. */
 export interface LinkResult {
@@ -11,21 +12,21 @@ export interface LinkResult {
 }
 
 export interface Submission {
-  /** start, the three middle players, end. */
+  /** start, the 2 or 3 middle players (empty slots skipped), end. */
   chain: string[];
-  /** The four links, checked in order. */
+  /** The 3 or 4 links, checked in order. */
   links: LinkResult[];
   ok: boolean;
 }
 
 /**
- * The hint: clubs and seasons of the middle player of one valid answer
- * (one that keeps the player's own picks where it can). Names no player.
+ * The hint, from one shortest answer: the club and season of its first link
+ * (start + first player) and of its last link (last player + end). Names no player.
  */
 export interface Hint {
-  /** Club and season the middle player shared with the first player. */
+  /** Club and season the first player shared with the start player. */
   withFirst: Link;
-  /** Club and season the middle player shared with the last player. */
+  /** Club and season the last player shared with the end player. */
   withLast: Link;
 }
 
@@ -33,7 +34,7 @@ export type MoveError = "game-over" | "bad-slot" | "unknown-player" | "already-u
 
 export interface Game {
   puzzle: Puzzle;
-  /** The three middle slots; null = empty. */
+  /** The three middle slots; null = empty. 2 filled is enough to submit. */
   slots: (string | null)[];
   submissions: Submission[];
   hint: Hint | null;
@@ -47,6 +48,8 @@ export interface Game {
   error: MoveError | null;
   /** Slots in the order they were filled, for undo. */
   history: number[];
+  /** Fewest players in between that link the two, set on a win. */
+  fewest?: number;
 }
 
 export type Move =
@@ -72,7 +75,7 @@ export function newGame(puzzle: Puzzle): Game {
 const refuse = (game: Game, error: MoveError): Game => ({ ...game, error });
 
 function reveal(pack: Pack, game: Game): string[] | null {
-  const a = findAnswer(pack, game.puzzle.start, game.puzzle.end);
+  const a = bestAnswer(pack, game.puzzle.start, game.puzzle.end);
   return a && [game.puzzle.start, ...a, game.puzzle.end];
 }
 
@@ -81,14 +84,16 @@ function reveal(pack: Pack, game: Game): string[] | null {
  * A refused move returns the same game with `error` set.
  * - set: put a player in a slot (0 = next to start). A player can be used once.
  * - clear: empty a slot.
- * - submit: check all four links in order. All good = won. Otherwise the
- *   lifeline gives one more try; without it the game is lost.
+ * - submit: needs 2 or 3 players; empty slots are skipped. Checks each link in
+ *   order. All good = won. Otherwise the lifeline gives one more try; without
+ *   it the game is lost.
  */
 export function applyMove(pack: Pack, game: Game, move: Move): Game {
   if (game.status !== "playing") return refuse(game, "game-over");
   if (move.type === "submit") {
-    if (game.slots.some((s) => s === null)) return refuse(game, "not-filled");
-    const chain = [game.puzzle.start, ...(game.slots as string[]), game.puzzle.end];
+    const picked = game.slots.filter((s): s is string => s !== null);
+    if (picked.length < MIN_MIDDLE_PLAYERS) return refuse(game, "not-filled");
+    const chain = [game.puzzle.start, ...picked, game.puzzle.end];
     const links = chain.slice(1).map((to, k) => {
       const from = chain[k]!;
       return { from, to, link: checkLink(pack, from, to) };
@@ -99,7 +104,10 @@ export function applyMove(pack: Pack, game: Game, move: Move): Game {
       error: null,
       submissions: [...game.submissions, { chain, links, ok }],
     };
-    if (ok) return { ...next, status: "won" };
+    if (ok) {
+      const path = shortestPath(pack, game.puzzle.start, game.puzzle.end);
+      return { ...next, status: "won", fewest: path ? path.length - 2 : picked.length };
+    }
     if (!game.lifelineUsed) return { ...next, lifelineUsed: true };
     return { ...next, status: "lost", reveal: reveal(pack, game) };
   }
@@ -137,27 +145,22 @@ export function giveUp(pack: Pack, game: Game): Game {
 }
 
 /**
- * Use the game's one hint. Gives the two clubs and seasons of a middle player
- * in a valid answer, keeping the player's own picks where it can.
- * Asking again returns the same hint.
+ * Use the game's one hint: the first and last links (club and season) of one
+ * shortest answer. Asking again returns the same hint.
  */
 export function getHint(pack: Pack, game: Game): Game {
   if (game.hint) return { ...game, error: null };
   if (game.status !== "playing") return refuse(game, "game-over");
   const { start, end } = game.puzzle;
-  // keep only picks that are teammates with their fixed end
-  const [a, b, c] = game.slots;
-  const keepA = a && checkLink(pack, start, a) ? a : null;
-  const keepC = c && checkLink(pack, c, end) ? c : null;
-  const keepB =
-    b && ((keepA && checkLink(pack, keepA, b)) || (keepC && checkLink(pack, b, keepC))) ? b : null;
-  const answer = findAnswer(pack, start, end, [keepA, keepB, keepC]);
+  const answer = bestAnswer(pack, start, end);
   if (!answer) return game; // a valid puzzle always has an answer
-  const [first, middle, last] = answer;
   return {
     ...game,
     error: null,
-    hint: { withFirst: checkLink(pack, first, middle)!, withLast: checkLink(pack, middle, last)! },
+    hint: {
+      withFirst: checkLink(pack, start, answer[0]!)!,
+      withLast: checkLink(pack, answer[answer.length - 1]!, end)!,
+    },
   };
 }
 
@@ -168,6 +171,8 @@ export interface Score {
   tries: number;
   hintUsed: boolean;
   lifelineUsed: boolean;
+  /** Won with the fewest players possible (the ⚡ badge). */
+  shortest: boolean;
 }
 
 export function score(game: Game): Score {
@@ -180,13 +185,20 @@ export function score(game: Game): Score {
     tries: game.submissions.length,
     hintUsed,
     lifelineUsed: game.lifelineUsed,
+    shortest: game.status === "won" && won(game) === game.fewest,
   };
+}
+
+/** Players used in the winning chain. */
+function won(game: Game): number {
+  const last = game.submissions[game.submissions.length - 1];
+  return last ? last.chain.length - 2 : 0;
 }
 
 /**
  * Spoiler-free share text, one row per try (blue = good link, orange = broken;
- * colour-blind safe):
- *   Five-a-Side Link #42 ⭐⭐
+ * colour-blind safe), ⚡ for a shortest-link win:
+ *   Five-a-Side Link #42 ⭐⭐ ⚡
  *   🟦🟧🟦🟦
  *   🟦🟦🟦🟦
  *   💡
@@ -194,7 +206,11 @@ export function score(game: Game): Score {
 export function shareText(game: Game, url?: string): string {
   const s = score(game);
   const head = `Five-a-Side Link #${game.puzzle.number} ${
-    s.result === "won" ? "⭐".repeat(s.stars) : s.result === "lost" ? "❌" : ""
+    s.result === "won"
+      ? "⭐".repeat(s.stars) + (s.shortest ? " ⚡" : "")
+      : s.result === "lost"
+        ? "❌"
+        : ""
   }`.trimEnd();
   const rows = game.submissions.map((sub) => sub.links.map((l) => (l.link ? "🟦" : "🟧")).join(""));
   if (game.gaveUp) rows.push("🏳️");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { file, pack } from "./fixture.test-util";
-import { getPlayer, loadPack, normalize, seasonLabel } from "./pack";
+import { getPlayer, loadPack, normalize, seasonLabel, seasonsLabel } from "./pack";
 
 describe("loadPack", () => {
   it("indexes players most famous first", () => {
@@ -49,5 +49,16 @@ describe("seasonLabel", () => {
   it("formats a season", () => {
     expect(seasonLabel(2015)).toBe("2015-16");
     expect(seasonLabel(2099)).toBe("2099-00");
+  });
+});
+
+describe("seasonsLabel", () => {
+  it("says seasons in a few words", () => {
+    expect(seasonsLabel([])).toBe("");
+    expect(seasonsLabel([2010])).toBe("2010-11");
+    expect(seasonsLabel([2013, 2010, 2011, 2012])).toBe("2010-11 to 2013-14");
+    expect(seasonsLabel([2010, 2012])).toBe("2010-11, 2012-13");
+    expect(seasonsLabel([2010, 2011, 2016])).toBe("2010-11 to 2016-17 (3 seasons)");
+    expect(seasonsLabel([2010, 2010])).toBe("2010-11");
   });
 });

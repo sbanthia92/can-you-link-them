@@ -4,7 +4,7 @@ import type { Puzzle } from "./puzzle";
 /**
  * Small test pack. Answers from S to E with 3 in between:
  *   S-A1-M1-C1-E (Chelsea, Juventus, Inter, Arsenal) and S-A2-M2-C2-E.
- * S-X-E is a 2-link shortcut. Lone has no teammates.
+ * S-X-C2-E is the shortest answer (2 in between). Lone has no teammates.
  */
 export const file: PackFile = {
   meta: { built: "2026-12-14", rule: "test", source: "test" },
@@ -30,7 +30,7 @@ export const file: PackFile = {
     ["M2", "C2", "Ajax", 2016],
     ["C2", "E", "Roma", 2020],
     ["S", "X", "Milan", 2010],
-    ["X", "E", "Milan", 2010],
+    ["X", "C2", "Milan", 2010],
   ],
 };
 

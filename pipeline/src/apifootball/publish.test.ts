@@ -34,7 +34,7 @@ describe("publishPack", () => {
     const latest = JSON.parse(readFileSync(join(dir, "latest.json"), "utf8"));
     expect(latest.file).toBe("pack-1.json");
     const pack = loadPack(JSON.parse(readFileSync(join(dir, "pack-1.json"), "utf8")));
-    expect(checkLink(pack, "A", "B")).toEqual({ club: "Roma", season: 2015 });
+    expect(checkLink(pack, "A", "B")).toMatchObject({ club: "Roma", season: 2015 });
   });
   it("keeps the version when the data is the same", () => {
     const dir = mkdtempSync(join(tmpdir(), "pack-"));

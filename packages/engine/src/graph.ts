@@ -1,9 +1,12 @@
 import type { Pack } from "./pack";
+import { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS } from "./rules";
 
 export interface Link {
   club: string;
-  /** First season shared, as its start year (2015 = 2015-16). */
+  /** First season shared at that club, as its start year (2015 = 2015-16). */
   season: number;
+  /** Every season shared at that club, in order (squad packs only). */
+  seasons?: number[];
 }
 
 /** Position of b in a's neighbour list, or -1. */
@@ -27,7 +30,52 @@ export function checkLink(pack: Pack, a: string, b: string): Link | null {
   if (i === undefined || j === undefined || i === j) return null;
   const k = edgeAt(pack, i, j);
   if (k < 0) return null;
-  return { club: pack.clubs[pack.edgeClub[k]!]!, season: pack.edgeSeason[k]! };
+  return (
+    sharedAtBestClub(pack, i, j) ?? {
+      club: pack.clubs[pack.edgeClub[k]!]!,
+      season: pack.edgeSeason[k]!,
+    }
+  );
+}
+
+/** The club where the two shared the most seasons (ties: the earliest), with those seasons. */
+function sharedAtBestClub(pack: Pack, i: number, j: number): Link | null {
+  const { squads, squadsOf } = pack;
+  if (!squads || !squadsOf) return null;
+  const a = squadsOf[i]!;
+  const b = squadsOf[j]!;
+  const byClub = new Map<number, number[]>();
+  let x = 0;
+  let y = 0;
+  while (x < a.length && y < b.length) {
+    if (a[x]! < b[y]!) x++;
+    else if (a[x]! > b[y]!) y++;
+    else {
+      const sq = squads[a[x]!]!;
+      const list = byClub.get(sq.club) ?? [];
+      list.push(sq.season);
+      byClub.set(sq.club, list);
+      x++;
+      y++;
+    }
+  }
+  let best: [number, number[]] | null = null;
+  for (const entry of byClub) if (!best || entry[1].length > best[1].length) best = entry;
+  if (!best) return null;
+  const seasons = [...best[1]].sort((p, q) => p - q);
+  return { club: pack.clubs[best[0]]!, season: seasons[0]!, seasons };
+}
+
+/**
+ * The answer shown on a loss and used for the hint: a shortest chain when it
+ * has 2 or 3 players in between, else a 3-player answer. Middle players only.
+ */
+export function bestAnswer(pack: Pack, start: string, end: string): string[] | null {
+  const path = shortestPath(pack, start, end);
+  if (!path) return null;
+  const middle = path.slice(1, -1);
+  if (middle.length >= MIN_MIDDLE_PLAYERS && middle.length <= MIDDLE_PLAYERS) return middle;
+  return findAnswer(pack, start, end);
 }
 
 /** Teammates of a player, as indexes. */

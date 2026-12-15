@@ -71,6 +71,12 @@ export interface Pack {
    */
   firstSeason: Int16Array;
   lastSeason: Int16Array;
+  /**
+   * Squad pack only: the club seasons each player appeared in, so every season
+   * two players shared can be listed. squadsOf[i] = squad indexes, season order.
+   */
+  squads?: { club: number; season: number }[];
+  squadsOf?: Int32Array[];
 }
 
 /** First and last season per player from neighbour seasons (pair-list packs). */
@@ -105,6 +111,21 @@ export function normalize(s: string): string {
 /** "2015-16" for season 2015. */
 export function seasonLabel(season: number): string {
   return `${season}-${String((season + 1) % 100).padStart(2, "0")}`;
+}
+
+/**
+ * Several seasons in a few words: "2010-11", "2010-11 to 2013-14" (in a row),
+ * "2010-11, 2012-13", or "2010-11 to 2016-17 (5 seasons)" when there are gaps.
+ */
+export function seasonsLabel(seasons: number[]): string {
+  const s = [...new Set(seasons)].sort((a, b) => a - b);
+  if (s.length === 0) return "";
+  if (s.length === 1) return seasonLabel(s[0]!);
+  const first = s[0]!;
+  const last = s[s.length - 1]!;
+  if (last - first === s.length - 1) return `${seasonLabel(first)} to ${seasonLabel(last)}`;
+  if (s.length === 2) return `${seasonLabel(first)}, ${seasonLabel(last)}`;
+  return `${seasonLabel(first)} to ${seasonLabel(last)} (${s.length} seasons)`;
 }
 
 /** Build a pack from its JSON (either format). Throws on unknown players. */
@@ -187,6 +208,8 @@ function loadSquadPack(file: SquadPackFile): Pack {
     clubs: file.clubs,
     firstSeason,
     lastSeason,
+    squads: squads.map(({ club, season }) => ({ club, season })),
+    squadsOf: mine.map((m) => Int32Array.from(m)),
   };
 }
 

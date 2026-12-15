@@ -14,11 +14,8 @@ import {
 
 const play = (moves: Move[], game: Game = newGame(puzzle)) =>
   moves.reduce((g, m) => applyMove(pack, g, m), game);
-const fill = (a: string, b: string, c: string): Move[] => [
-  { type: "set", slot: 0, player: a },
-  { type: "set", slot: 1, player: b },
-  { type: "set", slot: 2, player: c },
-];
+const fill = (...ps: string[]): Move[] =>
+  ps.map((player, slot) => ({ type: "set" as const, slot, player }));
 const submit: Move = { type: "submit" };
 
 describe("newGame", () => {
@@ -58,12 +55,23 @@ describe("applyMove", () => {
   it("loses on a second wrong submit and reveals an answer", () => {
     const g = play([...fill("A1", "M2", "C2"), submit, submit]);
     expect(g.status).toBe("lost");
-    expect(g.reveal).toEqual(["S", "A1", "M1", "C1", "E"]);
+    expect(g.reveal).toEqual(["S", "X", "C2", "E"]); // a shortest answer
   });
-  it("refuses submit with an empty slot", () => {
+  it("refuses submit with fewer than 2 players", () => {
     const g = play([{ type: "set", slot: 0, player: "A1" }, submit]);
     expect(g.error).toBe("not-filled");
     expect(g.submissions).toHaveLength(0);
+  });
+  it("skips an empty slot: 2 players are enough", () => {
+    const g = play([
+      { type: "set", slot: 0, player: "X" },
+      { type: "set", slot: 2, player: "C2" },
+      submit,
+    ]);
+    expect(g.status).toBe("won");
+    expect(g.submissions[0]!.chain).toEqual(["S", "X", "C2", "E"]);
+    expect(g.submissions[0]!.links).toHaveLength(3);
+    expect(g.fewest).toBe(2);
   });
   it("refuses a player used twice, or the start or end", () => {
     const base = play([{ type: "set", slot: 0, player: "A1" }]);
@@ -122,25 +130,17 @@ describe("giveUp", () => {
     const g = giveUp(pack, newGame(puzzle));
     expect(g.status).toBe("lost");
     expect(g.gaveUp).toBe(true);
-    expect(g.reveal).toEqual(["S", "A1", "M1", "C1", "E"]);
+    expect(g.reveal).toEqual(["S", "X", "C2", "E"]); // a shortest answer
   });
 });
 
 describe("getHint", () => {
-  it("gives the middle player's clubs and seasons, no names", () => {
+  it("gives the first and last links of a shortest answer, no names", () => {
     const g = getHint(pack, newGame(puzzle));
     expect(g.hint).toEqual({
-      withFirst: { club: "Juventus", season: 2012 },
-      withLast: { club: "Inter", season: 2015 },
+      withFirst: { club: "Milan", season: 2010 },
+      withLast: { club: "Roma", season: 2020 },
     });
-  });
-  it("follows the player's own good picks", () => {
-    const g = getHint(pack, play([{ type: "set", slot: 0, player: "A2" }]));
-    expect(g.hint?.withFirst.club).toBe("Porto");
-  });
-  it("ignores picks that don't link", () => {
-    const g = getHint(pack, play([{ type: "set", slot: 0, player: "C2" }]));
-    expect(g.hint?.withFirst.club).toBe("Juventus");
   });
   it("is only one hint: asking again changes nothing", () => {
     const g = getHint(pack, newGame(puzzle));
@@ -160,7 +160,14 @@ describe("score", () => {
       tries: 1,
       hintUsed: false,
       lifelineUsed: false,
+      shortest: false,
     });
+  });
+  it("marks a win with the fewest players as shortest", () => {
+    const g = play([...fill("X", "C2"), submit]);
+    expect(g.status).toBe("won");
+    expect(score(g).shortest).toBe(true);
+    expect(shareText(g)).toBe("Five-a-Side Link #7 ⭐⭐⭐ ⚡\n🟦🟦🟦");
   });
   it("loses a star for the hint and one for the lifeline", () => {
     const g = getHint(pack, play([...fill("A1", "M2", "C2"), submit]));

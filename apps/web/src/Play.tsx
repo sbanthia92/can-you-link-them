@@ -4,6 +4,7 @@ import {
   getHint,
   getPlayer,
   giveUp,
+  MIN_MIDDLE_PLAYERS,
   newGame,
   score,
   search,
@@ -118,7 +119,8 @@ export function Play({
   const chain = shownChain(game);
   const links = linkViews(pack, game);
   const s = score(game);
-  const filled = game.slots.every((x) => x !== null);
+  const picked = game.slots.filter((x) => x !== null).length;
+  const filled = picked >= MIN_MIDDLE_PLAYERS;
   const lastWrong =
     !over && game.submissions.length > 0 && !game.submissions[game.submissions.length - 1]!.ok;
 
@@ -211,39 +213,44 @@ export function Play({
           )}
           {!game.hint && !lastWrong && (
             <p className="intro">
-              Link them with 3 players. Each one played for the same club, in the same season, as
-              the one before.
+              Link them with 2 or 3 players. Each one played for the same club, in the same season,
+              as the one before.
             </p>
           )}
         </>
       )}
 
       <div className="chain">
-        {chain.map((id, k) => (
+        {chain.map((item, k) => (
           <div key={k}>
-            {k === 0 || k === 4 ? (
-              <PlayerCard pack={pack} id={id!} label={k === 0 ? "Start" : "End"} />
-            ) : active === k - 1 && !over ? (
+            {item.slot === null ? (
+              <PlayerCard
+                pack={pack}
+                id={item.id!}
+                label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
+              />
+            ) : active === item.slot && !over ? (
               <SearchBox
                 pack={pack}
-                slot={k - 1}
+                slot={item.slot}
                 onPick={(player) =>
-                  play(applyMove(pack, game, { type: "set", slot: k - 1, player }))
+                  play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
                 }
                 onClose={() => setActive(null)}
               />
             ) : (
               <Slot
                 pack={pack}
-                id={id}
-                n={k}
+                id={item.id}
+                n={item.slot + 1}
+                optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
                 over={over}
                 good={game.status === "won"}
-                onOpen={() => setActive(k - 1)}
-                onClear={() => play(applyMove(pack, game, { type: "clear", slot: k - 1 }))}
+                onOpen={() => setActive(item.slot)}
+                onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
               />
             )}
-            {k < 4 && <LinkLine view={links[k]!} />}
+            {k < chain.length - 1 && <LinkLine view={links[k]!} />}
           </div>
         ))}
       </div>
@@ -286,10 +293,12 @@ export function Play({
             <div className="small center" role="status">
               {notice ||
                 (!filled
-                  ? "Fill all 3 players to submit"
+                  ? "Fill at least 2 players to submit"
                   : game.lifelineUsed
                     ? "Last try: a wrong answer ends the game"
-                    : "Links are checked when you submit")}
+                    : picked < 3
+                      ? "Player 3 is optional. Links are checked when you submit"
+                      : "Links are checked when you submit")}
             </div>
             <div className="row">
               <button
@@ -325,7 +334,7 @@ export function Play({
   );
 }
 
-function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label: string }) {
+function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label?: string }) {
   const p = getPlayer(pack, id);
   return (
     <div className="card">
@@ -333,7 +342,7 @@ function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label: string
         <div className="name">{p?.name ?? id}</div>
         <div className="small">{p ? detailLine(p) : ""}</div>
       </div>
-      <span className="end-label">{label}</span>
+      {label && <span className="end-label">{label}</span>}
     </div>
   );
 }
@@ -342,16 +351,18 @@ function Slot(props: {
   pack: Pack;
   id: string | null;
   n: number;
+  optional: boolean;
   over: boolean;
   good: boolean;
   onOpen: () => void;
   onClear: () => void;
 }) {
-  const { pack, id, n, over, good, onOpen, onClear } = props;
+  const { pack, id, n, optional, over, good, onOpen, onClear } = props;
   if (!id)
     return (
       <button className="card empty" onClick={onOpen} disabled={over}>
         Player {n} · tap to choose
+        {optional && <span className="opt">Optional</span>}
       </button>
     );
   const p = getPlayer(pack, id);
@@ -481,6 +492,7 @@ function AdminBar(props: { puzzle: Puzzle; dates: string[]; onReplay: () => void
 function Result({ game }: { game: Game }) {
   const s = score(game);
   const won = s.result === "won";
+  const used = (game.submissions[game.submissions.length - 1]?.chain.length ?? 2) - 2;
   return (
     <div className="result">
       <div>
@@ -489,9 +501,17 @@ function Result({ game }: { game: Game }) {
         </p>
         <div className="small" style={{ marginTop: 6 }}>
           {won
-            ? `Solved on try ${s.tries}${s.lifelineUsed ? " · lifeline used" : ""}${s.hintUsed ? " · hint used" : ""}`
-            : "Here is one answer:"}
+            ? [
+                `Solved on try ${s.tries} with ${used} players`,
+                s.lifelineUsed && "lifeline used",
+                s.hintUsed && "hint used",
+                !s.shortest && game.fewest && `shortest is ${game.fewest}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")
+            : "Here is a shortest answer:"}
         </div>
+        {s.shortest && <div className="badge">⚡ Shortest link: {used} players</div>}
       </div>
       {won && <Stars count={s.stars} />}
     </div>

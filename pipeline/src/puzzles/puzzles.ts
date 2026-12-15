@@ -6,9 +6,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   addDays,
+  bestAnswer,
   checkLink,
-  findAnswer,
   generatePuzzles,
+  isValidPuzzle,
   loadPack,
   seasonLabel,
   type Pack,
@@ -57,21 +58,18 @@ export function brokenPuzzles(pack: Pack, puzzles: Puzzle[], today: string): Puz
   return puzzles.filter(
     (p) =>
       p.date >= today &&
-      (!pack.index.has(p.start) ||
-        !pack.index.has(p.end) ||
-        checkLink(pack, p.start, p.end) !== null ||
-        findAnswer(pack, p.start, p.end) === null),
+      (!pack.index.has(p.start) || !pack.index.has(p.end) || !isValidPuzzle(pack, p)),
   );
 }
 
-/** The next `count` puzzles from `today`, each with one answer and its clubs and seasons. */
+/** The next `count` puzzles from `today`, each with a shortest answer and its clubs and seasons. */
 export function reviewText(pack: Pack, puzzles: Puzzle[], today: string, count = 30): string {
   return puzzles
     .filter((p) => p.date >= today)
     .slice(0, count)
     .map((p) => {
       const head = `#${p.number} ${p.date}: ${name(pack, p.start)} -> ${name(pack, p.end)}`;
-      const a = findAnswer(pack, p.start, p.end);
+      const a = bestAnswer(pack, p.start, p.end);
       if (!a) return `${head}\n   NO ANSWER (fix before this date)`;
       const chain = [p.start, ...a, p.end];
       const steps = chain.slice(1).map((to, k) => {
