@@ -16,6 +16,7 @@ import {
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
+import { buzz } from "./native";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
 import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
@@ -34,6 +35,8 @@ interface Props {
   shareUrl?: string;
   /** Admin mode: replay and jump between days (see admin.ts). */
   admin?: boolean;
+  /** Running inside the iPhone app: haptics and the daily reminder. */
+  app?: boolean;
   /** Data pack version, for problem reports. */
   dataVersion?: number;
   /** Every puzzle date, for the admin day links. */
@@ -71,6 +74,7 @@ export function Play({
   now = () => new Date(),
   shareUrl,
   admin,
+  app = false,
   dataVersion,
   dates = [],
 }: Props) {
@@ -166,7 +170,7 @@ export function Play({
         )}
         {panel === "about" && (
           <Sheet title="About" onClose={closePanel}>
-            <About reportHref={reportHref} />
+            <About reportHref={reportHref} reminder={app && store ? store : undefined} />
           </Sheet>
         )}
         {panel === "stats" && (
@@ -306,7 +310,12 @@ export function Play({
               <button
                 className="btn primary"
                 disabled={!filled}
-                onClick={() => play(applyMove(pack, game, { type: "submit" }))}
+                onClick={() => {
+                  const next = applyMove(pack, game, { type: "submit" });
+                  if (next.submissions.length > game.submissions.length)
+                    buzz(next.status === "won" ? "won" : "wrong");
+                  play(next);
+                }}
               >
                 {game.lifelineUsed ? "Submit again" : "Submit"}
               </button>

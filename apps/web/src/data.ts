@@ -57,6 +57,27 @@ export function loadDataInBackground(
 }
 
 /**
+ * The app ships with the data it was built with, and asks the website for the
+ * newest data and puzzles first, so they update without an app release.
+ */
+export async function loadGameData(
+  app: boolean,
+  site: string,
+  load: (base?: string) => Promise<GameData> = loadDataInBackground,
+  timeoutMs = 5000,
+): Promise<GameData> {
+  if (!app) return load();
+  try {
+    return await Promise.race([
+      load(`${site}data/`),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), timeoutMs)),
+    ]);
+  } catch {
+    return load();
+  }
+}
+
+/**
  * Today's puzzle by the device's date. `?date=YYYY-MM-DD` picks another day.
  * Before launch, puzzle #1 is shown as a preview.
  */

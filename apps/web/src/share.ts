@@ -1,4 +1,6 @@
 /** Sharing the result: the phone's share sheet, else copy. */
+import { nativeShare } from "./native";
+
 export type ShareResult = "shared" | "copied" | "failed";
 
 interface Nav {
@@ -7,6 +9,8 @@ interface Nav {
 }
 
 export async function shareResult(text: string, nav: Nav = navigator): Promise<ShareResult> {
+  const native = await nativeShare(text);
+  if (native) return native;
   if (nav.share) {
     try {
       await nav.share({ text });

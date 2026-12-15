@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { packManifest } from "@cylt/engine";
-import { loadData, pickPuzzle, untilMidnight } from "./data";
+import { loadData, loadGameData, pickPuzzle, untilMidnight } from "./data";
 import { file, puzzle } from "./fixture.test-util";
 
 const puzzles = [puzzle, { ...puzzle, number: 2, date: "2027-01-02" }];
@@ -45,5 +45,29 @@ describe("pickPuzzle", () => {
 describe("untilMidnight", () => {
   it("counts down to the device's midnight", () => {
     expect(untilMidnight(new Date(2027, 0, 1, 22, 30, 5))).toBe("1:29:55");
+  });
+});
+
+describe("loadGameData", () => {
+  const data = { version: 9 } as never;
+  it("loads the bundled data on the website", async () => {
+    const asked: (string | undefined)[] = [];
+    await loadGameData(false, "https://x/", async (b) => (asked.push(b), data));
+    expect(asked).toEqual([undefined]);
+  });
+  it("asks the website first in the app", async () => {
+    const asked: (string | undefined)[] = [];
+    await loadGameData(true, "https://x/", async (b) => (asked.push(b), data));
+    expect(asked).toEqual(["https://x/data/"]);
+  });
+  it("falls back to the bundled data when offline", async () => {
+    const asked: (string | undefined)[] = [];
+    const got = await loadGameData(true, "https://x/", async (b) => {
+      asked.push(b);
+      if (b) throw new Error("offline");
+      return data;
+    });
+    expect(got).toBe(data);
+    expect(asked).toEqual(["https://x/data/", undefined]);
   });
 });

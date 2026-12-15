@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
-import { loadDataInBackground, pickPuzzle, type GameData } from "./data";
+import { loadGameData, pickPuzzle, type GameData } from "./data";
+import { isApp, openStore, SITE, type SyncStore } from "./native";
 import { Play } from "./Play";
 
 export function App({ admin = false }: { admin?: boolean }) {
   const [data, setData] = useState<GameData | null>(null);
+  const [store, setStore] = useState<SyncStore | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
-    loadDataInBackground().then(setData, (e: Error) => setError(e.message));
+    loadGameData(isApp(), SITE).then(setData, (e: Error) => setError(e.message));
+    openStore().then(setStore, () => setStore(localStorage));
   }, []);
   if (error)
     return (
@@ -16,7 +19,7 @@ export function App({ admin = false }: { admin?: boolean }) {
         </p>
       </div>
     );
-  if (!data)
+  if (!data || !store)
     return (
       <div className="app">
         <p className="intro">Loading…</p>
@@ -34,8 +37,9 @@ export function App({ admin = false }: { admin?: boolean }) {
       pack={data.pack}
       puzzle={picked.puzzle}
       preview={picked.preview}
-      store={localStorage}
-      shareUrl={location.origin + location.pathname}
+      store={store}
+      shareUrl={isApp() ? SITE : location.origin + location.pathname}
+      app={isApp()}
       admin={admin}
       dataVersion={data.version}
       dates={data.puzzles.map((p) => p.date)}

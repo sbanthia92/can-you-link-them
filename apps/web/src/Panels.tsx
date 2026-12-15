@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { CONTACT_EMAIL, contactLink } from "./contact";
+import { setReminder } from "./native";
 import type { Stats } from "./stats";
 
 export function HowToPlay({ onStart }: { onStart: () => void }) {
@@ -90,7 +92,14 @@ export function StatsPanel({ stats }: { stats: Stats }) {
 }
 
 /** What the game is, who made the data, and how to get in touch. */
-export function About({ reportHref }: { reportHref: string }) {
+export function About({
+  reportHref,
+  reminder,
+}: {
+  reportHref: string;
+  /** In the app: the store, to show the daily reminder switch. */
+  reminder?: Pick<Storage, "getItem" | "setItem">;
+}) {
   return (
     <div className="help">
       <p>
@@ -102,6 +111,7 @@ export function About({ reportHref }: { reportHref: string }) {
         We&apos;re not affiliated with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
+      {reminder && <ReminderSwitch store={reminder} />}
       <a className="btn primary" href={reportHref}>
         Report a problem
       </a>
@@ -110,6 +120,39 @@ export function About({ reportHref }: { reportHref: string }) {
         <br />
         <a href="./privacy.html">Privacy</a>
       </p>
+    </div>
+  );
+}
+
+const REMINDER = "fsl:reminder";
+
+/** App only: an opt-in daily reminder at 9 AM. */
+export function ReminderSwitch({
+  store,
+  schedule = setReminder,
+}: {
+  store: Pick<Storage, "getItem" | "setItem">;
+  schedule?: (on: boolean) => Promise<boolean>;
+}) {
+  const [on, setOn] = useState(() => store.getItem(REMINDER) === "1");
+  const [note, setNote] = useState("");
+  return (
+    <div className="reminder">
+      <label>
+        <input
+          type="checkbox"
+          checked={on}
+          onChange={async (e) => {
+            const want = e.target.checked;
+            const now = await schedule(want).catch(() => false);
+            setOn(now);
+            store.setItem(REMINDER, now ? "1" : "0");
+            setNote(want && !now ? "Allow notifications in Settings to get the reminder." : "");
+          }}
+        />{" "}
+        Daily reminder at 9 AM
+      </label>
+      {note && <p className="small">{note}</p>}
     </div>
   );
 }

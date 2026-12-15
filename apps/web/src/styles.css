@@ -41,6 +41,8 @@ input {
   outline-offset: 2px;
 }
 .app {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
   max-width: 480px;
   min-height: 100dvh;
   margin: 0 auto;
@@ -542,4 +544,24 @@ pre.share {
 }
 .help .btn + .small {
   margin-top: 12px;
+}
+.reminder {
+  margin: 4px 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+}
+.reminder label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.reminder input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--good);
+}
+.reminder .small {
+  margin: 6px 0 0;
 }
