@@ -309,6 +309,9 @@ describe("search keys", () => {
     expect(href.startsWith("mailto:hello@fiveasidelink.com?")).toBe(true);
     expect(decodeURIComponent(href)).toContain(`Puzzle: #${puzzle.number}`);
     expect(decodeURIComponent(href)).toContain("Data: pack 3");
+    expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe(
+      "./privacy.html",
+    );
     await user.click(screen.getByRole("button", { name: "About and contact" }));
     expect(screen.getByRole("link", { name: "hello@fiveasidelink.com" })).toBeTruthy();
   });
