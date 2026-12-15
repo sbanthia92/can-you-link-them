@@ -23,6 +23,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* No rubber-band bounce when the page fits the screen (iPhone app and Safari). */
+html,
+body {
+  overscroll-behavior: none;
+}
 html,
 body {
   margin: 0;
@@ -88,6 +93,11 @@ input {
   border-color: var(--line-strong);
   color: var(--muted);
 }
+.tag.warn {
+  border-color: var(--bad);
+  color: var(--bad);
+  background: var(--bad-dim, transparent);
+}
 .intro {
   margin: 4px 20px 0;
   font-size: 13px;
@@ -146,12 +156,27 @@ button.card {
   border-left-color: var(--good);
   color: var(--ink);
 }
-.link.good svg {
+.link.good .face {
   color: var(--good);
 }
 .link.bad {
   border-left: 2px dashed var(--bad);
   color: var(--bad);
+}
+.link.good,
+.link.bad {
+  min-height: 30px;
+}
+/* The face sits on the chain line, centred on it. */
+.link .face {
+  flex: none;
+  margin-left: -34px;
+  margin-right: 2px;
+  color: var(--bad);
+}
+.card.bad {
+  border-color: var(--bad);
+  box-shadow: inset 3px 0 0 var(--bad);
 }
 .note {
   margin: 10px 20px 0;

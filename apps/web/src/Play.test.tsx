@@ -54,7 +54,7 @@ describe("Play", () => {
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
-      "Five-a-Side Link #1 ⭐⭐⭐ ⚡\n🟦🟦🟦🟦",
+      "Five-a-Side Link · Jan 1 ⭐⭐⭐ ⚡\n🔵🔵🔵🔵",
     );
     // the shortest link here needs 3 players
     expect(screen.getByText(/Shortest link: 3 players/)).toBeTruthy();
@@ -69,11 +69,26 @@ describe("Play", () => {
     await pick(user, 3, "carl two", "Carl Two");
     await user.click(screen.getByRole("button", { name: "Submit" }));
     expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
-    expect(screen.getByText("Never teammates")).toBeTruthy();
+    expect(screen.getByText("Broken link")).toBeTruthy();
     expect(screen.getByText("Lifeline used")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Submit again" }));
     expect(screen.getByText("So close")).toBeTruthy();
     expect(screen.getByText("Barcelona · 2022-23")).toBeTruthy();
+  });
+
+  it("hides the lifeline banner once the broken links are changed", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid two", "Mid Two");
+    await pick(user, 3, "carl two", "Carl Two");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
+    for (const n of [1, 2, 3])
+      await user.click(screen.getByRole("button", { name: `Clear player ${n}` }));
+    expect(screen.queryByText("Not quite. Lifeline used.")).toBeNull();
+    expect(screen.queryByText("Broken link")).toBeNull();
+    expect(screen.getByText("Lifeline used").className).toContain("warn");
   });
 
   it("gives the hint once", async () => {
@@ -307,7 +322,7 @@ describe("search keys", () => {
     const report = screen.getAllByRole("link", { name: "Report a problem" })[0]!;
     const href = report.getAttribute("href")!;
     expect(href.startsWith("mailto:hello@fiveasidelink.com?")).toBe(true);
-    expect(decodeURIComponent(href)).toContain(`Puzzle: #${puzzle.number}`);
+    expect(decodeURIComponent(href)).toContain(`Puzzle: ${puzzle.date}`);
     expect(decodeURIComponent(href)).toContain("Data: pack 3");
     expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe(
       "./privacy.html",

@@ -80,21 +80,53 @@ export function buzz(kind: "won" | "wrong"): void {
 const REMINDER_ID = 1;
 
 /** Turns the daily reminder on (asking permission) or off. Returns whether it's on. */
-export async function setReminder(on: boolean, hour = 9, minute = 0): Promise<boolean> {
+/** Reminder ids: one notification per day, so today's can be dropped once played. */
+const REMINDER_IDS = Array.from({ length: 14 }, (_, i) => 100 + i);
+
+/**
+ * The next reminder times, one a day at hour:minute local time, for `days`
+ * days. Today is left out if it has been played or the time has passed.
+ */
+export function reminderTimes(
+  now: Date,
+  playedToday: boolean,
+  days = REMINDER_IDS.length,
+  hour = 9,
+  minute = 0,
+): Date[] {
+  const out: Date[] = [];
+  for (let i = 0; out.length < days; i++) {
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, hour, minute);
+    if (i === 0 && (playedToday || t <= now)) continue;
+    out.push(t);
+  }
+  return out;
+}
+
+/**
+ * App only: turn the 9 AM reminder on or off. It is set day by day for the
+ * next two weeks (refreshed each time the app opens), skipping today once
+ * today's puzzle is done. Returns whether it is on.
+ */
+export async function setReminder(
+  on: boolean,
+  playedToday = false,
+  now = new Date(),
+): Promise<boolean> {
   if (!isApp()) return false;
-  await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] }).catch(() => {});
+  await LocalNotifications.cancel({
+    notifications: [REMINDER_ID, ...REMINDER_IDS].map((id) => ({ id })),
+  }).catch(() => {});
   if (!on) return false;
   const perm = await LocalNotifications.requestPermissions();
   if (perm.display !== "granted") return false;
   await LocalNotifications.schedule({
-    notifications: [
-      {
-        id: REMINDER_ID,
-        title: "Five-a-Side Link",
-        body: "Today's puzzle is ready. Can you link them?",
-        schedule: { on: { hour, minute }, allowWhileIdle: true },
-      },
-    ],
+    notifications: reminderTimes(now, playedToday).map((at, i) => ({
+      id: REMINDER_IDS[i]!,
+      title: "Five-a-Side Link",
+      body: "Today's puzzle is ready. Can you link them?",
+      schedule: { at, allowWhileIdle: true },
+    })),
   });
   return true;
 }

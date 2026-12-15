@@ -51,16 +51,17 @@ describe("2 players", () => {
       { type: "set", slot: 1, player: "M" },
       { type: "submit" },
     ]);
-    // S-A-M-E is not a chain in this pack: M and E were never teammates
-    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "good", "bad", "none"]);
+    // S-A-M-E is not a chain in this pack: M and E were never teammates. The
+    // broken line is drawn right above E, after the empty slot, not under M.
+    expect(linkViews(pack, g).map((l) => l.state)).toEqual(["good", "good", "none", "bad"]);
   });
 });
 
 describe("hintText", () => {
-  it("names clubs and seasons, not players", () => {
+  it("names the start and end players and the clubs, not the answer", () => {
     const g = getHint(pack, newGame(puzzle));
-    expect(hintText(g.hint!)).toBe(
-      "In a shortest answer, your first player played with the start player at Dortmund (2019-20), and your last player played with the end player at Barcelona (2017-18).",
+    expect(hintText(g.hint!, "Start Man", "End Man")).toBe(
+      "In a shortest answer, the player after Start Man played with him at Dortmund (2019-20), and the player before End Man played with him at Barcelona (2017-18).",
     );
   });
 });

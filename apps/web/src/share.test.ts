@@ -38,8 +38,8 @@ describe("share links", () => {
 
 describe("redditUrl", () => {
   it("sends the first line as the title, and the link", () => {
-    expect(redditUrl("Five-a-Side Link #1 ⭐\n🟦🟦", "https://a.b/")).toBe(
-      "https://www.reddit.com/submit?url=https%3A%2F%2Fa.b%2F&title=Five-a-Side%20Link%20%231%20%E2%AD%90",
+    expect(redditUrl("Five-a-Side Link · Jan 1 ⭐\n🔵🔵", "https://a.b/")).toBe(
+      "https://www.reddit.com/submit?url=https%3A%2F%2Fa.b%2F&title=Five-a-Side%20Link%20%C2%B7%20Jan%201%20%E2%AD%90",
     );
   });
 });

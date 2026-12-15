@@ -37,9 +37,14 @@ const linkText = (l: Link) => `${l.club} · ${seasons(l)}`;
 export function linkViews(pack: Pack, game: Game): LinkView[] {
   const chain = shownChain(game);
   const last = game.submissions[game.submissions.length - 1];
-  return chain.slice(0, -1).map((item, k) => {
-    const from = item.id;
-    const to = chain.slice(k + 1).find((x) => x.id !== null)?.id;
+  return chain.slice(0, -1).map((_, k) => {
+    // The line sits right above the next place, so it is drawn only when that
+    // place is filled, from the last filled place before it.
+    const to = chain[k + 1]!.id;
+    const from = chain
+      .slice(0, k + 1)
+      .reverse()
+      .find((x) => x.id !== null)?.id;
     if (!from || !to) return { state: "none", text: "" };
     if (game.status === "lost" && game.reveal) {
       const l = checkLink(pack, from, to);
@@ -53,10 +58,10 @@ export function linkViews(pack: Pack, game: Game): LinkView[] {
   });
 }
 
-export function hintText(h: Hint): string {
+export function hintText(h: Hint, startName: string, endName: string): string {
   return (
-    `In a shortest answer, your first player played with the start player at ${h.withFirst.club} ` +
-    `(${seasons(h.withFirst)}), and your last player played with the end player at ` +
+    `In a shortest answer, the player after ${startName} played with him at ${h.withFirst.club} ` +
+    `(${seasons(h.withFirst)}), and the player before ${endName} played with him at ` +
     `${h.withLast.club} (${seasons(h.withLast)}).`
   );
 }

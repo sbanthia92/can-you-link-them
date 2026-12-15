@@ -16,7 +16,7 @@ import {
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
-import { buzz } from "./native";
+import { buzz, setReminder } from "./native";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
 import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
@@ -124,12 +124,16 @@ export function Play({
     setActive(null);
   };
   const over = game.status !== "playing";
+  // App: keep the next two weeks of reminders queued, and drop today's once played.
+  useEffect(() => {
+    if (app && store?.getItem("fsl:reminder") === "1") void setReminder(true, over).catch(() => {});
+  }, [app, store, over]);
   const chain = shownChain(game);
   const links = linkViews(pack, game);
   const s = score(game);
   const picked = game.slots.filter((x) => x !== null).length;
   const reportHref = reportLink({
-    puzzle: puzzle.number,
+    puzzle: puzzle.date,
     chain: [puzzle.start, ...game.slots.filter((x): x is string => x !== null), puzzle.end].map(
       (id) => getPlayer(pack, id)?.name ?? id,
     ),
@@ -137,8 +141,13 @@ export function Play({
     dataVersion,
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
+  // The "Not quite" banner stays only while a broken link from the last submit
+  // is still on screen; once those players are changed, the chip carries it.
   const lastWrong =
-    !over && game.submissions.length > 0 && !game.submissions[game.submissions.length - 1]!.ok;
+    !over &&
+    game.submissions.length > 0 &&
+    !game.submissions[game.submissions.length - 1]!.ok &&
+    links.some((l) => l.state === "bad");
 
   return (
     <div className="app">
@@ -148,7 +157,7 @@ export function Play({
             Five-a-Side <span>Link</span>
           </h1>
           <div className="small">
-            #{puzzle.number} · {dayName(puzzle.date)}
+            {dayName(puzzle.date)}
             {preview ? " · preview" : ""}
           </div>
         </div>
@@ -170,7 +179,11 @@ export function Play({
         )}
         {panel === "about" && (
           <Sheet title="About" onClose={closePanel}>
-            <About reportHref={reportHref} reminder={app && store ? store : undefined} />
+            <About
+              reportHref={reportHref}
+              reminder={app && store ? store : undefined}
+              playedToday={over}
+            />
           </Sheet>
         )}
         {panel === "stats" && (
@@ -204,7 +217,7 @@ export function Play({
                 {game.hint ? "Hint used" : "Hint: 1 left"}
               </span>
               <span
-                className={`tag${game.lifelineUsed ? " used" : ""}`}
+                className={`tag${game.lifelineUsed ? " warn" : ""}`}
                 title={
                   game.lifelineUsed
                     ? "Lifeline used: a wrong answer now ends the game"
@@ -221,7 +234,11 @@ export function Play({
                   <Icon name="bulb" size={14} />
                   Hint
                 </div>
-                {hintText(game.hint)}
+                {hintText(
+                  game.hint,
+                  getPlayer(pack, puzzle.start)?.name ?? "the start player",
+                  getPlayer(pack, puzzle.end)?.name ?? "the end player",
+                )}
               </div>
             )}
             {lastWrong && (
@@ -250,6 +267,7 @@ export function Play({
                   pack={pack}
                   id={item.id!}
                   label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
+                  bad={links[k - 1]?.state === "bad"}
                 />
               ) : active === item.slot && !over ? (
                 <SearchBox
@@ -266,6 +284,7 @@ export function Play({
                   id={item.id}
                   n={item.slot + 1}
                   optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
+                  bad={links[k - 1]?.state === "bad"}
                   over={over}
                   good={game.status === "won"}
                   onOpen={() => setActive(item.slot)}
@@ -392,10 +411,20 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
   );
 }
 
-function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label?: string }) {
+function PlayerCard({
+  pack,
+  id,
+  label,
+  bad,
+}: {
+  pack: Pack;
+  id: string;
+  label?: string;
+  bad?: boolean;
+}) {
   const p = getPlayer(pack, id);
   return (
-    <div className="card">
+    <div className={`card${bad ? " bad" : ""}`}>
       <div>
         <div className="name">{p?.name ?? id}</div>
         <div className="small">{p ? detailLine(p) : ""}</div>
@@ -412,10 +441,11 @@ function Slot(props: {
   optional: boolean;
   over: boolean;
   good: boolean;
+  bad?: boolean;
   onOpen: () => void;
   onClear: () => void;
 }) {
-  const { pack, id, n, optional, over, good, onOpen, onClear } = props;
+  const { pack, id, n, optional, over, good, bad, onOpen, onClear } = props;
   if (!id)
     return (
       <button className="card empty" onClick={onOpen} disabled={over}>
@@ -435,7 +465,11 @@ function Slot(props: {
     );
   return (
     <div className="row" style={{ alignItems: "stretch" }}>
-      <button className="card" onClick={onOpen} aria-label={`Player ${n}: ${p?.name}. Change`}>
+      <button
+        className={`card${bad ? " bad" : ""}`}
+        onClick={onOpen}
+        aria-label={`Player ${n}: ${p?.name}. Change`}
+      >
         <div>
           <div className="name">{p?.name}</div>
           <div className="small">{p ? detailLine(p) : ""}</div>
@@ -449,12 +483,36 @@ function Slot(props: {
   );
 }
 
+/** A round face on the chain line: a blue smile for a link, an orange frown for a broken one. */
+function Face({ happy }: { happy: boolean }) {
+  return (
+    <svg className="face" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="currentColor" />
+      <circle cx="8.5" cy="9.5" r="1.4" fill="var(--bg)" />
+      <circle cx="15.5" cy="9.5" r="1.4" fill="var(--bg)" />
+      <path
+        d={happy ? "M8 14.5c1.1 1.4 2.4 2 4 2s2.9-.6 4-2" : "M8 16.5c1.1-1.4 2.4-2 4-2s2.9.6 4 2"}
+        stroke="var(--bg)"
+        strokeWidth="2"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function LinkLine({ view }: { view: LinkView }) {
   return (
     <div className={`link ${view.state === "answer" ? "" : view.state}`}>
-      {view.state === "good" && <Icon name="check" size={13} />}
-      {view.state === "bad" && <Icon name="cross" size={13} />}
-      {view.text}
+      {view.state === "good" && <Face happy />}
+      {view.state === "bad" && <Face happy={false} />}
+      {view.state === "bad" ? (
+        <span>
+          <b>Broken link</b> · {view.text.toLowerCase()}
+        </span>
+      ) : (
+        view.text
+      )}
     </div>
   );
 }
@@ -505,7 +563,12 @@ function SearchBox(props: {
       <ul className="results" id={`${id}-list`} role="listbox">
         {results.map((p, i) => (
           <li key={p.id} role="none">
-            <button role="option" aria-selected={i === sel} onClick={() => onPick(p.id)}>
+            <button
+              role="option"
+              aria-selected={i === sel}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onPick(p.id)}
+            >
               <div className="name">{p.name}</div>
               <div className="small">{detailLine(p)}</div>
             </button>
