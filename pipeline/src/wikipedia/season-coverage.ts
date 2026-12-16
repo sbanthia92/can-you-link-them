@@ -87,10 +87,21 @@ const LEAGUES: Record<string, string> = {
 };
 
 async function wd(params: Record<string, string>): Promise<any> {
-  const url = `${WD}?${new URLSearchParams({ format: "json", ...params })}`;
-  const r = await fetch(url, { headers: { "user-agent": UA } });
-  if (!r.ok) throw new Error(`Wikidata failed: ${url}`);
-  return r.json();
+  const url = `${WD}?${new URLSearchParams({ format: "json", maxlag: "5", ...params })}`;
+  for (let i = 0; i < 8; i++) {
+    const wait = lastCall + 1000 - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastCall = Date.now();
+    const r = await fetch(url, { headers: { "user-agent": UA, "api-user-agent": UA } });
+    if (r.ok) {
+      const body = await r.json();
+      if (!body.error) return body;
+    }
+    const after = Number(r.headers.get("retry-after")) || 10 * (i + 1);
+    console.warn(`Wikidata busy (HTTP ${r.status}); waiting ${after}s`);
+    await sleep(after * 1000);
+  }
+  throw new Error(`Wikidata failed: ${url}`);
 }
 
 /** Wikidata ids for English Wikipedia titles (redirects followed). */
