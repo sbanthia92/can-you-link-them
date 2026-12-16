@@ -32,6 +32,14 @@ describe("widgetData", () => {
     expect(d.streak).toBe(2);
   });
 
+  it("carries today's share line only once today is played", () => {
+    expect(widgetData({ 7: 3 }, { number: 7, date: "2026-12-20" }, "⭐⭐⭐ 🎯").line).toBe(
+      "⭐⭐⭐ 🎯",
+    );
+    expect(widgetData({ 6: 3 }, { number: 7, date: "2026-12-20" }, "⭐⭐⭐ 🎯").line).toBeNull();
+    expect(widgetData({ 7: 2 }, { number: 7, date: "2026-12-20" }).line).toBeNull();
+  });
+
   it("is empty for a new player", () => {
     const d = widgetData({}, { number: 1, date: "2026-12-14" });
     expect(d).toMatchObject({ streak: 0, best: 0, today: null });

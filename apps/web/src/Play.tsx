@@ -108,10 +108,13 @@ export function Play({
     if (!admin && !preview) void countPlay(store, game, app);
   }, [game, store, admin, preview, app, warmup]);
 
-  // App: keep the Home Screen widget's streak and last 7 days up to date.
+  // App: keep the Home Screen widget up to date (streak, this week, and
+  // today's result written as in the share text).
+  const shareLine = game.status === "playing" ? null : (shareText(game).split("\n")[1] ?? null);
   useEffect(() => {
-    if (app && !warmup && !admin && !preview) void updateWidget(widgetData(results, puzzle));
-  }, [app, warmup, admin, preview, results, puzzle]);
+    if (app && !warmup && !admin && !preview)
+      void updateWidget(widgetData(results, puzzle, shareLine));
+  }, [app, warmup, admin, preview, results, puzzle, shareLine]);
 
   const closePanel = () => {
     if (panel === "help" && store) safeSet(store, HELP_SEEN, "1");

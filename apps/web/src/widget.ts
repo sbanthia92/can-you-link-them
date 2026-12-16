@@ -20,6 +20,8 @@ export interface WidgetData {
   best: number;
   /** Today's stars (0 = lost), or null if today isn't played yet. */
   today: number | null;
+  /** Today's result as in the share text (e.g. "⭐⭐⭐ 🎯"), or null if not played. */
+  line: string | null;
   /** The last 7 days, oldest first, ending today. */
   days: WidgetDay[];
 }
@@ -32,7 +34,11 @@ export function addDays(date: string, days: number): string {
 }
 
 /** Builds the widget's data from the saved results, for today's puzzle. */
-export function widgetData(results: Results, today: Pick<Puzzle, "number" | "date">): WidgetData {
+export function widgetData(
+  results: Results,
+  today: Pick<Puzzle, "number" | "date">,
+  line: string | null = null,
+): WidgetData {
   const stats = computeStats(results, today.number);
   const days: WidgetDay[] = [];
   for (let i = 6; i >= 0; i--) {
@@ -46,6 +52,7 @@ export function widgetData(results: Results, today: Pick<Puzzle, "number" | "dat
     streak: stats.current,
     best: stats.best,
     today: t === undefined ? null : t,
+    line: t === undefined ? null : line,
     days,
   };
 }
