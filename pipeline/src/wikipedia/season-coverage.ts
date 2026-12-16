@@ -79,6 +79,10 @@ function namesIn(text: string): Set<string> {
   return names;
 }
 
+/** Signs that a section gives games played per player: words or stats templates. */
+const APPS =
+  /\bapps?\b|appearances|\bgoals\b|\bpld\b|\{\{\s*(fb[ _]cs|efs (player|start)|extended football squad|fb mfs|football season player stats)/i;
+
 export interface SquadInfo {
   /** Most players named in one squad / players / statistics section. */
   players: number;
@@ -105,7 +109,7 @@ export function squadInfo(wikitext: string): SquadInfo {
     if (!own && !(parentLevel && level > parentLevel)) continue;
     if (SKIP_HEAD.test(head)) continue;
     const n = namesIn(sec).size;
-    const apps = /\bapps\b|appearances|\bgoals\b|\{\{\s*fb[ _]cs/i.test(sec);
+    const apps = APPS.test(sec);
     if (n > out.players || (n === out.players && apps)) {
       out.players = n;
       out.apps = apps && n >= 15;

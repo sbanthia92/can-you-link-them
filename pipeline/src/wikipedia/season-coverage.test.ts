@@ -50,4 +50,17 @@ describe("squadInfo", () => {
     expect(info.players).toBe(16);
     expect(info.apps).toBe(true);
   });
+
+  it("reads appearances from Efs and Extended football squad templates", () => {
+    const efs = Array.from(
+      { length: 16 },
+      (_, i) => `{{Efs player|no=${i}|name=[[Player ${i}]]|pos=MF|nat=FRA |9+6|1|2|0}}`,
+    ).join("\n");
+    expect(
+      squadInfo(`==Squad statistics==\n{{Efs start|Premier League|FA Cup}}\n${efs}\n{{Efs end}}`)
+        .apps,
+    ).toBe(true);
+    const ext = efs.replace(/Efs player/g, "Extended football squad player");
+    expect(squadInfo(`==Squad==\n${ext}`).apps).toBe(true);
+  });
 });
