@@ -198,7 +198,7 @@ export function Play({
         )}
         {panel === "stats" && (
           <Sheet title="Stats" onClose={closePanel}>
-            <StatsPanel stats={stats} />
+            <StatsPanel stats={stats} cloud={app} />
           </Sheet>
         )}
 

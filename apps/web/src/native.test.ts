@@ -4,6 +4,8 @@ import {
   buzz,
   isApp,
   memoryStore,
+  mergeSaved,
+  oldGameKeys,
   nativeShare,
   openStore,
   reminderTimes,
@@ -47,5 +49,52 @@ describe("reminderTimes", () => {
   it("skips today after 9 AM, across a month end", () => {
     const t = reminderTimes(new Date(2026, 11, 31, 10, 0), false, 2);
     expect(t.map(hm)).toEqual(["1/1 9:0", "1/2 9:0"]);
+  });
+});
+
+describe("mergeSaved (iCloud sync)", () => {
+  const game = (status: string) => JSON.stringify({ status });
+  it("combines results from both, this phone winning a clash", () => {
+    const out = mergeSaved(
+      { "fsl:results": JSON.stringify({ 1: 3, 2: 0 }) },
+      { "fsl:results": JSON.stringify({ 2: 2, 3: 1 }) },
+    );
+    expect(JSON.parse(out["fsl:results"]!)).toEqual({ 1: 3, 2: 0, 3: 1 });
+  });
+  it("takes what only iCloud has, like a new phone after a reinstall", () => {
+    const out = mergeSaved(
+      {},
+      { "fsl:results": '{"5":3}', "fsl:help-seen": "1", "cylt:game:5": game("won") },
+    );
+    expect(out).toEqual({
+      "fsl:results": '{"5":3}',
+      "fsl:help-seen": "1",
+      "cylt:game:5": game("won"),
+    });
+  });
+  it("prefers a finished game over one still being played", () => {
+    expect(
+      mergeSaved({ "cylt:game:5": game("playing") }, { "cylt:game:5": game("won") })["cylt:game:5"],
+    ).toBe(game("won"));
+    expect(
+      mergeSaved({ "cylt:game:5": game("lost") }, { "cylt:game:5": game("playing") })[
+        "cylt:game:5"
+      ],
+    ).toBe(game("lost"));
+  });
+  it("ignores keys that aren't the game's", () => {
+    expect(mergeSaved({}, { other: "x" })).toEqual({});
+  });
+  it("ignores broken iCloud results", () => {
+    expect(mergeSaved({ "fsl:results": '{"1":3}' }, { "fsl:results": "oops" })).toEqual({
+      "fsl:results": '{"1":3}',
+    });
+  });
+});
+
+describe("oldGameKeys", () => {
+  it("keeps the newest games and lists the rest", () => {
+    const keys = ["fsl:results", ...Array.from({ length: 10 }, (_, i) => `cylt:game:${i + 1}`)];
+    expect(oldGameKeys(keys, 7).sort()).toEqual(["cylt:game:1", "cylt:game:2", "cylt:game:3"]);
   });
 });

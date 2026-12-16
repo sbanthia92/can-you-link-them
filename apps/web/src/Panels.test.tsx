@@ -2,7 +2,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
-import { ReminderSwitch } from "./Panels";
+import { ReminderSwitch, StatsPanel } from "./Panels";
+import { computeStats } from "./stats";
 
 afterEach(cleanup);
 
@@ -41,5 +42,16 @@ describe("ReminderSwitch", () => {
     expect(screen.getByText(/No spam/)).toBeTruthy();
     await userEvent.click(screen.getByRole("checkbox"));
     expect(calls).toEqual([true]);
+  });
+});
+
+describe("StatsPanel", () => {
+  it("says stats stay on this device on the website", () => {
+    render(<StatsPanel stats={computeStats({ 1: 3 })} />);
+    expect(screen.getByText("Kept on this device only.")).toBeTruthy();
+  });
+  it("says stats sync with iCloud in the app", () => {
+    render(<StatsPanel stats={computeStats({ 1: 3 })} cloud />);
+    expect(screen.getByText(/Synced with iCloud/)).toBeTruthy();
   });
 });
