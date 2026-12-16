@@ -54,14 +54,14 @@ async function main() {
 
   // 1. clubs in each top 5 league season
   const teamName = new Map<number, string>();
-  const teamSeasons: { teamId: number; season: number; leagueId: number }[] = [];
+  const teamSeasons: { teamId: number; season: number }[] = [];
   for (const id of Object.keys(TOP5))
     for (let s = FIRST_SEASON; s <= LAST; s++) {
       const rows = (await api.get<TeamRow>("/teams", { league: id, season: s }, s === LAST))
         .response;
       for (const r of rows) {
         teamName.set(r.team.id, r.team.name);
-        teamSeasons.push({ teamId: r.team.id, season: s, leagueId: Number(id) });
+        teamSeasons.push({ teamId: r.team.id, season: s });
       }
     }
   console.log(`${teamSeasons.length} club seasons, ${label(FIRST_SEASON)} to ${label(LAST)}`);
@@ -87,9 +87,7 @@ async function main() {
       );
       continue;
     }
-    const appeared = rows.filter(
-      (r) => appearances(r.statistics, ts.teamId, ts.leagueId, ts.season) > 0,
-    );
+    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId, ts.season) > 0);
     if (rows.length && !appeared.length)
       noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
     dropped += rows.length - appeared.length;

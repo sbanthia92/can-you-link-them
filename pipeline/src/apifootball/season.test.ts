@@ -342,26 +342,72 @@ describe("seasonLinks", () => {
 });
 
 describe("appearances", () => {
-  it("adds this team's league games that season, null as 0", () => {
+  it("adds this team's games that season, null as 0", () => {
     const stats = [
       { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: 3 } },
       { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: null } },
       { team: { id: 51 }, league: { id: 39, season: 2024 }, games: { appearences: 9 } },
       { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: 1 } },
     ];
-    expect(appearances(stats, 50, 39, 2024)).toBe(4);
-    expect(appearances(stats, 52, 39, 2024)).toBe(0);
-    expect(appearances(undefined, 50, 39, 2024)).toBe(0);
+    expect(appearances(stats, 50, 2024)).toBe(4);
+    expect(appearances(stats, 52, 2024)).toBe(0);
+    expect(appearances(undefined, 50, 2024)).toBe(0);
   });
 
-  it("leaves out cups, friendlies, the Club World Cup and other seasons", () => {
+  it("leaves out off-season games the API files under the wrong season", () => {
     // Modrić: Club World Cup (league 15) in June 2025 filed under 2025-26
-    const stats = [
-      { team: { id: 541 }, league: { id: 15, season: 2025 }, games: { appearences: 5 } },
-      { team: { id: 541 }, league: { id: 667, season: 2025 }, games: { appearences: 2 } },
-      { team: { id: 541 }, league: { id: 140, season: 2024 }, games: { appearences: 30 } },
+    const modric = [
+      {
+        team: { id: 541 },
+        league: { id: 15, name: "FIFA Club World Cup", season: 2025 },
+        games: { appearences: 6 },
+      },
     ];
-    expect(appearances(stats, 541, 140, 2025)).toBe(0);
-    expect(appearances(stats, 541, 140, 2024)).toBe(30);
+    expect(appearances(modric, 541, 2025)).toBe(0);
+    // Kerkez: August 2025 Community Shield filed under 2024-25
+    const kerkez = [
+      {
+        team: { id: 40 },
+        league: { id: 528, name: "Community Shield", season: 2024 },
+        games: { appearences: 5 },
+      },
+    ];
+    expect(appearances(kerkez, 40, 2024)).toBe(0);
+    // friendlies, with or without an id; other super cups by name
+    const other = [
+      {
+        team: { id: 50 },
+        league: { id: null, name: "Club Friendlies", season: 2015 },
+        games: { appearences: 3 },
+      },
+      {
+        team: { id: 50 },
+        league: { id: 999, name: "DFL-Supercup", season: 2015 },
+        games: { appearences: 1 },
+      },
+    ];
+    expect(appearances(other, 50, 2015)).toBe(0);
+  });
+
+  it("counts cups and European games (the API lacks many older league lines)", () => {
+    // Rooney, Man Utd 2010-11: no Premier League line in the API
+    const rooney = [
+      {
+        team: { id: 33 },
+        league: { id: null, name: "FA Cup", season: 2010 },
+        games: { appearences: 2 },
+      },
+      {
+        team: { id: 33 },
+        league: { id: null, name: "UEFA Champions League", season: 2010 },
+        games: { appearences: 9 },
+      },
+    ];
+    expect(appearances(rooney, 33, 2010)).toBe(11);
+    // a line from another season doesn't count
+    const later = [
+      { team: { id: 33 }, league: { id: 39, season: 2011 }, games: { appearences: 3 } },
+    ];
+    expect(appearances(later, 33, 2010)).toBe(0);
   });
 });

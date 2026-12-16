@@ -27,28 +27,42 @@ export interface SeasonSquad {
 /** One competition line of a player's season statistics (API-Football /players). */
 export interface SeasonStat {
   team?: { id: number } | null;
-  league?: { id?: number | null; season?: number | null } | null;
+  league?: { id?: number | null; name?: string | null; season?: number | null } | null;
   games?: { appearences?: number | null; position?: string | null } | null;
 }
 
 /**
- * League appearances for this team in this top 5 league season. Cups,
- * friendlies and the Club World Cup are left out: the API files some of them
- * under the next season (Modrić's June 2025 Club World Cup games showed up as
- * Real Madrid 2025-26).
+ * Summer and one-off games the API files under the wrong season: friendlies,
+ * the Club World Cup (Modrić's June 2025 games showed up as Real Madrid
+ * 2025-26) and the super cups (Kerkez's August 2025 Community Shield showed up
+ * as Liverpool 2024-25). League ids: 15 Club World Cup, 528 Community Shield,
+ * 529 DFL-Supercup, 526 Trophée des Champions, 547 Supercoppa, 556 Supercopa,
+ * 531 UEFA Super Cup, 667 club friendlies.
+ */
+const OFF_SEASON_IDS = new Set([15, 528, 529, 526, 547, 556, 531, 667]);
+const OFF_SEASON_NAMES =
+  /friendl|club world cup|community shield|super ?cup|supercopa|supercoppa|troph[ée]e des champions/i;
+
+export const offSeason = (st: SeasonStat): boolean =>
+  OFF_SEASON_IDS.has(st.league?.id ?? -1) || OFF_SEASON_NAMES.test(st.league?.name ?? "");
+
+/**
+ * Appearances for this team in this season, in the league, cups and European
+ * games. League games alone aren't enough: the API is missing many league
+ * lines for older seasons (Rooney's Man Utd 2010-11 has only FA Cup and
+ * Champions League lines). Off-season games are left out (see above).
  */
 export function appearances(
   stats: SeasonStat[] | undefined,
   teamId: number,
-  leagueId: number,
   season: number,
 ): number {
   return (stats ?? [])
     .filter(
       (st) =>
         st.team?.id === teamId &&
-        st.league?.id === leagueId &&
-        (st.league.season == null || st.league.season === season),
+        !offSeason(st) &&
+        (st.league?.season == null || st.league.season === season),
     )
     .reduce((n, st) => n + (st.games?.appearences ?? 0), 0);
 }
