@@ -1,7 +1,7 @@
 /**
  * Five-a-Side Link game engine. Pure TypeScript, no DOM, no network.
  * Daily puzzle: link the start player to the end player through 2 or 3
- * players in between (3 or 4 links); fewest players earns a ⚡ badge. Checked only on submit, link by link,
+ * players in between (3 or 4 links); fewest players earns a 🎯 badge. Checked only on submit, link by link,
  * against the teammate links in the pack. 1 hint and 1 lifeline per game.
  */
 export const ENGINE_VERSION = "0.4.0";

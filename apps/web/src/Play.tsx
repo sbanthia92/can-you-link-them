@@ -658,7 +658,7 @@ function Result({ game, warmup }: { game: Game; warmup: boolean }) {
                 .join(" · ")
             : "Here is a shortest answer:"}
         </div>
-        {s.shortest && <div className="badge">⚡ Shortest link: {used} players</div>}
+        {s.shortest && <div className="badge">🎯 Shortest link: {used} players</div>}
       </div>
       {won && !warmup && <Stars count={s.stars} />}
     </div>

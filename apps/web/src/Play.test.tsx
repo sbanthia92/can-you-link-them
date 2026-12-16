@@ -58,7 +58,7 @@ describe("Play", () => {
     expect(screen.getByText("Linked!")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
-      "Five-a-Side Link · Jan 1 ⭐⭐⭐ ⚡\n🔵🔵🔵🔵",
+      "Five-a-Side Link · Jan 1\n⭐⭐⭐ 🎯",
     );
     // the shortest link here needs 3 players
     expect(screen.getByText(/Shortest link: 3 players/)).toBeTruthy();
@@ -217,7 +217,7 @@ describe("Play: 2 or 3 players", () => {
   );
   const pz = { number: 3, date: "2027-01-01", start: "S", end: "E" };
 
-  it("submits with 2 players, marks Player 3 optional, and gives the ⚡ badge", async () => {
+  it("submits with 2 players, marks Player 3 optional, and gives the 🎯 badge", async () => {
     const user = userEvent.setup();
     render(<Play pack={small} puzzle={pz} now={now} />);
     expect(screen.getByRole("button", { name: /Add a 3rd player/ }).textContent).toContain(
