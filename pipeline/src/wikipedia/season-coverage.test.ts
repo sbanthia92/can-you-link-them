@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { squadTable } from "./season-coverage";
+import { squadInfo, squadTable } from "./season-coverage";
 
 describe("squadTable", () => {
   it("counts players in an appearances section", () => {
@@ -9,5 +9,37 @@ describe("squadTable", () => {
   });
   it("ignores pages without such a section", () => {
     expect(squadTable("== History ==\n[[Some Person]] apps")).toBe(0);
+  });
+});
+
+describe("squadInfo", () => {
+  it("counts a squad list made with Fs player and sortname, without appearances", () => {
+    const fs = Array.from(
+      { length: 12 },
+      (_, i) => `{{Fs player|no=${i}|nat=ESP|pos=DF|name=[[Player ${i}]]}}`,
+    ).join("\n");
+    const sn = Array.from({ length: 6 }, (_, i) => `|-\n|{{sortname|First${i}|Last${i}}}`).join(
+      "\n",
+    );
+    const info = squadInfo(
+      `== First-team squad ==\n{{Fs start}}\n${fs}\n${sn}\n{{Fs end}}\n== Transfers ==\n[[Someone Else]]`,
+    );
+    expect(info.players).toBe(18);
+    expect(info.apps).toBe(false);
+  });
+  it("sees appearances, single-name players, and skips clubs and positions", () => {
+    const rows = Array.from(
+      { length: 15 },
+      (_, i) => `|[[Player${i}]]||[[Midfielder]]||[[Arsenal F.C.]]||3`,
+    ).join("\n");
+    const info = squadInfo(
+      `== Squad statistics ==\n{| class=wikitable\n! Name !! Apps !! Goals\n${rows}\n|}`,
+    );
+    expect(info.players).toBe(15);
+    expect(info.apps).toBe(true);
+  });
+  it("ignores transfer and youth sections", () => {
+    const rows = Array.from({ length: 20 }, (_, i) => `[[Player ${i}]]`).join("\n");
+    expect(squadInfo(`== Transfers in ==\n${rows}\n== Youth squad ==\n${rows}`).players).toBe(0);
   });
 });

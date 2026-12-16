@@ -59,22 +59,56 @@ export async function findPage(club: string, season: number): Promise<string | n
   return null;
 }
 
-/** Players listed in the page's squad statistics / appearances section. */
-export function squadTable(wikitext: string): number {
-  const sections = wikitext.split(/\n(?===)/);
-  let best = 0;
-  for (const s of sections) {
-    const head = s.split("\n", 1)[0] ?? "";
-    if (!/statistic|appearance|squad|player/i.test(head)) continue;
-    if (!/(apps|appearances|\{\{\s*(fs|football squad))/i.test(s)) continue;
-    const names = new Set(
-      [...s.matchAll(/\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/g)]
-        .map((m) => m[1]!.trim())
-        .filter((n) => !/^(file|image|category):/i.test(n) && /\s/.test(n)),
-    );
-    best = Math.max(best, names.size);
+const SKIP_HEAD = /transfer|loan|youth|reserve|academy|staff|coach|kit|sponsor|fixture|result/i;
+const NOT_PERSON =
+  /^(file|image|category|wikipedia|template):|f\.c\.|\bfc\b|football|league|cup|season|national|stadium|association|captain|goalkeeper|defender|midfielder|forward|striker|united kingdom|republic|kingdom/i;
+
+/** Player names in one block of wikitext: links, {{sortname}} and name= fields. */
+function namesIn(text: string): Set<string> {
+  const names = new Set<string>();
+  for (const m of text.matchAll(/\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]/g)) {
+    const n = m[1]!.trim();
+    if (n && !NOT_PERSON.test(n)) names.add(n);
   }
-  return best;
+  for (const m of text.matchAll(/\{\{\s*sortname\s*\|([^|}]+)\|([^|}]+)/gi))
+    names.add(`${m[1]!.trim()} ${m[2]!.trim()}`);
+  for (const m of text.matchAll(/\bname\s*=\s*(?:\[\[)?([^|}\]\n]+)/gi)) {
+    const n = m[1]!.trim();
+    if (n && !NOT_PERSON.test(n)) names.add(n);
+  }
+  return names;
+}
+
+export interface SquadInfo {
+  /** Most players named in one squad / players / statistics section. */
+  players: number;
+  /** That section also gives appearances (or goals) per player. */
+  apps: boolean;
+  /** Section headings seen, for pages where no squad was found. */
+  heads: string[];
+}
+
+/** The page's best squad list: players named, and whether it has appearances. */
+export function squadInfo(wikitext: string): SquadInfo {
+  const sections = wikitext.split(/\n(?===)/);
+  const out: SquadInfo = { players: 0, apps: false, heads: [] };
+  for (const sec of sections) {
+    const head = (sec.split("\n", 1)[0] ?? "").replace(/=/g, "").trim();
+    if (head) out.heads.push(head);
+    if (!/statistic|appearance|squad|player|team/i.test(head) || SKIP_HEAD.test(head)) continue;
+    const n = namesIn(sec).size;
+    const apps = /\bapps\b|appearances|\bgoals\b|\{\{\s*fb[ _]cs/i.test(sec);
+    if (n > out.players || (n === out.players && apps)) {
+      out.players = n;
+      out.apps = apps && n >= 15;
+    } else if (apps && n >= 15) out.apps = true;
+  }
+  return out;
+}
+
+/** Players listed in the page's squad section (kept for the report). */
+export function squadTable(wikitext: string): number {
+  return squadInfo(wikitext).players;
 }
 
 const WD = "https://www.wikidata.org/w/api.php";
@@ -205,6 +239,7 @@ async function main() {
     club: string;
     page: string | null;
     players: number;
+    apps: boolean;
   }[] = [];
   for (const league of Object.values(TOP5))
     for (let s = 2005; s <= 2009; s++) {
@@ -213,12 +248,18 @@ async function main() {
       const found = await pages(want);
       clubs.forEach((c, k) => {
         const text = found.get(want[k]!);
+        const info = text ? squadInfo(text) : { players: 0, apps: false, heads: [] };
+        if (text && info.players < 15)
+          console.log(
+            `NO SQUAD ${want[k]}: ${info.players} names; headings: ${info.heads.join(" / ")}`,
+          );
         rows.push({
           league,
           season: s,
           club: c.title,
           page: text ? want[k]! : null,
-          players: text ? squadTable(text) : 0,
+          players: info.players,
+          apps: info.apps,
         });
       });
       console.log(
@@ -229,21 +270,22 @@ async function main() {
   const lines = [
     "# Wikipedia club season pages, 2005-06 to 2009-10 (coverage check)",
     "",
-    `Club seasons: ${rows.length}; with a page: ${rows.filter((r) => r.page).length}; with a usable squad table (15+ players): ${rows.filter(usable).length}.`,
+    `Club seasons: ${rows.length}; with a page: ${rows.filter((r) => r.page).length}; with a squad list (15+ players): ${rows.filter(usable).length}; with appearances too: ${rows.filter((r) => usable(r) && r.apps).length}.`,
     "",
-    "| League | Seasons | Club seasons | With page | Usable table |",
-    "|---|---|---|---|---|",
+    "| League | Seasons | Club seasons | With page | Squad list | With appearances |",
+    "|---|---|---|---|---|---|",
     ...Object.values(TOP5).map((l) => {
       const r = rows.filter((x) => x.league === l);
-      return `| ${l} | 2005-06 to 2009-10 | ${r.length} | ${r.filter((x) => x.page).length} | ${r.filter(usable).length} |`;
+      return `| ${l} | 2005-06 to 2009-10 | ${r.length} | ${r.filter((x) => x.page).length} | ${r.filter(usable).length} | ${r.filter((x) => usable(x) && x.apps).length} |`;
     }),
     "",
     "## Every club season",
     "",
-    "| League | Season | Club | Page | Players in table |",
-    "|---|---|---|---|---|",
+    "| League | Season | Club | Page | Players listed | Appearances |",
+    "|---|---|---|---|---|---|",
     ...rows.map(
-      (r) => `| ${r.league} | ${dash(r.season)} | ${r.club} | ${r.page ?? "none"} | ${r.players} |`,
+      (r) =>
+        `| ${r.league} | ${dash(r.season)} | ${r.club} | ${r.page ?? "none"} | ${r.players} | ${r.apps ? "yes" : "no"} |`,
     ),
   ];
   mkdirSync("review", { recursive: true });
