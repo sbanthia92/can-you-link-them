@@ -322,7 +322,7 @@ export function Play({
           </p>
         )}
 
-        <div className="bottom">
+        <div className={over ? "bottom done" : "bottom"}>
           {over ? (
             <>
               {store && <StatsRow stats={stats} />}
