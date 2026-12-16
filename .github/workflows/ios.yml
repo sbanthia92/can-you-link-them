@@ -46,6 +46,13 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
             CODE_SIGNING_ALLOWED=NO \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
+      - name: Add the push entitlement to the archived app
+        # The archive is built unsigned; export re-signs it with the entitlements
+        # it finds, so give the app an ad-hoc signature that carries them.
+        run: |
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          codesign --force --sign - --entitlements apps/web/ios/App/App/App.entitlements "$APP"
+          codesign -d --entitlements - "$APP"
       - name: Upload to TestFlight
         working-directory: apps/web/ios/App
         env:
