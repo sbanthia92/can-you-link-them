@@ -1,20 +1,20 @@
 # Wikipedia club season pages, 2005-06 to 2009-10 (coverage check)
 
-Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with appearances too: 163.
+Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with appearances too: 183.
 
 | League | Seasons | Club seasons | With page | Squad list | With appearances |
 |---|---|---|---|---|---|
-| Premier League | 2005-06 to 2009-10 | 100 | 100 | 100 | 86 |
-| Ligue 1 | 2005-06 to 2009-10 | 100 | 44 | 35 | 15 |
-| Bundesliga | 2005-06 to 2009-10 | 90 | 68 | 65 | 21 |
-| Serie A | 2005-06 to 2009-10 | 100 | 53 | 45 | 21 |
-| La Liga | 2005-06 to 2009-10 | 99 | 60 | 52 | 20 |
+| Premier League | 2005-06 to 2009-10 | 100 | 100 | 100 | 92 |
+| Ligue 1 | 2005-06 to 2009-10 | 100 | 44 | 35 | 16 |
+| Bundesliga | 2005-06 to 2009-10 | 90 | 68 | 65 | 26 |
+| Serie A | 2005-06 to 2009-10 | 100 | 53 | 45 | 27 |
+| La Liga | 2005-06 to 2009-10 | 99 | 60 | 52 | 22 |
 
 ## Every club season
 
 | League | Season | Club | Page | Players listed | Appearances |
 |---|---|---|---|---|---|
-| Premier League | 2005–06 | Chelsea F.C. | 2005–06 Chelsea F.C. season | 30 | no |
+| Premier League | 2005–06 | Chelsea F.C. | 2005–06 Chelsea F.C. season | 30 | yes |
 | Premier League | 2005–06 | Manchester United F.C. | 2005–06 Manchester United F.C. season | 29 | yes |
 | Premier League | 2005–06 | Liverpool F.C. | 2005–06 Liverpool F.C. season | 28 | yes |
 | Premier League | 2005–06 | Arsenal F.C. | 2005–06 Arsenal F.C. season | 34 | yes |
@@ -37,7 +37,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2006–07 | Manchester United F.C. | 2006–07 Manchester United F.C. season | 27 | yes |
 | Premier League | 2006–07 | Chelsea F.C. | 2006–07 Chelsea F.C. season | 28 | yes |
 | Premier League | 2006–07 | Liverpool F.C. | 2006–07 Liverpool F.C. season | 43 | yes |
-| Premier League | 2006–07 | Arsenal F.C. | 2006–07 Arsenal F.C. season | 27 | no |
+| Premier League | 2006–07 | Arsenal F.C. | 2006–07 Arsenal F.C. season | 27 | yes |
 | Premier League | 2006–07 | Tottenham Hotspur F.C. | 2006–07 Tottenham Hotspur F.C. season | 32 | yes |
 | Premier League | 2006–07 | Everton F.C. | 2006–07 Everton F.C. season | 23 | yes |
 | Premier League | 2006–07 | Bolton Wanderers F.C. | 2006–07 Bolton Wanderers F.C. season | 31 | yes |
@@ -56,8 +56,8 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2006–07 | Watford F.C. | 2006–07 Watford F.C. season | 56 | yes |
 | Premier League | 2007–08 | Manchester United F.C. | 2007–08 Manchester United F.C. season | 35 | yes |
 | Premier League | 2007–08 | Chelsea F.C. | 2007–08 Chelsea F.C. season | 30 | yes |
-| Premier League | 2007–08 | Arsenal F.C. | 2007–08 Arsenal F.C. season | 33 | no |
-| Premier League | 2007–08 | Liverpool F.C. | 2007–08 Liverpool F.C. season | 36 | no |
+| Premier League | 2007–08 | Arsenal F.C. | 2007–08 Arsenal F.C. season | 33 | yes |
+| Premier League | 2007–08 | Liverpool F.C. | 2007–08 Liverpool F.C. season | 36 | yes |
 | Premier League | 2007–08 | Everton F.C. | 2007–08 Everton F.C. season | 24 | yes |
 | Premier League | 2007–08 | Aston Villa F.C. | 2007–08 Aston Villa F.C. season | 21 | yes |
 | Premier League | 2007–08 | Blackburn Rovers F.C. | 2007–08 Blackburn Rovers F.C. season | 27 | yes |
@@ -77,7 +77,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2008–09 | Manchester United F.C. | 2008–09 Manchester United F.C. season | 41 | yes |
 | Premier League | 2008–09 | Liverpool F.C. | 2008–09 Liverpool F.C. season | 28 | yes |
 | Premier League | 2008–09 | Chelsea F.C. | 2008–09 Chelsea F.C. season | 26 | yes |
-| Premier League | 2008–09 | Arsenal F.C. | 2008–09 Arsenal F.C. season | 33 | no |
+| Premier League | 2008–09 | Arsenal F.C. | 2008–09 Arsenal F.C. season | 33 | yes |
 | Premier League | 2008–09 | Everton F.C. | 2008–09 Everton F.C. season | 60 | yes |
 | Premier League | 2008–09 | Aston Villa F.C. | 2008–09 Aston Villa F.C. season | 41 | yes |
 | Premier League | 2008–09 | Fulham F.C. | 2008–09 Fulham F.C. season | 37 | yes |
@@ -108,7 +108,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2009–10 | Fulham F.C. | 2009–10 Fulham F.C. season | 27 | yes |
 | Premier League | 2009–10 | Sunderland A.F.C. | 2009–10 Sunderland A.F.C. season | 27 | yes |
 | Premier League | 2009–10 | Bolton Wanderers F.C. | 2009–10 Bolton Wanderers F.C. season | 26 | yes |
-| Premier League | 2009–10 | Wolverhampton Wanderers F.C. | 2009–10 Wolverhampton Wanderers F.C. season | 46 | no |
+| Premier League | 2009–10 | Wolverhampton Wanderers F.C. | 2009–10 Wolverhampton Wanderers F.C. season | 46 | yes |
 | Premier League | 2009–10 | Wigan Athletic F.C. | 2009–10 Wigan Athletic F.C. season | 27 | yes |
 | Premier League | 2009–10 | West Ham United F.C. | 2009–10 West Ham United F.C. season | 30 | yes |
 | Premier League | 2009–10 | Burnley F.C. | 2009–10 Burnley F.C. season | 23 | yes |
@@ -156,7 +156,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Ligue 1 | 2006–07 | FC Girondins de Bordeaux | 2006–07 FC Girondins de Bordeaux season | 40 | no |
 | Ligue 1 | 2007–08 | Stade Malherbe Caen | none | 0 | no |
 | Ligue 1 | 2007–08 | AS Nancy Lorraine | 2007–08 AS Nancy Lorraine season | 0 | no |
-| Ligue 1 | 2007–08 | Olympique Lyonnais | 2007–08 Olympique Lyonnais season | 26 | no |
+| Ligue 1 | 2007–08 | Olympique Lyonnais | 2007–08 Olympique Lyonnais season | 26 | yes |
 | Ligue 1 | 2007–08 | Toulouse FC | none | 0 | no |
 | Ligue 1 | 2007–08 | Stade Rennais FC | 2007–08 Stade Rennais FC season | 16 | yes |
 | Ligue 1 | 2007–08 | FC Girondins de Bordeaux | none | 0 | no |
@@ -245,12 +245,12 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Bundesliga | 2006–07 | Hannover 96 | none | 0 | no |
 | Bundesliga | 2006–07 | Arminia Bielefeld | none | 0 | no |
 | Bundesliga | 2006–07 | FC Energie Cottbus | 2006–07 FC Energie Cottbus season | 26 | yes |
-| Bundesliga | 2006–07 | Eintracht Frankfurt | 2006–07 Eintracht Frankfurt season | 33 | no |
+| Bundesliga | 2006–07 | Eintracht Frankfurt | 2006–07 Eintracht Frankfurt season | 33 | yes |
 | Bundesliga | 2006–07 | VfL Wolfsburg | 2006–07 VfL Wolfsburg season | 39 | no |
 | Bundesliga | 2006–07 | 1. FSV Mainz 05 | none | 0 | no |
 | Bundesliga | 2006–07 | Borussia Mönchengladbach | none | 0 | no |
 | Bundesliga | 2006–07 | Alemannia Aachen | none | 0 | no |
-| Bundesliga | 2007–08 | FC Bayern Munich | 2007–08 FC Bayern Munich season | 31 | no |
+| Bundesliga | 2007–08 | FC Bayern Munich | 2007–08 FC Bayern Munich season | 31 | yes |
 | Bundesliga | 2007–08 | SV Werder Bremen | 2007–08 SV Werder Bremen season | 38 | no |
 | Bundesliga | 2007–08 | FC Schalke 04 | 2007–08 FC Schalke 04 season | 46 | no |
 | Bundesliga | 2007–08 | Hamburger SV | 2007–08 Hamburger SV season | 44 | no |
@@ -269,7 +269,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Bundesliga | 2007–08 | FC Hansa Rostock | 2007–08 FC Hansa Rostock season | 32 | no |
 | Bundesliga | 2007–08 | MSV Duisburg | none | 0 | no |
 | Bundesliga | 2008–09 | VfL Wolfsburg | 2008–09 VfL Wolfsburg season | 37 | no |
-| Bundesliga | 2008–09 | FC Bayern Munich | 2008–09 FC Bayern Munich season | 29 | no |
+| Bundesliga | 2008–09 | FC Bayern Munich | 2008–09 FC Bayern Munich season | 29 | yes |
 | Bundesliga | 2008–09 | VfB Stuttgart | 2008–09 VfB Stuttgart season | 43 | no |
 | Bundesliga | 2008–09 | Hertha BSC | 2008–09 Hertha BSC season | 41 | no |
 | Bundesliga | 2008–09 | Hamburger SV | 2008–09 Hamburger SV season | 58 | no |
@@ -279,14 +279,14 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Bundesliga | 2008–09 | Bayer 04 Leverkusen | 2008–09 Bayer 04 Leverkusen season | 30 | no |
 | Bundesliga | 2008–09 | SV Werder Bremen | 2008–09 SV Werder Bremen season | 47 | yes |
 | Bundesliga | 2008–09 | Hannover 96 | none | 0 | no |
-| Bundesliga | 2008–09 | 1. FC Köln | 2008–09 1. FC Köln season | 32 | no |
+| Bundesliga | 2008–09 | 1. FC Köln | 2008–09 1. FC Köln season | 32 | yes |
 | Bundesliga | 2008–09 | Eintracht Frankfurt | 2008–09 Eintracht Frankfurt season | 41 | no |
 | Bundesliga | 2008–09 | VfL Bochum | 2008–09 VfL Bochum season | 35 | yes |
 | Bundesliga | 2008–09 | Borussia Mönchengladbach | 2008–09 Borussia Mönchengladbach season | 53 | yes |
 | Bundesliga | 2008–09 | FC Energie Cottbus | 2008–09 FC Energie Cottbus season | 42 | no |
 | Bundesliga | 2008–09 | Karlsruher SC | none | 0 | no |
 | Bundesliga | 2008–09 | Arminia Bielefeld | none | 0 | no |
-| Bundesliga | 2009–10 | FC Bayern Munich | 2009–10 FC Bayern Munich season | 60 | no |
+| Bundesliga | 2009–10 | FC Bayern Munich | 2009–10 FC Bayern Munich season | 60 | yes |
 | Bundesliga | 2009–10 | FC Schalke 04 | 2009–10 FC Schalke 04 season | 58 | no |
 | Bundesliga | 2009–10 | SV Werder Bremen | 2009–10 SV Werder Bremen season | 41 | no |
 | Bundesliga | 2009–10 | Bayer 04 Leverkusen | 2009–10 Bayer 04 Leverkusen season | 71 | yes |
@@ -327,7 +327,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Serie A | 2006–07 | Inter Milan | 2006–07 Inter Milan season | 33 | yes |
 | Serie A | 2006–07 | AS Roma | 2006–07 AS Roma season | 45 | yes |
 | Serie A | 2006–07 | SS Lazio | 2006–07 SS Lazio season | 25 | no |
-| Serie A | 2006–07 | AC Milan | 2006–07 AC Milan season | 33 | no |
+| Serie A | 2006–07 | AC Milan | 2006–07 AC Milan season | 33 | yes |
 | Serie A | 2006–07 | Palermo FC | none | 0 | no |
 | Serie A | 2006–07 | ACF Fiorentina | 2006–07 ACF Fiorentina season | 12 | no |
 | Serie A | 2006–07 | Empoli FC | none | 0 | no |
@@ -344,9 +344,9 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Serie A | 2006–07 | AC ChievoVerona | 2006–07 AC ChievoVerona season | 44 | no |
 | Serie A | 2006–07 | Ascoli Calcio 1898 FC | none | 0 | no |
 | Serie A | 2006–07 | ACR Messina | none | 0 | no |
-| Serie A | 2007–08 | Inter Milan | 2007–08 Inter Milan season | 29 | no |
+| Serie A | 2007–08 | Inter Milan | 2007–08 Inter Milan season | 29 | yes |
 | Serie A | 2007–08 | AS Roma | 2007–08 AS Roma season | 42 | yes |
-| Serie A | 2007–08 | Juventus FC | 2007–08 Juventus FC season | 44 | no |
+| Serie A | 2007–08 | Juventus FC | 2007–08 Juventus FC season | 44 | yes |
 | Serie A | 2007–08 | ACF Fiorentina | 2007–08 ACF Fiorentina season | 30 | yes |
 | Serie A | 2007–08 | AC Milan | 2007–08 AC Milan season | 35 | yes |
 | Serie A | 2007–08 | UC Sampdoria | 2007–08 UC Sampdoria season | 27 | no |
@@ -365,7 +365,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Serie A | 2007–08 | Parma Calcio 1913 | none | 0 | no |
 | Serie A | 2007–08 | US Livorno 1915 | none | 0 | no |
 | Serie A | 2008–09 | Inter Milan | 2008–09 Inter Milan season | 27 | yes |
-| Serie A | 2008–09 | AC Milan | 2008–09 AC Milan season | 31 | no |
+| Serie A | 2008–09 | AC Milan | 2008–09 AC Milan season | 31 | yes |
 | Serie A | 2008–09 | ACF Fiorentina | 2008–09 ACF Fiorentina season | 32 | yes |
 | Serie A | 2008–09 | Palermo FC | none | 0 | no |
 | Serie A | 2008–09 | AS Roma | 2008–09 AS Roma season | 44 | yes |
@@ -384,9 +384,9 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Serie A | 2008–09 | US Lecce | 2008–09 US Lecce season | 37 | no |
 | Serie A | 2008–09 | AS Reggina 1914 | none | 0 | no |
 | Serie A | 2008–09 | AC ChievoVerona | none | 0 | no |
-| Serie A | 2009–10 | Inter Milan | 2009–10 Inter Milan season | 32 | no |
+| Serie A | 2009–10 | Inter Milan | 2009–10 Inter Milan season | 32 | yes |
 | Serie A | 2009–10 | AS Roma | 2009–10 AS Roma season | 47 | yes |
-| Serie A | 2009–10 | AC Milan | 2009–10 AC Milan season | 30 | no |
+| Serie A | 2009–10 | AC Milan | 2009–10 AC Milan season | 30 | yes |
 | Serie A | 2009–10 | UC Sampdoria | 2009–10 UC Sampdoria season | 39 | yes |
 | Serie A | 2009–10 | Palermo FC | none | 0 | no |
 | Serie A | 2009–10 | SSC Napoli | 2009–10 SSC Napoli season | 25 | no |
@@ -404,8 +404,8 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Serie A | 2009–10 | Atalanta BC | none | 0 | no |
 | Serie A | 2009–10 | Siena FC | none | 0 | no |
 | Serie A | 2009–10 | US Livorno 1915 | none | 0 | no |
-| La Liga | 2005–06 | FC Barcelona | 2005–06 FC Barcelona season | 34 | no |
-| La Liga | 2005–06 | Real Madrid CF | 2005–06 Real Madrid CF season | 26 | no |
+| La Liga | 2005–06 | FC Barcelona | 2005–06 FC Barcelona season | 34 | yes |
+| La Liga | 2005–06 | Real Madrid CF | 2005–06 Real Madrid CF season | 26 | yes |
 | La Liga | 2005–06 | Valencia CF | 2005–06 Valencia CF season | 21 | no |
 | La Liga | 2005–06 | CA Osasuna | 2005–06 CA Osasuna season | 22 | no |
 | La Liga | 2005–06 | Sevilla FC | 2005–06 Sevilla FC season | 23 | no |
