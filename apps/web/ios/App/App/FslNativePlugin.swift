@@ -1,8 +1,9 @@
 import Foundation
 import Capacitor
+import WidgetKit
 
 /// The app's own native bits that no Capacitor plugin covers:
-/// iCloud sync of saved progress.
+/// iCloud sync of saved progress, and handing data to the Home Screen widget.
 @objc(FslNativePlugin)
 public class FslNativePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "FslNativePlugin"
@@ -10,7 +11,12 @@ public class FslNativePlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "cloudGetAll", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cloudSet", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setWidget", returnType: CAPPluginReturnPromise),
     ]
+
+    /// Shared with the widget (see StreakWidget/StreakWidget.swift).
+    static let appGroup = "group.com.fiveasidelink.app"
+    static let widgetKey = "widget"
 
     private var kv: NSUbiquitousKeyValueStore { NSUbiquitousKeyValueStore.default }
 
@@ -35,6 +41,17 @@ public class FslNativePlugin: CAPPlugin, CAPBridgedPlugin {
         } else {
             kv.removeObject(forKey: key)
         }
+        call.resolve()
+    }
+
+    /// Stores the widget's data (JSON from widget.ts) and asks iOS to redraw it.
+    @objc func setWidget(_ call: CAPPluginCall) {
+        guard let json = call.getString("json") else {
+            call.reject("json is missing")
+            return
+        }
+        UserDefaults(suiteName: Self.appGroup)?.set(json, forKey: Self.widgetKey)
+        WidgetCenter.shared.reloadAllTimelines()
         call.resolve()
     }
 }

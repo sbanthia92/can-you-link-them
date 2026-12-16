@@ -46,16 +46,18 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
             CODE_SIGNING_ALLOWED=NO \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
-      - name: Add the iCloud entitlement to the archived app
+      - name: Add the iCloud and App Group entitlements to the archived app and widget
         # The archive is built unsigned; export re-signs it with the entitlements
-        # it finds, so give the app an ad-hoc signature that carries them.
+        # it finds, so give the app and its widget ad-hoc signatures that carry them.
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
           python3 -c 'import os,sys; s=open(sys.argv[1]).read().replace("$(TeamIdentifierPrefix)", os.environ["TEAM"] + ".").replace("$(CFBundleIdentifier)", "com.fiveasidelink.app"); open(sys.argv[2], "w").write(s)' \
             apps/web/ios/App/App/App.entitlements "$RUNNER_TEMP/App.entitlements"
+          codesign --force --sign - --entitlements apps/web/ios/App/StreakWidget/StreakWidget.entitlements "$APP/PlugIns/StreakWidget.appex"
           codesign --force --sign - --entitlements "$RUNNER_TEMP/App.entitlements" "$APP"
+          codesign -d --entitlements - "$APP/PlugIns/StreakWidget.appex"
           codesign -d --entitlements - "$APP"
       - name: Upload to TestFlight
         working-directory: apps/web/ios/App

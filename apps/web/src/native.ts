@@ -7,11 +7,13 @@ import { Haptics, NotificationType } from "@capacitor/haptics";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
+import type { WidgetData } from "./widget";
 
-/** The app's own Swift plugin (ios/App/App/FslNativePlugin.swift): iCloud sync. */
+/** The app's own Swift plugin (ios/App/App/FslNativePlugin.swift): iCloud sync and the widget. */
 interface FslNative {
   cloudGetAll(): Promise<{ values: Record<string, string> }>;
   cloudSet(o: { key: string; value: string | null }): Promise<void>;
+  setWidget(o: { json: string }): Promise<void>;
 }
 const Native = registerPlugin<FslNative>("FslNative");
 
@@ -127,6 +129,12 @@ export async function openStore(): Promise<SyncStore> {
     void (value === null ? Preferences.remove({ key }) : Preferences.set({ key, value }));
     if (cloud) void Native.cloudSet({ key, value }).catch(() => {});
   });
+}
+
+/** App only: hands the Home Screen widget its streak and last 7 days. */
+export async function updateWidget(data: WidgetData): Promise<void> {
+  if (!isApp()) return;
+  await Native.setWidget({ json: JSON.stringify(data) }).catch(() => {});
 }
 
 /** The iPhone share sheet in the app; null on the web (the caller falls back). */

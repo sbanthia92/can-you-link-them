@@ -6,6 +6,7 @@ import {
   memoryStore,
   mergeSaved,
   oldGameKeys,
+  updateWidget,
   nativeShare,
   openStore,
   reminderTimes,
@@ -96,5 +97,13 @@ describe("oldGameKeys", () => {
   it("keeps the newest games and lists the rest", () => {
     const keys = ["fsl:results", ...Array.from({ length: 10 }, (_, i) => `cylt:game:${i + 1}`)];
     expect(oldGameKeys(keys, 7).sort()).toEqual(["cylt:game:1", "cylt:game:2", "cylt:game:3"]);
+  });
+});
+
+describe("updateWidget", () => {
+  it("does nothing on the website", async () => {
+    await expect(
+      updateWidget({ date: "2026-12-20", streak: 1, best: 1, today: 3, days: [] }),
+    ).resolves.toBeUndefined();
   });
 });

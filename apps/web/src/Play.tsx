@@ -16,7 +16,7 @@ import {
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
-import { buzz, setReminder } from "./native";
+import { buzz, setReminder, updateWidget } from "./native";
 import { untilMidnight } from "./data";
 import { Icon, Stars } from "./icons";
 import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
@@ -25,6 +25,7 @@ import { Sheet } from "./Sheet";
 import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
+import { widgetData } from "./widget";
 import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
 
 interface Props {
@@ -106,6 +107,11 @@ export function Play({
     setResults(recordResult(store, game));
     if (!admin && !preview) void countPlay(store, game, app);
   }, [game, store, admin, preview, app, warmup]);
+
+  // App: keep the Home Screen widget's streak and last 7 days up to date.
+  useEffect(() => {
+    if (app && !warmup && !admin && !preview) void updateWidget(widgetData(results, puzzle));
+  }, [app, warmup, admin, preview, results, puzzle]);
 
   const closePanel = () => {
     if (panel === "help" && store) safeSet(store, HELP_SEEN, "1");
