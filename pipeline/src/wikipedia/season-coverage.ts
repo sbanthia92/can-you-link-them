@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- loose Wikipedia/Wikidata JSON */
 /**
  * Measuring only, no data changes: for each top 5 league club season from
  * 2005-06 to 2009-10, does English Wikipedia have a club season page with a
@@ -6,14 +7,12 @@
  * Writes pipeline/review/wikipedia-coverage.md. Runs in GitHub Actions.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { ApiFootball } from "../apifootball/client";
 import { TOP5 } from "../apifootball/season";
 
 const WIKI = "https://en.wikipedia.org/w/api.php";
 const UA = "FiveASideLink-data-check/1.0 (season coverage)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function wiki(params: Record<string, string>): Promise<any> {
   const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
   for (let i = 0; i < 4; i++) {
@@ -72,8 +71,107 @@ export function squadTable(wikitext: string): number {
   return best;
 }
 
+const WD = "https://www.wikidata.org/w/api.php";
+const LEAGUES: Record<string, string> = {
+  "Premier League": "Premier League",
+  "La Liga": "La Liga",
+  "Serie A": "Serie A",
+  Bundesliga: "Bundesliga",
+  "Ligue 1": "Ligue 1",
+};
+
+async function wd(params: Record<string, string>): Promise<any> {
+  const url = `${WD}?${new URLSearchParams({ format: "json", ...params })}`;
+  const r = await fetch(url, { headers: { "user-agent": UA } });
+  if (!r.ok) throw new Error(`Wikidata failed: ${url}`);
+  return r.json();
+}
+
+/** Wikidata ids for English Wikipedia titles (redirects followed). */
+async function qids(titles: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (let i = 0; i < titles.length; i += 50) {
+    const r = await wiki({
+      action: "query",
+      prop: "pageprops",
+      ppprop: "wikibase_item",
+      redirects: "1",
+      titles: titles.slice(i, i + 50).join("|"),
+    });
+    const back = new Map<string, string>();
+    for (const x of r.query?.normalized ?? []) back.set(x.to, x.from);
+    for (const x of r.query?.redirects ?? []) back.set(x.to, back.get(x.from) ?? x.from);
+    for (const p of r.query?.pages ?? [])
+      if (p.pageprops?.wikibase_item)
+        out.set(back.get(p.title) ?? p.title, p.pageprops.wikibase_item);
+  }
+  return out;
+}
+
+/** Clubs in a league season: Wikidata "participating team", else linked football clubs. */
+async function clubsOf(leagueSeasonTitle: string): Promise<{ title: string; how: string }[]> {
+  const q = (await qids([leagueSeasonTitle])).get(leagueSeasonTitle);
+  let ids: string[] = [];
+  let how = "wikidata";
+  if (q) {
+    const e = (await wd({ action: "wbgetentities", ids: q, props: "claims" })).entities[q];
+    ids = (e?.claims?.P1923 ?? [])
+      .map((c: any) => c.mainsnak?.datavalue?.value?.id)
+      .filter(Boolean);
+  }
+  if (ids.length < 15) {
+    how = "page links";
+    const r = await wiki({
+      action: "parse",
+      page: leagueSeasonTitle,
+      prop: "links",
+      redirects: "1",
+    });
+    const titles: string[] = (r.parse?.links ?? [])
+      .filter((l: any) => l.ns === 0 && l.exists)
+      .map((l: any) => l.title);
+    const m = await qids(titles);
+    const cand = [...new Set(m.values())];
+    ids = [];
+    for (let i = 0; i < cand.length; i += 50) {
+      const es = (
+        await wd({ action: "wbgetentities", ids: cand.slice(i, i + 50).join("|"), props: "claims" })
+      ).entities;
+      for (const [id, e] of Object.entries<any>(es))
+        if ((e.claims?.P31 ?? []).some((c: any) => c.mainsnak?.datavalue?.value?.id === "Q476028"))
+          ids.push(id);
+    }
+  }
+  const titles: { title: string; how: string }[] = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const es = (
+      await wd({
+        action: "wbgetentities",
+        ids: ids.slice(i, i + 50).join("|"),
+        props: "sitelinks",
+        sitefilter: "enwiki",
+      })
+    ).entities;
+    for (const e of Object.values<any>(es))
+      if (e.sitelinks?.enwiki?.title) titles.push({ title: e.sitelinks.enwiki.title, how });
+  }
+  return titles;
+}
+
+/** The club's season page, if it exists ("2005–06 Arsenal F.C. season"). */
+async function seasonPage(clubTitle: string, season: number): Promise<string | null> {
+  const base = clubTitle.replace(/ \(.*\)$/, "");
+  const r = await wiki({
+    action: "query",
+    titles: `${dash(season)} ${base} season`,
+    redirects: "1",
+  });
+  const p = r.query?.pages?.[0];
+  if (p && !p.missing && /season/i.test(p.title)) return p.title;
+  return findPage(base, season);
+}
+
 async function main() {
-  const api = ApiFootball.fromEnv(process.env.AF_CACHE ?? ".cache/apifootball");
   const rows: {
     league: string;
     season: number;
@@ -81,21 +179,20 @@ async function main() {
     page: string | null;
     players: number;
   }[] = [];
-  for (const [id, league] of Object.entries(TOP5))
+  for (const league of Object.values(TOP5))
     for (let s = 2005; s <= 2009; s++) {
-      const teams = (await api.get<{ team: { name: string } }>("/teams", { league: id, season: s }))
-        .response;
-      for (const t of teams) {
-        const page = await findPage(t.team.name, s);
+      const clubs = await clubsOf(`${dash(s)} ${LEAGUES[league]}`);
+      for (const c of clubs) {
+        const page = await seasonPage(c.title, s);
         let players = 0;
         if (page) {
           const p = await wiki({ action: "parse", page, prop: "wikitext" });
           players = squadTable(p.parse?.wikitext ?? "");
         }
-        rows.push({ league, season: s, club: t.team.name, page, players });
-        await sleep(200);
+        rows.push({ league, season: s, club: c.title, page, players });
+        await sleep(100);
       }
-      console.log(`${league} ${dash(s)}: ${teams.length} clubs`);
+      console.log(`${league} ${dash(s)}: ${clubs.length} clubs (${clubs[0]?.how ?? "-"})`);
     }
   const usable = (r: (typeof rows)[number]) => r.players >= 15;
   const lines = [
