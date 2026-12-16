@@ -94,7 +94,7 @@ async function wd(params: Record<string, string>): Promise<any> {
     lastCall = Date.now();
     const r = await fetch(url, { headers: { "user-agent": UA, "api-user-agent": UA } });
     if (r.ok) {
-      const body = await r.json();
+      const body: any = await r.json();
       if (!body.error) return body;
     }
     const after = Number(r.headers.get("retry-after")) || 10 * (i + 1);
