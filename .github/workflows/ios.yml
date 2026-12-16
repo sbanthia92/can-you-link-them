@@ -103,7 +103,7 @@ jobs:
           # Print the parts that explain a failure, since the artifact is hard to open from a phone.
           for f in $(find "$RUNNER_TEMP/distlogs" -type f -name '*.log'); do
             echo "=== $f"
-            grep -n -i -E "error|fail|denied|forbidden|unauthori|401|403|capabilit|entitlement|profile|certificate" "$f" | cut -c1-400 | head -80
+            grep -n -i -E "\"(detail|title|code|status)\"|NSLocalizedDescription|Authentication|not authorized|forbidden|Code = [1-9]|capabilityType|appGroups|identifier\" :" "$f" | cut -c1-300 | head -150
           done
       - uses: actions/upload-artifact@v4
         if: always()
