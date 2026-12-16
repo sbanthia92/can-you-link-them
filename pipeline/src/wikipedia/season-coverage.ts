@@ -92,10 +92,18 @@ export interface SquadInfo {
 export function squadInfo(wikitext: string): SquadInfo {
   const sections = wikitext.split(/\n(?===)/);
   const out: SquadInfo = { players: 0, apps: false, heads: [] };
+  // Subsections count when their parent heading does ("Player statistics" > "Premier League").
+  let parentLevel = 0;
   for (const sec of sections) {
-    const head = (sec.split("\n", 1)[0] ?? "").replace(/=/g, "").trim();
+    const line = sec.split("\n", 1)[0] ?? "";
+    const level = /^(=+)/.exec(line)?.[1]!.length ?? 0;
+    const head = line.replace(/=/g, "").trim();
     if (head) out.heads.push(head);
-    if (!/statistic|appearance|squad|player|team/i.test(head) || SKIP_HEAD.test(head)) continue;
+    const own = /statistic|appearance|squad|player|team/i.test(head) && !SKIP_HEAD.test(head);
+    if (own) parentLevel = level;
+    else if (level <= parentLevel) parentLevel = 0;
+    if (!own && !(parentLevel && level > parentLevel)) continue;
+    if (SKIP_HEAD.test(head)) continue;
     const n = namesIn(sec).size;
     const apps = /\bapps\b|appearances|\bgoals\b|\{\{\s*fb[ _]cs/i.test(sec);
     if (n > out.players || (n === out.players && apps)) {

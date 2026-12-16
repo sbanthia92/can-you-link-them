@@ -42,4 +42,12 @@ describe("squadInfo", () => {
     const rows = Array.from({ length: 20 }, (_, i) => `[[Player ${i}]]`).join("\n");
     expect(squadInfo(`== Transfers in ==\n${rows}\n== Youth squad ==\n${rows}`).players).toBe(0);
   });
+
+  it("counts a stats table in a subsection of Player statistics, not of Match results", () => {
+    const rows = Array.from({ length: 16 }, (_, i) => `|[[Player ${i}]]||3`).join("\n");
+    const text = `== Match results ==\n=== Premier League ===\n[[A B]] [[C D]]\n== Player statistics ==\n=== Premier League ===\n{| class=wikitable\n! Name !! Apps\n${rows}\n|}\n== References ==`;
+    const info = squadInfo(text);
+    expect(info.players).toBe(16);
+    expect(info.apps).toBe(true);
+  });
 });
