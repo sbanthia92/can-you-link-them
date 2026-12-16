@@ -15,7 +15,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let lastCall = 0;
 async function wiki(params: Record<string, string>): Promise<any> {
-  const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params })}`;
+  const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", maxlag: "30", ...params })}`;
   for (let i = 0; i < 8; i++) {
     const wait = lastCall + 1000 - Date.now();
     if (wait > 0) await sleep(wait);
@@ -121,8 +121,8 @@ const LEAGUES: Record<string, string> = {
 };
 
 async function wd(params: Record<string, string>): Promise<any> {
-  const url = `${WD}?${new URLSearchParams({ format: "json", maxlag: "5", ...params })}`;
-  for (let i = 0; i < 8; i++) {
+  const url = `${WD}?${new URLSearchParams({ format: "json", maxlag: "30", ...params })}`;
+  for (let i = 0; i < 15; i++) {
     const wait = lastCall + 1000 - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
@@ -131,7 +131,7 @@ async function wd(params: Record<string, string>): Promise<any> {
       const body: any = await r.json();
       if (!body.error) return body;
     }
-    const after = Number(r.headers.get("retry-after")) || 10 * (i + 1);
+    const after = Math.max(Number(r.headers.get("retry-after")) || 0, 10 * (i + 1));
     console.warn(`Wikidata busy (HTTP ${r.status}); waiting ${after}s`);
     await sleep(after * 1000);
   }
