@@ -15,7 +15,7 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
-import { DetailsCollector } from "./details";
+import { DetailsCollector, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
@@ -87,7 +87,7 @@ async function main() {
       );
       continue;
     }
-    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId) > 0);
+    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId, ts.season) > 0);
     if (rows.length && !appeared.length)
       noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
     dropped += rows.length - appeared.length;
@@ -161,7 +161,7 @@ async function main() {
       id: p.id,
       name: shown.get(p.id)!,
       fame: p.sitelinks,
-      ...details.get(apiId.get(p.id)),
+      ...withFallback(details.get(apiId.get(p.id)), p.position),
     })),
     squadsFrom(seasons, teamName),
   );

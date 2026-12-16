@@ -24,6 +24,25 @@ const POSITION: Record<string, string> = {
   Attacker: "Forward",
 };
 
+/** Wikidata's position words, as the four shown in search. */
+export function wikidataPosition(pos: string | null | undefined): string | undefined {
+  const p = (pos ?? "").toLowerCase();
+  if (!p) return undefined;
+  if (/goalkeeper/.test(p)) return "Goalkeeper";
+  if (/defensive midfield/.test(p)) return "Midfielder";
+  if (/defender|back|stopper|sweeper|libero/.test(p)) return "Defender";
+  if (/midfield|wing half|playmaker/.test(p)) return "Midfielder";
+  if (/forward|striker|winger|attacker/.test(p)) return "Forward";
+  return undefined;
+}
+
+/** API-Football's details, with Wikidata's position when the API has none. */
+export function withFallback(d: Details, wikidata: string | null | undefined): Details {
+  if (d.position) return d;
+  const position = wikidataPosition(wikidata);
+  return position ? { ...d, position } : d;
+}
+
 export class DetailsCollector {
   private acc = new Map<number, Acc>();
 
