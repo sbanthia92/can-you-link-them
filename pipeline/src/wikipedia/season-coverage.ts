@@ -18,7 +18,8 @@ async function wiki(params: Record<string, string>): Promise<any> {
   for (let i = 0; i < 4; i++) {
     const r = await fetch(url, { headers: { "user-agent": UA } });
     if (r.ok) return r.json();
-    await sleep(2000 * (i + 1));
+    console.warn(`HTTP ${r.status} from Wikipedia; retrying`);
+    await sleep(5000 * (i + 1));
   }
   throw new Error(`Wikipedia failed: ${url}`);
 }
@@ -186,11 +187,15 @@ async function main() {
         const page = await seasonPage(c.title, s);
         let players = 0;
         if (page) {
-          const p = await wiki({ action: "parse", page, prop: "wikitext" });
-          players = squadTable(p.parse?.wikitext ?? "");
+          try {
+            const p = await wiki({ action: "parse", page, prop: "wikitext", redirects: "1" });
+            players = squadTable(p.parse?.wikitext ?? "");
+          } catch (e) {
+            console.warn(String(e));
+          }
         }
         rows.push({ league, season: s, club: c.title, page, players });
-        await sleep(100);
+        await sleep(300);
       }
       console.log(`${league} ${dash(s)}: ${clubs.length} clubs (${clubs[0]?.how ?? "-"})`);
     }
