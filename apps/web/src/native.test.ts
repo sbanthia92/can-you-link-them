@@ -103,7 +103,7 @@ describe("oldGameKeys", () => {
 describe("updateWidget", () => {
   it("does nothing on the website", async () => {
     await expect(
-      updateWidget({ date: "2026-12-20", streak: 1, best: 1, today: 3, days: [] }),
+      updateWidget({ date: "2026-12-20", streak: 1, best: 1, today: 3, line: "⭐⭐⭐", days: [] }),
     ).resolves.toBeUndefined();
   });
 });
