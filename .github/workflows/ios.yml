@@ -100,6 +100,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/distlogs"
           find /var/folders "$TMPDIR" -maxdepth 5 -name '*.xcdistributionlogs' -exec cp -R {} "$RUNNER_TEMP/distlogs/" \; 2>/dev/null || true
           ls -R "$RUNNER_TEMP/distlogs" | head -50
+          # Print the parts that explain a failure, since the artifact is hard to open from a phone.
+          for f in $(find "$RUNNER_TEMP/distlogs" -type f -name '*.log'); do
+            echo "=== $f"
+            grep -n -i -E "error|fail|denied|forbidden|unauthori|401|403|capabilit|entitlement|profile|certificate" "$f" | cut -c1-400 | head -80
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
