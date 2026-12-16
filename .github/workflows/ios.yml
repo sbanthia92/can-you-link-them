@@ -5,13 +5,24 @@ name: iOS app to TestFlight
 # ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API key) and APPLE_TEAM_ID.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac to build on (pick another when GitHub has no free Macs of one type)
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15, macos-15-intel]
 
 jobs:
   testflight:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Use the newest Xcode 26 on this Mac
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
