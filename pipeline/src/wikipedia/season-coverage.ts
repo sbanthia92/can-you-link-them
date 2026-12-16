@@ -13,13 +13,18 @@ const WIKI = "https://en.wikipedia.org/w/api.php";
 const UA = "FiveASideLink-data-check/1.0 (season coverage)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+let lastCall = 0;
 async function wiki(params: Record<string, string>): Promise<any> {
-  const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
-  for (let i = 0; i < 4; i++) {
-    const r = await fetch(url, { headers: { "user-agent": UA } });
+  const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params })}`;
+  for (let i = 0; i < 8; i++) {
+    const wait = lastCall + 1000 - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastCall = Date.now();
+    const r = await fetch(url, { headers: { "user-agent": UA, "api-user-agent": UA } });
     if (r.ok) return r.json();
-    console.warn(`HTTP ${r.status} from Wikipedia; retrying`);
-    await sleep(5000 * (i + 1));
+    const after = Number(r.headers.get("retry-after")) || 10 * (i + 1);
+    console.warn(`HTTP ${r.status} from Wikipedia; waiting ${after}s`);
+    await sleep(after * 1000);
   }
   throw new Error(`Wikipedia failed: ${url}`);
 }
@@ -159,17 +164,27 @@ async function clubsOf(leagueSeasonTitle: string): Promise<{ title: string; how:
   return titles;
 }
 
-/** The club's season page, if it exists ("2005–06 Arsenal F.C. season"). */
-async function seasonPage(clubTitle: string, season: number): Promise<string | null> {
-  const base = clubTitle.replace(/ \(.*\)$/, "");
-  const r = await wiki({
-    action: "query",
-    titles: `${dash(season)} ${base} season`,
-    redirects: "1",
-  });
-  const p = r.query?.pages?.[0];
-  if (p && !p.missing && /season/i.test(p.title)) return p.title;
-  return findPage(base, season);
+/** Wikitext of existing pages, by asked title (redirects followed), 20 at a time. */
+async function pages(titles: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (let i = 0; i < titles.length; i += 20) {
+    const r = await wiki({
+      action: "query",
+      prop: "revisions",
+      rvprop: "content",
+      rvslots: "main",
+      redirects: "1",
+      titles: titles.slice(i, i + 20).join("|"),
+    });
+    const back = new Map<string, string>();
+    for (const x of r.query?.normalized ?? []) back.set(x.to, x.from);
+    for (const x of r.query?.redirects ?? []) back.set(x.to, back.get(x.from) ?? x.from);
+    for (const p of r.query?.pages ?? []) {
+      const text = p.revisions?.[0]?.slots?.main?.content;
+      if (!p.missing && text) out.set(back.get(p.title) ?? p.title, text);
+    }
+  }
+  return out;
 }
 
 async function main() {
@@ -183,21 +198,21 @@ async function main() {
   for (const league of Object.values(TOP5))
     for (let s = 2005; s <= 2009; s++) {
       const clubs = await clubsOf(`${dash(s)} ${LEAGUES[league]}`);
-      for (const c of clubs) {
-        const page = await seasonPage(c.title, s);
-        let players = 0;
-        if (page) {
-          try {
-            const p = await wiki({ action: "parse", page, prop: "wikitext", redirects: "1" });
-            players = squadTable(p.parse?.wikitext ?? "");
-          } catch (e) {
-            console.warn(String(e));
-          }
-        }
-        rows.push({ league, season: s, club: c.title, page, players });
-        await sleep(300);
-      }
-      console.log(`${league} ${dash(s)}: ${clubs.length} clubs (${clubs[0]?.how ?? "-"})`);
+      const want = clubs.map((c) => `${dash(s)} ${c.title.replace(/ \(.*\)$/, "")} season`);
+      const found = await pages(want);
+      clubs.forEach((c, k) => {
+        const text = found.get(want[k]!);
+        rows.push({
+          league,
+          season: s,
+          club: c.title,
+          page: text ? want[k]! : null,
+          players: text ? squadTable(text) : 0,
+        });
+      });
+      console.log(
+        `${league} ${dash(s)}: ${clubs.length} clubs (${clubs[0]?.how ?? "-"}), ${found.size} pages`,
+      );
     }
   const usable = (r: (typeof rows)[number]) => r.players >= 15;
   const lines = [
