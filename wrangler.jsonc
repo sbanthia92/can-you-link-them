@@ -3,10 +3,16 @@
 {
   "name": "can-you-link-them",
   "compatibility_date": "2026-12-01",
+  // Serves the static site, plus the push reminder API under /api/push/.
+  "main": "./apps/web/src/worker.ts",
   "assets": {
     "directory": "./apps/web/dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
   },
+  // Phones that turned on the daily push reminder. Created on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "fiveasidelink-push" }],
   // Lets Cloudflare build a preview for each pull request (`wrangler preview`).
   "previews": {},
 }
