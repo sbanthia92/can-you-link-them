@@ -344,3 +344,40 @@ describe("search keys", () => {
     expect(screen.getByRole("link", { name: "hello@fiveasidelink.com" })).toBeTruthy();
   });
 });
+
+describe("Play warm-up", () => {
+  const memStore = () => {
+    const m = new Map<string, string>([["fsl:help-seen", "1"]]);
+    return {
+      m,
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+  };
+
+  it("is a practice round that is never saved or counted", async () => {
+    const user = userEvent.setup();
+    const store = memStore();
+    let done = 0;
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} warmup={() => done++} />);
+    expect(screen.getByText("Practice round")).toBeTruthy();
+    expect(screen.getByText(/doesn't count toward your stats/)).toBeTruthy();
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText("Nice, you've got it")).toBeTruthy();
+    expect(screen.queryByLabelText("Share preview")).toBeNull();
+    expect([...store.m.keys()]).toEqual(["fsl:help-seen"]);
+    await user.click(screen.getByRole("button", { name: /Play today's puzzle/ }));
+    expect(done).toBe(1);
+  });
+
+  it("can be skipped", async () => {
+    const user = userEvent.setup();
+    let done = 0;
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={memStore()} warmup={() => done++} />);
+    await user.click(screen.getByRole("button", { name: "Skip to today's puzzle" }));
+    expect(done).toBe(1);
+  });
+});

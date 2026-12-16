@@ -234,6 +234,27 @@ button.card {
 .note.hint .note-title {
   color: var(--hint);
 }
+.note.warm {
+  background: var(--surface);
+  border: 1px dashed var(--good);
+}
+.note.warm .note-title {
+  color: var(--good);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.link-btn {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--good);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .note.bad {
   background: var(--surface);
   border: 1px solid var(--bad);
