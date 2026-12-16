@@ -19,6 +19,7 @@ describe("search", () => {
   });
   it("matches words in any order", () => expect(ids("one carl")).toEqual(["C1"]));
   it("finds text inside a name", () => expect(ids("olf")).toEqual(["L"]));
+  it("finds a name typed without spaces", () => expect(ids("lonewolf")).toEqual(["L"]));
   it("caps results", () => expect(ids("an", 2)).toHaveLength(2));
 });
 

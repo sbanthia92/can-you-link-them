@@ -60,6 +60,8 @@ export function search(pack: Pack, query: string, limit = 6): Player[] {
       const words = allWords[i]!;
       if (tokens.every((t) => words.some((w) => w.startsWith(t)))) rank = 1;
       else if (key.includes(q)) rank = 2;
+      // "vanpersie" finds "robin van persie": compare with the spaces removed
+      else if (key.replace(/ /g, "").includes(q.replace(/ /g, ""))) rank = 2;
       else {
         if (typo) near.push(i);
         return;

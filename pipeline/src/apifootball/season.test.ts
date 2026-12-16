@@ -342,15 +342,26 @@ describe("seasonLinks", () => {
 });
 
 describe("appearances", () => {
-  it("adds appearances for this team over all competitions, null as 0", () => {
+  it("adds this team's league games that season, null as 0", () => {
     const stats = [
-      { team: { id: 50 }, games: { appearences: 3 } },
-      { team: { id: 50 }, games: { appearences: null } },
-      { team: { id: 51 }, games: { appearences: 9 } },
-      { team: { id: 50 }, games: { appearences: 1 } },
+      { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: 3 } },
+      { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: null } },
+      { team: { id: 51 }, league: { id: 39, season: 2024 }, games: { appearences: 9 } },
+      { team: { id: 50 }, league: { id: 39, season: 2024 }, games: { appearences: 1 } },
     ];
-    expect(appearances(stats, 50)).toBe(4);
-    expect(appearances(stats, 52)).toBe(0);
-    expect(appearances(undefined, 50)).toBe(0);
+    expect(appearances(stats, 50, 39, 2024)).toBe(4);
+    expect(appearances(stats, 52, 39, 2024)).toBe(0);
+    expect(appearances(undefined, 50, 39, 2024)).toBe(0);
+  });
+
+  it("leaves out cups, friendlies, the Club World Cup and other seasons", () => {
+    // Modrić: Club World Cup (league 15) in June 2025 filed under 2025-26
+    const stats = [
+      { team: { id: 541 }, league: { id: 15, season: 2025 }, games: { appearences: 5 } },
+      { team: { id: 541 }, league: { id: 667, season: 2025 }, games: { appearences: 2 } },
+      { team: { id: 541 }, league: { id: 140, season: 2024 }, games: { appearences: 30 } },
+    ];
+    expect(appearances(stats, 541, 140, 2025)).toBe(0);
+    expect(appearances(stats, 541, 140, 2024)).toBe(30);
   });
 });

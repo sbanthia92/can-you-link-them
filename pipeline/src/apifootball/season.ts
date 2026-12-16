@@ -27,13 +27,29 @@ export interface SeasonSquad {
 /** One competition line of a player's season statistics (API-Football /players). */
 export interface SeasonStat {
   team?: { id: number } | null;
+  league?: { id?: number | null; season?: number | null } | null;
   games?: { appearences?: number | null; position?: string | null } | null;
 }
 
-/** Appearances for this team that season, over every competition listed. */
-export function appearances(stats: SeasonStat[] | undefined, teamId: number): number {
+/**
+ * League appearances for this team in this top 5 league season. Cups,
+ * friendlies and the Club World Cup are left out: the API files some of them
+ * under the next season (Modrić's June 2025 Club World Cup games showed up as
+ * Real Madrid 2025-26).
+ */
+export function appearances(
+  stats: SeasonStat[] | undefined,
+  teamId: number,
+  leagueId: number,
+  season: number,
+): number {
   return (stats ?? [])
-    .filter((st) => st.team?.id === teamId)
+    .filter(
+      (st) =>
+        st.team?.id === teamId &&
+        st.league?.id === leagueId &&
+        (st.league.season == null || st.league.season === season),
+    )
     .reduce((n, st) => n + (st.games?.appearences ?? 0), 0);
 }
 

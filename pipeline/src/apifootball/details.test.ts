@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DetailsCollector } from "./details";
+import { DetailsCollector, wikidataPosition, withFallback } from "./details";
 
 const stat = (position: string, appearences: number) => ({
   team: { id: 1 },
@@ -25,5 +25,31 @@ describe("DetailsCollector", () => {
     expect(d.get(7)).toEqual({ nationality: "Spain" });
     expect(d.get(8)).toEqual({});
     expect(d.get(undefined)).toEqual({});
+  });
+});
+
+describe("wikidataPosition", () => {
+  it("maps Wikidata words to the four positions", () => {
+    expect(wikidataPosition("forward")).toBe("Forward");
+    expect(wikidataPosition("centre-forward")).toBe("Forward");
+    expect(wikidataPosition("left winger")).toBe("Forward");
+    expect(wikidataPosition("centre-back")).toBe("Defender");
+    expect(wikidataPosition("full-back")).toBe("Defender");
+    expect(wikidataPosition("defensive midfielder")).toBe("Midfielder");
+    expect(wikidataPosition("wing half")).toBe("Midfielder");
+    expect(wikidataPosition("goalkeeper")).toBe("Goalkeeper");
+    expect(wikidataPosition("point guard")).toBeUndefined();
+    expect(wikidataPosition(null)).toBeUndefined();
+  });
+});
+
+describe("withFallback", () => {
+  it("keeps API-Football's position, else uses Wikidata's", () => {
+    expect(withFallback({ position: "Midfielder" }, "forward")).toEqual({ position: "Midfielder" });
+    expect(withFallback({ nationality: "Portugal" }, "forward")).toEqual({
+      nationality: "Portugal",
+      position: "Forward",
+    });
+    expect(withFallback({}, null)).toEqual({});
   });
 });
