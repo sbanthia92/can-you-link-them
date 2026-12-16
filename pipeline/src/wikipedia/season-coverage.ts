@@ -257,6 +257,12 @@ async function main() {
       clubs.forEach((c, k) => {
         const text = found.get(want[k]!);
         const info = text ? squadInfo(text) : { players: 0, apps: false, heads: [] };
+        if (text && league === "Premier League" && info.players >= 15 && !info.apps) {
+          const at = text.search(/==[^=\n]*statistic/i);
+          console.log(
+            `NO APPS ${want[k]}: ${JSON.stringify(text.slice(Math.max(at, 0), Math.max(at, 0) + 1500))}`,
+          );
+        }
         if (text && info.players < 15)
           console.log(
             `NO SQUAD ${want[k]}: ${info.players} names; headings: ${info.heads.join(" / ")}`,
