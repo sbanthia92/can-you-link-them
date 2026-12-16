@@ -171,7 +171,7 @@ export interface Score {
   tries: number;
   hintUsed: boolean;
   lifelineUsed: boolean;
-  /** Won with the fewest players possible (the ⚡ badge). */
+  /** Won with the fewest players possible (the 🎯 badge). */
   shortest: boolean;
 }
 
@@ -196,12 +196,15 @@ function won(game: Game): number {
 }
 
 /**
- * Spoiler-free share text, one row per try (blue = good link, orange = broken;
- * colour-blind safe), ⚡ for a shortest-link win:
- *   Five-a-Side Link · Dec 15 ⭐⭐ ⚡
- *   🔵🟠🔵🔵
- *   🔵🔵🔵🔵
- *   💡
+ * Spoiler-free share text: the date, then the score with what it cost, in
+ * football terms (a wrong try is a yellow card, a second one a red):
+ *   Five-a-Side Link · Dec 16
+ *   ⭐⭐⭐ 🎯        perfect, shortest link
+ *   ⭐⭐ · 💡       used the hint
+ *   ⭐⭐ · 🟨       used the lifeline
+ *   ⭐ · 💡 🟨      used both
+ *   🟨🟥           lost
+ *   🏳️             gave up
  */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -213,17 +216,14 @@ function shortDate(date: string): string {
 
 export function shareText(game: Game, url?: string): string {
   const s = score(game);
-  const head = `Five-a-Side Link · ${shortDate(game.puzzle.date)} ${
-    s.result === "won"
-      ? "⭐".repeat(s.stars) + (s.shortest ? " ⚡" : "")
-      : s.result === "lost"
-        ? "❌"
-        : ""
-  }`.trimEnd();
-  const rows = game.submissions.map((sub) => sub.links.map((l) => (l.link ? "🔵" : "🟠")).join(""));
-  if (game.gaveUp) rows.push("🏳️");
-  const lines = [head, ...rows];
-  if (s.hintUsed) lines.push("💡");
+  let line: string;
+  if (game.gaveUp) line = "🏳️";
+  else if (s.result === "lost") line = "🟨🟥";
+  else {
+    const cost = [s.hintUsed && "💡", s.tries > 1 && "🟨"].filter(Boolean).join(" ");
+    line = "⭐".repeat(s.stars) + (s.shortest ? " 🎯" : "") + (cost ? ` · ${cost}` : "");
+  }
+  const lines = [`Five-a-Side Link · ${shortDate(game.puzzle.date)}`, line];
   if (url) lines.push(url);
   return lines.join("\n");
 }

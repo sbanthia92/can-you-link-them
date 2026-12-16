@@ -18,15 +18,17 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         <li>National teams don&apos;t count.</li>
         <li>Links are checked only when you submit.</li>
         <li>
-          <b>1 lifeline:</b> one wrong submit is allowed. Broken links get an orange frown.
+          <b>🟨 Yellow card (your 1 lifeline):</b> one wrong submit is allowed. Broken links get an
+          orange frown. A second wrong submit is a <b>🟥 red card</b> and ends the game.
         </li>
         <li>
-          <b>1 hint:</b> it costs a star.
+          <b>💡 1 hint:</b> it costs a star.
         </li>
-        <li>3 stars for a clean win, minus 1 for the hint and 1 for the lifeline.</li>
+        <li>⭐⭐⭐ for a clean win, minus 1 for the hint and 1 for the lifeline.</li>
         <li>
-          <b>⚡ Shortest link:</b> win with the fewest players possible.
+          <b>🎯 Shortest link:</b> win with the fewest players possible.
         </li>
+        <li>🏳️ means you gave up. Your shared result uses these same symbols.</li>
         <li>A new pair every day at midnight.</li>
       </ul>
       <button className="btn primary" onClick={onStart}>

@@ -167,7 +167,7 @@ describe("score", () => {
     const g = play([...fill("X", "C2"), submit]);
     expect(g.status).toBe("won");
     expect(score(g).shortest).toBe(true);
-    expect(shareText(g)).toBe("Five-a-Side Link · Dec 14 ⭐⭐⭐ ⚡\n🔵🔵🔵");
+    expect(shareText(g)).toBe("Five-a-Side Link · Dec 14\n⭐⭐⭐ 🎯");
   });
   it("loses a star for the hint and one for the lifeline", () => {
     const g = getHint(pack, play([...fill("A1", "M2", "C2"), submit]));
@@ -180,19 +180,33 @@ describe("score", () => {
 });
 
 describe("shareText", () => {
-  it("shows tries as squares with no names", () => {
+  it("shows the stars and what they cost, with no names or links", () => {
     const g = play([
       ...fill("A1", "M2", "C2"),
       submit,
       { type: "set", slot: 0, player: "A2" },
       submit,
     ]);
-    expect(shareText(getHint(pack, newGame(puzzle))).includes("💡")).toBe(true);
+    expect(g.status).toBe("won");
     expect(shareText(g, "https://x.test/7")).toBe(
-      "Five-a-Side Link · Dec 14 ⭐⭐\n🔵🟠🔵🔵\n🔵🔵🔵🔵\nhttps://x.test/7",
+      "Five-a-Side Link · Dec 14\n⭐⭐ · 🟨\nhttps://x.test/7",
     );
+    expect(shareText(getHint(pack, g))).toBe("Five-a-Side Link · Dec 14\n⭐⭐ · 🟨");
+    const both = play(
+      [{ type: "set", slot: 0, player: "A2" }, submit],
+      getHint(pack, play([...fill("A1", "M2", "C2"), submit])),
+    );
+    expect(shareText(both)).toBe("Five-a-Side Link · Dec 14\n⭐ · 💡 🟨");
   });
-  it("marks a loss and a give up", () => {
-    expect(shareText(giveUp(pack, newGame(puzzle)))).toBe("Five-a-Side Link · Dec 14 ❌\n🏳️");
+  it("a red card for a loss, a white flag for giving up", () => {
+    const lost = play([
+      ...fill("A1", "M2", "C2"),
+      submit,
+      { type: "set", slot: 1, player: "X" },
+      submit,
+    ]);
+    expect(lost.status).toBe("lost");
+    expect(shareText(lost)).toBe("Five-a-Side Link · Dec 14\n🟨🟥");
+    expect(shareText(giveUp(pack, newGame(puzzle)))).toBe("Five-a-Side Link · Dec 14\n🏳️");
   });
 });
