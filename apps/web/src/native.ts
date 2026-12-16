@@ -6,7 +6,6 @@ import { Capacitor } from "@capacitor/core";
 import { Haptics, NotificationType } from "@capacitor/haptics";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { Preferences } from "@capacitor/preferences";
-import { PushNotifications } from "@capacitor/push-notifications";
 import { Share } from "@capacitor/share";
 
 export const SITE = "https://fiveasidelink.com/";
@@ -104,70 +103,10 @@ export function reminderTimes(
   return out;
 }
 
-/** Where the app tells the server about its push reminder. */
-export const PUSH_API = `${SITE}api/push/`;
-const PUSH_TOKEN = "fsl:push-token";
-
-/** Today's local date as YYYY-MM-DD. */
-const localDay = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-/** What the app sends when it registers: token, minutes ahead of UTC, last played day. */
-export function registration(token: string, now: Date, playedToday: boolean) {
-  return { token, offset: -now.getTimezoneOffset(), played: playedToday ? localDay(now) : null };
-}
-
-/** Ask iOS for this phone's push token (resolves null if it fails or takes too long). */
-async function pushToken(): Promise<string | null> {
-  const perm = await PushNotifications.requestPermissions();
-  if (perm.receive !== "granted") return null;
-  return new Promise((resolve) => {
-    const done = (t: string | null) => {
-      clearTimeout(timer);
-      void PushNotifications.removeAllListeners();
-      resolve(t);
-    };
-    const timer = setTimeout(() => done(null), 15_000);
-    void PushNotifications.addListener("registration", (t) => done(t.value));
-    void PushNotifications.addListener("registrationError", () => done(null));
-    void PushNotifications.register();
-  });
-}
-
-async function postPush(path: string, body: unknown): Promise<boolean> {
-  try {
-    const r = await fetch(PUSH_API + path, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    return r.ok;
-  } catch {
-    return false;
-  }
-}
-
-/** The on-phone 9 AM reminder, used only if push can't be set up. */
-async function localReminder(playedToday: boolean, now: Date): Promise<boolean> {
-  const perm = await LocalNotifications.requestPermissions();
-  if (perm.display !== "granted") return false;
-  await LocalNotifications.schedule({
-    notifications: reminderTimes(now, playedToday).map((at, i) => ({
-      id: REMINDER_IDS[i]!,
-      title: "Five-a-Side Link",
-      body: "Today's puzzle is ready. Can you link them?",
-      schedule: { at, allowWhileIdle: true },
-    })),
-  });
-  return true;
-}
-
 /**
- * App only: turn the 9 AM reminder on or off. It is a push from our server,
- * sent only on days the puzzle isn't done yet; the app re-registers each time
- * it opens or a puzzle ends, so the server knows the last day played. If push
- * can't be set up, it falls back to a reminder scheduled on the phone.
- * Returns whether it is on.
+ * App only: turn the 9 AM reminder on or off. It is set day by day for the
+ * next two weeks (refreshed each time the app opens), skipping today once
+ * today's puzzle is done. Returns whether it is on.
  */
 export async function setReminder(
   on: boolean,
@@ -178,19 +117,16 @@ export async function setReminder(
   await LocalNotifications.cancel({
     notifications: [REMINDER_ID, ...REMINDER_IDS].map((id) => ({ id })),
   }).catch(() => {});
-  const saved = (await Preferences.get({ key: PUSH_TOKEN }).catch(() => null))?.value ?? null;
-  if (!on) {
-    if (saved) {
-      await postPush("remove", { token: saved });
-      await Preferences.remove({ key: PUSH_TOKEN }).catch(() => {});
-    }
-    await PushNotifications.unregister().catch(() => {});
-    return false;
-  }
-  const token = await pushToken().catch(() => null);
-  if (token && (await postPush("register", registration(token, now, playedToday)))) {
-    if (token !== saved) await Preferences.set({ key: PUSH_TOKEN, value: token });
-    return true;
-  }
-  return localReminder(playedToday, now);
+  if (!on) return false;
+  const perm = await LocalNotifications.requestPermissions();
+  if (perm.display !== "granted") return false;
+  await LocalNotifications.schedule({
+    notifications: reminderTimes(now, playedToday).map((at, i) => ({
+      id: REMINDER_IDS[i]!,
+      title: "Today's puzzle is ready ⚽",
+      body: "Can you link them? Tap to play.",
+      schedule: { at, allowWhileIdle: true },
+    })),
+  });
+  return true;
 }

@@ -6,7 +6,6 @@ import {
   memoryStore,
   nativeShare,
   openStore,
-  registration,
   reminderTimes,
   setReminder,
 } from "./native";
@@ -48,14 +47,5 @@ describe("reminderTimes", () => {
   it("skips today after 9 AM, across a month end", () => {
     const t = reminderTimes(new Date(2026, 11, 31, 10, 0), false, 2);
     expect(t.map(hm)).toEqual(["1/1 9:0", "1/2 9:0"]);
-  });
-});
-
-describe("push registration", () => {
-  it("sends the token, minutes ahead of UTC and the day played", () => {
-    const now = new Date(2026, 11, 16, 10, 0);
-    const r = registration("ab", now, true);
-    expect(r).toEqual({ token: "ab", offset: -now.getTimezoneOffset(), played: "2026-12-16" });
-    expect(registration("ab", now, false).played).toBeNull();
   });
 });
