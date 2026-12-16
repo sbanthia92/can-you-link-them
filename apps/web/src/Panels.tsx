@@ -57,7 +57,7 @@ export function StatsRow({ stats }: { stats: Stats }) {
   );
 }
 
-export function StatsPanel({ stats }: { stats: Stats }) {
+export function StatsPanel({ stats, cloud = false }: { stats: Stats; cloud?: boolean }) {
   const rows: [string, number][] = [
     ["★★★", stats.dist[3]],
     ["★★", stats.dist[2]],
@@ -87,7 +87,9 @@ export function StatsPanel({ stats }: { stats: Stats }) {
         ))}
       </div>
       <p className="small" style={{ marginTop: 14 }}>
-        Kept on this device only.
+        {cloud
+          ? "☁️ Synced with iCloud. Your stats follow you to a new iPhone."
+          : "Kept on this device only."}
       </p>
     </div>
   );

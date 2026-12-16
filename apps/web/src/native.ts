@@ -2,11 +2,18 @@
  * The iPhone app's native layer (Capacitor). On the website every function
  * here does nothing or falls back to the browser, so the game code stays the same.
  */
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { Haptics, NotificationType } from "@capacitor/haptics";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
+
+/** The app's own Swift plugin (ios/App/App/FslNativePlugin.swift): iCloud sync. */
+interface FslNative {
+  cloudGetAll(): Promise<{ values: Record<string, string> }>;
+  cloudSet(o: { key: string; value: string | null }): Promise<void>;
+}
+const Native = registerPlugin<FslNative>("FslNative");
 
 export const SITE = "https://fiveasidelink.com/";
 
@@ -40,21 +47,85 @@ export function memoryStore(
   };
 }
 
-/** The game's store: localStorage on the web, native Preferences in the app. */
+const RESULTS = "fsl:results";
+const GAME = /^cylt:game:(\d+)$/;
+/** iCloud keeps only the last few games, to stay well under its 1,024-key limit. */
+const CLOUD_GAMES = 7;
+
+const parse = (s: string | undefined): unknown => {
+  try {
+    return s === undefined ? undefined : JSON.parse(s);
+  } catch {
+    return undefined;
+  }
+};
+const isObj = (x: unknown): x is Record<string, unknown> =>
+  !!x && typeof x === "object" && !Array.isArray(x);
+
+/**
+ * Joins this phone's saved data with what iCloud has (from another device, or
+ * a phone the app was deleted from). Results are combined; for a game, a
+ * finished one beats one still being played; anything else this phone has wins.
+ */
+export function mergeSaved(
+  local: Record<string, string>,
+  cloud: Record<string, string>,
+): Record<string, string> {
+  const out = { ...local };
+  for (const [k, v] of Object.entries(cloud)) {
+    if (!SAVED.test(k)) continue;
+    if (k === RESULTS) {
+      const a = parse(local[k]);
+      const b = parse(v);
+      if (isObj(b)) out[k] = JSON.stringify({ ...b, ...(isObj(a) ? a : {}) });
+    } else if (GAME.test(k) && local[k] !== undefined) {
+      const a = parse(local[k]);
+      const b = parse(v);
+      if (isObj(a) && isObj(b) && a.status === "playing" && b.status !== "playing") out[k] = v;
+    } else if (local[k] === undefined) out[k] = v;
+  }
+  return out;
+}
+
+/** Game keys too old to keep in iCloud (all but the newest few). */
+export function oldGameKeys(keys: string[], keep = CLOUD_GAMES): string[] {
+  const games = keys
+    .map((k) => [k, GAME.exec(k)?.[1]] as const)
+    .filter((x): x is readonly [string, string] => x[1] !== undefined)
+    .sort((a, b) => Number(b[1]) - Number(a[1]));
+  return games.slice(keep).map(([k]) => k);
+}
+
+/** On the web: the browser's storage. In the app: native storage, synced with iCloud. */
 export async function openStore(): Promise<SyncStore> {
   if (!isApp()) return localStorage;
   const { keys } = await Preferences.keys();
-  const initial: Record<string, string> = {};
+  const local: Record<string, string> = {};
   await Promise.all(
     keys
       .filter((k) => SAVED.test(k))
       .map(async (k) => {
         const { value } = await Preferences.get({ key: k });
-        if (value !== null) initial[k] = value;
+        if (value !== null) local[k] = value;
       }),
   );
+  const cloud = await Native.cloudGetAll().then(
+    (r) => r.values ?? {},
+    () => null,
+  );
+  const initial = cloud ? mergeSaved(local, cloud) : local;
+  if (cloud) {
+    for (const [k, v] of Object.entries(initial)) {
+      if (local[k] !== v) void Preferences.set({ key: k, value: v });
+      if (cloud[k] !== v && (!GAME.test(k) || !oldGameKeys(Object.keys(initial)).includes(k)))
+        void Native.cloudSet({ key: k, value: v }).catch(() => {});
+    }
+    for (const k of oldGameKeys(Object.keys(cloud)))
+      void Native.cloudSet({ key: k, value: null }).catch(() => {});
+  }
   return memoryStore(initial, (key, value) => {
     void (value === null ? Preferences.remove({ key }) : Preferences.set({ key, value }));
+    if (cloud) void Native.cloudSet({ key, value }).catch(() => {});
   });
 }
 
