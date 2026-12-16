@@ -42,6 +42,8 @@ interface Props {
   dataVersion?: number;
   /** Every puzzle date, for the admin day links. */
   dates?: string[];
+  /** Warm-up round: never saved or counted; called to go on to today's puzzle. */
+  warmup?: () => void;
 }
 
 const HELP_SEEN = "fsl:help-seen";
@@ -78,9 +80,10 @@ export function Play({
   app = false,
   dataVersion,
   dates = [],
+  warmup,
 }: Props) {
   const [game, setGame] = useState<Game>(
-    () => (store && loadGame(store, puzzle)) || newGame(puzzle),
+    () => (store && !warmup && loadGame(store, puzzle)) || newGame(puzzle),
   );
   const [active, setActive] = useState<number | null>(null);
   const [addThird, setAddThird] = useState(false);
@@ -97,12 +100,12 @@ export function Play({
   const hadHint = useRef(game.hint !== null);
 
   useEffect(() => {
-    if (!store) return;
+    if (!store || warmup) return;
     saveGame(store, game);
     if (game.status === "playing") return;
     setResults(recordResult(store, game));
     if (!admin && !preview) void countPlay(store, game, app);
-  }, [game, store, admin, preview, app]);
+  }, [game, store, admin, preview, app, warmup]);
 
   const closePanel = () => {
     if (panel === "help" && store) safeSet(store, HELP_SEEN, "1");
@@ -130,8 +133,9 @@ export function Play({
   const over = game.status !== "playing";
   // App: keep the next two weeks of reminders queued, and drop today's once played.
   useEffect(() => {
-    if (app && store?.getItem("fsl:reminder") === "1") void setReminder(true, over).catch(() => {});
-  }, [app, store, over]);
+    if (app && !warmup && store?.getItem("fsl:reminder") === "1")
+      void setReminder(true, over).catch(() => {});
+  }, [app, store, over, warmup]);
   // Player 3 is optional: hidden until asked for (or already filled).
   const third = addThird || active === 2 || game.slots[2] !== null;
   const chain = shownChain(game, third);
@@ -163,7 +167,7 @@ export function Play({
             Five-a-Side <span>Link</span>
           </h1>
           <div className="small">
-            {dayName(puzzle.date)}
+            {warmup ? "Practice round" : dayName(puzzle.date)}
             {preview ? " · preview" : ""}
           </div>
         </div>
@@ -212,9 +216,18 @@ export function Play({
         )}
 
         {over ? (
-          <Result game={game} />
+          <Result game={game} warmup={!!warmup} />
         ) : (
           <>
+            {warmup && (
+              <div className="note warm" role="note">
+                <div className="note-title">Warm-up</div>A practice round to learn the game. It
+                doesn&apos;t count toward your stats.
+                <button className="link-btn" onClick={warmup}>
+                  Skip to today&apos;s puzzle
+                </button>
+              </div>
+            )}
             <div className="tags">
               <span
                 className={`tag ${game.hint ? "used" : "on hint"}`}
@@ -326,7 +339,11 @@ export function Play({
         )}
 
         <div className={over ? "bottom done" : "bottom"}>
-          {over ? (
+          {over && warmup ? (
+            <button className="btn primary" onClick={warmup}>
+              Play today&apos;s puzzle →
+            </button>
+          ) : over ? (
             <>
               {store && <StatsRow stats={stats} />}
               <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
@@ -613,7 +630,7 @@ function AdminBar(props: { puzzle: Puzzle; dates: string[]; onReplay: () => void
   );
 }
 
-function Result({ game }: { game: Game }) {
+function Result({ game, warmup }: { game: Game; warmup: boolean }) {
   const s = score(game);
   const won = s.result === "won";
   const used = (game.submissions[game.submissions.length - 1]?.chain.length ?? 2) - 2;
@@ -621,7 +638,13 @@ function Result({ game }: { game: Game }) {
     <div className="result">
       <div>
         <p className={`big${won ? " win" : ""}`}>
-          {won ? "Linked!" : game.gaveUp ? "Gave up" : "So close"}
+          {warmup && won
+            ? "Nice, you've got it"
+            : won
+              ? "Linked!"
+              : game.gaveUp
+                ? "Gave up"
+                : "So close"}
         </p>
         <div className="small" style={{ marginTop: 6 }}>
           {won
@@ -637,7 +660,7 @@ function Result({ game }: { game: Game }) {
         </div>
         {s.shortest && <div className="badge">⚡ Shortest link: {used} players</div>}
       </div>
-      {won && <Stars count={s.stars} />}
+      {won && !warmup && <Stars count={s.stars} />}
     </div>
   );
 }
