@@ -23,6 +23,7 @@ import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Sheet } from "./Sheet";
 import { computeStats, loadResults, recordResult } from "./stats";
+import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
 
@@ -98,8 +99,10 @@ export function Play({
   useEffect(() => {
     if (!store) return;
     saveGame(store, game);
-    if (game.status !== "playing") setResults(recordResult(store, game));
-  }, [game, store]);
+    if (game.status === "playing") return;
+    setResults(recordResult(store, game));
+    if (!admin && !preview) void countPlay(store, game, app);
+  }, [game, store, admin, preview, app]);
 
   const closePanel = () => {
     if (panel === "help" && store) safeSet(store, HELP_SEEN, "1");
