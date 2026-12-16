@@ -125,7 +125,7 @@ input {
 .chain {
   display: flex;
   flex-direction: column;
-  padding: 8px 20px 0;
+  padding: 8px 20px 20px;
 }
 .card {
   background: var(--surface);
@@ -311,9 +311,20 @@ button.card {
   gap: 8px;
   border-top: 1px solid var(--line);
 }
+/* After the game: room between the chain, the stats and the share box. */
+.bottom.done {
+  padding-top: 24px;
+  gap: 16px;
+}
 .row {
   display: flex;
   gap: 8px;
+}
+/* Buttons in a row share the width, so they never spill past the edge. */
+.row > .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 12px;
 }
 .btn {
   display: flex;
