@@ -1,0 +1,22 @@
+name: Debug stats (temporary)
+on:
+  push:
+    branches-ignore: [main]
+    paths: [".github/workflows/debug-stats.yml", "pipeline/src/apifootball/debug-stats.ts"]
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-none
+          restore-keys: apifootball-
+      - run: cd pipeline && npx tsx src/apifootball/debug-stats.ts
