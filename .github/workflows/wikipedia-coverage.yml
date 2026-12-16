@@ -1,0 +1,35 @@
+name: Wikipedia coverage check
+
+# Measures how many 2005-06 to 2009-10 top 5 league club seasons have an
+# English Wikipedia season page with a squad appearances table. Writes only a
+# report (pipeline/review/wikipedia-coverage.md); changes no game data.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["pipeline/src/wikipedia/**", ".github/workflows/wikipedia-coverage.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: cd pipeline && npx tsx src/wikipedia/season-coverage.ts
+      - run: cat pipeline/review/wikipedia-coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/review/wikipedia-coverage.md
+          git commit -m "Wikipedia coverage report (2005-06 to 2009-10)" || exit 0
+          git pull --rebase && git push

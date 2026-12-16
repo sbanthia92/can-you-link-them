@@ -3,10 +3,16 @@
 {
   "name": "can-you-link-them",
   "compatibility_date": "2026-12-01",
+  // Serves the static site, plus a private play counter at /api/count.
+  "main": "./apps/web/src/worker.ts",
   "assets": {
     "directory": "./apps/web/dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
   },
+  // Daily totals of how the puzzle went (no personal data). Created on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "fiveasidelink-stats" }],
   // Lets Cloudflare build a preview for each pull request (`wrangler preview`).
   "previews": {},
 }
