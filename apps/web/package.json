@@ -15,7 +15,6 @@
     "@capacitor/ios": "^9.2.0",
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/preferences": "^9.0.2",
-    "@capacitor/push-notifications": "^9.0.2",
     "@capacitor/share": "^9.0.2",
     "@cylt/engine": "workspace:*",
     "@fontsource/barlow-condensed": "^5.3.1",
