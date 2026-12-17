@@ -13,13 +13,16 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         Each player must be a <b>club teammate</b> of the one before: they appeared for the same
         club in the same season.
       </p>
+      <p>
+        <b>We count seasons from 2010-11 on</b>, in the top 5 European leagues: Premier League, La
+        Liga, Serie A, Bundesliga and Ligue 1. Older spells and other leagues don&apos;t link.
+      </p>
       <ul>
-        <li>Top 5 leagues (England, Spain, Italy, Germany, France), from 2010-11 on.</li>
         <li>National teams don&apos;t count.</li>
         <li>Links are checked only when you submit.</li>
         <li>
-          <b>🟨 Yellow card (your 1 lifeline):</b> one wrong submit is allowed. Broken links get an
-          orange frown. A second wrong submit is a <b>🟥 red card</b> and ends the game.
+          <b>🟨 Yellow card (your 1 lifeline):</b> one wrong submit is allowed. A second wrong
+          submit is a <b>🟥 red card</b> and ends the game.
         </li>
         <li>
           <b>💡 1 hint:</b> it costs a star.
