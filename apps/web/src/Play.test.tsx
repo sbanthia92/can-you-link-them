@@ -349,6 +349,41 @@ describe("search keys", () => {
     expect(screen.getAllByText(/tap to choose/).length).toBeGreaterThan(0);
   });
 
+  it("shows the streak in the top bar only when it is above 0", async () => {
+    const store = (results: string) => {
+      const m = new Map([
+        ["fsl:help-seen", "1"],
+        ["fsl:results", results],
+      ]);
+      return {
+        getItem: (k: string) => m.get(k) ?? null,
+        setItem: (k: string, v: string) => void m.set(k, v),
+      };
+    };
+    const p5 = { ...puzzle, number: 5 };
+    const n = p5.number;
+    render(
+      <Play
+        pack={pack}
+        puzzle={p5}
+        now={now}
+        store={store(JSON.stringify({ [n - 2]: 3, [n - 1]: 2 }))}
+      />,
+    );
+    const badge = screen.getByRole("button", { name: "2 day streak. Open stats" });
+    expect(badge.textContent).toContain("2");
+    cleanup();
+    render(
+      <Play
+        pack={pack}
+        puzzle={p5}
+        now={now}
+        store={store(JSON.stringify({ [n - 2]: 3, [n - 1]: 0 }))}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: /day streak/ })).toBeNull();
+  });
+
   it("shows a visible note after copying the result", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);

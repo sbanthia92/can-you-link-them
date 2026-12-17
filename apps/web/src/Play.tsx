@@ -198,6 +198,16 @@ export function Play({
           </div>
         </div>
         <div className="top-actions">
+          {!warmup && store && stats.current > 0 && (
+            <button
+              className="streak-badge"
+              aria-label={`${stats.current} day streak. Open stats`}
+              onClick={() => setPanel("stats")}
+            >
+              <span aria-hidden="true">🔥</span>
+              <b>{stats.current}</b>
+            </button>
+          )}
           <button className="icon-btn" aria-label="How to play" onClick={() => setPanel("help")}>
             <Icon name="help" size={22} />
           </button>
