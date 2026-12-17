@@ -145,26 +145,34 @@ export function ReminderSwitch({
 }) {
   const [on, setOn] = useState(() => store.getItem(REMINDER) === "1");
   const [note, setNote] = useState("");
+  const toggle = async () => {
+    const want = !on;
+    const now = await schedule(want, playedToday).catch(() => false);
+    setOn(now);
+    store.setItem(REMINDER, now ? "1" : "0");
+    setNote(
+      want && !now ? "Allow notifications for 5-a-Side Link in Settings to get the reminder." : "",
+    );
+  };
   return (
     <div className="reminder">
-      <label>
-        <input
-          type="checkbox"
-          checked={on}
-          onChange={async (e) => {
-            const want = e.target.checked;
-            const now = await schedule(want, playedToday).catch(() => false);
-            setOn(now);
-            store.setItem(REMINDER, now ? "1" : "0");
-            setNote(want && !now ? "Allow notifications in Settings to get the reminder." : "");
-          }}
-        />{" "}
-        Daily reminder at 9 AM
-      </label>
+      <div className="reminder-row">
+        <span id="reminder-label">Daily reminder</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on}
+          aria-labelledby="reminder-label"
+          className={on ? "switch on" : "switch"}
+          onClick={() => void toggle()}
+        />
+      </div>
+      <p className={note ? "status warn" : on ? "status on" : "status off"} aria-live="polite">
+        {note || (on ? "✓ Reminder set for 9 AM" : "Reminders off")}
+      </p>
       <p className="small">
         One nudge a day, and only if you haven't played yet. No spam, promise.
       </p>
-      {note && <p className="small">{note}</p>}
     </div>
   );
 }
