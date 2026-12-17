@@ -98,6 +98,22 @@ describe("generatePuzzles", () => {
       expect(pack.index.get(p.end)!).toBeLessThan(16);
     }
   });
+  it("follows a given ranking instead of the pack order", () => {
+    const rank = [...ids].reverse(); // least famous in the pack first
+    const top = generatePuzzles(pack, {
+      ...opts,
+      firstNumber: 2,
+      days: 3,
+      pool: 16,
+      gapDays: 0,
+      rank: ["Nobody", ...rank],
+    });
+    const allowed = new Set(rank.slice(0, 16));
+    for (const p of top) {
+      expect(allowed.has(p.start)).toBe(true);
+      expect(allowed.has(p.end)).toBe(true);
+    }
+  });
   it("throws when a day can't be filled", () => {
     expect(() => generatePuzzles(pack, { ...opts, pool: 2 })).toThrow(/No puzzle/);
     expect(() => generatePuzzles(pack, { ...opts, firstNumber: 2, pool: 2 })).toThrow(/No puzzle/);
