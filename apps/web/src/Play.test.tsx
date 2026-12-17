@@ -341,7 +341,25 @@ describe("search keys", () => {
       "./privacy.html",
     );
     await user.click(screen.getByRole("button", { name: "About and contact" }));
+    expect(screen.getByRole("heading", { name: "About" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "hello@fiveasidelink.com" })).toBeTruthy();
+    // its own page: the game is gone until "Back to the game"
+    expect(screen.queryByText(/tap to choose/)).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Back to the game" }));
+    expect(screen.getAllByText(/tap to choose/).length).toBeGreaterThan(0);
+  });
+
+  it("shows a visible note after copying the result", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: /^Copy$/ }));
+    expect((await screen.findByRole("status")).textContent).toMatch(
+      /Copied to clipboard|Couldn't copy/,
+    );
   });
 });
 

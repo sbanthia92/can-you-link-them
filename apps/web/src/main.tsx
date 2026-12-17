@@ -18,11 +18,29 @@ import "./styles.css";
 
 const admin = readAdmin(location.search, localStorage);
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App admin={admin} />
-  </StrictMode>,
-);
+// Wait (briefly) for the fonts so the first screen is drawn in them, not in a
+// stand-in font that then jumps to the real one.
+const fonts = document.fonts
+  ? Promise.all(
+      [
+        '700 16px "Barlow Condensed"',
+        '600 16px "Barlow Condensed"',
+        "400 16px Inter",
+        "600 16px Inter",
+      ].map((f) => document.fonts.load(f)),
+    )
+  : Promise.resolve();
+const shortWait = new Promise((r) => setTimeout(r, 600));
+
+void Promise.race([fonts, shortWait])
+  .catch(() => {})
+  .then(() =>
+    createRoot(document.getElementById("root")!).render(
+      <StrictMode>
+        <App admin={admin} />
+      </StrictMode>,
+    ),
+  );
 
 // Saves the game on the device so it plays offline after one visit.
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
