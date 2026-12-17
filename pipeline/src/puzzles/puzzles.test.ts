@@ -1,4 +1,5 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,8 +7,13 @@ import { buildSquadPack, packManifest, type Puzzle } from "@cylt/engine";
 import {
   brokenPuzzles,
   extendPuzzles,
+  firstSeniorSpell,
+  isSeniorTeam,
   loadGamePack,
+  loadNewEra,
   loadRank,
+  playedFor,
+  both,
   readPuzzles,
   reviewText,
 } from "./puzzles";
@@ -50,6 +56,64 @@ describe("loadRank", () => {
     expect(loadRank(f)).toEqual(["P1"]);
   });
   it("is empty when there is no file", () => expect(loadRank(join(dir, "no.json"))).toEqual([]));
+  it("keeps only the given players", () => {
+    const f = join(dir, "pageviews4.json");
+    writeFileSync(f, JSON.stringify({ P1: 10, P2: 300, P3: 50 }));
+    expect(loadRank(f, undefined, new Set(["P1", "P3"]))).toEqual(["P3", "P1"]);
+  });
+});
+
+const club = { id: "T1", name: "Fulham F.C.", leagues: ["L1"] };
+const youth = { id: "T2", name: "Fulham U21", leagues: ["L2"] };
+const nat = { id: "T3", name: "Norway national football team", leagues: ["L3"] };
+const noLeague = { id: "T4", name: "Some Club", leagues: [] };
+
+describe("isSeniorTeam", () => {
+  it("is true for a league club", () => expect(isSeniorTeam(club)).toBe(true));
+  it("is false for youth, national and league-less teams", () => {
+    expect(isSeniorTeam(youth)).toBe(false);
+    expect(isSeniorTeam(nat)).toBe(false);
+    expect(isSeniorTeam(noLeague)).toBe(false);
+    expect(isSeniorTeam({ id: "T5", name: "Barcelona B", leagues: ["L"] })).toBe(false);
+    expect(isSeniorTeam(undefined)).toBe(false);
+  });
+});
+
+describe("firstSeniorSpell", () => {
+  it("takes the earliest senior club start, skipping youth spells and missing dates", () => {
+    const first = firstSeniorSpell(
+      [
+        { player: "A", team: "T2", start: "2005-01-01" },
+        { player: "A", team: "T1", start: "2012-08-01" },
+        { player: "A", team: "T1", start: null },
+        { player: "B", team: "T1", start: "2004-01-01" },
+        { player: "B", team: "T1", start: "2011-01-01" },
+        { player: "C", team: "T3", start: "2015-01-01" },
+      ],
+      [club, youth, nat],
+    );
+    expect(Object.fromEntries(first)).toEqual({ A: "2012-08-01", B: "2004-01-01" });
+  });
+});
+
+describe("loadNewEra", () => {
+  it("lists players whose first senior spell is 2010-11 or later", () => {
+    const st = join(dir, "stints.json.gz");
+    const tm = join(dir, "teams.json.gz");
+    writeFileSync(
+      st,
+      gzipSync(
+        JSON.stringify([
+          { player: "New", team: "T1", start: "2010-07-01" },
+          { player: "Old", team: "T1", start: "2010-01-01" },
+        ]),
+      ),
+    );
+    writeFileSync(tm, gzipSync(JSON.stringify([club])));
+    expect([...loadNewEra(st, tm)!]).toEqual(["New"]);
+  });
+  it("is undefined when the files are missing", () =>
+    expect(loadNewEra(join(dir, "x.gz"), join(dir, "y.gz"))).toBeUndefined());
 });
 
 describe("readPuzzles", () => {
@@ -57,7 +121,35 @@ describe("readPuzzles", () => {
     expect(readPuzzles(join(dir, "none.json"))).toEqual([]));
 });
 
+describe("playedFor", () => {
+  it("lists everyone who appeared for the given clubs", () => {
+    // Club1 holds P2..P5 (players are stored as gaps in the file)
+    expect([...playedFor(file, new Set(["Club1"]))].sort()).toEqual(["P2", "P3", "P4", "P5"]);
+    expect(playedFor(file, new Set(["Nowhere"])).size).toBe(0);
+  });
+});
+
+describe("both", () => {
+  it("keeps players in both sets, or the second when the first is missing", () => {
+    expect([...both(new Set(["A", "B"]), new Set(["B", "C"]))]).toEqual(["B"]);
+    expect([...both(undefined, new Set(["C"]))]).toEqual(["C"]);
+  });
+});
+
 describe("extendPuzzles", () => {
+  it("only keeps days that pass the extra rule", () => {
+    const plain = extendPuzzles(pack, [], 3, "2027-01-01");
+    const want = new Set([plain[0]!.start, plain[1]!.end, plain[2]!.start]);
+    const ok = (p: Puzzle) => want.has(p.start) || want.has(p.end);
+    const made = extendPuzzles(pack, [], 3, "2027-01-01", undefined, ok);
+    expect(made).toHaveLength(3);
+    expect(made.every(ok)).toBe(true);
+  });
+  it("throws when no pair passes the extra rule", () => {
+    expect(() => extendPuzzles(pack, [], 1, "2027-01-01", undefined, () => false)).toThrow(
+      /passes the rule/,
+    );
+  });
   it("needs a first date when there are no puzzles", () => {
     expect(() => extendPuzzles(pack, [], 3)).toThrow(/--from/);
   });

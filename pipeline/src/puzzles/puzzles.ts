@@ -3,6 +3,7 @@
  * { number, date, start, end }, served with the game pack.
  */
 import { existsSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import {
   addDays,
@@ -22,8 +23,13 @@ export const DATA_DIR = new URL("../../../apps/web/public/data/", import.meta.ur
 
 /** The newest published game pack. */
 export function loadGamePack(dir = DATA_DIR): Pack {
+  return loadPack(loadGamePackFile(dir));
+}
+
+/** The newest published game pack file, as JSON. */
+export function loadGamePackFile(dir = DATA_DIR): SquadPackFile {
   const m = JSON.parse(readFileSync(join(dir, "latest.json"), "utf8")) as PackManifest;
-  return loadPack(JSON.parse(readFileSync(join(dir, m.file), "utf8")) as SquadPackFile);
+  return JSON.parse(readFileSync(join(dir, m.file), "utf8")) as SquadPackFile;
 }
 
 /** pipeline/raw/pageviews.json: { wikidataId: English Wikipedia views in a year }. */
@@ -44,17 +50,154 @@ export const NEVER_PICK = new Set([
 /** Also needed: a page in at least this many Wikipedia languages (Hargreaves has 55). */
 export const MIN_LANGUAGES = 40;
 
+/** Premier League clubs in our data (2010-11 on). */
+export const PREMIER_LEAGUE_CLUBS = [
+  "Arsenal",
+  "Aston Villa",
+  "Birmingham",
+  "Blackburn",
+  "Blackpool",
+  "Bolton",
+  "Bournemouth",
+  "Brentford",
+  "Brighton",
+  "Burnley",
+  "Cardiff",
+  "Chelsea",
+  "Coventry",
+  "Crystal Palace",
+  "Everton",
+  "Fulham",
+  "Huddersfield",
+  "Hull City",
+  "Ipswich",
+  "Leeds",
+  "Leicester",
+  "Liverpool",
+  "Luton",
+  "Manchester City",
+  "Manchester United",
+  "Middlesbrough",
+  "Newcastle",
+  "Norwich",
+  "Nottingham Forest",
+  "QPR",
+  "Reading",
+  "Sheffield Utd",
+  "Southampton",
+  "Stoke City",
+  "Sunderland",
+  "Swansea",
+  "Tottenham",
+  "Watford",
+  "West Brom",
+  "West Ham",
+  "Wigan",
+  "Wolves",
+];
+
+/**
+ * Start and end players must have played for one of these clubs (Shubham, Dec 17):
+ * Premier League clubs plus Europe's best-known.
+ */
+export const KNOWN_CLUBS = new Set([
+  ...PREMIER_LEAGUE_CLUBS,
+  "Barcelona",
+  "Real Madrid",
+  "Atletico Madrid",
+  "Bayern München",
+  "Borussia Dortmund",
+  "Inter",
+  "AC Milan",
+  "Juventus",
+  "Napoli",
+  "Paris Saint Germain",
+]);
+
+/** Ids of players who appeared for at least one of `clubs` (names as in the pack). */
+export function playedFor(file: SquadPackFile, clubs: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const [club, , gaps] of file.squads) {
+    if (!clubs.has(file.clubs[club]!)) continue;
+    let i = 0;
+    gaps.forEach((g, k) => {
+      i = k === 0 ? g : i + g; // players are stored as gaps between indexes
+      out.add(file.players[i]![0]);
+    });
+  }
+  return out;
+}
+
+/** Players in both sets. */
+export function both(a: Set<string> | undefined, b: Set<string>): Set<string> {
+  return a ? new Set([...a].filter((x) => b.has(x))) : b;
+}
+
+/** earlyLast that counts every player as "early" (any season). */
+export const CROSS_ERA_ANY = 9999;
+
+/** pipeline/raw/stints.json.gz and teams.json.gz: club spells from Wikidata. */
+export const STINTS = new URL("../../raw/stints.json.gz", import.meta.url).pathname;
+export const TEAMS = new URL("../../raw/teams.json.gz", import.meta.url).pathname;
+
+/**
+ * Start and end players must have debuted in 2010-11 or later (Shubham, Dec 17):
+ * our data starts in 2010-11, so an older star's earlier teammates would not link.
+ */
+export const DEBUT_FROM = "2010-07-01";
+
+interface Stint {
+  player: string;
+  team: string;
+  start: string | null;
+}
+interface Team {
+  id: string;
+  name: string | null;
+  leagues?: string[];
+}
+
+const NOT_SENIOR =
+  /\b(u-?1[5-9]|u-?2[0-3]|under-|youth|primavera|academy|juvenil|jugend|reserves?|national)\b|\s(ii|b)$/i;
+
+/** A senior league club (not a youth, reserve or national team). */
+export function isSeniorTeam(t: Team | undefined): boolean {
+  return !!t && !!t.leagues?.length && !NOT_SENIOR.test(t.name ?? "");
+}
+
+/** Each player's first senior club spell start (YYYY-MM-DD), from Wikidata. */
+export function firstSeniorSpell(stints: Stint[], teams: Team[]): Map<string, string> {
+  const byId = new Map(teams.map((t) => [t.id, t]));
+  const first = new Map<string, string>();
+  for (const s of stints) {
+    if (!s.start || !isSeniorTeam(byId.get(s.team))) continue;
+    const had = first.get(s.player);
+    if (!had || s.start < had) first.set(s.player, s.start);
+  }
+  return first;
+}
+
+/** Ids of players whose first senior spell starts on or after DEBUT_FROM. */
+export function loadNewEra(stintsPath = STINTS, teamsPath = TEAMS): Set<string> | undefined {
+  if (!existsSync(stintsPath) || !existsSync(teamsPath)) return undefined;
+  const read = <T>(f: string) => JSON.parse(gunzipSync(readFileSync(f)).toString("utf8")) as T;
+  const first = firstSeniorSpell(read<Stint[]>(stintsPath), read<Team[]>(teamsPath));
+  return new Set([...first].filter(([, d]) => d >= DEBUT_FROM).map(([id]) => id));
+}
+
 /**
  * Player ids, most viewed on English Wikipedia first (issue #139). With a pack,
  * players with pages in fewer than MIN_LANGUAGES languages are left out (that
- * drops people known mostly for recent news, such as a new manager). Empty if no file.
+ * drops people known mostly for recent news, such as a new manager). With
+ * `only`, just those players (e.g. loadNewEra()). Empty if no file.
  */
-export function loadRank(path = PAGEVIEWS, pack?: Pack): string[] {
+export function loadRank(path = PAGEVIEWS, pack?: Pack, only?: Set<string>): string[] {
   if (!existsSync(path)) return [];
   const views = JSON.parse(readFileSync(path, "utf8")) as Record<string, number>;
   const fame = (id: string) => pack?.players[pack.index.get(id) ?? -1]?.fame ?? 0;
   return Object.entries(views)
     .filter(([id]) => !NEVER_PICK.has(id) && (!pack || fame(id) >= MIN_LANGUAGES))
+    .filter(([id]) => !only || only.has(id))
     .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
     .map(([id]) => id);
 }
@@ -73,22 +216,40 @@ export function extendPuzzles(
   days: number,
   from?: string,
   rank?: string[],
+  accept?: (p: Puzzle) => boolean,
 ): Puzzle[] {
   const last = existing[existing.length - 1];
   const start = last ? addDays(last.date, 1) : from;
   if (!start) throw new Error("No puzzles yet: give the first date (--from YYYY-MM-DD)");
-  const made = generatePuzzles(
-    pack,
-    {
-      from: start,
-      firstNumber: last ? last.number + 1 : 1,
-      days,
-      seed: start,
-      ...(rank?.length ? { rank, pool: RANK_POOL } : {}),
-    },
-    existing,
-  );
-  return [...existing, ...made];
+  const opts = (from: string, firstNumber: number, n: number, seed: string) => ({
+    from,
+    firstNumber,
+    days: n,
+    seed,
+    // All start and end players now debuted in 2010-11 or later, so none
+    // left before 2016: the weekly cross-era day pairs anyone with a recent star.
+    ...(rank?.length ? { rank, pool: RANK_POOL, earlyLast: CROSS_ERA_ANY } : {}),
+  });
+  if (!accept)
+    return [
+      ...existing,
+      ...generatePuzzles(pack, opts(start, last ? last.number + 1 : 1, days, start), existing),
+    ];
+  // With a rule the generator doesn't know: make one day at a time, trying
+  // other seeds until the day's pair passes.
+  const all = [...existing];
+  for (let d = 0; d < days; d++) {
+    const date = addDays(start, d);
+    const number = (all[all.length - 1]?.number ?? 0) + 1;
+    let made: Puzzle | undefined;
+    for (let k = 0; k < 200 && !made; k++) {
+      const [p] = generatePuzzles(pack, opts(date, number, 1, k ? `${date}#${k}` : date), all);
+      if (p && accept(p)) made = p;
+    }
+    if (!made) throw new Error(`No puzzle found for ${date} (#${number}) that passes the rule`);
+    all.push(made);
+  }
+  return all;
 }
 
 const name = (pack: Pack, id: string) => pack.players[pack.index.get(id)!]?.name ?? id;

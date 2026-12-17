@@ -315,7 +315,7 @@ export function Play({
             {!game.hint && (
               <p className="intro">
                 Link them with 2 or 3 players. Each one played for the same club, in the same
-                season, as the one before.
+                season, as the one before. <b>Top 5 European leagues, 2010-11 on.</b>
               </p>
             )}
           </>
@@ -791,12 +791,18 @@ function CardPopup(props: {
                 . Kept for you.
               </div>
             ))}
-            <p className="card-bad">✕ {bad.map(pair).join("; ")} never played together.</p>
+            <p className="card-bad">
+              ✕ {bad.map(pair).join("; ")} never played together from 2010-11 on.
+            </p>
+            <p className="card-note">
+              We only count seasons from 2010-11 on, so older spells don&apos;t link.
+            </p>
           </>
         ) : (
           <>
             <p>
-              {bad.length ? `${pair(bad[0]!)} never played together. ` : ""}One way to link them:
+              {bad.length ? `${pair(bad[0]!)} never played together from 2010-11 on. ` : ""}One way
+              to link them:
             </p>
             {reveal && (
               <div className="card-answer">
