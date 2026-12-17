@@ -82,6 +82,7 @@ input {
 .tag {
   position: relative;
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   font-size: 13px;
@@ -779,4 +780,91 @@ pre.share {
   font-size: 28px;
   line-height: 1.2;
   margin: 0 0 12px;
+}
+
+/* Card chip: no cards (grey), booked (yellow), sent off (red). Never crossed out. */
+.tag.cardchip.none {
+  border-color: var(--line-strong);
+  color: var(--muted);
+  background: none;
+  font-weight: 400;
+}
+.tag.cardchip.booked {
+  border-color: #f5c518;
+  color: #f5c518;
+  background: rgba(245, 197, 24, 0.14);
+}
+.tag.cardchip.off {
+  border-color: #e5484d;
+  color: #ff8a8e;
+  background: rgba(229, 72, 77, 0.14);
+}
+
+/* Yellow and red card pop-up. */
+.overlay.center {
+  align-items: center;
+  padding: 20px;
+}
+.card-pop {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 22px 18px 18px;
+  text-align: center;
+  outline: none;
+}
+.card-pop h2 {
+  margin: 0 0 6px;
+  font: 700 30px var(--display);
+}
+.card-pop p {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.ref-card {
+  width: 44px;
+  height: 60px;
+  margin: 0 auto 12px;
+  border-radius: 6px;
+  transform: rotate(-8deg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.ref-card.yellow {
+  background: #f5c518;
+}
+.ref-card.red {
+  background: #e5484d;
+}
+.card-good {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(76, 155, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(76, 155, 255, 0.12);
+  font-size: 13px;
+  text-align: left;
+}
+.card-pop .card-bad {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: left;
+}
+.card-answer {
+  margin: 0 0 14px;
+  text-align: left;
+}
+.card-answer b {
+  font: 700 17px var(--display);
+}
+.card-answer .ln {
+  margin: 2px 0 4px 6px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--good);
+  color: var(--good);
+  font-size: 12px;
+}
+.card-pop .btn {
+  width: 100%;
 }

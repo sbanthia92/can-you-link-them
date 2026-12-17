@@ -32,8 +32,8 @@ describe("Play", () => {
     expect(screen.getByText("End Forward")).toBeTruthy();
     expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
     expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
-    expect(screen.getByLabelText("Hint: 1 left")).toBeTruthy();
-    expect(screen.getByLabelText("Lifeline: 1 left")).toBeTruthy();
+    expect(screen.getByLabelText("Hint available")).toBeTruthy();
+    expect(screen.getByLabelText("No cards")).toBeTruthy();
     expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
       true,
     );
@@ -65,34 +65,48 @@ describe("Play", () => {
     expect(screen.getByRole("button", { name: /Share result/ })).toBeTruthy();
   });
 
-  it("uses the lifeline on a wrong submit, then loses and shows an answer", async () => {
+  it("gives a yellow card on a wrong submit, then a red card and an answer", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid two", "Mid Two");
     await pick(user, 3, "carl two", "Carl Two");
     await user.click(screen.getByRole("button", { name: "Submit" }));
-    expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
+    const yellow = screen.getByRole("alertdialog", { name: "Yellow card" });
+    expect(yellow.textContent).toContain("one more chance");
+    expect(yellow.textContent).toContain("never played together");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByLabelText("Booked")).toBeTruthy();
+    // Alpha Ace and Mid Two are each joined to an end, so both stay; the one
+    // broken link between them is marked, with no faces anywhere
     expect(screen.getByText("Never teammates")).toBeTruthy();
-    expect(screen.getByLabelText("Lifeline used")).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "Submit again" }));
-    expect(screen.getByText("So close")).toBeTruthy();
+    expect(document.querySelector(".face")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    const red = screen.getByRole("alertdialog", { name: "Red card" });
+    expect(red.textContent).toContain("One way to link them");
+    await user.click(screen.getByRole("button", { name: "See result" }));
+    expect(screen.getByText("🟨🟥 Sent off")).toBeTruthy();
+    expect(screen.getByLabelText("Sent off")).toBeTruthy();
     expect(screen.getByText("Barcelona · 2022-23")).toBeTruthy();
   });
 
-  it("hides the lifeline banner once the broken links are changed", async () => {
+  it("keeps proven players after a yellow card and clears the broken ones", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    // S-A ok, A-M2 broken, M2-C broken, C-E ok: only Mid Two goes
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid two", "Mid Two");
-    await pick(user, 3, "carl two", "Carl Two");
+    await pick(user, 3, "carl close", "Carl Close");
     await user.click(screen.getByRole("button", { name: "Submit" }));
-    expect(screen.getByText("Not quite. Lifeline used.")).toBeTruthy();
-    for (const n of [1, 2, 3])
-      await user.click(screen.getByRole("button", { name: `Clear player ${n}` }));
-    expect(screen.queryByText("Not quite. Lifeline used.")).toBeNull();
-    expect(screen.queryByText("Never teammates")).toBeNull();
-    expect(screen.getByLabelText("Lifeline used").className).toContain("used");
+    const pop = screen.getByRole("alertdialog", { name: "Yellow card" }).textContent!;
+    expect(pop).toContain("Start Striker and Alpha Ace played together at Dortmund");
+    expect(pop).toContain("Carl Close and End Forward played together at Barcelona");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.getByRole("button", { name: /^Player 2 · tap to choose/ })).toBeTruthy();
+    expect(screen.getByText("Alpha Ace")).toBeTruthy();
+    expect(screen.getByText("Carl Close")).toBeTruthy();
+    expect(screen.getByText("Dortmund · 2019-20")).toBeTruthy();
   });
 
   it("gives the hint once", async () => {
@@ -169,9 +183,8 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByRole("button", { name: /Hint used/ })).toBeTruthy();
     expect(screen.getByRole("note").textContent).toContain("Dortmund");
-    expect(screen.getByLabelText("Lifeline used")).toBeTruthy();
-    expect(screen.getByText(/Not quite/)).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Submit again" })).toBeTruthy();
+    expect(screen.getByLabelText("Booked")).toBeTruthy();
+    expect(screen.getByText(/Last try: another wrong chain is a red card/)).toBeTruthy();
   });
 
   it("shows a finished game as finished after reopening", async () => {
