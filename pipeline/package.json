@@ -8,7 +8,8 @@
     "data:pull": "tsx src/wikidata/pull.ts",
     "teammates": "tsx src/apifootball/season-run.ts",
     "puzzles": "tsx src/puzzles/make.ts",
-    "puzzles:review": "tsx src/puzzles/review.ts"
+    "puzzles:review": "tsx src/puzzles/review.ts",
+    "pageviews": "tsx src/wikipedia/pageviews.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"

@@ -3,7 +3,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildSquadPack, packManifest, type Puzzle } from "@cylt/engine";
-import { brokenPuzzles, extendPuzzles, loadGamePack, readPuzzles, reviewText } from "./puzzles";
+import {
+  brokenPuzzles,
+  extendPuzzles,
+  loadGamePack,
+  loadRank,
+  readPuzzles,
+  reviewText,
+} from "./puzzles";
 
 // a small pack in a temp folder: two overlapping groups of clubs
 const ids = Array.from({ length: 16 }, (_, i) => `P${i}`);
@@ -23,6 +30,26 @@ const pack = loadGamePack(dir);
 
 describe("loadGamePack", () => {
   it("loads the pack named in latest.json", () => expect(pack.players).toHaveLength(16));
+});
+
+describe("loadRank", () => {
+  it("lists ids by page views, most first", () => {
+    const f = join(dir, "pageviews.json");
+    writeFileSync(f, JSON.stringify({ P1: 10, P2: 300, P3: 50 }));
+    expect(loadRank(f)).toEqual(["P2", "P3", "P1"]);
+  });
+  it("leaves out players in too few Wikipedia languages when given the pack", () => {
+    const f = join(dir, "pageviews2.json");
+    // fame is 100 - i, so P70+ would be under 40 languages; P1..P15 all pass
+    writeFileSync(f, JSON.stringify({ P1: 10, Nobody: 999 }));
+    expect(loadRank(f, pack)).toEqual(["P1"]);
+  });
+  it("never lists players on the never-pick list", () => {
+    const f = join(dir, "pageviews3.json");
+    writeFileSync(f, JSON.stringify({ P1: 10, Q197697: 999 }));
+    expect(loadRank(f)).toEqual(["P1"]);
+  });
+  it("is empty when there is no file", () => expect(loadRank(join(dir, "no.json"))).toEqual([]));
 });
 
 describe("readPuzzles", () => {
@@ -45,6 +72,13 @@ describe("extendPuzzles", () => {
       [3, "2027-01-03"],
       [4, "2027-01-04"],
     ]);
+  });
+  it("picks start and end players from a ranking when given one", () => {
+    const rank = [...ids].reverse(); // P15 first
+    const made = extendPuzzles(pack, [], 3, "2027-01-02", rank);
+    const allowed = new Set(rank);
+    for (const p of made) expect(allowed.has(p.start) && allowed.has(p.end)).toBe(true);
+    expect(made).not.toEqual(extendPuzzles(pack, [], 3, "2027-01-02"));
   });
 });
 

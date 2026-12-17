@@ -26,6 +26,39 @@ export function loadGamePack(dir = DATA_DIR): Pack {
   return loadPack(JSON.parse(readFileSync(join(dir, m.file), "utf8")) as SquadPackFile);
 }
 
+/** pipeline/raw/pageviews.json: { wikidataId: English Wikipedia views in a year }. */
+export const PAGEVIEWS = new URL("../../raw/pageviews.json", import.meta.url).pathname;
+
+/** With page views: start and end come from the 400 most viewed (Hargreaves is about #390). */
+export const RANK_POOL = 400;
+
+/** Never a start or end player (Shubham, Dec 17: too little known). */
+export const NEVER_PICK = new Set([
+  "Q16935084", // Cyle Larin
+  "Q197697", // Alex Manninger
+  "Q19952334", // Luca Zidane
+  "Q311586", // Lionel Scaloni
+  "Q38053896", // Ruben Vargas
+]);
+
+/** Also needed: a page in at least this many Wikipedia languages (Hargreaves has 55). */
+export const MIN_LANGUAGES = 40;
+
+/**
+ * Player ids, most viewed on English Wikipedia first (issue #139). With a pack,
+ * players with pages in fewer than MIN_LANGUAGES languages are left out (that
+ * drops people known mostly for recent news, such as a new manager). Empty if no file.
+ */
+export function loadRank(path = PAGEVIEWS, pack?: Pack): string[] {
+  if (!existsSync(path)) return [];
+  const views = JSON.parse(readFileSync(path, "utf8")) as Record<string, number>;
+  const fame = (id: string) => pack?.players[pack.index.get(id) ?? -1]?.fame ?? 0;
+  return Object.entries(views)
+    .filter(([id]) => !NEVER_PICK.has(id) && (!pack || fame(id) >= MIN_LANGUAGES))
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .map(([id]) => id);
+}
+
 export function readPuzzles(path: string): Puzzle[] {
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as Puzzle[]) : [];
 }
@@ -39,13 +72,20 @@ export function extendPuzzles(
   existing: Puzzle[],
   days: number,
   from?: string,
+  rank?: string[],
 ): Puzzle[] {
   const last = existing[existing.length - 1];
   const start = last ? addDays(last.date, 1) : from;
   if (!start) throw new Error("No puzzles yet: give the first date (--from YYYY-MM-DD)");
   const made = generatePuzzles(
     pack,
-    { from: start, firstNumber: last ? last.number + 1 : 1, days, seed: start },
+    {
+      from: start,
+      firstNumber: last ? last.number + 1 : 1,
+      days,
+      seed: start,
+      ...(rank?.length ? { rank, pool: RANK_POOL } : {}),
+    },
     existing,
   );
   return [...existing, ...made];

@@ -10,6 +10,11 @@ export interface GenerateOptions {
   days: number;
   /** Start and end players come from the this many most famous players. Default 500. */
   pool?: number;
+  /**
+   * Player ids, best known first. When given, "most famous" follows this list
+   * instead of the pack's order (ids not in the pack are skipped).
+   */
+  rank?: string[];
   /** A player can't be a start or end again within this many days. Default 30. */
   gapDays?: number;
   /** Same seed and data give the same puzzles. */
@@ -63,9 +68,12 @@ export function generatePuzzles(pack: Pack, opts: GenerateOptions, past: Puzzle[
   const earlyLast = opts.earlyLast ?? 2015;
   const recentFirst = opts.recentFirst ?? 2020;
   const rand = seededRandom(opts.seed ?? opts.from);
-  const pool: number[] = [];
-  for (let i = 0; i < Math.min(opts.pool ?? 500, pack.players.length); i++)
-    if (pack.offsets[i + 1]! > pack.offsets[i]!) pool.push(i);
+  const order = opts.rank
+    ? opts.rank.map((id) => pack.index.get(id)).filter((i): i is number => i !== undefined)
+    : pack.players.map((_, i) => i);
+  const pool = order
+    .slice(0, opts.pool ?? 500)
+    .filter((i) => pack.offsets[i + 1]! > pack.offsets[i]!);
   const early = pool.filter((i) => pack.lastSeason[i]! <= earlyLast);
   const recent = pool.filter((i) => pack.firstSeason[i]! >= recentFirst);
 
