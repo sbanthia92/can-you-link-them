@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   applyMove,
+  checkLink,
+  seasonsLabel,
   getHint,
   getPlayer,
   giveUp,
@@ -13,6 +15,7 @@ import {
   type Game,
   type Pack,
   type Puzzle,
+  type Submission,
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
@@ -27,6 +30,7 @@ import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
 import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
+import { brokenPlayers, cardState } from "./cards";
 
 interface Props {
   pack: Pack;
@@ -97,6 +101,8 @@ export function Play({
     return () => clearTimeout(t);
   }, [toast]);
   const [notice, setNotice] = useState("");
+  /** The yellow or red card pop-up after a wrong submit. */
+  const [card, setCard] = useState<"yellow" | "red" | null>(null);
   // How to play opens by itself on the first visit only.
   const [panel, setPanel] = useState<"help" | "stats" | "about" | null>(() =>
     store && !safeGet(store, HELP_SEEN) ? "help" : null,
@@ -166,13 +172,26 @@ export function Play({
     dataVersion,
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
-  // The "Not quite" banner stays only while a broken link from the last submit
-  // is still on screen; once those players are changed, the chip carries it.
-  const lastWrong =
-    !over &&
-    game.submissions.length > 0 &&
-    !game.submissions[game.submissions.length - 1]!.ok &&
-    links.some((l) => l.state === "bad");
+  const cards = cardState(game);
+  const lastSub = game.submissions[game.submissions.length - 1];
+  const name = (id: string) => getPlayer(pack, id)?.name ?? id;
+
+  const submit = () => {
+    let next = applyMove(pack, game, { type: "submit" });
+    if (next.submissions.length === game.submissions.length) return play(next);
+    buzz(next.status === "won" ? "won" : "wrong");
+    if (next.status === "playing") {
+      // Yellow card: keep the players joined to the start or end by proven
+      // links, clear the rest for the second try.
+      const sub = next.submissions[next.submissions.length - 1]!;
+      for (const id of brokenPlayers(sub)) {
+        const slot = next.slots.indexOf(id);
+        if (slot >= 0) next = applyMove(pack, next, { type: "clear", slot });
+      }
+      setCard("yellow");
+    } else if (next.status === "lost") setCard("red");
+    play(next);
+  };
 
   if (panel === "about")
     return (
@@ -242,6 +261,31 @@ export function Play({
           />
         )}
 
+        {!warmup || !over ? (
+          <div className="tags">
+            <span
+              className={`tag ${game.hint ? "used" : "on hint"}`}
+              role="img"
+              aria-label={game.hint ? "Hint used" : "Hint available"}
+              title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
+            >
+              <Icon name="bulb" size={14} />
+              {game.hint ? "Hint used" : "Hint available"}
+            </span>
+            <span
+              className={`tag cardchip ${cards}`}
+              role="img"
+              aria-label={cards === "off" ? "Sent off" : cards === "booked" ? "Booked" : "No cards"}
+              title={
+                cards === "booked"
+                  ? "Booked: another wrong submit is a red card"
+                  : "One wrong submit is a yellow card, a second is a red card"
+              }
+            >
+              {cards === "off" ? "🟥 Sent off" : cards === "booked" ? "🟨 Booked" : "No cards"}
+            </span>
+          </div>
+        ) : null}
         {over ? (
           <Result game={game} warmup={!!warmup} />
         ) : (
@@ -255,30 +299,6 @@ export function Play({
                 </button>
               </div>
             )}
-            <div className="tags">
-              <span
-                className={`tag ${game.hint ? "used" : "on hint"}`}
-                role="img"
-                aria-label={game.hint ? "Hint used" : "Hint: 1 left"}
-                title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
-              >
-                <Icon name="bulb" size={14} />
-                Hint
-              </span>
-              <span
-                className={`tag ${game.lifelineUsed ? "used" : "on"}`}
-                role="img"
-                aria-label={game.lifelineUsed ? "Lifeline used" : "Lifeline: 1 left"}
-                title={
-                  game.lifelineUsed
-                    ? "Lifeline used: a wrong answer now ends the game"
-                    : "One wrong submit is allowed"
-                }
-              >
-                <Icon name="heart" size={14} />
-                Lifeline
-              </span>
-            </div>
             {game.hint && (
               <div className="note hint" role="note" ref={hintRef}>
                 <div className="note-title">
@@ -292,16 +312,7 @@ export function Play({
                 )}
               </div>
             )}
-            {lastWrong && (
-              <div className="note bad" role="status">
-                <div className="note-title">
-                  <Icon name="heart" size={14} />
-                  Not quite. Lifeline used.
-                </div>
-                A link is broken. Change a player and submit again. This is your last try.
-              </div>
-            )}
-            {!game.hint && !lastWrong && (
+            {!game.hint && (
               <p className="intro">
                 Link them with 2 or 3 players. Each one played for the same club, in the same
                 season, as the one before.
@@ -394,27 +405,14 @@ export function Play({
             </div>
           ) : (
             <>
-              <button
-                className="btn primary"
-                disabled={!filled}
-                onClick={() => {
-                  const next = applyMove(pack, game, { type: "submit" });
-                  if (next.submissions.length > game.submissions.length)
-                    buzz(next.status === "won" ? "won" : "wrong");
-                  play(next);
-                }}
-              >
-                {game.lifelineUsed ? "Submit again" : "Submit"}
+              <button className="btn primary" disabled={!filled} onClick={submit}>
+                Submit
               </button>
               <div className="small center" role="status">
                 {notice ||
-                  (!filled
-                    ? "Fill at least 2 players to submit"
-                    : game.lifelineUsed
-                      ? "Last try: a wrong answer ends the game"
-                      : picked < 3
-                        ? "Player 3 is optional. Links are checked when you submit"
-                        : "Links are checked when you submit")}
+                  (game.lifelineUsed
+                    ? "Last try: another wrong chain is a red card."
+                    : "You can get it wrong once: that's a yellow card. A second wrong submit is a red card and ends the game.")}
               </div>
               <div className="row">
                 <button
@@ -447,6 +445,16 @@ export function Play({
         </div>
       </main>
       <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
+      {card && lastSub && (
+        <CardPopup
+          kind={card}
+          pack={pack}
+          sub={lastSub}
+          reveal={game.reveal}
+          name={name}
+          onClose={() => setCard(null)}
+        />
+      )}
       {toast && (
         <div className="toast" role="status">
           {toast}
@@ -557,32 +565,8 @@ function Slot(props: {
   );
 }
 
-/** A round face on the chain line: a blue smile for a link, an orange frown for a broken one. */
-function Face({ happy }: { happy: boolean }) {
-  return (
-    <svg className="face" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="11" fill="currentColor" />
-      <circle cx="8.5" cy="9.5" r="1.4" fill="var(--bg)" />
-      <circle cx="15.5" cy="9.5" r="1.4" fill="var(--bg)" />
-      <path
-        d={happy ? "M8 14.5c1.1 1.4 2.4 2 4 2s2.9-.6 4-2" : "M8 16.5c1.1-1.4 2.4-2 4-2s2.9.6 4 2"}
-        stroke="var(--bg)"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function LinkLine({ view }: { view: LinkView }) {
-  return (
-    <div className={`link ${view.state === "answer" ? "" : view.state}`}>
-      {view.state === "good" && <Face happy />}
-      {view.state === "bad" && <Face happy={false} />}
-      {view.text}
-    </div>
-  );
+  return <div className={`link ${view.state === "answer" ? "" : view.state}`}>{view.text}</div>;
 }
 
 function SearchBox(props: {
@@ -692,7 +676,7 @@ function Result({ game, warmup }: { game: Game; warmup: boolean }) {
               ? "Linked!"
               : game.gaveUp
                 ? "Gave up"
-                : "So close"}
+                : "🟨🟥 Sent off"}
         </p>
         <div className="small" style={{ marginTop: 6 }}>
           {won
@@ -763,5 +747,80 @@ function ShareBox(props: {
         Next puzzle in <b style={{ color: "var(--ink)" }}>{left}</b>
       </div>
     </>
+  );
+}
+
+/** The pop-up after a wrong submit: a yellow card (one more try) or a red card (game over). */
+function CardPopup(props: {
+  kind: "yellow" | "red";
+  pack: Pack;
+  sub: Submission;
+  reveal: string[] | null;
+  name: (id: string) => string;
+  onClose: () => void;
+}) {
+  const { kind, pack, sub, reveal, name, onClose } = props;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+  const good = sub.links.filter((l) => l.link);
+  const bad = sub.links.filter((l) => !l.link);
+  const pair = (l: { from: string; to: string }) => `${name(l.from)} and ${name(l.to)}`;
+  return (
+    <div className="overlay center">
+      <div
+        className="card-pop"
+        role="alertdialog"
+        aria-modal="true"
+        aria-label={kind === "yellow" ? "Yellow card" : "Red card"}
+        tabIndex={-1}
+        ref={ref}
+      >
+        <div className={`ref-card ${kind}`} aria-hidden="true" />
+        <h2>{kind === "yellow" ? "Yellow card!" : "Red card!"}</h2>
+        {kind === "yellow" ? (
+          <>
+            <p>That chain doesn&apos;t work. You have one more chance.</p>
+            {good.map((l) => (
+              <div className="card-good" key={l.from + l.to}>
+                ✓ {pair(l)} played together at{" "}
+                <b>
+                  {l.link!.club}, {seasonsLabel(l.link!.seasons ?? [l.link!.season])}
+                </b>
+                . Kept for you.
+              </div>
+            ))}
+            <p className="card-bad">✕ {bad.map(pair).join("; ")} never played together.</p>
+          </>
+        ) : (
+          <>
+            <p>
+              {bad.length ? `${pair(bad[0]!)} never played together. ` : ""}One way to link them:
+            </p>
+            {reveal && (
+              <div className="card-answer">
+                {reveal.map((id, k) => {
+                  const l = k < reveal.length - 1 ? checkLink(pack, id, reveal[k + 1]!) : null;
+                  return (
+                    <div key={id}>
+                      <b>{name(id)}</b>
+                      {l && (
+                        <div className="ln">
+                          {l.club} · {seasonsLabel(l.seasons ?? [l.season])}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+        <button className="btn primary" onClick={onClose}>
+          {kind === "yellow" ? "Try again" : "See result"}
+        </button>
+      </div>
+    </div>
   );
 }
