@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   applyMove,
   getHint,
@@ -90,6 +90,12 @@ export function Play({
   const [addThird, setAddThird] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [toast, setToast] = useState("");
+  // A short note such as "Copied to clipboard", hidden again after 2 seconds.
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 2000);
+    return () => clearTimeout(t);
+  }, [toast]);
   const [notice, setNotice] = useState("");
   // How to play opens by itself on the first visit only.
   const [panel, setPanel] = useState<"help" | "stats" | "about" | null>(() =>
@@ -168,6 +174,17 @@ export function Play({
     !game.submissions[game.submissions.length - 1]!.ok &&
     links.some((l) => l.state === "bad");
 
+  if (panel === "about")
+    return (
+      <AboutPage onBack={closePanel}>
+        <About
+          reportHref={reportHref}
+          reminder={app && store ? store : undefined}
+          playedToday={over}
+        />
+      </AboutPage>
+    );
+
   return (
     <div className="app">
       <header className="top">
@@ -194,15 +211,6 @@ export function Play({
         {panel === "help" && (
           <Sheet title="How to play" onClose={closePanel}>
             <HowToPlay onStart={closePanel} />
-          </Sheet>
-        )}
-        {panel === "about" && (
-          <Sheet title="About" onClose={closePanel}>
-            <About
-              reportHref={reportHref}
-              reminder={app && store ? store : undefined}
-              playedToday={over}
-            />
           </Sheet>
         )}
         {panel === "stats" && (
@@ -424,17 +432,38 @@ export function Play({
             </>
           )}
           <div className="sr-only" aria-live="polite">
-            {toast}
-            {s.result === "won" ? " Solved." : ""}
+            {s.result === "won" ? "Solved." : ""}
           </div>
         </div>
       </main>
       <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
 
 /** Data credits, and that the game has no link to any club or league. */
+/** About as its own page, like Privacy, with a way back to the game. */
+export function AboutPage({ onBack, children }: { onBack: () => void; children: ReactNode }) {
+  useEffect(() => {
+    window.scrollTo?.(0, 0);
+  }, []);
+  return (
+    <div className="app page">
+      <button className="back" onClick={onBack}>
+        <Icon name="back" size={16} />
+        Back to the game
+      </button>
+      <h1 className="page-title">About</h1>
+      {children}
+    </div>
+  );
+}
+
 export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: () => void }) {
   return (
     <footer className="foot">
@@ -687,7 +716,10 @@ function ShareBox(props: {
     const t = setInterval(() => setLeft(untilMidnight(now())), 1000);
     return () => clearInterval(t);
   }, [now]);
-  const said = (r: string) => setToast(r === "copied" ? "Copied" : r === "shared" ? "Shared" : "");
+  const said = (r: string) =>
+    setToast(
+      r === "copied" ? "✓ Copied to clipboard" : r === "failed" ? "Couldn't copy. Try Share." : "",
+    );
   return (
     <>
       <pre className="share" aria-label="Share preview">

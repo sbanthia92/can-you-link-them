@@ -23,8 +23,9 @@ export function App({ admin = false }: { admin?: boolean }) {
     );
   if (!data || !store)
     return (
-      <div className="app">
-        <p className="intro">Loading…</p>
+      // A plain screen in the game's colour while it loads, so nothing flashes.
+      <div className="app" aria-busy="true">
+        <span className="sr-only">Loading</span>
       </div>
     );
   const picked = pickPuzzle(data.puzzles, new Date(), location.search);
