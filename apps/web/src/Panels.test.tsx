@@ -19,15 +19,17 @@ describe("ReminderSwitch", () => {
   it("turns the reminder on and remembers it", async () => {
     const store = memory();
     render(<ReminderSwitch store={store} schedule={async (on) => on} />);
-    await userEvent.click(screen.getByRole("checkbox"));
-    expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByText("Reminders off")).toBeTruthy();
+    await userEvent.click(screen.getByRole("switch"));
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByText("✓ Reminder set for 9 AM")).toBeTruthy();
     expect(store.getItem("fsl:reminder")).toBe("1");
   });
   it("explains when notifications are not allowed", async () => {
     const store = memory();
     render(<ReminderSwitch store={store} schedule={async () => false} />);
-    await userEvent.click(screen.getByRole("checkbox"));
-    expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
+    await userEvent.click(screen.getByRole("switch"));
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("false");
     expect(screen.getByText(/Allow notifications/)).toBeTruthy();
   });
   it("skips today when today's puzzle is done, and says it won't spam", async () => {
@@ -40,7 +42,7 @@ describe("ReminderSwitch", () => {
       />,
     );
     expect(screen.getByText(/No spam/)).toBeTruthy();
-    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(screen.getByRole("switch"));
     expect(calls).toEqual([true]);
   });
 });
