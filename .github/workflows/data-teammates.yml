@@ -7,9 +7,9 @@ name: Data teammates
 # Raw API answers stay in the Actions cache (never committed: their terms forbid it).
 # Past seasons come from the cache; the current season is fetched fresh each run.
 # Needs the repo secret API_FOOTBALL_KEY.
+# Weekly run is started by a Claude scheduled task (Sundays ~10 PM PT) through
+# workflow_dispatch on main; there is no GitHub cron timer.
 on:
-  schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC (runs on main)
   workflow_dispatch:
   push:
     branches-ignore: [main]
