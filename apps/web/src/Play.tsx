@@ -263,15 +263,28 @@ export function Play({
 
         {!warmup || !over ? (
           <div className="tags">
-            <span
-              className={`tag ${game.hint ? "used" : "on hint"}`}
-              role="img"
-              aria-label={game.hint ? "Hint used" : "Hint available"}
-              title={game.hint ? "Hint used: one per puzzle" : "One hint per puzzle"}
-            >
-              <Icon name="bulb" size={14} />
-              {game.hint ? "Hint used" : "Hint available"}
-            </span>
+            {over ? (
+              <span
+                className={`tag ${game.hint ? "used" : "on hint"}`}
+                role="img"
+                aria-label={game.hint ? "Hint used" : "No hint used"}
+              >
+                <Icon name="bulb" size={14} />
+                {game.hint ? "Hint used" : "No hint"}
+              </span>
+            ) : (
+              <button
+                className={`tag tag-btn ${game.hint ? "used" : "on hint"}`}
+                aria-disabled={!!game.hint}
+                title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
+                onClick={() =>
+                  game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
+                }
+              >
+                <Icon name="bulb" size={14} />
+                {game.hint ? "Hint used" : "Get hint"}
+              </button>
+            )}
             <span
               className={`tag cardchip ${cards}`}
               role="img"
@@ -284,8 +297,29 @@ export function Play({
             >
               {cards === "off" ? "🟥 Sent off" : cards === "booked" ? "🟨 Booked" : "No cards"}
             </span>
+            {!over && (
+              <button className="tag tag-btn giveup" onClick={() => setConfirmGiveUp(true)}>
+                <span aria-hidden="true">🏳</span> Give up
+              </button>
+            )}
           </div>
         ) : null}
+        {!over && confirmGiveUp && (
+          <div className="confirm top-confirm" role="alertdialog" aria-label="Give up?">
+            <p style={{ margin: "0 0 10px" }}>Give up and see an answer? This counts as a loss.</p>
+            <div className="row">
+              <button className="btn" onClick={() => setConfirmGiveUp(false)}>
+                Keep playing
+              </button>
+              <button
+                className="btn"
+                onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
+              >
+                Give up
+              </button>
+            </div>
+          </div>
+        )}
         {over ? (
           <Result game={game} warmup={!!warmup} />
         ) : (
@@ -386,23 +420,6 @@ export function Play({
               {store && <StatsRow stats={stats} />}
               <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
             </>
-          ) : confirmGiveUp ? (
-            <div className="confirm" role="alertdialog" aria-label="Give up?">
-              <p style={{ margin: "0 0 10px" }}>
-                Give up and see an answer? This counts as a loss.
-              </p>
-              <div className="row">
-                <button className="btn" onClick={() => setConfirmGiveUp(false)}>
-                  Keep playing
-                </button>
-                <button
-                  className="btn"
-                  onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
-                >
-                  Give up
-                </button>
-              </div>
-            </div>
           ) : (
             <>
               <button className="btn primary" disabled={!filled} onClick={submit}>
@@ -416,25 +433,11 @@ export function Play({
               </div>
               <div className="row">
                 <button
-                  className={`btn${game.hint ? " off" : ""}`}
-                  aria-disabled={!!game.hint}
-                  title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
-                  onClick={() =>
-                    game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
-                  }
-                >
-                  <Icon name="bulb" />
-                  {game.hint ? "Hint used" : "Hint"}
-                </button>
-                <button
                   className="btn"
                   disabled={game.history.length === 0}
                   onClick={() => play(undo(game))}
                 >
                   Undo
-                </button>
-                <button className="btn ghost" onClick={() => setConfirmGiveUp(true)}>
-                  Give up
                 </button>
               </div>
             </>
