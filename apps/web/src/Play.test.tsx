@@ -32,7 +32,7 @@ describe("Play", () => {
     expect(screen.getByText("End Forward")).toBeTruthy();
     expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
     expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
-    expect(screen.getByLabelText("Hint available")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
     expect(screen.getByLabelText("No cards")).toBeTruthy();
     expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
       true,
@@ -112,7 +112,7 @@ describe("Play", () => {
   it("gives the hint once", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
-    await user.click(screen.getByRole("button", { name: /^Hint$/ }));
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
     expect(screen.getByRole("note").textContent).toContain("at Dortmund (2019-20)");
     const used = screen.getByRole("button", { name: /Hint used/ });
     expect(used.getAttribute("aria-disabled")).toBe("true");
@@ -129,7 +129,9 @@ describe("Play", () => {
     await user.click(screen.getByRole("button", { name: "Keep playing" }));
     expect(screen.queryByText("Gave up")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Give up" }));
-    await user.click(screen.getAllByRole("button", { name: "Give up" })[0]!);
+    // The chip at the top asks; the button in the question gives up.
+    expect(screen.getAllByRole("button", { name: "Give up" })).toHaveLength(2);
+    await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
     expect(screen.getByText("Gave up")).toBeTruthy();
   });
 
@@ -174,7 +176,7 @@ describe("Play", () => {
     };
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
-    await user.click(screen.getByRole("button", { name: /^Hint$/ }));
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
     await pick(user, 1, "mid man", "Mid Man");
     await pick(user, 2, "alpha ace", "Alpha Ace");
     await pick(user, 3, "carl close", "Carl Close");

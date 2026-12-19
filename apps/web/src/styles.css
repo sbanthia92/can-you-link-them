@@ -873,3 +873,28 @@ pre.share {
 .card-pop .btn {
   width: 100%;
 }
+
+/* Top chips that are buttons: the hint and give up. */
+.tag-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tag-btn.on.hint {
+  box-shadow: 0 0 0 1px var(--hint) inset;
+}
+.tag-btn.giveup {
+  margin-left: auto;
+  border-color: var(--bad);
+  color: var(--bad);
+  background: rgba(255, 159, 67, 0.12);
+  box-shadow: 0 0 0 1px var(--bad) inset;
+}
+.top-confirm {
+  margin: 8px 20px 0;
+}
+/* The two confirm buttons are the same width. */
+.confirm .row > .btn {
+  flex: 1 1 0;
+}
