@@ -1,0 +1,45 @@
+name: Release to App Store
+
+# Sends a TestFlight build to App Review. Run it by hand from the Actions tab,
+# only when you want to release; it never runs on a merge.
+# Uses the same App Store Connect key as the TestFlight workflow:
+# ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App version (e.g. 1.2). Must match the version in the build.
+        required: true
+      whats_new:
+        description: What's New text (no emoji). Use \n for a new line.
+        required: true
+      build:
+        description: Build number, or "latest" for the newest build of this version
+        default: latest
+      dry_run:
+        description: Dry run (set everything up but do not submit)
+        type: boolean
+        default: false
+
+concurrency: app-store-release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyjwt cryptography
+      - name: Send the build to App Review
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          WHATS_NEW: ${{ inputs.whats_new }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python .github/scripts/app_store_release.py
