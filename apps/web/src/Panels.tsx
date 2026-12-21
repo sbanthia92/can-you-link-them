@@ -18,7 +18,11 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         Liga, Serie A, Bundesliga and Ligue 1. Older spells and other leagues don&apos;t link.
       </p>
       <ul>
-        <li>National teams don&apos;t count.</li>
+        <li>
+          League, cup and European games count. Super cups and the Club World Cup count in the
+          season they were played.
+        </li>
+        <li>National teams and friendlies don&apos;t count.</li>
         <li>Links are checked only when you submit.</li>
         <li>
           <b>🟨 Yellow card (your 1 lifeline):</b> one wrong submit is allowed. A second wrong

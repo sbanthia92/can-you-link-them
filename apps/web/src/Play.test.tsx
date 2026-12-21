@@ -285,7 +285,8 @@ describe("Play: help and stats", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     const help = screen.getByRole("dialog", { name: "How to play" });
-    expect(help.textContent).toContain("National teams don't count");
+    expect(help.textContent).toContain("National teams and friendlies don't count");
+    expect(help.textContent).toContain("Super cups and the Club World Cup count");
     await user.click(screen.getByRole("button", { name: "Play" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     cleanup();
