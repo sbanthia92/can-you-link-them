@@ -263,6 +263,52 @@ export function brokenPuzzles(pack: Pack, puzzles: Puzzle[], today: string): Puz
   );
 }
 
+/**
+ * Swap each upcoming puzzle the data now breaks (see brokenPuzzles) for a new
+ * pair on the same date and number, made with the same rules as
+ * extendPuzzles. Every other puzzle stays as it is. A new pair's players
+ * aren't used within 30 days either side, and the pair is never one used before.
+ */
+export function replaceBroken(
+  pack: Pack,
+  puzzles: Puzzle[],
+  today: string,
+  rank?: string[],
+  accept?: (p: Puzzle) => boolean,
+): { puzzles: Puzzle[]; replaced: { old: Puzzle; made: Puzzle }[] } {
+  const all = [...puzzles];
+  const replaced: { old: Puzzle; made: Puzzle }[] = [];
+  for (const old of brokenPuzzles(pack, puzzles, today)) {
+    const i = all.indexOf(old);
+    const others = all.filter((_, j) => j !== i);
+    const near = new Set(
+      others
+        .filter((p) => p.date >= addDays(old.date, -30) && p.date <= addDays(old.date, 30))
+        .flatMap((p) => [p.start, p.end]),
+    );
+    let made: Puzzle | undefined;
+    for (let k = 0; k < 200 && !made; k++) {
+      const seed = `${old.date}#fix${k}`;
+      const [p] = generatePuzzles(
+        pack,
+        {
+          from: old.date,
+          firstNumber: old.number,
+          days: 1,
+          seed,
+          ...(rank?.length ? { rank, pool: RANK_POOL, earlyLast: CROSS_ERA_ANY } : {}),
+        },
+        others,
+      );
+      if (p && !near.has(p.start) && !near.has(p.end) && (!accept || accept(p))) made = p;
+    }
+    if (!made) throw new Error(`No new puzzle found for ${old.date} (#${old.number})`);
+    all[i] = made;
+    replaced.push({ old, made });
+  }
+  return { puzzles: all, replaced };
+}
+
 /** The next `count` puzzles from `today`, each with a shortest answer and its clubs and seasons. */
 export function reviewText(pack: Pack, puzzles: Puzzle[], today: string, count = 30): string {
   return puzzles

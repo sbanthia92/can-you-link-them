@@ -15,6 +15,7 @@ import {
   playedFor,
   both,
   readPuzzles,
+  replaceBroken,
   reviewText,
 } from "./puzzles";
 
@@ -183,6 +184,35 @@ describe("brokenPuzzles", () => {
   });
   it("ignores past puzzles", () => {
     expect(brokenPuzzles(pack, [ok, bad], "2027-01-03")).toEqual([]);
+  });
+});
+
+describe("replaceBroken", () => {
+  const ok = extendPuzzles(pack, [], 1, "2027-01-01")[0]!;
+  const bad: Puzzle = { number: 2, date: "2027-01-02", start: "P0", end: "gone" };
+  const teammates: Puzzle = { number: 3, date: "2027-01-03", start: "P0", end: "P1" };
+  it("swaps only broken upcoming puzzles, keeping date and number", () => {
+    const { puzzles, replaced } = replaceBroken(pack, [ok, bad, teammates], "2027-01-01");
+    expect(puzzles[0]).toEqual(ok);
+    expect(replaced.map((r) => r.old)).toEqual([bad, teammates]);
+    expect(puzzles.slice(1).map((p) => [p.number, p.date])).toEqual([
+      [2, "2027-01-02"],
+      [3, "2027-01-03"],
+    ]);
+    expect(brokenPuzzles(pack, puzzles, "2027-01-01")).toEqual([]);
+    // no player repeats within 30 days
+    const ends = puzzles.flatMap((p) => [p.start, p.end]);
+    expect(new Set(ends).size).toBe(ends.length);
+  });
+  it("leaves past puzzles alone and reports nothing when all work", () => {
+    const { puzzles, replaced } = replaceBroken(pack, [ok, bad], "2027-01-03");
+    expect(puzzles).toEqual([ok, bad]);
+    expect(replaced).toEqual([]);
+  });
+  it("keeps to the extra rule and throws when nothing passes", () => {
+    expect(() => replaceBroken(pack, [ok, bad], "2027-01-01", undefined, () => false)).toThrow(
+      /No new puzzle/,
+    );
   });
 });
 
