@@ -5,10 +5,10 @@ const config: CapacitorConfig = {
   appId: "com.fiveasidelink.app",
   appName: "Five-a-Side Link",
   webDir: "dist",
-  backgroundColor: "#0f1420",
+  backgroundColor: "#0b1530",
   ios: {
     contentInset: "never",
-    backgroundColor: "#0f1420",
+    backgroundColor: "#0b1530",
   },
 };
 

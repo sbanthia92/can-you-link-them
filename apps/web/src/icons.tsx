@@ -11,6 +11,35 @@ const paths = {
     <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" />
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  undo: (
+    <>
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M5 22V4" />
+      <path d="M5 4h12l-2.5 4.5L17 13H5" />
+    </>
+  ),
+  flame: (
+    <path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C7 9 5 11.5 5 15a7 7 0 0 0 7 7z" />
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  logo: (
+    <>
+      <path d="M5 6h4v4H5z" />
+      <path d="M15 14h4v4h-4z" />
+      <path d="M9 8h4v8h2" />
+    </>
+  ),
   back: <path d="m15 18-6-6 6-6" />,
   plus: (
     <>
@@ -80,19 +109,19 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   );
 }
 
-export function Stars({ count }: { count: number }) {
+/** The scoreboard's 3 stars: filled ones still in play (grey) or won (orange); lost ones as outlines. */
+export function Stars({ count, won, label }: { count: number; won: boolean; label: string }) {
   return (
-    <div className="stars" role="img" aria-label={`${count} of 3 stars`}>
+    <div className={`stars${won ? " won" : ""}`} role="img" aria-label={label}>
       {[0, 1, 2].map((i) => (
         <svg
           key={i}
-          width="30"
-          height="30"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           aria-hidden="true"
-          fill={i < count ? "currentColor" : "none"}
-          stroke={i < count ? "currentColor" : "var(--line-strong)"}
-          strokeWidth="1.5"
+          className={i < count ? "kept" : "lost"}
+          strokeWidth="1.8"
           strokeLinejoin="round"
         >
           <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />

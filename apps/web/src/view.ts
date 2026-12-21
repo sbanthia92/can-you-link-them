@@ -2,6 +2,7 @@
 import {
   checkLink,
   MIN_MIDDLE_PLAYERS,
+  score,
   seasonsLabel,
   type Game,
   type Hint,
@@ -65,12 +66,22 @@ export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
   });
 }
 
-export function hintText(h: Hint, startName: string, endName: string): string {
-  return (
-    `In a shortest answer, the player after ${startName} played with him at ${h.withFirst.club} ` +
-    `(${seasons(h.withFirst)}), and the player before ${endName} played with him at ` +
-    `${h.withLast.club} (${seasons(h.withLast)}).`
-  );
+/** The hint as two short clues, shown under the start and end players in the chain. */
+export function hintClues(h: Hint): { afterStart: string; beforeEnd: string } {
+  return {
+    afterStart: `Next player: ${linkText(h.withFirst)}`,
+    beforeEnd: `Player before: ${linkText(h.withLast)}`,
+  };
+}
+
+/**
+ * The scoreboard's stars: how many are still in play (or won), and whether
+ * they are won. While playing, the hint and a yellow card each take one.
+ */
+export function starsShown(game: Game): { count: number; won: boolean } {
+  if (game.status === "won") return { count: score(game).stars, won: true };
+  if (game.status === "lost") return { count: 0, won: false };
+  return { count: 3 - (game.hint ? 1 : 0) - (game.lifelineUsed ? 1 : 0), won: false };
 }
 
 /** "Forward · Norway", or whatever is known. */

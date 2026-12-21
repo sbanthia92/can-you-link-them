@@ -1,20 +1,28 @@
-/* Five-a-Side Link look: dark navy, white text, blue = good, orange = broken, gold = hint. */
+/* Five-a-Side Link look: navy, white text, orange = brand, actions and proven links,
+   gold only for the hint, yellow and red only for the cards. */
 :root {
   color-scheme: dark;
-  --bg: #0f1420;
-  --surface: #171e2e;
-  --line: #222b3d;
-  --line-strong: #2f3a52;
-  --ink: #f3f5f9;
-  --muted: #a3adc2;
-  --good: #4c9bff;
-  --good-dim: rgba(76, 155, 255, 0.14);
-  --bad: #ff9f43;
-  --hint: #ffc845;
-  --hint-dim: rgba(255, 200, 69, 0.12);
-  --r: 10px;
-  --font: "Inter", system-ui, sans-serif;
-  --display: "Barlow Condensed", "Inter", system-ui, sans-serif;
+  --bg: #0b1530;
+  --surface: #14224a;
+  --surface-2: #101c3d;
+  --line: #22305a;
+  --line-strong: #2b3b5e;
+  --ink: #f2f4f8;
+  --soft: #c5cedf;
+  --muted: #9aa6bf;
+  --good: #ff8a3d;
+  --good-soft: #ffb07a;
+  --good-dim: rgba(255, 138, 61, 0.12);
+  --bad: #c5cedf;
+  --hint: #ffd23f;
+  --hint-ink: #ffe58a;
+  --hint-dim: #2a2a1c;
+  --yellow: #ffd23f;
+  --red: #ff5a5a;
+  --r: 14px;
+  --font: "Space Grotesk", system-ui, sans-serif;
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 * {
   box-sizing: border-box;
@@ -58,165 +66,173 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--line);
+  padding: 12px 12px 4px 16px;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--good);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.logo svg {
+  stroke-width: 2.6;
 }
 .brand {
-  font: 700 24px/1 var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   margin: 0;
-}
-.brand span {
-  color: var(--good);
 }
 .small {
   font-size: 12px;
   color: var(--muted);
 }
-.tags {
-  display: flex;
-  gap: 8px;
-  padding: 14px 20px 6px;
-}
-.tag {
-  position: relative;
-  display: inline-flex;
-  white-space: nowrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--good);
-  color: var(--good);
-  background: rgba(76, 155, 255, 0.12);
-}
-/* Available: a filled chip with a filled icon. */
-.tag.on svg path:last-child {
-  fill: currentColor;
-}
-.tag.on.hint {
-  border-color: var(--hint);
-  color: var(--hint);
-  background: var(--hint-dim);
-}
-/* Used: grey, with one clean line through the whole chip. */
-.tag.used {
-  border-color: var(--line-strong);
-  color: var(--muted);
-  background: none;
-  font-weight: 400;
-}
-.tag.used::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 50%;
-  height: 1.5px;
-  background: currentColor;
-}
-.intro {
-  margin: 4px 20px 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.chain {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 20px 20px;
-}
-.card {
+
+/* The live scoreboard */
+.board {
+  margin: 8px 16px 0;
   background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r);
-  padding: 7px 14px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.board-strip {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 46px;
-  width: 100%;
-  text-align: left;
-}
-button.card {
-  cursor: pointer;
-}
-.card.empty {
-  background: transparent;
-  border-style: dashed;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  font: 500 11px/1 var(--mono);
   color: var(--muted);
-}
-.card.good {
-  border-color: var(--good);
-}
-.name {
-  font-weight: 600;
-}
-.end-label {
-  font: 700 14px var(--display);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--good);
+  text-transform: uppercase;
 }
-.link {
-  font-size: 12px;
-  color: var(--muted);
-  padding: 2px 0 2px 22px;
-  border-left: 2px solid var(--line-strong);
-  margin-left: 22px;
-  min-height: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.board-strip .live {
+  color: var(--good-soft);
 }
-.link.good {
-  border-left-color: var(--good);
+.board-strip b {
   color: var(--ink);
+  font-weight: 700;
 }
-.link.good .face {
+.board-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 14px 14px 16px;
+}
+.board-teams .right {
+  text-align: right;
+}
+.board-label {
+  font: 500 10px/1 var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.board-name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.15;
+}
+.board-teams .small {
+  margin-top: 3px;
+}
+.board-to {
+  align-self: center;
+  font: 700 13px/1 var(--mono);
   color: var(--good);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 6px 7px;
 }
-.link.bad {
-  border-left: 2px dashed var(--bad);
-  color: var(--bad);
+.board-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
 }
-.link.good,
-.link.bad {
-  min-height: 30px;
+.board-stats > div {
+  padding: 10px 14px;
 }
-.add-third {
+.board-stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.board-val {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-left: 22px;
-  padding: 8px 0 8px 22px;
-  border: 0;
-  border-left: 2px solid var(--line-strong);
-  background: none;
-  color: var(--good);
-  font: 600 13px/1.4 var(--font);
-  cursor: pointer;
+  gap: 5px;
+  font: 700 13px/16px var(--mono);
+  text-transform: uppercase;
 }
-.add-third.bad {
-  border-left: 2px dashed var(--bad);
+.board-val.hint {
+  color: var(--hint);
 }
-.add-third .small {
-  font-weight: 400;
+.stars {
+  display: flex;
+  gap: 3px;
+  height: 16px;
 }
-/* The face sits on the chain line, centred on it. */
-.link .face {
+.stars .kept {
+  fill: #3a4a72;
+  stroke: #3a4a72;
+}
+.stars.won .kept {
+  fill: var(--good);
+  stroke: var(--good);
+}
+.stars .lost {
+  fill: none;
+  stroke: #5c6884;
+}
+.mini-card {
   flex: none;
-  margin-left: -34px;
-  margin-right: 2px;
-  color: var(--bad);
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+}
+.mini-card.yellow {
+  background: var(--yellow);
+}
+.mini-card.red {
+  background: var(--red);
 }
 
+/* Rules, notes and the result line under the scoreboard */
+.intro {
+  margin: 16px 20px 0;
+  color: var(--soft);
+}
+.intro p {
+  margin: 0;
+}
+.intro p.small {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.intro b {
+  color: var(--ink);
+}
+.text-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--good);
+  font-weight: 600;
+  cursor: pointer;
+}
 .note {
-  margin: 10px 20px 0;
-  padding: 12px 14px;
+  margin: 16px 16px 0;
+  padding: 14px 16px;
   border-radius: var(--r);
   font-size: 14px;
 }
@@ -224,16 +240,26 @@ button.card {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-weight: 600;
-  font-size: 13px;
-  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 2px;
 }
-.note.hint {
+.note.booked {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
   background: var(--hint-dim);
-  border: 1px solid var(--hint);
+  color: #e8e2c4;
+  line-height: 1.4;
 }
-.note.hint .note-title {
-  color: var(--hint);
+.note.booked .note-title {
+  color: var(--hint-ink);
+}
+.note.booked .mini-card {
+  width: 16px;
+  height: 22px;
+  border-radius: 3px;
+  margin-top: 2px;
 }
 .note.warm {
   background: var(--surface);
@@ -256,47 +282,207 @@ button.card {
   text-decoration: underline;
   cursor: pointer;
 }
-.note.bad {
-  background: var(--surface);
-  border: 1px solid var(--bad);
+.result {
+  padding: 20px 20px 0;
+  text-align: center;
 }
-.note.bad .note-title {
-  color: var(--bad);
+.big {
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
 }
-.search {
-  border: 1px solid var(--good);
-  border-radius: var(--r);
-  background: var(--surface);
-  overflow: hidden;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--good-dim);
+  color: var(--good-soft);
+  font-weight: 600;
+  font-size: 13px;
 }
+
+/* The chain: a timeline of dots joined by lines */
+.chain {
+  list-style: none;
+  margin: 0;
+  padding: 20px 20px 8px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 14px;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.dot.empty {
+  background: none;
+  border: 2px solid #3a4a72;
+}
+.dot.active {
+  background: none;
+  border: 2px solid var(--good);
+}
+.seg {
+  flex: 1;
+  width: 2px;
+  margin-top: 4px;
+  background: var(--line-strong);
+}
+.seg.good,
+.seg.answer {
+  background: var(--good);
+}
+.seg.bad {
+  width: 0;
+  background: none;
+  border-left: 2px dashed #6a7695;
+}
+.step-body {
+  min-width: 0;
+  padding-bottom: 12px;
+}
+.step:last-child .step-body {
+  padding-bottom: 0;
+}
+.player {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+button.player {
+  cursor: pointer;
+}
+.player .name,
+.name {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.player-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.player-row .icon-btn {
+  margin-top: -8px;
+}
+.player.empty {
+  flex-direction: row;
+  align-items: center;
+  min-height: 40px;
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: 15px;
+  gap: 8px;
+}
+.opt {
+  margin-left: auto;
+  font: 500 10px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--good-soft);
+}
+.link.bad {
+  color: var(--soft);
+}
+.clue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--hint-dim);
+  color: var(--hint-ink);
+  font-size: 12px;
+}
+.clue svg {
+  color: var(--hint);
+}
+.add-third {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14px/1.4 var(--font);
+  cursor: pointer;
+}
+.add-third .small {
+  font-size: 13px;
+}
+
+/* Player search: an underlined box with the matches under it */
 .search label {
   display: block;
-  padding: 8px 14px 0;
-  color: var(--good);
-  font-weight: 600;
+  color: var(--muted);
   font-size: 12px;
 }
 .search-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 2px 14px 10px;
+  border-bottom: 2px solid var(--good);
   color: var(--muted);
 }
 .search input {
   flex: 1;
+  height: 42px;
   background: none;
   border: 0;
   outline: none;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--ink);
   min-width: 0;
 }
 .results {
   list-style: none;
-  margin: 0;
+  margin: 6px 0 0;
   padding: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.results:empty {
+  display: none;
 }
 .results button {
   width: 100%;
@@ -308,6 +494,9 @@ button.card {
   text-align: left;
   cursor: pointer;
   display: block;
+}
+.results li:first-child button {
+  border-top: 0;
 }
 .results button:hover,
 .results button[aria-selected="true"] {
@@ -321,21 +510,20 @@ button.card {
   justify-content: center;
   background: none;
   border: 0;
-  color: var(--muted);
+  color: var(--soft);
   cursor: pointer;
-  border-radius: var(--r);
+  border-radius: 10px;
 }
+
+/* Buttons */
 .bottom {
   margin-top: auto;
   padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid var(--line);
+  gap: 10px;
 }
-/* After the game: room between the chain, the stats and the share box. */
 .bottom.done {
-  padding-top: 24px;
   gap: 16px;
 }
 .row {
@@ -357,7 +545,7 @@ button.card {
   white-space: nowrap;
   border-radius: var(--r);
   font-weight: 600;
-  border: 1px solid var(--line-strong);
+  border: 0;
   background: var(--surface);
   padding: 0 16px;
   cursor: pointer;
@@ -374,56 +562,58 @@ a.btn {
   cursor: default;
 }
 .btn.primary {
+  min-height: 54px;
+  border-radius: 999px;
   background: var(--good);
-  border-color: var(--good);
   color: var(--bg);
-  font: 700 20px var(--display);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 17px;
+}
+.btn.primary:disabled {
+  opacity: 1;
+  background: var(--surface);
+  color: var(--muted);
 }
 .btn.ghost {
   background: transparent;
   color: var(--muted);
 }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.btn.tool {
+  min-height: 52px;
+  padding: 0 8px;
+  font-size: 16px;
+}
+.btn.tool.used {
+  background: var(--surface-2);
+  color: #7c88a6;
+  cursor: default;
+}
 .center {
   text-align: center;
-}
-.result {
-  padding: 16px 20px 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.big {
-  font: 700 40px/1 var(--display);
-  text-transform: uppercase;
-  margin: 0;
-}
-.big.win {
-  color: var(--good);
-}
-.stars {
-  display: flex;
-  gap: 4px;
-  color: var(--good);
 }
 pre.share {
   margin: 0;
   padding: 10px 12px;
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--r);
-  font:
-    13px/1.5 ui-monospace,
-    monospace;
+  font: 13px/1.5 var(--mono);
   white-space: pre-wrap;
 }
 .confirm {
   padding: 14px;
-  border: 1px solid var(--bad);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r);
   background: var(--surface);
+}
+/* The two confirm buttons are the same width. */
+.confirm .row > .btn {
+  flex: 1 1 0;
+  background: var(--surface-2);
 }
 .sr-only {
   position: absolute;
@@ -442,7 +632,7 @@ pre.share {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 20px 0;
+  margin: 8px 16px 0;
   padding: 8px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--r);
@@ -454,7 +644,7 @@ pre.share {
 }
 .admin-label {
   color: var(--muted);
-  font: 700 14px var(--display);
+  font: 700 11px var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -466,23 +656,22 @@ pre.share {
 .streak-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   min-height: 32px;
   margin-right: 4px;
   padding: 2px 10px;
-  border: 1px solid var(--line-strong);
+  border: 0;
   border-radius: 999px;
   background: var(--surface);
   color: var(--good);
   font: inherit;
-  font-size: 15px;
   cursor: pointer;
 }
 .streak-badge b {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
+  font: 700 15px var(--mono);
+  color: var(--ink);
 }
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -519,8 +708,8 @@ pre.share {
 }
 .sheet-head h2 {
   margin: 0;
-  font: 700 22px var(--display);
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 20px;
 }
 .help {
   font-size: 15px;
@@ -548,7 +737,7 @@ pre.share {
   gap: 8px;
 }
 .stat-num {
-  font: 700 30px/1.1 var(--display);
+  font: 700 24px/1.3 var(--mono);
 }
 .bars {
   display: flex;
@@ -590,31 +779,6 @@ pre.share {
 .help .btn {
   width: 100%;
 }
-.opt {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  padding: 2px 6px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: var(--good-dim);
-  border: 1px solid var(--good);
-  color: var(--good);
-  font-weight: 700;
-  font-size: 13px;
-}
-
 .play {
   flex: 1;
   display: flex;
@@ -782,24 +946,6 @@ pre.share {
   margin: 0 0 12px;
 }
 
-/* Card chip: no cards (grey), booked (yellow), sent off (red). Never crossed out. */
-.tag.cardchip.none {
-  border-color: var(--line-strong);
-  color: var(--muted);
-  background: none;
-  font-weight: 400;
-}
-.tag.cardchip.booked {
-  border-color: #f5c518;
-  color: #f5c518;
-  background: rgba(245, 197, 24, 0.14);
-}
-.tag.cardchip.off {
-  border-color: #e5484d;
-  color: #ff8a8e;
-  background: rgba(229, 72, 77, 0.14);
-}
-
 /* Yellow and red card pop-up. */
 .overlay.center {
   align-items: center;
@@ -817,7 +963,8 @@ pre.share {
 }
 .card-pop h2 {
   margin: 0 0 6px;
-  font: 700 30px var(--display);
+  font-weight: 700;
+  font-size: 26px;
 }
 .card-pop p {
   margin: 0 0 12px;
@@ -832,17 +979,17 @@ pre.share {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 .ref-card.yellow {
-  background: #f5c518;
+  background: var(--yellow);
 }
 .ref-card.red {
-  background: #e5484d;
+  background: var(--red);
 }
 .card-good {
   margin: 0 0 10px;
   padding: 8px 10px;
-  border: 1px solid rgba(76, 155, 255, 0.4);
+  border: 1px solid rgba(255, 138, 61, 0.4);
   border-radius: 10px;
-  background: rgba(76, 155, 255, 0.12);
+  background: rgba(255, 138, 61, 0.1);
   font-size: 13px;
   text-align: left;
 }
@@ -861,7 +1008,8 @@ pre.share {
   text-align: left;
 }
 .card-answer b {
-  font: 700 17px var(--display);
+  font-weight: 600;
+  font-size: 16px;
 }
 .card-answer .ln {
   margin: 2px 0 4px 6px;
@@ -872,29 +1020,4 @@ pre.share {
 }
 .card-pop .btn {
   width: 100%;
-}
-
-/* Top chips that are buttons: the hint and give up. */
-.tag-btn {
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.tag-btn.on.hint {
-  box-shadow: 0 0 0 1px var(--hint) inset;
-}
-.tag-btn.giveup {
-  margin-left: auto;
-  border-color: var(--bad);
-  color: var(--bad);
-  background: rgba(255, 159, 67, 0.12);
-  box-shadow: 0 0 0 1px var(--bad) inset;
-}
-.top-confirm {
-  margin: 8px 20px 0;
-}
-/* The two confirm buttons are the same width. */
-.confirm .row > .btn {
-  flex: 1 1 0;
 }

@@ -108,9 +108,9 @@ struct Provider: TimelineProvider {
 }
 
 extension Color {
-    static let navy = Color(red: 15 / 255, green: 20 / 255, blue: 32 / 255)
-    static let surface = Color(red: 34 / 255, green: 43 / 255, blue: 61 / 255)
-    static let brand = Color(red: 77 / 255, green: 163 / 255, blue: 255 / 255)
+    static let navy = Color(red: 11 / 255, green: 21 / 255, blue: 48 / 255)
+    static let surface = Color(red: 20 / 255, green: 34 / 255, blue: 74 / 255)
+    static let brand = Color(red: 255 / 255, green: 138 / 255, blue: 61 / 255)
     static let muted = Color(red: 154 / 255, green: 166 / 255, blue: 189 / 255)
     static let ink = Color(red: 243 / 255, green: 245 / 255, blue: 249 / 255)
 }

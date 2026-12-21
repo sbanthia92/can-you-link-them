@@ -29,7 +29,7 @@ import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
-import { detailLine, hintText, linkViews, shownChain, type LinkView } from "./view";
+import { detailLine, hintClues, linkViews, shownChain, starsShown, type LinkView } from "./view";
 import { brokenPlayers, cardState } from "./cards";
 
 interface Props {
@@ -172,7 +172,6 @@ export function Play({
     dataVersion,
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
-  const cards = cardState(game);
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
 
@@ -204,16 +203,35 @@ export function Play({
       </AboutPage>
     );
 
+  const clues = game.hint ? hintClues(game.hint) : null;
+  const hintButton = (
+    <button
+      className={`btn tool${game.hint ? " used" : ""}`}
+      aria-disabled={!!game.hint}
+      aria-label={game.hint ? "Hint used" : "Get hint"}
+      title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
+      onClick={() =>
+        game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
+      }
+    >
+      <Icon name="bulb" size={18} />
+      {game.hint ? "Used" : "Hint"}
+    </button>
+  );
+
   return (
     <div className="app">
       <header className="top">
-        <div>
-          <h1 className="brand">
-            Five-a-Side <span>Link</span>
-          </h1>
-          <div className="small">
-            {warmup ? "Practice round" : dayName(puzzle.date)}
-            {preview ? " · preview" : ""}
+        <div className="brand-wrap">
+          <span className="logo" aria-hidden="true">
+            <Icon name="logo" size={16} />
+          </span>
+          <div>
+            <h1 className="brand">Five-a-Side Link</h1>
+            <div className="small">
+              {warmup ? "Practice round" : dayName(puzzle.date)}
+              {preview ? " · preview" : ""}
+            </div>
           </div>
         </div>
         <div className="top-actions">
@@ -223,15 +241,15 @@ export function Play({
               aria-label={`${stats.current} day streak. Open stats`}
               onClick={() => setPanel("stats")}
             >
-              <span aria-hidden="true">🔥</span>
+              <Icon name="flame" size={15} />
               <b>{stats.current}</b>
             </button>
           )}
           <button className="icon-btn" aria-label="How to play" onClick={() => setPanel("help")}>
-            <Icon name="help" size={22} />
+            <Icon name="help" size={21} />
           </button>
           <button className="icon-btn" aria-label="Stats" onClick={() => setPanel("stats")}>
-            <Icon name="chart" size={22} />
+            <Icon name="chart" size={21} />
           </button>
         </div>
       </header>
@@ -261,65 +279,8 @@ export function Play({
           />
         )}
 
-        {!warmup || !over ? (
-          <div className="tags">
-            {over ? (
-              <span
-                className={`tag ${game.hint ? "used" : "on hint"}`}
-                role="img"
-                aria-label={game.hint ? "Hint used" : "No hint used"}
-              >
-                <Icon name="bulb" size={14} />
-                {game.hint ? "Hint used" : "No hint"}
-              </span>
-            ) : (
-              <button
-                className={`tag tag-btn ${game.hint ? "used" : "on hint"}`}
-                aria-disabled={!!game.hint}
-                title={game.hint ? "Hint used: one per puzzle" : "Get a hint (costs a star)"}
-                onClick={() =>
-                  game.hint ? setNotice("Hint used: one per puzzle") : play(getHint(pack, game))
-                }
-              >
-                <Icon name="bulb" size={14} />
-                {game.hint ? "Hint used" : "Get hint"}
-              </button>
-            )}
-            <span
-              className={`tag cardchip ${cards}`}
-              role="img"
-              aria-label={cards === "off" ? "Sent off" : cards === "booked" ? "Booked" : "No cards"}
-              title={
-                cards === "booked"
-                  ? "Booked: another wrong submit is a red card"
-                  : "One wrong submit is a yellow card, a second is a red card"
-              }
-            >
-              {cards === "off" ? "🟥 Sent off" : cards === "booked" ? "🟨 Booked" : "No cards"}
-            </span>
-            {!over && (
-              <button className="tag tag-btn giveup" onClick={() => setConfirmGiveUp(true)}>
-                <span aria-hidden="true">🏳</span> Give up
-              </button>
-            )}
-          </div>
-        ) : null}
-        {!over && confirmGiveUp && (
-          <div className="confirm top-confirm" role="alertdialog" aria-label="Give up?">
-            <p style={{ margin: "0 0 10px" }}>Give up and see an answer? This counts as a loss.</p>
-            <div className="row">
-              <button className="btn" onClick={() => setConfirmGiveUp(false)}>
-                Keep playing
-              </button>
-              <button
-                className="btn"
-                onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
-              >
-                Give up
-              </button>
-            </div>
-          </div>
-        )}
+        <Scoreboard pack={pack} game={game} warmup={!!warmup} now={now} />
+
         {over ? (
           <Result game={game} warmup={!!warmup} />
         ) : (
@@ -333,79 +294,110 @@ export function Play({
                 </button>
               </div>
             )}
-            {game.hint && (
-              <div className="note hint" role="note" ref={hintRef}>
-                <div className="note-title">
-                  <Icon name="bulb" size={14} />
-                  Hint
+            {game.lifelineUsed ? (
+              <div className="note booked">
+                <span className="mini-card yellow" aria-hidden="true" />
+                <div>
+                  <div className="note-title">Yellow card</div>
+                  We kept the players who link. Last try: another wrong chain is a red card.
                 </div>
-                {hintText(
-                  game.hint,
-                  getPlayer(pack, puzzle.start)?.name ?? "the start player",
-                  getPlayer(pack, puzzle.end)?.name ?? "the end player",
-                )}
               </div>
-            )}
-            {!game.hint && (
-              <p className="intro">
-                Link them with 2 or 3 players. Each one played for the same club, in the same
-                season, as the one before. <b>Top 5 European leagues, 2010-11 on.</b>
-              </p>
+            ) : (
+              <div className="intro">
+                <p>
+                  Link them with <b>2 or 3 club teammates</b>. Each one played for the same club, in
+                  the same season, as the one before.
+                </p>
+                <p className="small">
+                  Top 5 European leagues, 2010-11 on.{" "}
+                  <button className="text-btn" onClick={() => setPanel("help")}>
+                    Full rules
+                  </button>
+                </p>
+              </div>
             )}
           </>
         )}
 
-        <div className="chain">
-          {chain.map((item, k) => (
-            <div key={k}>
-              {item.slot === null ? (
-                <PlayerCard
-                  pack={pack}
-                  id={item.id!}
-                  label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
-                />
-              ) : active === item.slot && !over ? (
-                <SearchBox
-                  pack={pack}
-                  slot={item.slot}
-                  onPick={(player) =>
-                    play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
-                  }
-                  onClose={() => {
-                    setActive(null);
-                    if (item.slot === 2) setAddThird(false);
-                  }}
-                />
-              ) : (
-                <Slot
-                  pack={pack}
-                  id={item.id}
-                  n={item.slot + 1}
-                  optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
-                  over={over}
-                  good={game.status === "won"}
-                  onOpen={() => setActive(item.slot)}
-                  onClear={() => play(applyMove(pack, game, { type: "clear", slot: item.slot! }))}
-                />
-              )}
-              {!over && !third && item.slot === 1 && (
-                <button
-                  className={`add-third${links[k]?.state === "bad" ? " bad" : ""}`}
-                  onClick={() => {
-                    setAddThird(true);
-                    setActive(2);
-                  }}
-                >
-                  <Icon name="plus" size={14} />
-                  Add a 3rd player <span className="small">(optional)</span>
-                </button>
-              )}
-              {k < chain.length - 1 && <LinkLine view={links[k]!} />}
-            </div>
-          ))}
-        </div>
+        <ol className="chain">
+          {chain.map((item, k) => {
+            const link = k < chain.length - 1 ? links[k]! : null;
+            const searching = item.slot !== null && active === item.slot && !over;
+            const empty = item.slot !== null && !item.id;
+            const clue =
+              clues && !over && k === 0
+                ? clues.afterStart
+                : clues && !over && k === chain.length - 1
+                  ? clues.beforeEnd
+                  : null;
+            return (
+              <li key={k} className="step">
+                <div className="rail" aria-hidden="true">
+                  <span className={`dot${searching ? " active" : empty ? " empty" : ""}`} />
+                  {link && <span className={`seg ${link.state}`} />}
+                </div>
+                <div className="step-body">
+                  {item.slot === null ? (
+                    <PlayerCard
+                      pack={pack}
+                      id={item.id!}
+                      label={k === 0 ? "Start" : k === chain.length - 1 ? "End" : undefined}
+                      over={over}
+                    />
+                  ) : searching ? (
+                    <SearchBox
+                      pack={pack}
+                      slot={item.slot}
+                      onPick={(player) =>
+                        play(applyMove(pack, game, { type: "set", slot: item.slot!, player }))
+                      }
+                      onClose={() => {
+                        setActive(null);
+                        if (item.slot === 2) setAddThird(false);
+                      }}
+                    />
+                  ) : (
+                    <Slot
+                      pack={pack}
+                      id={item.id}
+                      n={item.slot + 1}
+                      optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
+                      over={over}
+                      onOpen={() => setActive(item.slot)}
+                      onClear={() =>
+                        play(applyMove(pack, game, { type: "clear", slot: item.slot! }))
+                      }
+                    />
+                  )}
+                  {clue && (
+                    <div className="clue" ref={k === 0 ? hintRef : undefined}>
+                      <Icon name="bulb" size={13} />
+                      <span>
+                        <span className="sr-only">Hint: </span>
+                        {clue}
+                      </span>
+                    </div>
+                  )}
+                  {link && <LinkLine view={link} />}
+                  {!over && !third && item.slot === 1 && (
+                    <button
+                      className="add-third"
+                      onClick={() => {
+                        setAddThird(true);
+                        setActive(2);
+                      }}
+                    >
+                      <Icon name="plus" size={14} />
+                      Add a 3rd player <span className="small">(optional)</span>
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
         {game.error === "already-used" && (
-          <p className="intro" role="alert">
+          <p className="intro small" role="alert">
             That player is already in your chain.
           </p>
         )}
@@ -413,33 +405,56 @@ export function Play({
         <div className={over ? "bottom done" : "bottom"}>
           {over && warmup ? (
             <button className="btn primary" onClick={warmup}>
-              Play today&apos;s puzzle →
+              Play today&apos;s puzzle
             </button>
           ) : over ? (
             <>
               {store && <StatsRow stats={stats} />}
-              <ShareBox game={game} shareUrl={shareUrl} now={now} setToast={setToast} />
+              <ShareBox game={game} shareUrl={shareUrl} setToast={setToast} />
             </>
           ) : (
             <>
               <button className="btn primary" disabled={!filled} onClick={submit}>
-                Submit
+                Check my link
               </button>
-              <div className="small center" role="status">
-                {notice ||
-                  (game.lifelineUsed
-                    ? "Last try: another wrong chain is a red card."
-                    : "You can get it wrong once: that's a yellow card. A second wrong submit is a red card and ends the game.")}
-              </div>
-              <div className="row">
+              <div className="tools">
+                {hintButton}
                 <button
-                  className="btn"
+                  className="btn tool"
                   disabled={game.history.length === 0}
                   onClick={() => play(undo(game))}
                 >
+                  <Icon name="undo" size={18} />
                   Undo
                 </button>
+                <button className="btn tool" onClick={() => setConfirmGiveUp(true)}>
+                  <Icon name="flag" size={18} />
+                  Give up
+                </button>
               </div>
+              {confirmGiveUp && (
+                <div className="confirm" role="alertdialog" aria-label="Give up?">
+                  <p style={{ margin: "0 0 10px" }}>
+                    Give up and see an answer? This counts as a loss.
+                  </p>
+                  <div className="row">
+                    <button className="btn" onClick={() => setConfirmGiveUp(false)}>
+                      Keep playing
+                    </button>
+                    <button
+                      className="btn"
+                      onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
+                    >
+                      Give up
+                    </button>
+                  </div>
+                </div>
+              )}
+              {notice && (
+                <div className="small center" role="status">
+                  {notice}
+                </div>
+              )}
             </>
           )}
           <div className="sr-only" aria-live="polite">
@@ -464,6 +479,96 @@ export function Play({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * The live scoreboard: start to end, then the stars still in play, the hint
+ * and the cards, with a countdown to the next match-up at midnight.
+ */
+function Scoreboard(props: { pack: Pack; game: Game; warmup: boolean; now: () => Date }) {
+  const { pack, game, warmup, now } = props;
+  const over = game.status !== "playing";
+  const [left, setLeft] = useState(untilMidnight(now()));
+  useEffect(() => {
+    if (warmup) return;
+    const t = setInterval(() => setLeft(untilMidnight(now())), 1000);
+    return () => clearInterval(t);
+  }, [now, warmup]);
+  const stars = starsShown(game);
+  const cards = cardState(game);
+  const p = (id: string) => getPlayer(pack, id);
+  const start = p(game.puzzle.start);
+  const end = p(game.puzzle.end);
+  const status = warmup
+    ? "Practice"
+    : !over
+      ? "Live"
+      : game.status === "won"
+        ? "Full time"
+        : "Full time · Lost";
+  return (
+    <section className="board" aria-label="Scoreboard">
+      <div className="board-strip">
+        <span className={over ? "" : "live"}>
+          {!over && <span aria-hidden="true">● </span>}
+          {status}
+        </span>
+        {!warmup && (
+          <span>
+            New match-up in <b>{left}</b>
+          </span>
+        )}
+      </div>
+      <div className="board-teams">
+        <div>
+          <div className="board-label">Start</div>
+          <div className="board-name">{start?.name ?? game.puzzle.start}</div>
+          <div className="small">{start ? detailLine(start) : ""}</div>
+        </div>
+        <div className="board-to" aria-hidden="true">
+          TO
+        </div>
+        <div className="right">
+          <div className="board-label">End</div>
+          <div className="board-name">{end?.name ?? game.puzzle.end}</div>
+          <div className="small">{end ? detailLine(end) : ""}</div>
+        </div>
+      </div>
+      <div className="board-stats">
+        <div>
+          <div className="board-label">Stars</div>
+          <Stars
+            count={stars.count}
+            won={stars.won}
+            label={
+              over
+                ? `${stars.count} of 3 stars`
+                : `${stars.count} star${stars.count === 1 ? "" : "s"} left`
+            }
+          />
+        </div>
+        <div>
+          <div className="board-label">Hint</div>
+          <div className={`board-val${game.hint ? " hint" : ""}`}>
+            {game.hint && <Icon name="bulb" size={13} />}
+            {game.hint ? "Used" : over ? "Unused" : "1 left"}
+          </div>
+        </div>
+        <div>
+          <div className="board-label">Cards</div>
+          <div
+            className="board-val"
+            role="img"
+            aria-label={cards === "off" ? "Sent off" : cards === "booked" ? "Booked" : "No cards"}
+          >
+            {cards !== "none" && <span className="mini-card yellow" />}
+            {cards === "off" && <span className="mini-card red" />}
+            {cards === "off" ? "Off" : cards === "booked" ? "1 yellow" : "None"}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -511,15 +616,14 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
   );
 }
 
-function PlayerCard({ pack, id, label }: { pack: Pack; id: string; label?: string }) {
+function PlayerCard(props: { pack: Pack; id: string; label?: string; over: boolean }) {
+  const { pack, id, label, over } = props;
   const p = getPlayer(pack, id);
+  // Start and end: their details are on the scoreboard, so the chain just says which they are.
   return (
-    <div className="card">
-      <div>
-        <div className="name">{p?.name ?? id}</div>
-        <div className="small">{p ? detailLine(p) : ""}</div>
-      </div>
-      {label && <span className="end-label">{label}</span>}
+    <div className="player">
+      <div className="name">{p?.name ?? id}</div>
+      <div className="small">{label && !over ? label : p ? detailLine(p) : ""}</div>
     </div>
   );
 }
@@ -530,14 +634,13 @@ function Slot(props: {
   n: number;
   optional: boolean;
   over: boolean;
-  good: boolean;
   onOpen: () => void;
   onClear: () => void;
 }) {
-  const { pack, id, n, optional, over, good, onOpen, onClear } = props;
+  const { pack, id, n, optional, over, onOpen, onClear } = props;
   if (!id)
     return (
-      <button className="card empty" onClick={onOpen} disabled={over}>
+      <button className="player empty" onClick={onOpen} disabled={over}>
         Player {n} · tap to choose
         {optional && <span className="opt">Optional</span>}
       </button>
@@ -545,21 +648,16 @@ function Slot(props: {
   const p = getPlayer(pack, id);
   if (over)
     return (
-      <div className={`card${good ? " good" : ""}`}>
-        <div>
-          <div className="name">{p?.name}</div>
-          <div className="small">{p ? detailLine(p) : ""}</div>
-        </div>
+      <div className="player">
+        <div className="name">{p?.name}</div>
+        <div className="small">{p ? detailLine(p) : ""}</div>
       </div>
     );
   return (
-    <div className="row" style={{ alignItems: "stretch" }}>
-      <button className="card" onClick={onOpen} aria-label={`Player ${n}: ${p?.name}. Change`}>
-        <div>
-          <div className="name">{p?.name}</div>
-          <div className="small">{p ? detailLine(p) : ""}</div>
-        </div>
-        <span className="small">Change</span>
+    <div className="player-row">
+      <button className="player" onClick={onOpen} aria-label={`Player ${n}: ${p?.name}. Change`}>
+        <span className="name">{p?.name}</span>
+        <span className="small">{p ? detailLine(p) : ""}</span>
       </button>
       <button className="icon-btn" onClick={onClear} aria-label={`Clear player ${n}`}>
         <Icon name="cross" />
@@ -569,7 +667,13 @@ function Slot(props: {
 }
 
 function LinkLine({ view }: { view: LinkView }) {
-  return <div className={`link ${view.state === "answer" ? "" : view.state}`}>{view.text}</div>;
+  if (!view.text) return null;
+  return (
+    <div className={`link ${view.state}`}>
+      {view.state === "bad" && <Icon name="cross" size={12} />}
+      {view.text}
+    </div>
+  );
 }
 
 function SearchBox(props: {
@@ -671,48 +775,40 @@ function Result({ game, warmup }: { game: Game; warmup: boolean }) {
   const used = (game.submissions[game.submissions.length - 1]?.chain.length ?? 2) - 2;
   return (
     <div className="result">
-      <div>
-        <p className={`big${won ? " win" : ""}`}>
-          {warmup && won
-            ? "Nice, you've got it"
-            : won
-              ? "Linked!"
-              : game.gaveUp
-                ? "Gave up"
-                : "🟨🟥 Sent off"}
-        </p>
-        <div className="small" style={{ marginTop: 6 }}>
-          {won
-            ? [
-                `Solved on try ${s.tries} with ${used} players`,
-                s.lifelineUsed && "lifeline used",
-                s.hintUsed && "hint used",
-                !s.shortest && game.fewest && `shortest is ${game.fewest}`,
-              ]
-                .filter(Boolean)
-                .join(" · ")
-            : "Here is a shortest answer:"}
-        </div>
-        {s.shortest && <div className="badge">🎯 Shortest link: {used} players</div>}
+      <p className="big">
+        {warmup && won
+          ? "Nice, you've got it"
+          : won
+            ? "You linked them."
+            : game.gaveUp
+              ? "Gave up"
+              : "Sent off."}
+      </p>
+      <div className="small">
+        {won
+          ? [
+              `Solved on try ${s.tries} with ${used} players`,
+              s.lifelineUsed && "lifeline used",
+              s.hintUsed && "hint used",
+              !s.shortest && game.fewest && `shortest is ${game.fewest}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : "Here is a shortest answer:"}
       </div>
-      {won && !warmup && <Stars count={s.stars} />}
+      {s.shortest && (
+        <div className="badge">
+          <Icon name="target" size={14} />
+          Shortest link: {used} players
+        </div>
+      )}
     </div>
   );
 }
 
-function ShareBox(props: {
-  game: Game;
-  shareUrl?: string;
-  now: () => Date;
-  setToast: (t: string) => void;
-}) {
-  const { game, shareUrl, now, setToast } = props;
+function ShareBox(props: { game: Game; shareUrl?: string; setToast: (t: string) => void }) {
+  const { game, shareUrl, setToast } = props;
   const text = shareText(game, shareUrl);
-  const [left, setLeft] = useState(untilMidnight(now()));
-  useEffect(() => {
-    const t = setInterval(() => setLeft(untilMidnight(now())), 1000);
-    return () => clearInterval(t);
-  }, [now]);
   const said = (r: string) =>
     setToast(
       r === "copied" ? "✓ Copied to clipboard" : r === "failed" ? "Couldn't copy. Try Share." : "",
@@ -745,9 +841,6 @@ function ShareBox(props: {
         >
           Reddit
         </a>
-      </div>
-      <div className="small center">
-        Next puzzle in <b style={{ color: "var(--ink)" }}>{left}</b>
       </div>
     </>
   );
