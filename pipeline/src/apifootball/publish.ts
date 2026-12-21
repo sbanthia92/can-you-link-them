@@ -16,11 +16,12 @@ import {
   type Squad,
   type SquadPackFile,
 } from "@cylt/engine";
+import { clubOfKey } from "../wikipedia/merge";
 
 export const META = {
-  rule: "Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).",
+  rule: "Teammates = in the same club's squad in the same season (top 5 leagues, 2005-06 on). 2010-11 on: appeared at least once (API-Football). 2005-06 to 2009-10: named in the club's squad list on its Wikipedia season page (English, else French, Italian or Catalan), else on FootballSquads.",
   source:
-    "Derived from API-Football season player lists (appearances only; no raw API data stored) and Wikidata (CC0).",
+    "Derived from API-Football season player lists (appearances only; no raw API data stored), Wikipedia season pages (CC BY-SA), Wikidata (CC0) and, for club seasons no Wikipedia has, FootballSquads (Source of Material is http://www.footballsquads.com . Material: © FootballSquads.com, 1999 - , All Rights Reserved; non-commercial use, only player ids kept).",
 };
 
 /** Club seasons from each player's "teamId|season" keys. */
@@ -31,8 +32,8 @@ export function squadsFrom(
   const at = new Map<string, string[]>();
   for (const [id, keys] of seasons) for (const k of keys) at.set(k, [...(at.get(k) ?? []), id]);
   return [...at].map(([k, players]) => {
-    const [team, season] = k.split("|").map(Number);
-    return { club: teamName.get(team!) ?? `Team ${team}`, season: season!, players };
+    const [team, season] = k.split("|");
+    return { club: clubOfKey(team!, teamName), season: Number(season), players };
   });
 }
 

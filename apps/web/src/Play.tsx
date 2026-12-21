@@ -327,7 +327,7 @@ export function Play({
                   the same season, as the one before.
                 </p>
                 <p className="small">
-                  Top 5 European leagues, 2010-11 on.{" "}
+                  Top 5 European leagues, 2005-06 on.{" "}
                   <button className="text-btn" onClick={() => setPanel("help")}>
                     Full rules
                   </button>
@@ -607,12 +607,27 @@ export function Footer({ reportHref, onAbout }: { reportHref: string; onAbout: (
         Player and squad data from{" "}
         <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">
           API-Football
-        </a>{" "}
-        and{" "}
+        </a>
+        ,{" "}
         <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
           Wikidata
+        </a>{" "}
+        and{" "}
+        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
+          Wikipedia
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+          CC BY-SA
         </a>
-        .
+        ).
+      </p>
+      <p>
+        Some 2005-06 to 2009-10 squads: source of material is{" "}
+        <a href="http://www.footballsquads.com" target="_blank" rel="noreferrer">
+          www.footballsquads.com
+        </a>
+        . Material: © FootballSquads.com, 1999 - , All Rights Reserved.
       </p>
       <p>Not affiliated with any club, league or player.</p>
     </footer>
@@ -891,16 +906,16 @@ function CardPopup(props: {
               </div>
             ))}
             <p className="card-bad">
-              ✕ {bad.map(pair).join("; ")} never played together from 2010-11 on.
+              ✕ {bad.map(pair).join("; ")} never played together from 2005-06 on.
             </p>
             <p className="card-note">
-              We only count seasons from 2010-11 on, so older spells don&apos;t link.
+              We only count seasons from 2005-06 on, so older spells don&apos;t link.
             </p>
           </>
         ) : (
           <>
             <p>
-              {bad.length ? `${pair(bad[0]!)} never played together from 2010-11 on. ` : ""}One way
+              {bad.length ? `${pair(bad[0]!)} never played together from 2005-06 on. ` : ""}One way
               to link them:
             </p>
             {reveal && (
