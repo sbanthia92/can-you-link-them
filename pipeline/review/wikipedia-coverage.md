@@ -40,7 +40,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2006–07 | Arsenal F.C. | 2006–07 Arsenal F.C. season | 27 | yes |
 | Premier League | 2006–07 | Tottenham Hotspur F.C. | 2006–07 Tottenham Hotspur F.C. season | 32 | yes |
 | Premier League | 2006–07 | Everton F.C. | 2006–07 Everton F.C. season | 23 | yes |
-| Premier League | 2006–07 | Bolton Wanderers F.C. | 2006–07 Bolton Wanderers F.C. season | 31 | yes |
+| Premier League | 2006–07 | Bolton Wanderers F.C. | 2006–07 Bolton Wanderers F.C. season | 29 | yes |
 | Premier League | 2006–07 | Reading F.C. | 2006–07 Reading F.C. season | 58 | yes |
 | Premier League | 2006–07 | Portsmouth F.C. | 2006–07 Portsmouth F.C. season | 23 | yes |
 | Premier League | 2006–07 | Blackburn Rovers F.C. | 2006–07 Blackburn Rovers F.C. season | 33 | yes |
