@@ -1,12 +1,12 @@
 # Teammates: appeared for the same club in the same season
 
-Built 2026-12-16. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
+Built 2026-12-21. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
-- Players who appeared: 13455; listed but never appeared (left out): 18898
-- Found in the Wikidata player list: 12072 of 13455
-- Linked pairs: 470689. Every other pair is not linked. Unsure: 0.
-- API calls this run: 199 (cached: 4081)
+- Players who appeared: 13476; listed but never appeared (left out): 18894
+- Found in the Wikidata player list: 12074 of 13476
+- Linked pairs: 470830. Every other pair is not linked. Unsure: 0.
+- API calls this run: 200 (cached: 4081)
 
 Failed lists (a re-run retries them):
 
