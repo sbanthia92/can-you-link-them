@@ -3,10 +3,43 @@
 Built 2026-12-21. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
-- Players who appeared: 13476; listed but never appeared (left out): 18894
-- Found in the Wikidata player list: 12074 of 13476
-- Linked pairs: 470830. Every other pair is not linked. Unsure: 0.
-- API calls this run: 200 (cached: 4081)
+- Players who appeared: 13485; listed but never appeared (left out): 18807
+- Found in the Wikidata player list: 12078 of 13485
+- Linked pairs: 471688. Every other pair is not linked. Unsure: 0.
+- Players added to a club season only by Club World Cup or super cup games the API files under another season: 37
+- API calls this run: 319 (cached: 4081)
+
+Players added to a club season by its Club World Cup or super cup games (first 30):
+- L. Delap: Chelsea 2024-25 (cup games the API files under 2025-26)
+- T. Sharman-Lowe: Chelsea 2024-25 (cup games the API files under 2025-26)
+- J. Bynoe-Gittens: Chelsea 2024-25 (cup games the API files under 2025-26)
+- D. Fofana: Chelsea 2024-25 (cup games the API files under 2025-26)
+- Dário Essugo: Chelsea 2024-25 (cup games the API files under 2025-26)
+- M. Penders: Chelsea 2024-25 (cup games the API files under 2025-26)
+- K. Páez: Chelsea 2024-25 (cup games the API files under 2025-26)
+- A. Anselmino: Chelsea 2024-25 (cup games the API files under 2025-26)
+- M. Bettinelli: Manchester City 2024-25 (cup games the API files under 2025-26)
+- T. Reijnders: Manchester City 2024-25 (cup games the API files under 2025-26)
+- R. Cherki: Manchester City 2024-25 (cup games the API files under 2025-26)
+- Abdulay Bah: Manchester City 2024-25 (cup games the API files under 2025-26)
+- Naoufel El Hannach: Paris Saint Germain 2024-25 (cup games the API files under 2025-26)
+- Bryan Zaragoza: Bayern München 2024-25 (cup games the API files under 2025-26)
+- Leon Klanac: Bayern München 2024-25 (cup games the API files under 2025-26)
+- David Daiber: Bayern München 2024-25 (cup games the API files under 2025-26)
+- L. Karl: Bayern München 2024-25 (cup games the API files under 2025-26)
+- W. Mike: Bayern München 2024-25 (cup games the API files under 2025-26)
+- Cassiano Kiala: Bayern München 2024-25 (cup games the API files under 2025-26)
+- D. Ramaj: Borussia Dortmund 2024-25 (cup games the API files under 2025-26)
+- S. Ostrzinski: Borussia Dortmund 2024-25 (cup games the API files under 2025-26)
+- J. Bellingham: Borussia Dortmund 2024-25 (cup games the API files under 2025-26)
+- F. Mané: Borussia Dortmund 2024-25 (cup games the API files under 2025-26)
+- Elias  Benkara: Borussia Dortmund 2024-25 (cup games the API files under 2025-26)
+- F. Kostić: Juventus 2024-25 (cup games the API files under 2025-26)
+- Facundo González: Juventus 2024-25 (cup games the API files under 2025-26)
+- G. Daffara: Juventus 2024-25 (cup games the API files under 2025-26)
+- A. Pietrelli: Juventus 2024-25 (cup games the API files under 2025-26)
+- Luis Henrique: Inter 2024-25 (cup games the API files under 2025-26)
+- V. Carboni: Inter 2024-25 (cup games the API files under 2025-26)
 
 Failed lists (a re-run retries them):
 
