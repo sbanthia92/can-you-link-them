@@ -28,15 +28,20 @@ async function pick(
 describe("Play", () => {
   it("shows start, end, 2 empty slots, an optional 3rd, and what is left", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
-    expect(screen.getByText("Start Striker")).toBeTruthy();
-    expect(screen.getByText("End Forward")).toBeTruthy();
+    expect(screen.getAllByText("Start Striker").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("End Forward").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
     expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
     expect(screen.getByLabelText("No cards")).toBeTruthy();
-    expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
-      true,
+    // The scoreboard: stars still in play, and the countdown to the next pair.
+    expect(screen.getByLabelText("3 stars left")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Scoreboard" }).textContent).toMatch(
+      /New match-up in \d+:\d\d:\d\d/,
     );
+    expect(
+      (screen.getByRole("button", { name: "Check my link" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
   });
 
   it("search shows position and nationality only", async () => {
@@ -54,8 +59,8 @@ describe("Play", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
-    expect(screen.getByText("Linked!")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByText("You linked them.")).toBeTruthy();
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     expect(screen.getByLabelText("Share preview").textContent).toBe(
       "Five-a-Side Link · Jan 1\n⭐⭐⭐ 🎯",
@@ -71,7 +76,7 @@ describe("Play", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid two", "Mid Two");
     await pick(user, 3, "carl two", "Carl Two");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     const yellow = screen.getByRole("alertdialog", { name: "Yellow card" });
     expect(yellow.textContent).toContain("one more chance");
     expect(yellow.textContent).toContain("never played together");
@@ -82,11 +87,11 @@ describe("Play", () => {
     // broken link between them is marked, with no faces anywhere
     expect(screen.getByText("Never teammates")).toBeTruthy();
     expect(document.querySelector(".face")).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     const red = screen.getByRole("alertdialog", { name: "Red card" });
     expect(red.textContent).toContain("One way to link them");
     await user.click(screen.getByRole("button", { name: "See result" }));
-    expect(screen.getByText("🟨🟥 Sent off")).toBeTruthy();
+    expect(screen.getByText("Sent off.")).toBeTruthy();
     expect(screen.getByLabelText("Sent off")).toBeTruthy();
     expect(screen.getByText("Barcelona · 2022-23")).toBeTruthy();
   });
@@ -98,7 +103,7 @@ describe("Play", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid two", "Mid Two");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     const pop = screen.getByRole("alertdialog", { name: "Yellow card" }).textContent!;
     expect(pop).toContain("Start Striker and Alpha Ace played together at Dortmund");
     expect(pop).toContain("Carl Close and End Forward played together at Barcelona");
@@ -113,12 +118,15 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
-    expect(screen.getByRole("note").textContent).toContain("at Dortmund (2019-20)");
+    // The hint shows as two clues in the chain, by the start and end players.
+    expect(screen.getByText("Next player: Dortmund · 2019-20")).toBeTruthy();
+    expect(screen.getByText("Player before: Barcelona · 2017-18")).toBeTruthy();
+    expect(screen.getByLabelText("2 stars left")).toBeTruthy();
     const used = screen.getByRole("button", { name: /Hint used/ });
     expect(used.getAttribute("aria-disabled")).toBe("true");
     expect(used.title).toBe("Hint used: one per puzzle");
     await user.click(used);
-    expect(screen.getAllByRole("note")).toHaveLength(1);
+    expect(screen.getAllByText(/Next player:/)).toHaveLength(1);
     expect(screen.getByText("Hint used: one per puzzle")).toBeTruthy();
   });
 
@@ -129,7 +137,7 @@ describe("Play", () => {
     await user.click(screen.getByRole("button", { name: "Keep playing" }));
     expect(screen.queryByText("Gave up")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Give up" }));
-    // The chip at the top asks; the button in the question gives up.
+    // The button at the bottom asks; the button in the question gives up.
     expect(screen.getAllByRole("button", { name: "Give up" })).toHaveLength(2);
     await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
     expect(screen.getByText("Gave up")).toBeTruthy();
@@ -180,11 +188,11 @@ describe("Play", () => {
     await pick(user, 1, "mid man", "Mid Man");
     await pick(user, 2, "alpha ace", "Alpha Ace");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     cleanup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByRole("button", { name: /Hint used/ })).toBeTruthy();
-    expect(screen.getByRole("note").textContent).toContain("Dortmund");
+    expect(screen.getByText(/Next player: Dortmund/)).toBeTruthy();
     expect(screen.getByLabelText("Booked")).toBeTruthy();
     expect(screen.getByText(/Last try: another wrong chain is a red card/)).toBeTruthy();
   });
@@ -200,11 +208,11 @@ describe("Play", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     cleanup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
-    expect(screen.getByText("Linked!")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
+    expect(screen.getByText("You linked them.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Check my link" })).toBeNull();
   });
 });
 
@@ -239,12 +247,12 @@ describe("Play: 2 or 3 players", () => {
       "(optional)",
     );
     await pick(user, 1, "name p", "Name P");
-    expect((screen.getByRole("button", { name: "Submit" }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
+    expect(
+      (screen.getByRole("button", { name: "Check my link" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
     await pick(user, 2, "name q", "Name Q");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
-    expect(screen.getByText("Linked!")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByText("You linked them.")).toBeTruthy();
     expect(screen.getByText(/Solved on try 1 with 2 players/)).toBeTruthy();
     expect(screen.getByText(/Shortest link: 2 players/)).toBeTruthy();
     expect(screen.getByText("Two · 2013-14 to 2014-15")).toBeTruthy();
@@ -257,7 +265,7 @@ describe("Play: 2 or 3 players", () => {
     await pick(user, 1, "name a", "Name A");
     await pick(user, 2, "name b", "Name B");
     await pick(user, 3, "name c", "Name C");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(screen.getByText(/with 3 players · shortest is 2/)).toBeTruthy();
     expect(screen.queryByText(/Shortest link/)).toBeNull();
   });
@@ -297,7 +305,7 @@ describe("Play: help and stats", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(JSON.parse(store.getItem("fsl:results")!)).toEqual({ 1: 3 });
     expect(screen.getByRole("link", { name: "Reddit" }).getAttribute("href")).toContain(
       "reddit.com/submit?url=https%3A%2F%2Fx.test%2F",
@@ -405,7 +413,7 @@ describe("search keys", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     await user.click(screen.getByRole("button", { name: /^Copy$/ }));
     expect((await screen.findByRole("status")).textContent).toMatch(
       /Copied to clipboard|Couldn't copy/,
@@ -433,7 +441,7 @@ describe("Play warm-up", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
-    await user.click(screen.getByRole("button", { name: "Submit" }));
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(screen.getByText("Nice, you've got it")).toBeTruthy();
     expect(screen.queryByLabelText("Share preview")).toBeNull();
     expect([...store.m.keys()]).toEqual(["fsl:help-seen"]);

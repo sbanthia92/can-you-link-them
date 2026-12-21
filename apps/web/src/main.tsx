@@ -2,18 +2,16 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { readAdmin } from "./admin";
 import { App } from "./App";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/inter/latin-700.css";
-import "@fontsource/inter/latin-ext-400.css";
-import "@fontsource/inter/latin-ext-500.css";
-import "@fontsource/inter/latin-ext-600.css";
-import "@fontsource/inter/latin-ext-700.css";
-import "@fontsource/barlow-condensed/latin-600.css";
-import "@fontsource/barlow-condensed/latin-700.css";
-import "@fontsource/barlow-condensed/latin-ext-600.css";
-import "@fontsource/barlow-condensed/latin-ext-700.css";
+import "@fontsource/space-grotesk/latin-400.css";
+import "@fontsource/space-grotesk/latin-500.css";
+import "@fontsource/space-grotesk/latin-600.css";
+import "@fontsource/space-grotesk/latin-700.css";
+import "@fontsource/space-grotesk/latin-ext-400.css";
+import "@fontsource/space-grotesk/latin-ext-500.css";
+import "@fontsource/space-grotesk/latin-ext-600.css";
+import "@fontsource/space-grotesk/latin-ext-700.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
 import "./styles.css";
 
 const admin = readAdmin(location.search, localStorage);
@@ -23,10 +21,10 @@ const admin = readAdmin(location.search, localStorage);
 const fonts = document.fonts
   ? Promise.all(
       [
-        '700 16px "Barlow Condensed"',
-        '600 16px "Barlow Condensed"',
-        "400 16px Inter",
-        "600 16px Inter",
+        '400 16px "Space Grotesk"',
+        '600 16px "Space Grotesk"',
+        '700 16px "Space Grotesk"',
+        '500 11px "JetBrains Mono"',
       ].map((f) => document.fonts.load(f)),
     )
   : Promise.resolve();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyMove, getHint, giveUp, newGame, type Move } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
-import { detailLine, hintText, linkViews, shownChain } from "./view";
+import { detailLine, hintClues, linkViews, shownChain, starsShown } from "./view";
 
 const play = (moves: Move[], g = newGame(puzzle)) =>
   moves.reduce((x, m) => applyMove(pack, x, m), g);
@@ -59,12 +59,29 @@ describe("2 players", () => {
   });
 });
 
-describe("hintText", () => {
-  it("names the start and end players and the clubs, not the answer", () => {
+describe("hintClues", () => {
+  it("gives the club and season next to the start and end, not the answer", () => {
     const g = getHint(pack, newGame(puzzle));
-    expect(hintText(g.hint!, "Start Man", "End Man")).toBe(
-      "In a shortest answer, the player after Start Man played with him at Dortmund (2019-20), and the player before End Man played with him at Barcelona (2017-18).",
-    );
+    expect(hintClues(g.hint!)).toEqual({
+      afterStart: "Next player: Dortmund · 2019-20",
+      beforeEnd: "Player before: Barcelona · 2017-18",
+    });
+  });
+});
+
+describe("starsShown", () => {
+  it("counts the stars still in play: the hint and a yellow card each take one", () => {
+    expect(starsShown(newGame(puzzle))).toEqual({ count: 3, won: false });
+    const hinted = getHint(pack, newGame(puzzle));
+    expect(starsShown(hinted)).toEqual({ count: 2, won: false });
+    const booked = play([...fill("A", "M2", "C2"), { type: "submit" }], hinted);
+    expect(starsShown(booked)).toEqual({ count: 1, won: false });
+  });
+  it("shows the stars won, or none after a loss", () => {
+    const won = play([...fill("A", "M", "C"), { type: "submit" }]);
+    expect(won.status).toBe("won");
+    expect(starsShown(won)).toEqual({ count: 3, won: true });
+    expect(starsShown(giveUp(pack, newGame(puzzle)))).toEqual({ count: 0, won: false });
   });
 });
 
