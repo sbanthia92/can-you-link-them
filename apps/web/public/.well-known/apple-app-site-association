@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7VY3GHAJ6M.com.fiveasidelink.app"],
+        "components": [
+          { "/": "/", "comment": "The game's home page: today's puzzle (any query string)" },
+          { "/": "/index.html", "comment": "Same page by its file name" }
+        ]
+      }
+    ]
+  }
+}
