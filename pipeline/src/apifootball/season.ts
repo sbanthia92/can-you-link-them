@@ -31,40 +31,107 @@ export interface SeasonStat {
   games?: { appearences?: number | null; position?: string | null } | null;
 }
 
-/**
- * Summer and one-off games the API files under the wrong season: friendlies,
- * the Club World Cup (Modrić's June 2025 games showed up as Real Madrid
- * 2025-26) and the super cups (Kerkez's August 2025 Community Shield showed up
- * as Liverpool 2024-25). League ids: 15 Club World Cup, 528 Community Shield,
- * 529 DFL-Supercup, 526 Trophée des Champions, 547 Supercoppa, 556 Supercopa,
- * 531 UEFA Super Cup, 667 club friendlies.
- */
-const OFF_SEASON_IDS = new Set([15, 528, 529, 526, 547, 556, 531, 667]);
-const OFF_SEASON_NAMES =
-  /friendl|club world cup|community shield|super ?cup|supercopa|supercoppa|troph[ée]e des champions/i;
+/** Club friendlies (league 667, or "friendl" in the name): never counted. */
+const FRIENDLY_IDS = new Set([667]);
+export const friendly = (st: SeasonStat): boolean =>
+  FRIENDLY_IDS.has(st.league?.id ?? -1) || /friendl/i.test(st.league?.name ?? "");
 
-export const offSeason = (st: SeasonStat): boolean =>
-  OFF_SEASON_IDS.has(st.league?.id ?? -1) || OFF_SEASON_NAMES.test(st.league?.name ?? "");
+/**
+ * Official one-off and summer competitions the API files under the wrong
+ * season: the Club World Cup (Modrić's June 2025 games came under Real Madrid
+ * 2025-26) and the super cups (Kerkez's August 2025 Community Shield came under
+ * Liverpool 2024-25). League ids: 15 Club World Cup, 528 Community Shield,
+ * 529 DFL-Supercup, 526 Trophée des Champions, 547 Supercoppa, 556 Supercopa,
+ * 531 UEFA Super Cup. These count, but under the season of the club's first
+ * game in that edition (see editionSeasons); without that date they don't count.
+ */
+export const MOVED_IDS = [15, 528, 529, 526, 547, 556, 531] as const;
+const MOVED_NAMES =
+  /club world cup|community shield|super ?cup|supercopa|supercoppa|troph[ée]e des champions/i;
+export const moved = (st: SeasonStat): boolean =>
+  !friendly(st) &&
+  ((MOVED_IDS as readonly number[]).includes(st.league?.id ?? -1) ||
+    MOVED_NAMES.test(st.league?.name ?? ""));
+
+/** Club season (start year) of a match date: July on is the new season. "2025-08-10" → 2025. */
+export function clubSeasonOf(date: string): number {
+  const y = Number(date.slice(0, 4));
+  return Number(date.slice(5, 7)) >= 7 ? y : y - 1;
+}
+
+/** One match from API-Football /fixtures. */
+export interface FixtureRow {
+  fixture: { date: string };
+  league: { id: number; season: number };
+  teams: { home: { id: number }; away: { id: number } };
+}
+
+/** Key of one club's games in one competition edition: "league|API season|team". */
+export const editionKey = (league: number, apiSeason: number, team: number) =>
+  `${league}|${apiSeason}|${team}`;
+
+/**
+ * For each club in each edition, the club season of its first game there.
+ * A tournament counts whole in the season it started in: the June-July 2025
+ * Club World Cup is 2024-25; the August 2025 Community Shield is 2025-26.
+ */
+export function editionSeasons(fixtures: FixtureRow[]): Map<string, number> {
+  const first = new Map<string, string>();
+  for (const f of fixtures) {
+    const d = f.fixture?.date?.slice(0, 10);
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+    for (const t of [f.teams.home.id, f.teams.away.id]) {
+      const k = editionKey(f.league.id, f.league.season, t);
+      const was = first.get(k);
+      if (!was || d < was) first.set(k, d);
+    }
+  }
+  return new Map([...first].map(([k, d]) => [k, clubSeasonOf(d)]));
+}
+
+/**
+ * This team's appearances by club season, from one player's season lines.
+ * Friendlies never count. Club World Cup and super cup lines go to the season
+ * from `editions`, and are left out when it has no date for them. Every other
+ * line counts in its own season (the queried one when it has none).
+ */
+export function appearancesBySeason(
+  stats: SeasonStat[] | undefined,
+  teamId: number,
+  season: number,
+  editions: Map<string, number> = new Map(),
+): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const st of stats ?? []) {
+    if (st.team?.id !== teamId || friendly(st)) continue;
+    const n = st.games?.appearences ?? 0;
+    if (!n) continue;
+    let s: number | undefined = st.league?.season ?? season;
+    if (moved(st)) {
+      const id = st.league?.id;
+      s =
+        id == null ? undefined : editions.get(editionKey(id, st.league?.season ?? season, teamId));
+    } else if (s !== season) continue;
+    if (s === undefined) continue;
+    out.set(s, (out.get(s) ?? 0) + n);
+  }
+  return out;
+}
 
 /**
  * Appearances for this team in this season, in the league, cups and European
  * games. League games alone aren't enough: the API is missing many league
  * lines for older seasons (Rooney's Man Utd 2010-11 has only FA Cup and
- * Champions League lines). Off-season games are left out (see above).
+ * Champions League lines). Club World Cup and super cups count in their real
+ * season (see appearancesBySeason); friendlies don't.
  */
 export function appearances(
   stats: SeasonStat[] | undefined,
   teamId: number,
   season: number,
+  editions: Map<string, number> = new Map(),
 ): number {
-  return (stats ?? [])
-    .filter(
-      (st) =>
-        st.team?.id === teamId &&
-        !offSeason(st) &&
-        (st.league?.season == null || st.league.season === season),
-    )
-    .reduce((n, st) => n + (st.games?.appearences ?? 0), 0);
+  return appearancesBySeason(stats, teamId, season, editions).get(season) ?? 0;
 }
 
 export interface OurPlayer {

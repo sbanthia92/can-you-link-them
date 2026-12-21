@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   appearances,
+  appearancesBySeason,
+  clubSeasonOf,
   closeWord,
+  editionKey,
+  editionSeasons,
+  friendly,
+  moved,
   memberships,
   namesCover,
   nearDays,
@@ -9,6 +15,12 @@ import {
   seasonLinks,
   swapDayMonth,
 } from "./season";
+
+const fx = (league: number, season: number, date: string, home: number, away: number) => ({
+  fixture: { date },
+  league: { id: league, season },
+  teams: { home: { id: home }, away: { id: away } },
+});
 
 const af = (id: number, name: string, birth: string | null, firstname = "", lastname = "") => ({
   id,
@@ -354,27 +366,8 @@ describe("appearances", () => {
     expect(appearances(undefined, 50, 2024)).toBe(0);
   });
 
-  it("leaves out off-season games the API files under the wrong season", () => {
-    // Modrić: Club World Cup (league 15) in June 2025 filed under 2025-26
-    const modric = [
-      {
-        team: { id: 541 },
-        league: { id: 15, name: "FIFA Club World Cup", season: 2025 },
-        games: { appearences: 6 },
-      },
-    ];
-    expect(appearances(modric, 541, 2025)).toBe(0);
-    // Kerkez: August 2025 Community Shield filed under 2024-25
-    const kerkez = [
-      {
-        team: { id: 40 },
-        league: { id: 528, name: "Community Shield", season: 2024 },
-        games: { appearences: 5 },
-      },
-    ];
-    expect(appearances(kerkez, 40, 2024)).toBe(0);
-    // friendlies, with or without an id; other super cups by name
-    const other = [
+  it("leaves out friendlies, with or without an id", () => {
+    const stats = [
       {
         team: { id: 50 },
         league: { id: null, name: "Club Friendlies", season: 2015 },
@@ -382,11 +375,73 @@ describe("appearances", () => {
       },
       {
         team: { id: 50 },
-        league: { id: 999, name: "DFL-Supercup", season: 2015 },
+        league: { id: 667, name: "Friendlies Clubs", season: 2015 },
+        games: { appearences: 2 },
+      },
+    ];
+    expect(appearances(stats, 50, 2015)).toBe(0);
+  });
+
+  it("leaves out Club World Cup and super cup games it has no date for", () => {
+    const stats = [
+      {
+        team: { id: 541 },
+        league: { id: 15, name: "FIFA Club World Cup", season: 2025 },
+        games: { appearences: 6 },
+      },
+      {
+        team: { id: 50 },
+        league: { id: null, name: "DFL-Supercup", season: 2015 },
         games: { appearences: 1 },
       },
     ];
-    expect(appearances(other, 50, 2015)).toBe(0);
+    expect(appearances(stats, 541, 2025)).toBe(0);
+    expect(appearances(stats, 50, 2015)).toBe(0);
+    expect(appearancesBySeason(stats, 541, 2025).size).toBe(0);
+  });
+
+  it("counts Club World Cup and super cup games in their real season", () => {
+    const editions = editionSeasons([
+      // Club World Cup 2025: Real Madrid from 18 June to 9 July
+      fx(15, 2025, "2025-07-09T19:00:00+00:00", 541, 85),
+      fx(15, 2025, "2025-06-18T19:00:00+00:00", 541, 2932),
+      // Community Shield, 10 August 2025, filed as 2024
+      fx(528, 2024, "2025-08-10T14:00:00+00:00", 40, 52),
+      // Supercopa de España, January 2025, filed as 2024
+      fx(556, 2024, "2025-01-12T19:00:00+00:00", 529, 541),
+    ]);
+    // Modrić: his June-July 2025 Club World Cup games are Real Madrid 2024-25, not 2025-26
+    const modric = [
+      {
+        team: { id: 541 },
+        league: { id: 15, name: "FIFA Club World Cup", season: 2025 },
+        games: { appearences: 6 },
+      },
+    ];
+    expect(appearances(modric, 541, 2025, editions)).toBe(0);
+    expect([...appearancesBySeason(modric, 541, 2025, editions)]).toEqual([[2024, 6]]);
+    // Kerkez: August 2025 Community Shield is Liverpool 2025-26, not 2024-25
+    const kerkez = [
+      {
+        team: { id: 40 },
+        league: { id: 528, name: "Community Shield", season: 2024 },
+        games: { appearences: 1 },
+      },
+    ];
+    expect(appearances(kerkez, 40, 2024, editions)).toBe(0);
+    expect([...appearancesBySeason(kerkez, 40, 2024, editions)]).toEqual([[2025, 1]]);
+    // January Supercopa stays in the season it's filed under
+    const supercopa = [
+      { team: { id: 529 }, league: { id: 140, season: 2024 }, games: { appearences: 20 } },
+      {
+        team: { id: 529 },
+        league: { id: 556, name: "Super Cup", season: 2024 },
+        games: { appearences: 2 },
+      },
+    ];
+    expect(appearances(supercopa, 529, 2024, editions)).toBe(22);
+    // the other club in the same edition has its own key
+    expect(appearances(supercopa, 541, 2024, editions)).toBe(0);
   });
 
   it("counts cups and European games (the API lacks many older league lines)", () => {
@@ -409,5 +464,36 @@ describe("appearances", () => {
       { team: { id: 33 }, league: { id: 39, season: 2011 }, games: { appearences: 3 } },
     ];
     expect(appearances(later, 33, 2010)).toBe(0);
+  });
+});
+
+describe("clubSeasonOf", () => {
+  it("starts a new season in July", () => {
+    expect(clubSeasonOf("2025-06-30")).toBe(2024);
+    expect(clubSeasonOf("2025-07-01")).toBe(2025);
+    expect(clubSeasonOf("2026-01-15T20:00:00+00:00")).toBe(2025);
+  });
+});
+
+describe("editionSeasons", () => {
+  it("uses each club's first game in the edition and skips bad dates", () => {
+    const e = editionSeasons([
+      fx(15, 2025, "2025-07-05T00:00:00+00:00", 49, 50),
+      fx(15, 2025, "2025-06-16T00:00:00+00:00", 49, 1),
+      fx(15, 2025, "", 7, 8),
+    ]);
+    expect(e.get(editionKey(15, 2025, 49))).toBe(2024); // Chelsea from 16 June
+    expect(e.get(editionKey(15, 2025, 50))).toBe(2025); // only a July game
+    expect(e.has(editionKey(15, 2025, 7))).toBe(false);
+  });
+});
+
+describe("friendly and moved", () => {
+  it("tells friendlies from official one-off cups", () => {
+    expect(friendly({ league: { id: 667, name: "Friendlies Clubs" } })).toBe(true);
+    expect(moved({ league: { id: 667, name: "Friendlies Clubs" } })).toBe(false);
+    expect(moved({ league: { id: 531, name: "UEFA Super Cup" } })).toBe(true);
+    expect(moved({ league: { id: 99, name: "Trophée des Champions" } })).toBe(true);
+    expect(moved({ league: { id: 45, name: "FA Cup" } })).toBe(false);
   });
 });
