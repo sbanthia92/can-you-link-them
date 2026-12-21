@@ -118,15 +118,17 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
-    // The hint shows as two clues in the chain, by the start and end players.
-    expect(screen.getByText("Next player: Dortmund · 2019-20")).toBeTruthy();
-    expect(screen.getByText("Player before: Barcelona · 2017-18")).toBeTruthy();
+    // The hint is one box under the scoreboard, saying other paths work too.
+    const note = screen.getByRole("note");
+    expect(note.textContent).toContain("Hint: one possible path");
+    expect(note.textContent).toContain("Start Striker played with him at Dortmund · 2019-20");
+    expect(note.textContent).toContain("Any proven link works");
     expect(screen.getByLabelText("2 stars left")).toBeTruthy();
     const used = screen.getByRole("button", { name: /Hint used/ });
     expect(used.getAttribute("aria-disabled")).toBe("true");
     expect(used.title).toBe("Hint used: one per puzzle");
     await user.click(used);
-    expect(screen.getAllByText(/Next player:/)).toHaveLength(1);
+    expect(screen.getAllByRole("note")).toHaveLength(1);
     expect(screen.getByText("Hint used: one per puzzle")).toBeTruthy();
   });
 
@@ -192,7 +194,7 @@ describe("Play", () => {
     cleanup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByRole("button", { name: /Hint used/ })).toBeTruthy();
-    expect(screen.getByText(/Next player: Dortmund/)).toBeTruthy();
+    expect(screen.getByRole("note").textContent).toContain("Dortmund");
     expect(screen.getByLabelText("Booked")).toBeTruthy();
     expect(screen.getByText(/Last try: another wrong chain is a red card/)).toBeTruthy();
   });

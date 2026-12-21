@@ -29,7 +29,7 @@ import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
-import { detailLine, hintClues, linkViews, shownChain, starsShown, type LinkView } from "./view";
+import { detailLine, hintText, linkViews, shownChain, starsShown, type LinkView } from "./view";
 import { brokenPlayers, cardState } from "./cards";
 
 interface Props {
@@ -203,7 +203,13 @@ export function Play({
       </AboutPage>
     );
 
-  const clues = game.hint ? hintClues(game.hint) : null;
+  const hintLines = game.hint
+    ? hintText(
+        game.hint,
+        getPlayer(pack, puzzle.start)?.name ?? "the start player",
+        getPlayer(pack, puzzle.end)?.name ?? "the end player",
+      )
+    : null;
   const hintButton = (
     <button
       className={`btn tool${game.hint ? " used" : ""}`}
@@ -294,6 +300,18 @@ export function Play({
                 </button>
               </div>
             )}
+            {hintLines && (
+              <div className="note hint" role="note" ref={hintRef}>
+                <div className="note-title">
+                  <Icon name="bulb" size={15} />
+                  Hint: one possible path
+                </div>
+                {hintLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p className="hint-foot">Any proven link works, not only this one.</p>
+              </div>
+            )}
             {game.lifelineUsed ? (
               <div className="note booked">
                 <span className="mini-card yellow" aria-hidden="true" />
@@ -324,12 +342,6 @@ export function Play({
             const link = k < chain.length - 1 ? links[k]! : null;
             const searching = item.slot !== null && active === item.slot && !over;
             const empty = item.slot !== null && !item.id;
-            const clue =
-              clues && !over && k === 0
-                ? clues.afterStart
-                : clues && !over && k === chain.length - 1
-                  ? clues.beforeEnd
-                  : null;
             return (
               <li key={k} className="step">
                 <div className="rail" aria-hidden="true">
@@ -368,15 +380,6 @@ export function Play({
                         play(applyMove(pack, game, { type: "clear", slot: item.slot! }))
                       }
                     />
-                  )}
-                  {clue && (
-                    <div className="clue" ref={k === 0 ? hintRef : undefined}>
-                      <Icon name="bulb" size={13} />
-                      <span>
-                        <span className="sr-only">Hint: </span>
-                        {clue}
-                      </span>
-                    </div>
                   )}
                   {link && <LinkLine view={link} />}
                   {!over && !third && item.slot === 1 && (

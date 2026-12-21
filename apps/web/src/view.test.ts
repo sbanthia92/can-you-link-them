@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyMove, getHint, giveUp, newGame, type Move } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
-import { detailLine, hintClues, linkViews, shownChain, starsShown } from "./view";
+import { detailLine, hintText, linkViews, shownChain, starsShown } from "./view";
 
 const play = (moves: Move[], g = newGame(puzzle)) =>
   moves.reduce((x, m) => applyMove(pack, x, m), g);
@@ -59,13 +59,13 @@ describe("2 players", () => {
   });
 });
 
-describe("hintClues", () => {
-  it("gives the club and season next to the start and end, not the answer", () => {
+describe("hintText", () => {
+  it("names the start and end players and the clubs, not the answer", () => {
     const g = getHint(pack, newGame(puzzle));
-    expect(hintClues(g.hint!)).toEqual({
-      afterStart: "Next player: Dortmund · 2019-20",
-      beforeEnd: "Player before: Barcelona · 2017-18",
-    });
+    expect(hintText(g.hint!, "Start Man", "End Man")).toEqual([
+      "The player after Start Man played with him at Dortmund · 2019-20.",
+      "The player before End Man played with him at Barcelona · 2017-18.",
+    ]);
   });
 });
 

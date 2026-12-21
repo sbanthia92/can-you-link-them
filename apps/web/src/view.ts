@@ -66,12 +66,15 @@ export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
   });
 }
 
-/** The hint as two short clues, shown under the start and end players in the chain. */
-export function hintClues(h: Hint): { afterStart: string; beforeEnd: string } {
-  return {
-    afterStart: `Next player: ${linkText(h.withFirst)}`,
-    beforeEnd: `Player before: ${linkText(h.withLast)}`,
-  };
+/**
+ * The hint, in one box under the scoreboard: the first and last links of one
+ * shortest answer. It says plainly that other paths work too.
+ */
+export function hintText(h: Hint, startName: string, endName: string): string[] {
+  return [
+    `The player after ${startName} played with him at ${linkText(h.withFirst)}.`,
+    `The player before ${endName} played with him at ${linkText(h.withLast)}.`,
+  ];
 }
 
 /**
