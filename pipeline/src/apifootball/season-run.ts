@@ -19,8 +19,16 @@ import { DetailsCollector, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { SeasonSquad, SeasonStat } from "./season";
-import { FIRST_SEASON, TOP5, appearances, memberships, seasonLinks } from "./season";
+import type { FixtureRow, SeasonSquad, SeasonStat } from "./season";
+import {
+  FIRST_SEASON,
+  MOVED_IDS,
+  TOP5,
+  appearancesBySeason,
+  editionSeasons,
+  memberships,
+  seasonLinks,
+} from "./season";
 
 const CACHE = process.env.AF_CACHE ?? ".cache/apifootball";
 const now = new Date();
@@ -66,8 +74,22 @@ async function main() {
     }
   console.log(`${teamSeasons.length} club seasons, ${label(FIRST_SEASON)} to ${label(LAST)}`);
 
-  // 2. each club season's players who appeared at least once
+  // 2. Club World Cup and super cup dates, to count those games in their real season.
+  // Recent editions are asked again (fixtures get dates and new entrants).
+  const fixtures: FixtureRow[] = [];
+  for (const league of MOVED_IDS)
+    for (let s = FIRST_SEASON; s <= LAST; s++)
+      fixtures.push(
+        ...(await api.get<FixtureRow>("/fixtures", { league, season: s }, s >= LAST - 1)).response,
+      );
+  const editions = editionSeasons(fixtures);
+  const inTop5 = new Set(teamSeasons.map((ts) => `${ts.teamId}|${ts.season}`));
+  console.log(`${fixtures.length} cup games, ${editions.size} club editions dated`);
+
+  // 3. each club season's players who appeared at least once
   const squads: SeasonSquad[] = [];
+  // players whose cup games belong to another season of the same club: "team|season" → players
+  const movedIn = new Map<string, Map<number, { p: AfProfile; from: number }>>();
   const details = new DetailsCollector(); // nationality and position for search results
   const failed: string[] = []; // one bad list must not stop the run
   const noApps: string[] = []; // lists with no appearance numbers at all
@@ -87,26 +109,55 @@ async function main() {
       );
       continue;
     }
-    const appeared = rows.filter((r) => appearances(r.statistics, ts.teamId, ts.season) > 0);
-    if (rows.length && !appeared.length)
-      noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
-    dropped += rows.length - appeared.length;
-    for (const r of appeared)
-      details.add(r.player.id, ts.season, r.player.nationality ?? null, r.statistics);
-    const list: AfProfile[] = appeared.map((r) => ({
+    const profileOf = (r: ProfileRow): AfProfile => ({
       id: r.player.id,
       name: r.player.name,
       firstname: r.player.firstname,
       lastname: r.player.lastname,
       birth: r.player.birth.date,
-    }));
+    });
+    const list: AfProfile[] = [];
+    let any = false;
+    for (const r of rows) {
+      const bySeason = appearancesBySeason(r.statistics, ts.teamId, ts.season, editions);
+      if (!bySeason.size) {
+        dropped++;
+        continue;
+      }
+      details.add(r.player.id, ts.season, r.player.nationality ?? null, r.statistics);
+      for (const s of bySeason.keys()) {
+        if (s === ts.season) {
+          list.push(profileOf(r));
+          any = true;
+        } else if (inTop5.has(`${ts.teamId}|${s}`)) {
+          const k = `${ts.teamId}|${s}`;
+          const m = movedIn.get(k) ?? new Map();
+          movedIn.set(k, m.set(r.player.id, { p: profileOf(r), from: ts.season }));
+        }
+      }
+    }
+    if (rows.length && !any) noApps.push(`${teamName.get(ts.teamId)} ${label(ts.season)}`);
     squads.push({ teamId: ts.teamId, season: ts.season, players: list });
     if (i % 200 === 0)
       console.log(`lists ${i}/${teamSeasons.length}; calls ${api.calls}, cached ${api.cached}`);
   }
+  // cup games filed under another season join that season's list
+  const movedNotes: string[] = []; // players a moved cup game adds to a club season
+  for (const sq of squads) {
+    const extra = movedIn.get(`${sq.teamId}|${sq.season}`);
+    if (!extra) continue;
+    const have = new Set(sq.players.map((p) => p.id));
+    for (const [id, { p, from }] of extra)
+      if (!have.has(id)) {
+        sq.players.push(p);
+        movedNotes.push(
+          `${p.name}: ${teamName.get(sq.teamId)} ${label(sq.season)} (cup games the API files under ${label(from)})`,
+        );
+      }
+  }
   const appearedIds = new Set(squads.flatMap((s) => s.players.map((p) => p.id)));
 
-  // 3. our players in those lists, and the links
+  // 4. our players in those lists, and the links
   const { apiId, seasons, why } = memberships(squads, players);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
@@ -208,7 +259,11 @@ async function main() {
       `- Players who appeared: ${appearedIds.size}; listed but never appeared (left out): ${dropped}`,
       `- Found in the Wikidata player list: ${pool.length} of ${appearedIds.size}`,
       `- Linked pairs: ${links.size}. Every other pair is not linked. Unsure: 0.`,
+      `- Players added to a club season only by Club World Cup or super cup games the API files under another season: ${movedNotes.length}`,
       `- API calls this run: ${api.calls} (cached: ${api.cached})`,
+      "",
+      "Players added to a club season by its Club World Cup or super cup games (first 30):",
+      ...movedNotes.slice(0, 30).map((m) => `- ${m}`),
       "",
       "Failed lists (a re-run retries them):",
       ...failed.slice(0, 20).map((m) => `- ${m}`),
