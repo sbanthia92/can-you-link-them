@@ -21,7 +21,7 @@ import { dayLink } from "./admin";
 import { reportLink } from "./contact";
 import { buzz, setReminder, updateWidget } from "./native";
 import { untilMidnight } from "./data";
-import { Icon, Stars } from "./icons";
+import { Icon, Logo, Stars } from "./icons";
 import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Sheet } from "./Sheet";
@@ -230,7 +230,7 @@ export function Play({
       <header className="top">
         <div className="brand-wrap">
           <span className="logo" aria-hidden="true">
-            <Icon name="logo" size={16} />
+            <Logo size={32} />
           </span>
           <div>
             <h1 className="brand">Five-a-Side Link</h1>

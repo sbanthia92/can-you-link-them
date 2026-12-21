@@ -2,8 +2,12 @@
 
 Started by hand from the "Release to App Store" workflow, never on a merge.
 Steps: find the build, make (or reuse) the App Store version, set What's New,
-attach the build, then submit for review (skipped on a dry run).
+optionally replace the iPhone screenshots, attach the build, then submit for
+review (skipped on a dry run).
 """
+import glob
+import hashlib
+import io
 import json
 import os
 import re
@@ -13,8 +17,10 @@ import urllib.error
 import urllib.request
 
 import jwt
+from PIL import Image
 
 API = "https://api.appstoreconnect.apple.com/v1"
+SCREENSHOTS = "apps/web/appstore/screenshots/*.png"
 BUNDLE_ID = "com.fiveasidelink.app"
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 
@@ -103,6 +109,60 @@ def set_whats_new(version_id, whats_new):
         print(f"What's New set for {loc['attributes']['locale']}")
 
 
+def upload_screenshot(set_id, name, data):
+    shot = call("POST", "/appScreenshots", {"data": {
+        "type": "appScreenshots", "attributes": {"fileName": name, "fileSize": len(data)},
+        "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": set_id}}}}})["data"]
+    for op in shot["attributes"]["uploadOperations"]:
+        part = data[op["offset"]:op["offset"] + op["length"]]
+        req = urllib.request.Request(op["url"], method=op["method"], data=part)
+        for h in op.get("requestHeaders") or []:
+            req.add_header(h["name"], h["value"])
+        urllib.request.urlopen(req).read()
+    call("PATCH", f"/appScreenshots/{shot['id']}", {"data": {"type": "appScreenshots", "id": shot["id"], "attributes": {
+        "uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    return shot["id"]
+
+
+def replace_screenshots(version_id):
+    """Swap every existing iPhone screenshot set for the files in SCREENSHOTS, in file-name order,
+    resized to the size that set already uses."""
+    files = sorted(glob.glob(SCREENSHOTS))
+    if not files:
+        sys.exit(f"No screenshots found at {SCREENSHOTS}.")
+    new_ids = []
+    for loc in call("GET", f"/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]:
+        sets = call("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets?include=appScreenshots&limit=50")
+        shots = {x["id"]: x for x in sets.get("included", []) if x["type"] == "appScreenshots"}
+        iphone = [x for x in sets["data"] if x["attributes"]["screenshotDisplayType"].startswith("APP_IPHONE")]
+        if not iphone:
+            sys.exit(f"No iPhone screenshot set for {loc['attributes']['locale']}. Add one in App Store Connect once.")
+        for st in iphone:
+            old = [shots[r["id"]] for r in st["relationships"]["appScreenshots"]["data"] if r["id"] in shots]
+            size = next(((o["attributes"]["imageAsset"]["width"], o["attributes"]["imageAsset"]["height"])
+                         for o in old if (o["attributes"].get("imageAsset") or {}).get("width")), None)
+            for o in old:
+                call("DELETE", f"/appScreenshots/{o['id']}")
+            for f in files:
+                im = Image.open(f).convert("RGB")
+                if size and im.size != size:
+                    im = im.resize(size, Image.LANCZOS)
+                buf = io.BytesIO()
+                im.save(buf, "PNG")
+                new_ids.append(upload_screenshot(st["id"], os.path.basename(f), buf.getvalue()))
+            print(f"{loc['attributes']['locale']} {st['attributes']['screenshotDisplayType']}: "
+                  f"{len(old)} old screenshots replaced by {len(files)} new ones at {size or 'original size'}")
+    for _ in range(30):  # Apple checks each image before a version can be submitted
+        states = [call("GET", f"/appScreenshots/{i}")["data"]["attributes"]["assetDeliveryState"]["state"] for i in new_ids]
+        if "FAILED" in states:
+            sys.exit("Apple could not process a screenshot.")
+        if all(st == "COMPLETE" for st in states):
+            print("Screenshots processed.")
+            return
+        time.sleep(20)
+    sys.exit("Screenshots still processing after 10 minutes. Run again later.")
+
+
 def submit(app_id, version_id):
     open_subs = call("GET", f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"
                             "&filter[state]=READY_FOR_REVIEW")["data"]
@@ -127,6 +187,7 @@ def main():
     build = os.environ.get("BUILD", "latest").strip() or "latest"
     whats_new = os.environ["WHATS_NEW"].replace("\\n", "\n").strip()
     dry_run = os.environ.get("DRY_RUN") == "true"
+    screenshots = os.environ.get("SCREENSHOTS") == "true"
     if not re.fullmatch(r"\d+(\.\d+){1,2}", version):
         sys.exit(f"Version must look like 1.2 or 1.2.3, not {version!r}.")
     if build != "latest" and not build.isdigit():
@@ -140,6 +201,8 @@ def main():
                                                       "attributes": {"usesNonExemptEncryption": False}}})
     version_id = find_or_make_version(app_id, version)
     set_whats_new(version_id, whats_new)
+    if screenshots:
+        replace_screenshots(version_id)
     call("PATCH", f"/appStoreVersions/{version_id}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
     print(f"Build {b['attributes']['version']} attached to version {version}")
     if dry_run:
