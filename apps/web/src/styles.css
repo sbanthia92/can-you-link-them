@@ -74,16 +74,15 @@ input {
   gap: 10px;
 }
 .logo {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: var(--good);
-  color: var(--bg);
-  display: grid;
-  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  flex: none;
 }
 .logo svg {
-  stroke-width: 2.6;
+  display: block;
 }
 .brand {
   font-weight: 700;

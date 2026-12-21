@@ -33,13 +33,6 @@ const paths = {
       <circle cx="12" cy="12" r="1" />
     </>
   ),
-  logo: (
-    <>
-      <path d="M5 6h4v4H5z" />
-      <path d="M15 14h4v4h-4z" />
-      <path d="M9 8h4v8h2" />
-    </>
-  ),
   back: <path d="m15 18-6-6 6-6" />,
   plus: (
     <>
@@ -128,5 +121,31 @@ export function Stars({ count, won, label }: { count: number; won: boolean; labe
         </svg>
       ))}
     </div>
+  );
+}
+
+/** The brand mark: a 5 drawn as one link, big dots for the start and end players, small ones for the middle. */
+export function Logo({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 1024 1024" aria-hidden="true">
+      <rect width="1024" height="1024" fill="#0b1530" />
+      <g transform="translate(-26 6)">
+        <path
+          d="M664 270 H388 L366 488 C430 452 488 440 544 442 C664 448 724 528 724 616 C724 724 640 784 536 784 C452 784 388 752 352 704"
+          fill="none"
+          stroke="#ff8a3d"
+          strokeWidth="68"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <g fill="#f2f4f8">
+          <circle cx="664" cy="270" r="76" />
+          <circle cx="352" cy="704" r="76" />
+          <circle cx="388" cy="270" r="48" />
+          <circle cx="366" cy="488" r="48" />
+          <circle cx="724" cy="616" r="48" />
+        </g>
+      </g>
+    </svg>
   );
 }
