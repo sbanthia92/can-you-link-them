@@ -211,13 +211,10 @@ input {
 .intro {
   margin: 16px 20px 0;
   color: var(--soft);
+  font-size: 14px;
 }
 .intro p {
   margin: 0;
-}
-.intro p.small {
-  margin-top: 6px;
-  font-size: 13px;
 }
 .intro b {
   color: var(--ink);
@@ -330,9 +327,14 @@ input {
   border-radius: 50%;
   background: var(--ink);
 }
+/* In line with the middle of the search box. */
 .dot.empty {
+  margin-top: 20px;
   background: none;
   border: 2px solid #3a4a72;
+}
+.dot.next {
+  border-color: var(--good);
 }
 .dot.active {
   background: none;
@@ -388,24 +390,30 @@ button.player {
 .player-row .icon-btn {
   margin-top: -8px;
 }
+/* An empty slot is a search box; the one to fill next has the orange border. */
 .player.empty {
   flex-direction: row;
   align-items: center;
-  min-height: 40px;
-  margin-top: -8px;
-  color: var(--muted);
-  font-size: 15px;
-  gap: 8px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 2px solid #3a4a72;
+  border-radius: 12px;
+  color: var(--soft);
+  font-size: 16px;
 }
-.opt {
+.player.empty.next {
+  border-color: var(--good);
+  color: var(--ink);
+}
+.player.empty.next svg {
+  color: var(--good);
+}
+.slot-label {
   margin-left: auto;
-  font: 500 10px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 11px var(--mono);
   color: var(--muted);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  padding: 2px 6px;
 }
 .link {
   display: flex;
@@ -591,6 +599,18 @@ a.btn {
   min-height: 52px;
   padding: 0 8px;
   font-size: 16px;
+}
+/* "Hint" with "1 left" under it */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1;
+}
+.stack .left {
+  font: 500 11px/1 var(--mono);
+  color: var(--muted);
 }
 .btn.tool.used {
   background: var(--surface-2);

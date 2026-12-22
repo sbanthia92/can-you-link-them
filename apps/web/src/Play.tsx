@@ -172,6 +172,8 @@ export function Play({
     dataVersion,
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
+  // The box to fill next gets the orange border, until there are enough players or one is open.
+  const nextSlot = filled || active !== null ? -1 : game.slots.indexOf(null);
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
 
@@ -221,7 +223,14 @@ export function Play({
       }
     >
       <Icon name="bulb" size={18} />
-      {game.hint ? "Used" : "Hint"}
+      {game.hint ? (
+        "Used"
+      ) : (
+        <span className="stack">
+          Hint
+          <span className="left">1 left</span>
+        </span>
+      )}
     </button>
   );
 
@@ -323,11 +332,7 @@ export function Play({
             ) : (
               <div className="intro">
                 <p>
-                  Link them with <b>2 or 3 club teammates</b>. Each one played for the same club, in
-                  the same season, as the one before.
-                </p>
-                <p className="small">
-                  Top 5 European leagues, 2005-06 on.{" "}
+                  Link them with <b>2 or 3 club teammates</b>.{" "}
                   <button className="text-btn" onClick={() => setPanel("help")}>
                     Full rules
                   </button>
@@ -342,10 +347,13 @@ export function Play({
             const link = k < chain.length - 1 ? links[k]! : null;
             const searching = item.slot !== null && active === item.slot && !over;
             const empty = item.slot !== null && !item.id;
+            const next = empty && item.slot === nextSlot;
             return (
               <li key={k} className="step">
                 <div className="rail" aria-hidden="true">
-                  <span className={`dot${searching ? " active" : empty ? " empty" : ""}`} />
+                  <span
+                    className={`dot${searching ? " active" : empty ? ` empty${next ? " next" : ""}` : ""}`}
+                  />
                   {link && <span className={`seg ${link.state}`} />}
                 </div>
                 <div className="step-body">
@@ -373,6 +381,7 @@ export function Play({
                       pack={pack}
                       id={item.id}
                       n={item.slot + 1}
+                      next={next}
                       optional={item.slot + 1 > MIN_MIDDLE_PLAYERS}
                       over={over}
                       onOpen={() => setActive(item.slot)}
@@ -486,8 +495,8 @@ export function Play({
 }
 
 /**
- * The live scoreboard: start to end, then the stars still in play, the hint
- * and the cards, with a countdown to the next match-up at midnight.
+ * The live scoreboard: start to end, with a countdown to the next match-up at midnight.
+ * The stars, hint and cards show once the hint is used, a card is given or the game ends.
  */
 function Scoreboard(props: { pack: Pack; game: Game; warmup: boolean; now: () => Date }) {
   const { pack, game, warmup, now } = props;
@@ -500,6 +509,8 @@ function Scoreboard(props: { pack: Pack; game: Game; warmup: boolean; now: () =>
   }, [now, warmup]);
   const stars = starsShown(game);
   const cards = cardState(game);
+  // Nothing to report at the start: the row comes in with the hint, a card or the result.
+  const showStats = over || game.hint !== null || cards !== "none";
   const p = (id: string) => getPlayer(pack, id);
   const start = p(game.puzzle.start);
   const end = p(game.puzzle.end);
@@ -538,39 +549,41 @@ function Scoreboard(props: { pack: Pack; game: Game; warmup: boolean; now: () =>
           <div className="small">{end ? detailLine(end) : ""}</div>
         </div>
       </div>
-      <div className="board-stats">
-        <div>
-          <div className="board-label">Stars</div>
-          <Stars
-            count={stars.count}
-            won={stars.won}
-            label={
-              over
-                ? `${stars.count} of 3 stars`
-                : `${stars.count} star${stars.count === 1 ? "" : "s"} left`
-            }
-          />
-        </div>
-        <div>
-          <div className="board-label">Hint</div>
-          <div className={`board-val${game.hint ? " hint" : ""}`}>
-            {game.hint && <Icon name="bulb" size={13} />}
-            {game.hint ? "Used" : over ? "Unused" : "1 left"}
+      {showStats && (
+        <div className="board-stats">
+          <div>
+            <div className="board-label">Stars</div>
+            <Stars
+              count={stars.count}
+              won={stars.won}
+              label={
+                over
+                  ? `${stars.count} of 3 stars`
+                  : `${stars.count} star${stars.count === 1 ? "" : "s"} left`
+              }
+            />
+          </div>
+          <div>
+            <div className="board-label">Hint</div>
+            <div className={`board-val${game.hint ? " hint" : ""}`}>
+              {game.hint && <Icon name="bulb" size={13} />}
+              {game.hint ? "Used" : over ? "Unused" : "1 left"}
+            </div>
+          </div>
+          <div>
+            <div className="board-label">Cards</div>
+            <div
+              className="board-val"
+              role="img"
+              aria-label={cards === "off" ? "Sent off" : cards === "booked" ? "Booked" : "No cards"}
+            >
+              {cards !== "none" && <span className="mini-card yellow" />}
+              {cards === "off" && <span className="mini-card red" />}
+              {cards === "off" ? "Off" : cards === "booked" ? "1 yellow" : "None"}
+            </div>
           </div>
         </div>
-        <div>
-          <div className="board-label">Cards</div>
-          <div
-            className="board-val"
-            role="img"
-            aria-label={cards === "off" ? "Sent off" : cards === "booked" ? "Booked" : "No cards"}
-          >
-            {cards !== "none" && <span className="mini-card yellow" />}
-            {cards === "off" && <span className="mini-card red" />}
-            {cards === "off" ? "Off" : cards === "booked" ? "1 yellow" : "None"}
-          </div>
-        </div>
-      </div>
+      )}
     </section>
   );
 }
@@ -650,17 +663,27 @@ function Slot(props: {
   pack: Pack;
   id: string | null;
   n: number;
+  next: boolean;
   optional: boolean;
   over: boolean;
   onOpen: () => void;
   onClear: () => void;
 }) {
-  const { pack, id, n, optional, over, onOpen, onClear } = props;
+  const { pack, id, n, next, optional, over, onOpen, onClear } = props;
   if (!id)
     return (
-      <button className="player empty" onClick={onOpen} disabled={over}>
-        Player {n} · tap to choose
-        {optional && <span className="opt">Optional</span>}
+      <button
+        className={`player empty${next ? " next" : ""}`}
+        onClick={onOpen}
+        disabled={over}
+        aria-label={`Player ${n}: search a player`}
+      >
+        <Icon name="search" size={18} />
+        Search a player
+        <span className="slot-label">
+          Player {n}
+          {optional && " · optional"}
+        </span>
       </button>
     );
   const p = getPlayer(pack, id);
