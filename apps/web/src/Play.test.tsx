@@ -19,7 +19,7 @@ async function pick(
   if (slot === 3 && add) await user.click(add);
   else
     await user.click(
-      screen.getByRole("button", { name: new RegExp(`^Player ${slot} · tap to choose`) }),
+      screen.getByRole("button", { name: new RegExp(`^Player ${slot}: search a player`) }),
     );
   await user.type(screen.getByRole("combobox"), query);
   await user.click(screen.getByRole("option", { name: new RegExp(name) }));
@@ -30,12 +30,14 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     expect(screen.getAllByText("Start Striker").length).toBeGreaterThan(0);
     expect(screen.getAllByText("End Forward").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
+    expect(screen.getAllByText("Search a player")).toHaveLength(2);
     expect(screen.getByRole("button", { name: /Add a 3rd player/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
-    expect(screen.getByLabelText("No cards")).toBeTruthy();
-    // The scoreboard: stars still in play, and the countdown to the next pair.
-    expect(screen.getByLabelText("3 stars left")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Get hint" }).textContent).toBe("Hint1 left");
+    // Stars and cards stay hidden until there is something to show.
+    expect(screen.queryByLabelText("No cards")).toBeNull();
+    expect(screen.queryByLabelText("3 stars left")).toBeNull();
+    // The scoreboard: the countdown to the next pair.
     expect(screen.getByRole("region", { name: "Scoreboard" }).textContent).toMatch(
       /New match-up in \d+:\d\d:\d\d/,
     );
@@ -44,10 +46,30 @@ describe("Play", () => {
     ).toBe(true);
   });
 
+  it("marks the next box to fill, one at a time, until there are enough players", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    const marked = () =>
+      [...container.querySelectorAll(".player.next")].map((b) => b.getAttribute("aria-label"));
+    expect(marked()).toEqual(["Player 1: search a player"]);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    expect(marked()).toEqual(["Player 2: search a player"]);
+    await pick(user, 2, "mid man", "Mid Man");
+    expect(marked()).toEqual([]);
+  });
+
+  it("shows the stars, hint and cards row once the hint is used", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    expect(screen.getByLabelText("2 stars left")).toBeTruthy();
+    expect(screen.getByLabelText("No cards")).toBeTruthy();
+  });
+
   it("search shows position and nationality only", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
-    await user.click(screen.getByRole("button", { name: "Player 1 · tap to choose" }));
+    await user.click(screen.getByRole("button", { name: "Player 1: search a player" }));
     await user.type(screen.getByRole("combobox"), "alpha");
     const option = screen.getByRole("option", { name: /Alpha Ace/ });
     expect(option.textContent).toBe("Alpha AceMidfielder · Germany");
@@ -108,7 +130,7 @@ describe("Play", () => {
     expect(pop).toContain("Start Striker and Alpha Ace played together at Dortmund");
     expect(pop).toContain("Carl Close and End Forward played together at Barcelona");
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    expect(screen.getByRole("button", { name: /^Player 2 · tap to choose/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Player 2: search a player/ })).toBeTruthy();
     expect(screen.getByText("Alpha Ace")).toBeTruthy();
     expect(screen.getByText("Carl Close")).toBeTruthy();
     expect(screen.getByText("Dortmund · 2019-20")).toBeTruthy();
@@ -152,7 +174,7 @@ describe("Play", () => {
     await pick(user, 2, "alpha ace", "Alpha Ace");
     expect(screen.getByRole("alert").textContent).toContain("already in your chain");
     await user.click(screen.getByRole("button", { name: "Clear player 1" }));
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
+    expect(screen.getAllByText("Search a player")).toHaveLength(2);
   });
 
   it("hides the 3rd slot again if search is closed without a pick", async () => {
@@ -258,7 +280,7 @@ describe("Play: 2 or 3 players", () => {
     expect(screen.getByText(/Solved on try 1 with 2 players/)).toBeTruthy();
     expect(screen.getByText(/Shortest link: 2 players/)).toBeTruthy();
     expect(screen.getByText("Two · 2013-14 to 2014-15")).toBeTruthy();
-    expect(screen.queryByText(/tap to choose/)).toBeNull();
+    expect(screen.queryByText("Search a player")).toBeNull();
   });
 
   it("a 3-player win gets no badge and says the shortest", async () => {
@@ -324,11 +346,11 @@ describe("search keys", () => {
   it("picks with the arrow keys and Enter, closes with Escape", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
-    await user.click(screen.getByRole("button", { name: "Player 1 · tap to choose" }));
+    await user.click(screen.getByRole("button", { name: "Player 1: search a player" }));
     await user.type(screen.getByRole("combobox"), "alpha");
     await user.keyboard("{ArrowDown}{Enter}");
     expect(screen.getByText("Alpha Two")).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "Player 2 · tap to choose" }));
+    await user.click(screen.getByRole("button", { name: "Player 2: search a player" }));
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("combobox")).toBeNull();
   });
@@ -346,7 +368,7 @@ describe("search keys", () => {
     await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
     expect(screen.getByText("Gave up")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Play again" }));
-    expect(screen.getAllByText(/tap to choose/)).toHaveLength(2);
+    expect(screen.getAllByText("Search a player")).toHaveLength(2);
     expect(screen.getByRole("link", { name: "Prev day" }).getAttribute("href")).toBe(
       "?date=2026-12-31",
     );
@@ -370,9 +392,9 @@ describe("search keys", () => {
     expect(screen.getByRole("heading", { name: "About" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "hello@fiveasidelink.com" })).toBeTruthy();
     // its own page: the game is gone until "Back to the game"
-    expect(screen.queryByText(/tap to choose/)).toBeNull();
+    expect(screen.queryByText("Search a player")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Back to the game" }));
-    expect(screen.getAllByText(/tap to choose/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Search a player").length).toBeGreaterThan(0);
   });
 
   it("shows the streak in the top bar only when it is above 0", async () => {
