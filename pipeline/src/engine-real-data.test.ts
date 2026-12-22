@@ -67,8 +67,8 @@ describe("the published game pack", () => {
   const squadFile = JSON.parse(readFileSync(new URL(manifest.file, dir), "utf8")) as SquadPackFile;
   const sp = loadPack(squadFile);
 
-  it("keeps the warm-up puzzle valid (apps/web/src/warmup.ts: Iniesta to Modrić)", () => {
-    expect(isValidPuzzle(sp, { start: "Q43729", end: "Q483837" })).toBe(true);
+  it("keeps the warm-up puzzle valid (apps/web/src/warmup.ts: Giggs to Bellingham)", () => {
+    expect(isValidPuzzle(sp, { start: "Q10524", end: "Q66241169" })).toBe(true);
   });
 
   it("matches latest.json", () => {
@@ -99,9 +99,12 @@ describe("the daily puzzles", () => {
       if (k) expect(p.date).toBe(addDays(puzzles[k - 1]!.date, 1));
     });
   });
-  it("all from #2 on still work with the published pack (2 or 3 players needed)", () => {
+  it("all from today on still work with the published pack (2 or 3 players needed)", () => {
     expect(puzzles.length).toBeGreaterThanOrEqual(365);
-    // #1 (Dec 14, 2026) was made under the old rule, before 2-player links
-    expect(brokenPuzzles(game, puzzles, puzzles[1]!.date)).toEqual([]);
+    // past days stay as they were played, even if newer data adds a shorter link
+    // (#1 was made under the old rule; pre-2010 seasons gave #4 a 1-player link)
+    const today = new Date().toISOString().slice(0, 10);
+    const from = today > puzzles[1]!.date ? today : puzzles[1]!.date;
+    expect(brokenPuzzles(game, puzzles, from)).toEqual([]);
   });
 });

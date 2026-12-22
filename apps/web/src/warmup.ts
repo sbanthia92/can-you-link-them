@@ -7,8 +7,8 @@ import type { Puzzle } from "@cylt/engine";
 
 export const WARMUP_DONE = "fsl:warmup-done";
 
-/** Andrés Iniesta to Luka Modrić: two famous names, an easy 2-player link. */
-export const WARMUP: Puzzle = { number: 0, date: "warm-up", start: "Q43729", end: "Q483837" };
+/** Ryan Giggs to Jude Bellingham: two famous names, an easy 2-player link (Ronaldo, Modrić). */
+export const WARMUP: Puzzle = { number: 0, date: "warm-up", start: "Q10524", end: "Q66241169" };
 
 /** True for a first-time player: no warm-up yet, nothing played, no game today. */
 export function needsWarmup(
