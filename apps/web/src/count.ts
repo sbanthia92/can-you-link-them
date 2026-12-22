@@ -1,7 +1,7 @@
 /**
  * Reports each finished daily puzzle once to our private tally (see worker.ts).
- * Only totals are kept; nothing identifies the player. Admin replays,
- * previews and the warm-up are never counted.
+ * Only totals are kept; nothing identifies the player. Admin replays
+ * and previews are never counted.
  */
 import { score, type Game } from "@cylt/engine";
 import type { Play } from "./worker";

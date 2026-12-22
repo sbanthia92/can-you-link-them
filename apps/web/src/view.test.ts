@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { applyMove, getHint, giveUp, newGame, type Move } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
-import { detailLine, hintText, linkViews, shownChain, starsShown } from "./view";
+import {
+  detailLine,
+  hintText,
+  initials,
+  linkViews,
+  pitchSpots,
+  shownChain,
+  starsShown,
+} from "./view";
 
 const play = (moves: Move[], g = newGame(puzzle)) =>
   moves.reduce((x, m) => applyMove(pack, x, m), g);
@@ -90,5 +98,23 @@ describe("detailLine", () => {
     expect(detailLine({ position: "Forward", nationality: "Norway" })).toBe("Forward · Norway");
     expect(detailLine({ nationality: "Spain" })).toBe("Spain");
     expect(detailLine({})).toBe("");
+  });
+});
+
+describe("pitch", () => {
+  it("shortens a name to its initials", () => {
+    expect(initials("Cody Gakpo")).toBe("CG");
+    expect(initials("Charles De Ketelaere")).toBe("CK");
+    expect(initials("Alisson")).toBe("AL");
+    expect(initials("Éder Militão")).toBe("ÉM");
+  });
+  it("spreads the players evenly, zigzagging between start and end", () => {
+    expect(pitchSpots(4).map((p) => p.x)).toEqual([50, 30, 70, 50]);
+    expect(pitchSpots(5).map((p) => p.x)).toEqual([50, 30, 70, 30, 50]);
+    expect(pitchSpots(5).map((p) => p.y)).toEqual([0, 25, 50, 75, 100]);
+  });
+  it("puts each pass's text on the free side", () => {
+    expect(pitchSpots(5).map((p) => p.textLeft)).toEqual([true, false, true, false, true]);
+    expect(pitchSpots(4).map((p) => p.textLeft)).toEqual([false, false, true, false]);
   });
 });
