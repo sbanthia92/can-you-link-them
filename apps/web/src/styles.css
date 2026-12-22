@@ -1050,6 +1050,9 @@ pre.share {
   color: var(--muted);
   text-align: left;
 }
+.card-pop .season {
+  white-space: nowrap;
+}
 .card-pop .card-note {
   font-size: 12px;
   color: var(--muted);
