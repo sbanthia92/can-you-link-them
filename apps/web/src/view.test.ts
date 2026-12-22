@@ -68,12 +68,29 @@ describe("2 players", () => {
 });
 
 describe("hintText", () => {
-  it("names the start and end players and the clubs, not the answer", () => {
-    const g = getHint(pack, newGame(puzzle));
-    expect(hintText(g.hint!, "Start Man", "End Man")).toEqual([
-      "The player after Start Man played with him at Dortmund · 2019-20.",
-      "The player before End Man played with him at Barcelona · 2017-18.",
-    ]);
+  it("describes the first player of an answer without naming them", () => {
+    const text = hintText(pack, getHint(pack, newGame(puzzle)));
+    expect(text).toBe("A midfielder who played with Start Striker at Dortmund, 2019-20.");
+    expect(text).not.toContain("Alpha Ace");
+  });
+
+  it("says nothing before the hint is used", () => {
+    expect(hintText(pack, newGame(puzzle))).toBe("");
+  });
+
+  it("says an attacker for a forward", () => {
+    const back = { ...puzzle, start: "E", end: "S" };
+    expect(hintText(pack, getHint(pack, newGame(back)))).toBe(
+      "An attacker who played with End Forward at Barcelona, 2017-18.",
+    );
+  });
+
+  it("says player when the position isn't known", () => {
+    const players = pack.players.map((p) => ({ ...p, position: undefined }));
+    const noPositions = { ...pack, players } as unknown as typeof pack;
+    expect(hintText(noPositions, getHint(pack, newGame(puzzle)))).toBe(
+      "A player who played with Start Striker at Dortmund, 2019-20.",
+    );
   });
 });
 
@@ -95,7 +112,8 @@ describe("starsShown", () => {
 
 describe("detailLine", () => {
   it("joins what is known", () => {
-    expect(detailLine({ position: "Forward", nationality: "Norway" })).toBe("Forward · Norway");
+    expect(detailLine({ position: "Forward", nationality: "Norway" })).toBe("Attacker · Norway");
+    expect(detailLine({ position: "Defender" })).toBe("Defender");
     expect(detailLine({ nationality: "Spain" })).toBe("Spain");
     expect(detailLine({})).toBe("");
   });

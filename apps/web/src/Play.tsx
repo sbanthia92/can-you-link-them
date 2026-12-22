@@ -384,10 +384,21 @@ export function Play({
           <div className="hint-icon" aria-hidden="true">
             <Icon name="bulb" size={28} />
           </div>
-          <h2>One possible path</h2>
-          {hintText(game.hint, name(puzzle.start), name(puzzle.end)).map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+          <h2>Player 1 could be</h2>
+          <p>
+            {hintText(pack, game)
+              .split(/(\d{4}-\d{2})/)
+              .map((part, k) =>
+                // Odd parts are seasons: keep "2022-23" on one line.
+                k % 2 ? (
+                  <span key={k} className="season">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+          </p>
           <p className="card-note">Any proven link works, not only this one.</p>
           <button className="btn primary" onClick={() => setShowHint(false)}>
             Got it

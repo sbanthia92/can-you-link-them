@@ -142,8 +142,11 @@ describe("Play", () => {
     await user.click(screen.getByRole("button", { name: "Get hint" }));
     // The hint is a pop-up, saying other paths work too.
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
-    expect(pop.textContent).toContain("One possible path");
-    expect(pop.textContent).toContain("Start Striker played with him at Dortmund · 2019-20");
+    expect(pop.textContent).toContain("Player 1 could be");
+    expect(pop.textContent).toContain(
+      "A midfielder who played with Start Striker at Dortmund, 2019-20.",
+    );
+    expect(pop.textContent).not.toContain("Alpha Ace");
     expect(pop.textContent).toContain("Any proven link works");
     await user.click(screen.getByRole("button", { name: "Got it" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
