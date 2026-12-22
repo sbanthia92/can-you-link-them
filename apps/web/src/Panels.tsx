@@ -121,8 +121,15 @@ export function About({
         teammates. There&apos;s a new puzzle every day at midnight.
       </p>
       <p>
-        Player and squad data come from API-Football and Wikidata, and are refreshed every week.
-        We&apos;re not affiliated with any club, league or player.
+        Player and squad data come from{" "}
+        <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">
+          API-Football
+        </a>{" "}
+        and{" "}
+        <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
+          Wikidata
+        </a>
+        , and are refreshed every week. We&apos;re not affiliated with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
       {reminder && <ReminderSwitch store={reminder} playedToday={playedToday} />}
