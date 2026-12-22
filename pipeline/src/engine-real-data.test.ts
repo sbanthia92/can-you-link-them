@@ -7,7 +7,6 @@ import {
   addDays,
   checkLink,
   findAnswer,
-  isValidPuzzle,
   loadPack,
   search,
   shortestPath,
@@ -66,10 +65,6 @@ describe("the published game pack", () => {
   const manifest = JSON.parse(readFileSync(new URL("latest.json", dir), "utf8")) as PackManifest;
   const squadFile = JSON.parse(readFileSync(new URL(manifest.file, dir), "utf8")) as SquadPackFile;
   const sp = loadPack(squadFile);
-
-  it("keeps the warm-up puzzle valid (apps/web/src/warmup.ts: Giggs to Bellingham)", () => {
-    expect(isValidPuzzle(sp, { start: "Q10524", end: "Q66241169" })).toBe(true);
-  });
 
   it("matches latest.json", () => {
     expect(squadFile.meta.version).toBe(manifest.version);

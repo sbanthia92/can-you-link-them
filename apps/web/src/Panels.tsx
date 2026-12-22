@@ -122,10 +122,28 @@ export function About({
         teammates. There&apos;s a new puzzle every day at midnight.
       </p>
       <p>
-        Player and squad data come from API-Football, Wikidata and Wikipedia (CC BY-SA), and are
-        refreshed every week. Some 2005-06 to 2009-10 squads come from FootballSquads: source of
-        material is www.footballsquads.com. Material: © FootballSquads.com, 1999 - , All Rights
-        Reserved. We&apos;re not affiliated with any club, league or player.
+        Player and squad data come from{" "}
+        <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">
+          API-Football
+        </a>
+        ,{" "}
+        <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
+          Wikidata
+        </a>{" "}
+        and{" "}
+        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
+          Wikipedia
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+          CC BY-SA
+        </a>
+        ), and are refreshed every week. Some 2005-06 to 2009-10 squads: source of material is{" "}
+        <a href="http://www.footballsquads.com" target="_blank" rel="noreferrer">
+          www.footballsquads.com
+        </a>
+        . Material: © FootballSquads.com, 1999 - , All Rights Reserved. We&apos;re not affiliated
+        with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
       {reminder && <ReminderSwitch store={reminder} playedToday={playedToday} />}

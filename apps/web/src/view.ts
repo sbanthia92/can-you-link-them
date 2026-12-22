@@ -91,3 +91,30 @@ export function starsShown(game: Game): { count: number; won: boolean } {
 export function detailLine(p: { position?: string; nationality?: string }): string {
   return [p.position, p.nationality].filter(Boolean).join(" · ");
 }
+
+/** "Cody Gakpo" is CG; one name gives its first two letters. */
+export function initials(name: string): string {
+  const words = name.split(/\s+/).filter(Boolean);
+  const first = words[0] ?? "";
+  if (words.length < 2) return first.slice(0, 2).toUpperCase();
+  return (first[0]! + words[words.length - 1]![0]!).toUpperCase();
+}
+
+/** A place on the pitch, in % of the space from the first token to the last. */
+export interface Spot {
+  x: number;
+  y: number;
+  /** The text of the pass into this place goes on its free side: the left, or else the right. */
+  textLeft: boolean;
+}
+
+/** Start and end in the middle, the players between them zigzag left and right. */
+export function pitchSpots(n: number): Spot[] {
+  return Array.from({ length: n }, (_, k) => {
+    const end = k === 0 || k === n - 1;
+    const y = n > 1 ? (k / (n - 1)) * 100 : 0;
+    if (!end) return { x: k % 2 ? 30 : 70, y, textLeft: k % 2 === 0 };
+    // The last pass comes from the side of the last middle player; its text goes on that side.
+    return { x: 50, y, textLeft: n % 2 === 1 };
+  });
+}
