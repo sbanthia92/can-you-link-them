@@ -217,7 +217,7 @@ The pipeline and the game share the same BFS code, so par in the puzzle file alw
 ### M8 · Web launch (UI)
 
 - [ ] Buy the domain and deploy to Cloudflare Pages.
-- [ ] Add Cloudflare Web Analytics (cookieless) to count daily players.
+- [x] Add Cloudflare Web Analytics (cookieless) to count daily players. Website only (`apps/web/src/analytics.ts`), not in the iPhone app.
 - [ ] Add a short privacy page.
 - [ ] Soft-launch to friends and fix what breaks in week one.
 - [ ] Post in football communities that allow it.

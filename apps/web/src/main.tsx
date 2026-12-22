@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { readAdmin } from "./admin";
+import { addAnalytics } from "./analytics";
+import { isApp } from "./native";
 import { App } from "./App";
 import "@fontsource/space-grotesk/latin-400.css";
 import "@fontsource/space-grotesk/latin-500.css";
@@ -46,3 +48,5 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+addAnalytics(document, isApp(), import.meta.env.PROD);
