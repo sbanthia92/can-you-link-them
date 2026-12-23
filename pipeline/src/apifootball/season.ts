@@ -398,6 +398,36 @@ export function memberships(
   return { apiId, seasons, why };
 }
 
+/** A club season the API lists for a player who wasn't at that club then: [our id, name, club, season]. */
+export type WrongClub = [id: string, name: string, club: string, season: number];
+
+/**
+ * Take out the club seasons known to be wrong (raw/wrong-clubs.json). API-Football
+ * files some games under the wrong club: one the player joined later (Elliot
+ * Anderson at Nottingham Forest in 2022-23; he joined in 2024) or one he had
+ * just left (Neymar at Barcelona in 2017-18). A player left with no club season
+ * drops out. Changes `seasons`; returns how many club seasons it took out.
+ */
+export function dropWrongClubs(
+  seasons: Map<string, Set<string>>,
+  wrong: WrongClub[],
+  teamName: Map<number, string>,
+): number {
+  const bad = new Set(wrong.map(([id, , club, season]) => `${id}|${club}|${season}`));
+  let n = 0;
+  for (const [id, keys] of seasons) {
+    const good = [...keys].filter((k) => {
+      const [team, season] = k.split("|");
+      return !bad.has(`${id}|${teamName.get(Number(team))}|${season}`);
+    });
+    if (good.length === keys.size) continue;
+    n += keys.size - good.length;
+    if (good.length) seasons.set(id, new Set(good));
+    else seasons.delete(id);
+  }
+  return n;
+}
+
 /** Every pair of our players sharing a team season, with the first one they shared. */
 export function seasonLinks(seasons: Map<string, Set<string>>): Map<string, string> {
   const at = new Map<string, string[]>();
