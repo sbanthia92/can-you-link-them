@@ -1,11 +1,12 @@
 /** What the chain shows between players, and the hint and share wording. */
 import {
+  bestAnswer,
   checkLink,
+  getPlayer,
   MIN_MIDDLE_PLAYERS,
   score,
   seasonsLabel,
   type Game,
-  type Hint,
   type Link,
   type Pack,
 } from "@cylt/engine";
@@ -67,14 +68,18 @@ export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
 }
 
 /**
- * The hint, in one box under the scoreboard: the first and last links of one
- * shortest answer. It says plainly that other paths work too.
+ * The hint: describes the first player of one shortest answer by position, club
+ * and seasons with the start player, never by name. Empty until the hint is used.
  */
-export function hintText(h: Hint, startName: string, endName: string): string[] {
-  return [
-    `The player after ${startName} played with him at ${linkText(h.withFirst)}.`,
-    `The player before ${endName} played with him at ${linkText(h.withLast)}.`,
-  ];
+export function hintText(pack: Pack, game: Game): string {
+  if (!game.hint) return "";
+  const { start, end } = game.puzzle;
+  const first = bestAnswer(pack, start, end)?.[0];
+  const link = (first && checkLink(pack, start, first)) || game.hint.withFirst;
+  const position = positionName(first && getPlayer(pack, first)?.position)?.toLowerCase();
+  const startName = getPlayer(pack, start)?.name ?? start;
+  const who = position === "attacker" ? "An attacker" : `A ${position ?? "player"}`;
+  return `${who} who played with ${startName} at ${link.club}, ${seasons(link)}.`;
 }
 
 /**
@@ -87,9 +92,14 @@ export function starsShown(game: Game): { count: number; won: boolean } {
   return { count: 3 - (game.hint ? 1 : 0) - (game.lifelineUsed ? 1 : 0), won: false };
 }
 
-/** "Forward · Norway", or whatever is known. */
+/** The data says "Forward"; the game says "Attacker". Other positions stay as they are. */
+function positionName(position?: string): string | undefined {
+  return position === "Forward" ? "Attacker" : position;
+}
+
+/** "Attacker · Norway", or whatever is known. */
 export function detailLine(p: { position?: string; nationality?: string }): string {
-  return [p.position, p.nationality].filter(Boolean).join(" · ");
+  return [positionName(p.position), p.nationality].filter(Boolean).join(" · ");
 }
 
 /** "Cody Gakpo" is CG; one name gives its first two letters. */

@@ -4,6 +4,7 @@ import {
   appearancesBySeason,
   clubSeasonOf,
   closeWord,
+  dropWrongClubs,
   editionKey,
   editionSeasons,
   friendly,
@@ -464,6 +465,38 @@ describe("appearances", () => {
       { team: { id: 33 }, league: { id: 39, season: 2011 }, games: { appearences: 3 } },
     ];
     expect(appearances(later, 33, 2010)).toBe(0);
+  });
+});
+
+describe("dropWrongClubs", () => {
+  const teams = new Map([
+    [34, "Newcastle"],
+    [65, "Nottingham Forest"],
+  ]);
+  it("takes out only the listed club seasons, and players left with none", () => {
+    const seasons = new Map([
+      ["Q1", new Set(["34|2022", "65|2022", "65|2024"])], // Elliot Anderson
+      ["Q2", new Set(["65|2022"])],
+      ["Q3", new Set(["65|2022"])],
+    ]);
+    const n = dropWrongClubs(
+      seasons,
+      [
+        ["Q1", "Elliot Anderson", "Nottingham Forest", 2022],
+        ["Q2", "Never There", "Nottingham Forest", 2022],
+        ["Q3", "Other Season", "Nottingham Forest", 2023],
+      ],
+      teams,
+    );
+    expect(n).toBe(2);
+    expect(seasons).toEqual(
+      new Map([
+        ["Q1", new Set(["34|2022", "65|2024"])],
+        ["Q3", new Set(["65|2022"])],
+      ]),
+    );
+    // no false link left between Anderson and a 2022-23 Forest player
+    expect(seasonLinks(seasons).size).toBe(0);
   });
 });
 

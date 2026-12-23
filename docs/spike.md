@@ -1,5 +1,9 @@
 # M1 data spike: results
 
+> **History only.** These are the first data tests, from Dec 11-12, 2026. The rule, numbers and commands below are no
+> longer used, and that code has been removed. For today's rule see [plan.md](plan.md), and
+> for today's numbers see [season-rule-report.md](../pipeline/review/season-rule-report.md).
+
 ## Top 5,000 (Dec 12, 2026)
 
 Top 5,000 footballers by fame (football biography infobox with clubs). Build:

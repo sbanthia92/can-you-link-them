@@ -30,7 +30,7 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
           submit is a <b>🟥 red card</b> and ends the game.
         </li>
         <li>
-          <b>💡 1 hint:</b> it costs a star.
+          <b>💡 1 hint:</b> it describes one player you could use, and costs a star.
         </li>
         <li>⭐⭐⭐ for a clean win, minus 1 for the hint and 1 for the lifeline.</li>
         <li>
