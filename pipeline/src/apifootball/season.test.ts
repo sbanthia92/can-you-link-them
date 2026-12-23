@@ -7,6 +7,7 @@ import {
   dropWrongClubs,
   editionKey,
   editionSeasons,
+  giveToRightPlayer,
   friendly,
   moved,
   memberships,
@@ -465,6 +466,31 @@ describe("appearances", () => {
       { team: { id: 33 }, league: { id: 39, season: 2011 }, games: { appearences: 3 } },
     ];
     expect(appearances(later, 33, 2010)).toBe(0);
+  });
+});
+
+describe("giveToRightPlayer", () => {
+  const araujo = { insteadOf: "Q2", id: "Q1", name: "Ronald Araújo", birth: "1999-03-07" };
+  it("moves the seasons and the API record to the right player", () => {
+    const seasons = new Map([
+      ["Q2", new Set(["529|2020", "529|2021"])], // Lucas Santos da Silva
+      ["Q3", new Set(["529|2020"])],
+    ]);
+    const apiId = new Map([["Q2", 7]]);
+    expect(giveToRightPlayer(seasons, apiId, [araujo])).toBe(1);
+    expect(seasons.get("Q1")).toEqual(new Set(["529|2020", "529|2021"]));
+    expect(seasons.has("Q2")).toBe(false);
+    expect(apiId).toEqual(new Map([["Q1", 7]]));
+    expect([...seasonLinks(seasons).keys()]).toEqual(["Q1|Q3"]);
+  });
+  it("does nothing once the right player is matched, or nobody was", () => {
+    const seasons = new Map([
+      ["Q1", new Set(["529|2020"])],
+      ["Q2", new Set(["1|2020"])],
+    ]);
+    expect(giveToRightPlayer(seasons, new Map(), [araujo])).toBe(0);
+    expect(seasons.get("Q2")).toEqual(new Set(["1|2020"]));
+    expect(giveToRightPlayer(new Map(), new Map(), [araujo])).toBe(0);
   });
 });
 
