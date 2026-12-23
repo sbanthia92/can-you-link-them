@@ -387,7 +387,7 @@ export function Play({
               Keep playing
             </button>
             <button
-              className="btn"
+              className="btn primary"
               onClick={() => {
                 play(getHint(pack, game));
                 setConfirmHint(false);

@@ -665,6 +665,12 @@ pre.share {
   flex: 1 1 0;
   background: var(--surface-2);
 }
+/* The main choice of two: orange, in the same shape as the button beside it. */
+.card-pop .row > .btn.primary {
+  background: var(--good);
+  border-radius: var(--r);
+  font-size: inherit;
+}
 .sr-only {
   position: absolute;
   width: 1px;
