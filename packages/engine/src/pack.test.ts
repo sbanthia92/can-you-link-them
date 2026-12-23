@@ -58,7 +58,8 @@ describe("seasonsLabel", () => {
     expect(seasonsLabel([2010])).toBe("2010-11");
     expect(seasonsLabel([2013, 2010, 2011, 2012])).toBe("2010-11 to 2013-14");
     expect(seasonsLabel([2010, 2012])).toBe("2010-11, 2012-13");
-    expect(seasonsLabel([2010, 2011, 2016])).toBe("2010-11 to 2016-17 (3 seasons)");
+    expect(seasonsLabel([2010, 2011, 2016])).toBe("2010-11 to 2011-12, 2016-17");
+    expect(seasonsLabel([2010, 2012, 2013, 2017])).toBe("2010-11, 2012-13 to 2013-14, 2017-18");
     expect(seasonsLabel([2010, 2010])).toBe("2010-11");
   });
 });
