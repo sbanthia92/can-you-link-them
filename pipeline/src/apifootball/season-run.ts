@@ -9,7 +9,7 @@
  * the game pack in apps/web/public/data (who appeared for each club season).
  * Needs API_FOOTBALL_KEY. Run: AF_STEP=season.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { RawPlayer } from "../wikidata/raw";
 import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
@@ -19,12 +19,13 @@ import { DetailsCollector, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { FixtureRow, SeasonSquad, SeasonStat } from "./season";
+import type { FixtureRow, SeasonSquad, SeasonStat, WrongClub } from "./season";
 import {
   FIRST_SEASON,
   MOVED_IDS,
   TOP5,
   appearancesBySeason,
+  dropWrongClubs,
   editionSeasons,
   memberships,
   seasonLinks,
@@ -159,6 +160,10 @@ async function main() {
 
   // 4. our players in those lists, and the links
   const { apiId, seasons, why } = memberships(squads, players);
+  // club seasons the API gets wrong, checked against Wikipedia
+  const wrong = JSON.parse(readFileSync("raw/wrong-clubs.json", "utf8")) as WrongClub[];
+  const wrongDropped = dropWrongClubs(seasons, wrong, teamName);
+  console.log(`${wrongDropped} wrong club seasons taken out`);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
   // names to show: odd Wikidata labels cleaned, or API-Football's name if still wrong
@@ -260,6 +265,7 @@ async function main() {
       `- Found in the Wikidata player list: ${pool.length} of ${appearedIds.size}`,
       `- Linked pairs: ${links.size}. Every other pair is not linked. Unsure: 0.`,
       `- Players added to a club season only by Club World Cup or super cup games the API files under another season: ${movedNotes.length}`,
+      `- Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): ${wrongDropped}`,
       `- API calls this run: ${api.calls} (cached: ${api.cached})`,
       "",
       "Players added to a club season by its Club World Cup or super cup games (first 30):",

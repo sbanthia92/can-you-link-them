@@ -1,15 +1,16 @@
-# Teammates data: changes in the run of 2026-12-21
+# Teammates data: changes in the run of 2026-12-23
 
-- Players added: 4; removed: 0
-- Links added: 858; removed: 0
+- Players added: 0; removed: 5
+- Links added: 0; removed: 7579
 
 ## Players added
 
-- Naoufel El Hannach (Q131717489, 12 languages): Paris Saint Germain
-- Jesús Fortea (Q124684551, 11 languages): Real Madrid
-- Teddy Sharman-Lowe (Q98970365, 10 languages): Chelsea
-- Silas Ostrzinski (Q114436146, 6 languages): Borussia Dortmund
+None.
 
 ## Players removed
 
-None.
+- Cristian Cuevas (Q3023450)
+- Dominic Ball (Q18977729)
+- Ben Knight (Q107986431)
+- Daniel Grimshaw (Q59913936)
+- Alberto Marchiori (Q4712105)
