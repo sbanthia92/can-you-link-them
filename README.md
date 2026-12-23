@@ -1,12 +1,17 @@
 # Five-a-Side Link
 
-A free, offline daily football puzzle: connect two famous players through a chain of club teammates, in as few links as possible.
+A free daily football puzzle: link two well-known players through 2 or 3 club teammates.
+
+Play it at [fiveasidelink.com](https://fiveasidelink.com) or get the
+[iPhone app](https://apps.apple.com/app/five-a-side-link/id6847486384). It works offline, with no accounts and no ads.
 
 ## Repo layout
 
-- `packages/engine` — game logic in plain TypeScript (no UI code).
-- `pipeline` — builds the data pack from Wikidata.
-- `apps/web` — the website.
+- `packages/engine`: the game rules in plain TypeScript (no UI code, no network).
+- `pipeline`: builds the teammate data and the daily puzzles.
+- `apps/web`: the website, and the small Cloudflare Worker that serves it.
+- `apps/web/ios`: the iPhone app (the website wrapped with Capacitor) and its Home Screen widget.
+- `docs`: how it works (see below).
 
 ## Run it
 
@@ -14,8 +19,34 @@ Needs Node 22.12+ and pnpm 10.
 
 ```sh
 pnpm install
-pnpm check   # lint, format check, type check, tests
-pnpm test    # tests only
+pnpm --filter @cylt/web dev   # the website on your machine
+pnpm check                    # lint, format check, type check, tests
+pnpm test                     # tests only
 ```
 
-See the build plan in [docs/plan.md](docs/plan.md). Licensed under MIT.
+Puzzle commands:
+
+```sh
+pnpm --filter @cylt/pipeline puzzles:review         # the next 30 puzzles, each with an answer
+pnpm --filter @cylt/pipeline puzzles                # add 365 more days
+pnpm --filter @cylt/pipeline puzzles --fix-broken   # swap only upcoming puzzles that new data broke
+```
+
+To test in a browser, add `?admin=on` to the address: you can replay a puzzle and jump between days.
+`?admin=off` turns it off.
+
+## How it ships
+
+- **Website:** Cloudflare deploys every merge to `main`. Each pull request gets its own preview link.
+- **Teammate data:** the "Data teammates" workflow runs once a week and commits a new data file.
+- **iPhone test build:** run "iOS app to TestFlight" by hand.
+- **App Store release:** run "Release to App Store" by hand. It never runs on a merge. Raise the app version
+  (`MARKETING_VERSION` in the Xcode project) before making the build.
+
+## Docs
+
+- [docs/plan.md](docs/plan.md): the rules, how it is built, and what is done or next.
+- [docs/data-storage.md](docs/data-storage.md): what we save, where, and for how long.
+- [docs/spike.md](docs/spike.md): the first data test (history only).
+
+Licensed under MIT.
