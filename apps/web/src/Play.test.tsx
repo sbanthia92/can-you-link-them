@@ -140,6 +140,7 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     // The hint is a pop-up, saying other paths work too.
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
     expect(pop.textContent).toContain("Player 1 could be");
@@ -159,6 +160,24 @@ describe("Play", () => {
     await pick(user, 3, "carl close", "Carl Close");
     await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(screen.getByRole("img", { name: "2 of 3 stars" })).toBeTruthy();
+  });
+
+  it("asks before using the hint, so a stray tap costs nothing", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    expect(screen.getByRole("alertdialog", { name: "Use your hint?" }).textContent).toContain(
+      "lose 1 star from your final rating",
+    );
+    await user.click(screen.getByRole("button", { name: "Keep playing" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Get hint" }).textContent).toBe("Hint1 left");
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+    expect(screen.queryByText(/hint used/)).toBeNull();
   });
 
   it("asks before giving up", async () => {
@@ -218,6 +237,7 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     await pick(user, 1, "mid man", "Mid Man");
     await pick(user, 2, "alpha ace", "Alpha Ace");
     await pick(user, 3, "carl close", "Carl Close");
