@@ -91,6 +91,7 @@ export function Play({
   const [view, setView] = useState<"home" | "game">("home");
   const [firstVisit, setFirstVisit] = useState(() => !!store && !safeGet(store, HELP_SEEN));
   const [showHint, setShowHint] = useState(false);
+  const [confirmHint, setConfirmHint] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [addThird, setAddThird] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
@@ -129,6 +130,7 @@ export function Play({
       setView("home");
       setActive(null);
       setShowHint(false);
+      setConfirmHint(false);
       setConfirmGiveUp(false);
     };
     window.addEventListener("popstate", back);
@@ -345,15 +347,12 @@ export function Play({
                   className="btn tool"
                   aria-label={game.hint ? "See hint again" : "Get hint"}
                   title={game.hint ? "See your hint again" : "Get a hint (costs a star)"}
-                  onClick={() => {
-                    if (!game.hint) play(getHint(pack, game));
-                    setShowHint(true);
-                  }}
+                  onClick={() => (game.hint ? setShowHint(true) : setConfirmHint(true))}
                 >
                   <Icon name="bulb" size={18} />
                   <span className="stack">
                     Hint
-                    <span className="left">{game.hint ? "See again" : "1 left"}</span>
+                    <span className="left">{game.hint ? "Used · see again" : "1 left"}</span>
                   </span>
                 </button>
                 <button className="btn tool" onClick={() => setConfirmGiveUp(true)}>
@@ -378,6 +377,27 @@ export function Play({
           onRemove={() => play(applyMove(pack, game, { type: "clear", slot: active }))}
           onClose={() => setActive(null)}
         />
+      )}
+      {confirmHint && !over && (
+        <Popup label="Use your hint?" onClose={() => setConfirmHint(false)}>
+          <h2>Use your hint?</h2>
+          <p>You&apos;ll lose 1 star from your final rating.</p>
+          <div className="row">
+            <button className="btn" onClick={() => setConfirmHint(false)}>
+              Keep playing
+            </button>
+            <button
+              className="btn"
+              onClick={() => {
+                play(getHint(pack, game));
+                setConfirmHint(false);
+                setShowHint(true);
+              }}
+            >
+              Use hint
+            </button>
+          </div>
+        </Popup>
       )}
       {showHint && game.hint && !over && (
         <Popup label="Hint" onClose={() => setShowHint(false)}>
