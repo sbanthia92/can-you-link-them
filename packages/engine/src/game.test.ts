@@ -135,12 +135,26 @@ describe("giveUp", () => {
 });
 
 describe("getHint", () => {
-  it("gives the first and last links of a shortest answer, no names", () => {
+  it("describes the first player of a shortest answer, no names", () => {
     const g = getHint(pack, newGame(puzzle));
     expect(g.hint).toEqual({
-      withFirst: { club: "Milan", season: 2010 },
-      withLast: { club: "Roma", season: 2020 },
+      slot: 0,
+      with: "S",
+      link: { club: "Milan", season: 2010 },
+      keep: [null, null, null],
+      drop: [],
+      skip: null,
     });
+  });
+  it("builds on the picks made so far", () => {
+    const g = getHint(pack, play(fill("A1")));
+    expect(g.hint).toMatchObject({ slot: 1, with: "A1", link: { club: "Juventus" } });
+  });
+  it("isn't used up when the picks already link the two", () => {
+    const g = getHint(pack, play(fill("X", "C2")));
+    expect(g.hint).toBeNull();
+    expect(g.error).toBe("already-linked");
+    expect(score(play([submit], g)).stars).toBe(3);
   });
   it("is only one hint: asking again changes nothing", () => {
     const g = getHint(pack, newGame(puzzle));

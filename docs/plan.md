@@ -57,7 +57,7 @@ One puzzle a day: link the start player to the end player with exactly 3 players
 **Lifeline, hint and scoring**
 
 - Lifeline: after a wrong submit you see which links broke and get one more try. A second wrong submit loses.
-- Hint (one per game): the two clubs and seasons of the middle player in a valid answer, with no name. It keeps the player's own correct picks where it can.
+- Hint (one per game): describes one player by position, club and seasons, with no name. It builds on the player's own picks: it keeps as many as it can, and says which to move or take out. If the picks already link the two players, the hint isn't used up.
 - Score: 3 stars for a first-try win, minus 1 for using the hint, minus 1 for using the lifeline. A loss scores 0.
 - Give up: ends the game as a loss.
 - After a loss the game shows one valid answer, with each club and season.

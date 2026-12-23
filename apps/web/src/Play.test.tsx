@@ -161,6 +161,35 @@ describe("Play", () => {
     expect(screen.getByRole("img", { name: "2 of 3 stars" })).toBeTruthy();
   });
 
+  it("follows the picks, and opens the 3rd place when the hint needs it", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    const pop = screen.getByRole("alertdialog", { name: "Hint" });
+    expect(pop.textContent).toContain("Player 3 could be");
+    expect(pop.textContent).toContain("played with Mid Man at Barcelona, 2022-23.");
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.getByRole("button", { name: "Player 3: search a player" })).toBeTruthy();
+  });
+
+  it("keeps the hint and the star when the chain already works", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    expect(screen.getByRole("alertdialog", { name: "Hint" }).textContent).toContain(
+      "No hint needed",
+    );
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+  });
+
   it("asks before giving up", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);

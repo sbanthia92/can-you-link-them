@@ -23,6 +23,13 @@ function edgeAt(pack: Pack, a: number, b: number): number {
   return -1;
 }
 
+/** Are the two teammates? Quicker than checkLink, which also finds the club. */
+export function areTeammates(pack: Pack, a: string, b: string): boolean {
+  const i = pack.index.get(a);
+  const j = pack.index.get(b);
+  return i !== undefined && j !== undefined && i !== j && edgeAt(pack, i, j) >= 0;
+}
+
 /** The shared club and season if the two players are teammates, else null. */
 export function checkLink(pack: Pack, a: string, b: string): Link | null {
   const i = pack.index.get(a);
@@ -67,7 +74,7 @@ function sharedAtBestClub(pack: Pack, i: number, j: number): Link | null {
 }
 
 /**
- * The answer shown on a loss and used for the hint: a shortest chain when it
+ * The answer shown on a loss, and used for the hint when there are no picks: a shortest chain when it
  * has 2 or 3 players in between, else a 3-player answer. Middle players only.
  */
 export function bestAnswer(pack: Pack, start: string, end: string): string[] | null {

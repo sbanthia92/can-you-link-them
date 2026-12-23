@@ -29,7 +29,7 @@ import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
-import { hintText, linkViews, shownChain, starsShown } from "./view";
+import { hintView, linkViews, shownChain, starsShown } from "./view";
 import { brokenPlayers } from "./cards";
 
 interface Props {
@@ -170,9 +170,21 @@ export function Play({
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
   // The place to fill next is orange: the first empty one, not counting the optional 3rd.
-  const nextSlot = game.slots.slice(0, MIN_MIDDLE_PLAYERS).indexOf(null);
+  // After a hint, it is the place the hint is about.
+  const hint = hintView(pack, game);
+  const nextSlot = hint?.next ?? game.slots.slice(0, MIN_MIDDLE_PLAYERS).indexOf(null);
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
+
+  const askHint = () => {
+    if (!game.hint) {
+      const next = getHint(pack, game);
+      play(next);
+      // Open the 3rd place if the hint needs it.
+      if (next.hint && (next.hint.slot === 2 || next.hint.keep[2])) setAddThird(true);
+    }
+    setShowHint(true);
+  };
 
   const submit = () => {
     let next = applyMove(pack, game, { type: "submit" });
@@ -345,10 +357,7 @@ export function Play({
                   className="btn tool"
                   aria-label={game.hint ? "See hint again" : "Get hint"}
                   title={game.hint ? "See your hint again" : "Get a hint (costs a star)"}
-                  onClick={() => {
-                    if (!game.hint) play(getHint(pack, game));
-                    setShowHint(true);
-                  }}
+                  onClick={askHint}
                 >
                   <Icon name="bulb" size={18} />
                   <span className="stack">
@@ -379,27 +388,40 @@ export function Play({
           onClose={() => setActive(null)}
         />
       )}
-      {showHint && game.hint && !over && (
+      {showHint && !over && (hint || game.error === "already-linked") && (
         <Popup label="Hint" onClose={() => setShowHint(false)}>
           <div className="hint-icon" aria-hidden="true">
             <Icon name="bulb" size={28} />
           </div>
-          <h2>Player 1 could be</h2>
-          <p>
-            {hintText(pack, game)
-              .split(/(\d{4}-\d{2})/)
-              .map((part, k) =>
-                // Odd parts are seasons: keep "2022-23" on one line.
-                k % 2 ? (
-                  <span key={k} className="season">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                ),
-              )}
-          </p>
-          <p className="card-note">Any proven link works, not only this one.</p>
+          {hint ? (
+            <>
+              <h2>{hint.title}</h2>
+              <p>
+                {hint.text.split(/(\d{4}-\d{2})/).map((part, k) =>
+                  // Odd parts are seasons: keep "2022-23" on one line.
+                  k % 2 ? (
+                    <span key={k} className="season">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+              {hint.notes.map((note) => (
+                <p key={note} className="hint-note">
+                  {note}
+                </p>
+              ))}
+              <p className="card-note">Any proven link works, not only this one.</p>
+            </>
+          ) : (
+            <>
+              <h2>No hint needed</h2>
+              <p>Your players already link these two. Close this and tap Check my link.</p>
+              <p className="card-note">You keep your hint and your star.</p>
+            </>
+          )}
           <button className="btn primary" onClick={() => setShowHint(false)}>
             Got it
           </button>
