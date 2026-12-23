@@ -114,17 +114,49 @@ export function initials(name: string): string {
 export interface Spot {
   x: number;
   y: number;
-  /** The text of the pass into this place goes on its free side: the left, or else the right. */
-  textLeft: boolean;
 }
 
 /** Start and end in the middle, the players between them zigzag left and right. */
 export function pitchSpots(n: number): Spot[] {
   return Array.from({ length: n }, (_, k) => {
     const end = k === 0 || k === n - 1;
-    const y = n > 1 ? (k / (n - 1)) * 100 : 0;
-    if (!end) return { x: k % 2 ? 30 : 70, y, textLeft: k % 2 === 0 };
-    // The last pass comes from the side of the last middle player; its text goes on that side.
-    return { x: 50, y, textLeft: n % 2 === 1 };
+    return { x: end ? 50 : k % 2 ? 30 : 70, y: n > 1 ? (k / (n - 1)) * 100 : 0 };
   });
+}
+
+/** Names this long can take two lines under a token. */
+export const wraps = (name: string): boolean => name.length > 21;
+
+/** Seasons as shown in a club box: long lists with gaps break into lines at the commas. */
+export function seasonLines(seasons: string): string[] {
+  const lines: string[] = [];
+  for (const part of seasons.split(", ")) {
+    const line = lines[lines.length - 1];
+    if (line && line.length + part.length <= 28) lines[lines.length - 1] = `${line}, ${part}`;
+    else lines.push(part);
+  }
+  return lines;
+}
+
+/**
+ * The height in px each pass needs for its name, club box and token, or 0 when
+ * no club shows. Two-line names and extra season lines need more.
+ */
+export function passHeight(links: LinkView[], names: (string | null)[]): number {
+  const need = links.map((l, k) => {
+    if (!l.text) return 0;
+    const lines = seasonLines(l.text.split(" · ")[1] ?? "").length;
+    return 121 + (wraps(names[k] ?? "") ? 18 : 0) + 15 * (lines - 1);
+  });
+  return Math.max(0, ...need);
+}
+
+/**
+ * Where the club box of a pass goes: on its line, halfway between the name under
+ * the first player and the token of the next. A two-line name pushes it down.
+ */
+export function passSpot(from: Spot, to: Spot, fromName: string): { left: string; top: string } {
+  const long = wraps(fromName);
+  const x = from.x + (to.x - from.x) * (long ? 0.65 : 0.6);
+  return { left: `${x}%`, top: `calc(${(from.y + to.y) / 2}% + ${long ? 21 : 12}px)` };
 }

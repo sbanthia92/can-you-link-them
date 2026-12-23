@@ -1,7 +1,15 @@
 /** The chain drawn on a pitch: start at the top, end at the bottom, passes in between. */
 import { getPlayer, type Pack } from "@cylt/engine";
 import { Icon } from "./icons";
-import { initials, pitchSpots, type ChainItem, type LinkView } from "./view";
+import {
+  initials,
+  passHeight,
+  passSpot,
+  pitchSpots,
+  seasonLines,
+  type ChainItem,
+  type LinkView,
+} from "./view";
 
 export function Pitch(props: {
   pack: Pack;
@@ -15,8 +23,11 @@ export function Pitch(props: {
   const { pack, chain, links, nextSlot, over, onOpen } = props;
   const spots = pitchSpots(chain.length);
   const last = chain.length - 1;
+  const names = chain.map((c) => (c.id ? (getPlayer(pack, c.id)?.name ?? c.id) : null));
+  // Clubs sit on the lines, so the pitch needs more height once there are any.
+  const pass = passHeight(links, names);
   return (
-    <div className="pitch">
+    <div className="pitch" style={pass ? { minHeight: 105 + links.length * pass } : undefined}>
       <div className="pitch-lines" aria-hidden="true">
         <i className="half" />
         <i className="circle" />
@@ -40,7 +51,7 @@ export function Pitch(props: {
           {chain.map((item, k) => {
             const { x, y } = spots[k]!;
             const end = k === 0 || k === last;
-            const name = item.id ? (getPlayer(pack, item.id)?.name ?? item.id) : null;
+            const name = names[k] ?? null;
             const into = k > 0 ? links[k - 1]! : null;
             const look = name
               ? over && !end
@@ -52,7 +63,9 @@ export function Pitch(props: {
             const sub = over
               ? ""
               : k === 0
-                ? "Start"
+                ? links[0]?.text
+                  ? "" // the club takes its place
+                  : "Start"
                 : k === last
                   ? "End"
                   : name
@@ -71,7 +84,9 @@ export function Pitch(props: {
             );
             return (
               <li key={k}>
-                {into?.text && <PassText view={into} y={y} left={spots[k]!.textLeft} />}
+                {into?.text && (
+                  <PassText view={into} at={passSpot(spots[k - 1]!, spots[k]!, names[k - 1]!)} />
+                )}
                 {item.slot === null || over ? (
                   <div className="spot" style={{ left: `${x}%`, top: `${y}%` }}>
                     {body}
@@ -99,16 +114,21 @@ export function Pitch(props: {
   );
 }
 
-/** Club and seasons of a pass, in the free space beside the player it reaches. */
-function PassText({ view, y, left }: { view: LinkView; y: number; left: boolean }) {
+/** Club and seasons of a pass, in a box on its line. */
+function PassText({ view, at }: { view: LinkView; at: { left: string; top: string } }) {
   const [club, seasons] = view.text.split(" · ");
   return (
-    <div className={`pass ${view.state} ${left ? "at-left" : "at-right"}`} style={{ top: `${y}%` }}>
+    <div className={`pass ${view.state}`} style={at}>
       <b>{club}</b>
       {seasons && (
         <>
           <span className="sr-only"> · </span>
-          <span className="pass-seasons">{seasons}</span>
+          {seasonLines(seasons).map((line, k) => (
+            <span className="pass-seasons" key={line}>
+              {k > 0 && <span className="sr-only">, </span>}
+              {line}
+            </span>
+          ))}
         </>
       )}
     </div>
