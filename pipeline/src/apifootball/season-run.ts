@@ -21,7 +21,7 @@ import { DetailsCollector, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { META, publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { FixtureRow, SeasonSquad, SeasonStat, WrongClub } from "./season";
+import type { FixtureRow, RightPlayer, SeasonSquad, SeasonStat, WrongClub } from "./season";
 import { addWikiSeasons, clubOfKey, loadWikiSquads, wikiNationality } from "../wikipedia/merge";
 import {
   FIRST_SEASON,
@@ -30,6 +30,7 @@ import {
   appearancesBySeason,
   dropWrongClubs,
   editionSeasons,
+  giveToRightPlayer,
   memberships,
   seasonLinks,
 } from "./season";
@@ -58,7 +59,14 @@ interface ProfileRow {
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
-  const players = loadGz<RawPlayer[]>("players.json.gz")
+  // Players it lacks, or has with a wrong birth date, come from raw/right-players.json.
+  const right = JSON.parse(readFileSync("raw/right-players.json", "utf8")) as (RawPlayer &
+    RightPlayer)[];
+  const fixed = new Set(right.map((p) => p.id));
+  const players = [
+    ...loadGz<RawPlayer[]>("players.json.gz").filter((p) => !fixed.has(p.id)),
+    ...right,
+  ]
     .filter(
       (p): p is RawPlayer & { name: string } => !!p.name && /^\d{4}-\d{2}-\d{2}/.test(p.birth),
     )
@@ -163,6 +171,9 @@ async function main() {
 
   // 4. our players in those lists, and the links
   const { apiId, seasons, why } = memberships(squads, players);
+  // records matched to the wrong person go to the right one
+  const moved = giveToRightPlayer(seasons, apiId, right);
+  console.log(`${moved} players' seasons given to the right person`);
   // club seasons the API gets wrong, checked against Wikipedia
   const wrong = JSON.parse(readFileSync("raw/wrong-clubs.json", "utf8")) as WrongClub[];
   const wrongDropped = dropWrongClubs(seasons, wrong, teamName);

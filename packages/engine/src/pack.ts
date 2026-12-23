@@ -114,18 +114,20 @@ export function seasonLabel(season: number): string {
 }
 
 /**
- * Several seasons in a few words: "2010-11", "2010-11 to 2013-14" (in a row),
- * "2010-11, 2012-13", or "2010-11 to 2016-17 (5 seasons)" when there are gaps.
+ * Several seasons in words: "2010-11", "2010-11 to 2013-14" (in a row), or each
+ * stretch when there are gaps: "2010-11, 2012-13 to 2014-15".
  */
 export function seasonsLabel(seasons: number[]): string {
   const s = [...new Set(seasons)].sort((a, b) => a - b);
-  if (s.length === 0) return "";
-  if (s.length === 1) return seasonLabel(s[0]!);
-  const first = s[0]!;
-  const last = s[s.length - 1]!;
-  if (last - first === s.length - 1) return `${seasonLabel(first)} to ${seasonLabel(last)}`;
-  if (s.length === 2) return `${seasonLabel(first)}, ${seasonLabel(last)}`;
-  return `${seasonLabel(first)} to ${seasonLabel(last)} (${s.length} seasons)`;
+  const stretches: [number, number][] = [];
+  for (const season of s) {
+    const now = stretches[stretches.length - 1];
+    if (now && season === now[1] + 1) now[1] = season;
+    else stretches.push([season, season]);
+  }
+  return stretches
+    .map(([a, b]) => (a === b ? seasonLabel(a) : `${seasonLabel(a)} to ${seasonLabel(b)}`))
+    .join(", ");
 }
 
 /** Build a pack from its JSON (either format). Throws on unknown players. */

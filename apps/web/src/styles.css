@@ -49,6 +49,15 @@ input {
   font: inherit;
   color: inherit;
 }
+/* Our own soft press instead of the phone's grey or blue flash. */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active:not(:disabled),
+a:active {
+  opacity: 0.7;
+}
 :focus-visible {
   outline: 2px solid var(--good);
   outline-offset: 2px;
@@ -356,21 +365,16 @@ button.spot {
 }
 .pass {
   position: absolute;
-  max-width: 38%;
-  padding: 2px 4px;
-  border-radius: 6px;
+  width: max-content;
+  padding: 3px 9px;
+  border: 1px solid var(--good);
+  border-radius: 9px;
   background: var(--surface);
   color: var(--good-soft);
   font-size: 12px;
-  line-height: 1.3;
-  transform: translateY(-50%);
-}
-.pass.at-left {
-  left: 16px;
-}
-.pass.at-right {
-  right: 16px;
-  text-align: right;
+  line-height: 1.25;
+  text-align: center;
+  transform: translate(-50%, -50%);
 }
 .pass b {
   display: block;
@@ -380,6 +384,7 @@ button.spot {
   display: block;
 }
 .pass.bad {
+  border-color: #5c6884;
   color: var(--soft);
 }
 .add-third {
@@ -446,6 +451,26 @@ button.spot {
 .result {
   padding: 20px 20px 0;
   text-align: center;
+}
+/* A link inside a line of small text; the tap area is 44px tall. */
+.text-link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--good);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.text-link::after {
+  content: "";
+  position: absolute;
+  inset: 50% -8px auto;
+  height: 44px;
+  transform: translateY(-50%);
 }
 .big {
   display: flex;
@@ -664,6 +689,12 @@ pre.share {
 .card-pop .row > .btn {
   flex: 1 1 0;
   background: var(--surface-2);
+}
+/* The main choice of two: orange, in the same shape as the button beside it. */
+.card-pop .row > .btn.primary {
+  background: var(--good);
+  border-radius: var(--r);
+  font-size: inherit;
 }
 .sr-only {
   position: absolute;
@@ -1094,7 +1125,6 @@ pre.share {
     font-size: 13px;
   }
   .pass {
-    max-width: 45%;
     font-size: 11px;
   }
   .pass b {
