@@ -47,6 +47,7 @@ const linkText = (l: Link) => `${l.club} · ${seasons(l)}`;
  * After a loss the answer's links are shown.
  */
 export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
+  if (game.status === "lost" && game.reveal) return answerViews(pack, game.reveal).links;
   const chain = shownChain(game, third);
   const last = game.submissions[game.submissions.length - 1];
   return chain.slice(0, -1).map((item, k) => {
@@ -55,16 +56,38 @@ export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
     const from = item.id;
     const to = chain[k + 1]!.id;
     if (!from || !to) return { state: "none", text: "" };
-    if (game.status === "lost" && game.reveal) {
-      const l = checkLink(pack, from, to);
-      return { state: "answer", text: l ? linkText(l) : "" };
-    }
     const r = last?.links.find((x) => x.from === from && x.to === to);
     if (!r) return { state: "none", text: "" };
     return r.link
       ? { state: "good", text: linkText(r.link) }
       : { state: "bad", text: "Never teammates" };
   });
+}
+
+/**
+ * After a win with more players than needed: one answer with the fewest,
+ * start and end included. Null when the win was already the shortest.
+ */
+export function shorterAnswer(pack: Pack, game: Game): string[] | null {
+  if (game.status !== "won" || score(game).shortest) return null;
+  const { start, end } = game.puzzle;
+  const middle = bestAnswer(pack, start, end);
+  const used = game.slots.filter((id) => id !== null).length;
+  return middle && middle.length < used ? [start, ...middle, end] : null;
+}
+
+/** An answer as the pitch draws it, with the club and seasons of each link. */
+export function answerViews(
+  pack: Pack,
+  answer: string[],
+): { chain: ChainItem[]; links: LinkView[] } {
+  return {
+    chain: answer.map((id) => ({ id, slot: null })),
+    links: answer.slice(1).map((to, k) => {
+      const l = checkLink(pack, answer[k]!, to);
+      return { state: "answer", text: l ? linkText(l) : "" };
+    }),
+  };
 }
 
 /**
