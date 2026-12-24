@@ -9,23 +9,26 @@
  * the game pack in apps/web/public/data (who appeared for each club season).
  * Needs API_FOOTBALL_KEY. Run: AF_STEP=season.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { RawPlayer } from "../wikidata/raw";
 import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
-import { DetailsCollector, withFallback } from "./details";
+import type { RightDetails } from "./details";
+import { DetailsCollector, correctDetails, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { FixtureRow, SeasonSquad, SeasonStat } from "./season";
+import type { FixtureRow, RightPlayer, SeasonSquad, SeasonStat, WrongClub } from "./season";
 import {
   FIRST_SEASON,
   MOVED_IDS,
   TOP5,
   appearancesBySeason,
+  dropWrongClubs,
   editionSeasons,
+  giveToRightPlayer,
   memberships,
   seasonLinks,
 } from "./season";
@@ -54,7 +57,14 @@ interface ProfileRow {
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
-  const players = loadGz<RawPlayer[]>("players.json.gz")
+  // Players it lacks, or has with a wrong birth date, come from raw/right-players.json.
+  const right = JSON.parse(readFileSync("raw/right-players.json", "utf8")) as (RawPlayer &
+    RightPlayer)[];
+  const fixed = new Set(right.map((p) => p.id));
+  const players = [
+    ...loadGz<RawPlayer[]>("players.json.gz").filter((p) => !fixed.has(p.id)),
+    ...right,
+  ]
     .filter(
       (p): p is RawPlayer & { name: string } => !!p.name && /^\d{4}-\d{2}-\d{2}/.test(p.birth),
     )
@@ -159,6 +169,13 @@ async function main() {
 
   // 4. our players in those lists, and the links
   const { apiId, seasons, why } = memberships(squads, players);
+  // records matched to the wrong person go to the right one
+  const moved = giveToRightPlayer(seasons, apiId, right);
+  console.log(`${moved} players' seasons given to the right person`);
+  // club seasons the API gets wrong, checked against Wikipedia
+  const wrong = JSON.parse(readFileSync("raw/wrong-clubs.json", "utf8")) as WrongClub[];
+  const wrongDropped = dropWrongClubs(seasons, wrong, teamName);
+  console.log(`${wrongDropped} wrong club seasons taken out`);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
   // names to show: odd Wikidata labels cleaned, or API-Football's name if still wrong
@@ -171,6 +188,22 @@ async function main() {
     const r = displayName(p.name, api);
     shown.set(p.id, r.name);
     if (r.why) nameFixes.push(`- ${p.id}: "${p.name}" -> "${r.name}" (${r.why})`);
+  }
+  // names and nationalities the sources get wrong, put right last
+  const rightDetails = JSON.parse(readFileSync("raw/right-details.json", "utf8")) as RightDetails[];
+  const shownPlayers = correctDetails(
+    pool.map((p) => ({
+      id: p.id,
+      name: shown.get(p.id)!,
+      fame: p.sitelinks,
+      ...withFallback(details.get(apiId.get(p.id)), p.position),
+    })),
+    rightDetails,
+  );
+  for (const p of shownPlayers) {
+    const was = shown.get(p.id)!;
+    if (p.name !== was)
+      nameFixes.push(`- ${p.id}: "${was}" -> "${p.name}" (raw/right-details.json)`);
   }
   console.log(`${pool.length} players found; ${links.size} linked pairs`);
   // sanity check: famous recent players not found (a matching problem would show here)
@@ -195,7 +228,7 @@ async function main() {
         "Derived from API-Football season player lists (yes/no only; no raw API data stored) and Wikidata (CC0).",
     },
     // most famous first: [Wikidata id, name, Wikipedia language count]
-    players: pool.map((p) => [p.id, shown.get(p.id)!, p.sitelinks]),
+    players: shownPlayers.map((p) => [p.id, p.name, p.fame]),
     // [id, id, club, first season shared (start year)]
     links: [...links].map(([k, ts]) => {
       const [a, b] = k.split("|");
@@ -208,12 +241,7 @@ async function main() {
   const published = publishPack(
     "../apps/web/public/data",
     now.toISOString().slice(0, 10),
-    pool.map((p) => ({
-      id: p.id,
-      name: shown.get(p.id)!,
-      fame: p.sitelinks,
-      ...withFallback(details.get(apiId.get(p.id)), p.position),
-    })),
+    shownPlayers,
     squadsFrom(seasons, teamName),
   );
   console.log(`Game pack ${published.manifest.file}: ${published.changed ? "new" : "no change"}`);
@@ -260,6 +288,7 @@ async function main() {
       `- Found in the Wikidata player list: ${pool.length} of ${appearedIds.size}`,
       `- Linked pairs: ${links.size}. Every other pair is not linked. Unsure: 0.`,
       `- Players added to a club season only by Club World Cup or super cup games the API files under another season: ${movedNotes.length}`,
+      `- Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): ${wrongDropped}`,
       `- API calls this run: ${api.calls} (cached: ${api.cached})`,
       "",
       "Players added to a club season by its Club World Cup or super cup games (first 30):",

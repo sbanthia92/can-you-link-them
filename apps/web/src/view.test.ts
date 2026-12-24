@@ -6,9 +6,15 @@ import {
   hintView,
   initials,
   linkViews,
+  passHeight,
+  passSpot,
   pitchSpots,
+  seasonLines,
   shownChain,
   starsShown,
+  wraps,
+  type LinkView,
+  type Spot,
 } from "./view";
 
 const play = (moves: Move[], g = newGame(puzzle)) =>
@@ -197,8 +203,42 @@ describe("pitch", () => {
     expect(pitchSpots(5).map((p) => p.x)).toEqual([50, 30, 70, 30, 50]);
     expect(pitchSpots(5).map((p) => p.y)).toEqual([0, 25, 50, 75, 100]);
   });
-  it("puts each pass's text on the free side", () => {
-    expect(pitchSpots(5).map((p) => p.textLeft)).toEqual([true, false, true, false, true]);
-    expect(pitchSpots(4).map((p) => p.textLeft)).toEqual([false, false, true, false]);
+  it("puts each club on its line, between the two players", () => {
+    const [start, one, two] = pitchSpots(5) as [Spot, Spot, Spot];
+    expect(passSpot(start, one, "Elliot Anderson")).toEqual({
+      left: "38%",
+      top: "calc(12.5% + 12px)",
+    });
+    expect(passSpot(one, two, "Rayan Aït-Nouri")).toEqual({
+      left: "54%",
+      top: "calc(37.5% + 12px)",
+    });
+  });
+  it("breaks long season lists into lines at the commas", () => {
+    expect(seasonLines("2010-11 to 2016-17")).toEqual(["2010-11 to 2016-17"]);
+    expect(seasonLines("2010-11, 2012-13 to 2014-15")).toEqual(["2010-11, 2012-13 to 2014-15"]);
+    expect(seasonLines("2010-11 to 2011-12, 2014-15 to 2015-16, 2017-18")).toEqual([
+      "2010-11 to 2011-12",
+      "2014-15 to 2015-16, 2017-18",
+    ]);
+  });
+  it("makes room for clubs, long names and season lists", () => {
+    const link = (text: string): LinkView => ({ state: text ? "good" : "none", text });
+    const one = link("Roma · 2018-19");
+    const two = link("Roma · 2010-11 to 2011-12, 2014-15 to 2015-16");
+    expect(passHeight([link(""), link("")], ["A", null])).toBe(0);
+    expect(passHeight([one, link("")], ["Elliot Anderson", "B"])).toBe(121);
+    expect(passHeight([one, one], ["A", "Pierre-Emerick Aubameyang"])).toBe(139);
+    expect(passHeight([one, two], ["A", "B"])).toBe(136);
+    expect(passHeight([link("Never teammates")], ["A"])).toBe(121);
+  });
+  it("moves the club down under a name that takes two lines", () => {
+    const [start, one] = pitchSpots(5) as [Spot, Spot];
+    expect(wraps("Rayan Aït-Nouri")).toBe(false);
+    expect(wraps("Pierre-Emerick Aubameyang")).toBe(true);
+    expect(passSpot(start, one, "Pierre-Emerick Aubameyang")).toEqual({
+      left: "37%",
+      top: "calc(12.5% + 21px)",
+    });
   });
 });

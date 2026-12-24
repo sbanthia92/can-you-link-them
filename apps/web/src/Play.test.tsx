@@ -140,6 +140,7 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     // The hint is a pop-up, saying other paths work too.
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
     expect(pop.textContent).toContain("Player 1 could be");
@@ -167,6 +168,7 @@ describe("Play", () => {
     await pick(user, 1, "alpha ace", "Alpha Ace");
     await pick(user, 2, "mid man", "Mid Man");
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
     expect(pop.textContent).toContain("Player 3 could be");
     expect(pop.textContent).toContain("played with Mid Man at Barcelona, 2022-23.");
@@ -181,6 +183,9 @@ describe("Play", () => {
     await pick(user, 2, "mid man", "Mid Man");
     await pick(user, 3, "carl close", "Carl Close");
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    // Asked first here too, or the question itself would tell a right chain from a wrong one.
+    expect(screen.queryByText("No hint needed")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     expect(screen.getByRole("alertdialog", { name: "Hint" }).textContent).toContain(
       "No hint needed",
     );
@@ -188,6 +193,24 @@ describe("Play", () => {
     expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+  });
+
+  it("asks before using the hint, so a stray tap costs nothing", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    expect(screen.getByRole("alertdialog", { name: "Use your hint?" }).textContent).toContain(
+      "lose 1 star from your final rating",
+    );
+    await user.click(screen.getByRole("button", { name: "Keep playing" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Get hint" }).textContent).toBe("Hint1 left");
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+    expect(screen.queryByText(/hint used/)).toBeNull();
   });
 
   it("asks before giving up", async () => {
@@ -247,6 +270,7 @@ describe("Play", () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
     await pick(user, 1, "mid man", "Mid Man");
     await pick(user, 2, "alpha ace", "Alpha Ace");
     await pick(user, 3, "carl close", "Carl Close");
@@ -319,15 +343,52 @@ describe("Play: 2 or 3 players", () => {
     expect(screen.queryByText("Search a player")).toBeNull();
   });
 
-  it("a 3-player win gets no badge and says the shortest", async () => {
+  it("a 3-player win gets no badge", async () => {
     const user = userEvent.setup();
     render(<Play pack={small} puzzle={pz} now={now} />);
     await pick(user, 1, "name a", "Name A");
     await pick(user, 2, "name b", "Name B");
     await pick(user, 3, "name c", "Name C");
     await user.click(screen.getByRole("button", { name: "Check my link" }));
-    expect(screen.getByText(/with 3 players · shortest is 2/)).toBeTruthy();
+    expect(screen.getByText(/Solved on try 1 with 3 players/)).toBeTruthy();
     expect(screen.queryByText(/Shortest link/)).toBeNull();
+  });
+
+  it("a 3-player win can open a 2-player link, which changes nothing else", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={small} puzzle={pz} now={now} />);
+    await pick(user, 1, "name a", "Name A");
+    await pick(user, 2, "name b", "Name B");
+    await pick(user, 3, "name c", "Name C");
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    const share = screen.getByLabelText("Share preview").textContent;
+    expect(screen.queryByText("Name P")).toBeNull(); // hidden until asked for
+    await user.click(screen.getByRole("button", { name: "See a 2-player link" }));
+    const sheet = within(screen.getByRole("dialog", { name: "A 2-player link" }));
+    expect(sheet.getByText("Name P")).toBeTruthy();
+    expect(sheet.getByText("Name Q")).toBeTruthy();
+    expect(sheet.getByText("Two")).toBeTruthy();
+    await user.click(sheet.getByRole("button", { name: "Close" }));
+    expect(screen.queryByText("Name P")).toBeNull();
+    expect(screen.getByText("Name A")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
+    expect(screen.getByLabelText("Share preview").textContent).toBe(share);
+  });
+
+  it("a 2-player win and a loss don't offer it", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={small} puzzle={pz} now={now} />);
+    await pick(user, 1, "name p", "Name P");
+    await pick(user, 2, "name q", "Name Q");
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.queryByRole("button", { name: /See a .*link/ })).toBeNull();
+    cleanup();
+    render(<Play pack={small} puzzle={pz} now={now} />);
+    await user.click(screen.getByRole("button", { name: "Give up" }));
+    const pop = within(screen.getByRole("alertdialog", { name: "Give up?" }));
+    await user.click(pop.getByRole("button", { name: "Give up" }));
+    expect(screen.queryByRole("button", { name: /See a .*link/ })).toBeNull();
+    expect(screen.getByText("Name P")).toBeTruthy(); // the answer is already on the pitch
   });
 });
 

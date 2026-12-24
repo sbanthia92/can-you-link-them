@@ -398,6 +398,65 @@ export function memberships(
   return { apiId, seasons, why };
 }
 
+/** A player whose API-Football record was matched to someone else (`insteadOf`, our id). */
+export type RightPlayer = OurPlayer & { insteadOf: string };
+
+/**
+ * Hand club seasons matched to the wrong person to the right one (raw/right-players.json):
+ * Ronald Araújo's Barcelona seasons were filed under Lucas Santos da Silva, who has the same
+ * birthday and shares the words "da Silva". Does nothing once the right player is matched.
+ * Changes `seasons` and `apiId`; returns how many players it moved.
+ */
+export function giveToRightPlayer(
+  seasons: Map<string, Set<string>>,
+  apiId: Map<string, number>,
+  fixes: RightPlayer[],
+): number {
+  let n = 0;
+  for (const { insteadOf, id } of fixes) {
+    const keys = seasons.get(insteadOf);
+    if (!keys || seasons.has(id)) continue;
+    seasons.set(id, keys);
+    seasons.delete(insteadOf);
+    const api = apiId.get(insteadOf);
+    if (api !== undefined) apiId.set(id, api);
+    apiId.delete(insteadOf);
+    n++;
+  }
+  return n;
+}
+
+/** A club season the API lists for a player who wasn't at that club then: [our id, name, club, season]. */
+export type WrongClub = [id: string, name: string, club: string, season: number];
+
+/**
+ * Take out the club seasons known to be wrong (raw/wrong-clubs.json). API-Football
+ * files some games under the wrong club: one the player joined later (Elliot
+ * Anderson at Nottingham Forest in 2022-23; he joined in 2024) or one he had
+ * just left (Neymar at Barcelona in 2017-18). The list also holds seasons that
+ * belong to another player with a similar name. A player left with no club season
+ * drops out. Changes `seasons`; returns how many club seasons it took out.
+ */
+export function dropWrongClubs(
+  seasons: Map<string, Set<string>>,
+  wrong: WrongClub[],
+  teamName: Map<number, string>,
+): number {
+  const bad = new Set(wrong.map(([id, , club, season]) => `${id}|${club}|${season}`));
+  let n = 0;
+  for (const [id, keys] of seasons) {
+    const good = [...keys].filter((k) => {
+      const [team, season] = k.split("|");
+      return !bad.has(`${id}|${teamName.get(Number(team))}|${season}`);
+    });
+    if (good.length === keys.size) continue;
+    n += keys.size - good.length;
+    if (good.length) seasons.set(id, new Set(good));
+    else seasons.delete(id);
+  }
+  return n;
+}
+
 /** Every pair of our players sharing a team season, with the first one they shared. */
 export function seasonLinks(seasons: Map<string, Set<string>>): Map<string, string> {
   const at = new Map<string, string[]>();

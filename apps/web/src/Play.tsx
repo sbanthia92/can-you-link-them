@@ -29,7 +29,7 @@ import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
-import { hintView, linkViews, shownChain, starsShown } from "./view";
+import { answerViews, hintView, linkViews, shorterAnswer, shownChain, starsShown } from "./view";
 import { brokenPlayers } from "./cards";
 
 interface Props {
@@ -91,6 +91,8 @@ export function Play({
   const [view, setView] = useState<"home" | "game">("home");
   const [firstVisit, setFirstVisit] = useState(() => !!store && !safeGet(store, HELP_SEEN));
   const [showHint, setShowHint] = useState(false);
+  const [confirmHint, setConfirmHint] = useState(false);
+  const [showShorter, setShowShorter] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [addThird, setAddThird] = useState(false);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
@@ -129,7 +131,9 @@ export function Play({
       setView("home");
       setActive(null);
       setShowHint(false);
+      setConfirmHint(false);
       setConfirmGiveUp(false);
+      setShowShorter(false);
     };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
@@ -159,6 +163,8 @@ export function Play({
   const third = addThird || game.slots[2] !== null;
   const chain = shownChain(game, third);
   const links = linkViews(pack, game, third);
+  const shorter = shorterAnswer(pack, game);
+  const shorterTitle = shorter ? `A ${shorter.length - 2}-player link` : "";
   const picked = game.slots.filter((x) => x !== null).length;
   const reportHref = reportLink({
     puzzle: puzzle.date,
@@ -176,13 +182,12 @@ export function Play({
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
 
-  const askHint = () => {
-    if (!game.hint) {
-      const next = getHint(pack, game);
-      play(next);
-      // Open the 3rd place if the hint needs it.
-      if (next.hint && (next.hint.slot === 2 || next.hint.keep[2])) setAddThird(true);
-    }
+  const takeHint = () => {
+    const next = getHint(pack, game);
+    play(next);
+    // Open the 3rd place if the hint needs it.
+    if (next.hint && (next.hint.slot === 2 || next.hint.keep[2])) setAddThird(true);
+    setConfirmHint(false);
     setShowHint(true);
   };
 
@@ -315,7 +320,11 @@ export function Play({
         </section>
 
         {over ? (
-          <Result game={game} />
+          <Result
+            game={game}
+            fewer={shorter && shorter.length - 2}
+            onFewer={() => setShowShorter(true)}
+          />
         ) : (
           <button
             className="add-third"
@@ -357,12 +366,12 @@ export function Play({
                   className="btn tool"
                   aria-label={game.hint ? "See hint again" : "Get hint"}
                   title={game.hint ? "See your hint again" : "Get a hint (costs a star)"}
-                  onClick={askHint}
+                  onClick={() => (game.hint ? setShowHint(true) : setConfirmHint(true))}
                 >
                   <Icon name="bulb" size={18} />
                   <span className="stack">
                     Hint
-                    <span className="left">{game.hint ? "See again" : "1 left"}</span>
+                    <span className="left">{game.hint ? "Used · see again" : "1 left"}</span>
                   </span>
                 </button>
                 <button className="btn tool" onClick={() => setConfirmGiveUp(true)}>
@@ -387,6 +396,25 @@ export function Play({
           onRemove={() => play(applyMove(pack, game, { type: "clear", slot: active }))}
           onClose={() => setActive(null)}
         />
+      )}
+      {showShorter && shorter && (
+        <Sheet title={shorterTitle} onClose={() => setShowShorter(false)}>
+          <Pitch pack={pack} {...answerViews(pack, shorter)} nextSlot={-1} over onOpen={() => {}} />
+        </Sheet>
+      )}
+      {confirmHint && !over && (
+        <Popup label="Use your hint?" onClose={() => setConfirmHint(false)}>
+          <h2>Use your hint?</h2>
+          <p>You&apos;ll lose 1 star from your final rating.</p>
+          <div className="row">
+            <button className="btn" onClick={() => setConfirmHint(false)}>
+              Keep playing
+            </button>
+            <button className="btn primary" onClick={takeHint}>
+              Use hint
+            </button>
+          </div>
+        </Popup>
       )}
       {showHint && !over && (hint || game.error === "already-linked") && (
         <Popup label="Hint" onClose={() => setShowHint(false)}>
@@ -547,7 +575,9 @@ function AdminBar(props: { puzzle: Puzzle; dates: string[]; onReplay: () => void
   );
 }
 
-function Result({ game }: { game: Game }) {
+/** `fewer`: how many players the shortest answer needs, when the win used more. */
+function Result(props: { game: Game; fewer: number | null; onFewer: () => void }) {
+  const { game, fewer, onFewer } = props;
   const s = score(game);
   const won = s.result === "won";
   const used = (game.submissions[game.submissions.length - 1]?.chain.length ?? 2) - 2;
@@ -564,11 +594,18 @@ function Result({ game }: { game: Game }) {
               `Solved on try ${s.tries} with ${used} players`,
               s.lifelineUsed && "lifeline used",
               s.hintUsed && "hint used",
-              !s.shortest && game.fewest && `shortest is ${game.fewest}`,
             ]
               .filter(Boolean)
               .join(" · ")
           : "This is a shortest answer."}
+        {fewer && (
+          <>
+            {" · "}
+            <button className="text-link" onClick={onFewer}>
+              See a {fewer}-player link
+            </button>
+          </>
+        )}
       </div>
       {s.shortest && (
         <div className="badge">

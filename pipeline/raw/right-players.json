@@ -1,0 +1,38 @@
+[
+  {
+    "insteadOf": "Q67101278",
+    "id": "Q56332606",
+    "name": "Ronald Araújo",
+    "sitelinks": 52,
+    "birth": "1999-03-07",
+    "nationality": "Uruguay",
+    "position": "defender"
+  },
+  {
+    "insteadOf": "Q308362",
+    "id": "Q438616",
+    "name": "Alain Traoré",
+    "sitelinks": 27,
+    "birth": "1988-12-31",
+    "nationality": "Burkina Faso",
+    "position": "forward"
+  },
+  {
+    "insteadOf": "Q6096037",
+    "id": "Q519288",
+    "name": "Paulão",
+    "sitelinks": 12,
+    "birth": "1982-08-06",
+    "nationality": "Brazil",
+    "position": "defender"
+  },
+  {
+    "insteadOf": "Q126698041",
+    "id": "Q111717577",
+    "name": "Yellu Santiago",
+    "sitelinks": 10,
+    "birth": "2004-05-25",
+    "nationality": "Spain",
+    "position": "midfielder"
+  }
+]
