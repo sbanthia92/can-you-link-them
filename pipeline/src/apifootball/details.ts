@@ -43,6 +43,25 @@ export function withFallback(d: Details, wikidata: string | null | undefined): D
   return position ? { ...d, position } : d;
 }
 
+/** A player's name to show and, if the API has it wrong, their nationality (raw/right-details.json). */
+export interface RightDetails {
+  id: string;
+  name: string;
+  nationality?: string;
+}
+
+/**
+ * Put the hand-checked details over the ones from the sources. Run it last, so
+ * nothing else in the refresh can undo them. Every other player stays as is.
+ */
+export function correctDetails<P extends { id: string; name: string } & Details>(
+  players: P[],
+  right: RightDetails[],
+): P[] {
+  const byId = new Map(right.map((r) => [r.id, r]));
+  return players.map((p) => ({ ...p, ...byId.get(p.id) }));
+}
+
 export class DetailsCollector {
   private acc = new Map<number, Acc>();
 

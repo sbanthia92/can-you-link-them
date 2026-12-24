@@ -1,6 +1,6 @@
 # Teammates: appeared for the same club in the same season
 
-Built 2026-12-23. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
+Built 2026-12-24. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
 - Players who appeared: 13490; listed but never appeared (left out): 18807

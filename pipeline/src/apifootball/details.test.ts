@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DetailsCollector, wikidataPosition, withFallback } from "./details";
+import type { RightDetails } from "./details";
+import { DetailsCollector, correctDetails, wikidataPosition, withFallback } from "./details";
 
 const stat = (position: string, appearences: number) => ({
   team: { id: 1 },
@@ -51,5 +53,35 @@ describe("withFallback", () => {
       position: "Forward",
     });
     expect(withFallback({}, null)).toEqual({});
+  });
+});
+
+describe("correctDetails", () => {
+  const players = [
+    { id: "Q1", name: "Yan Diomandi", nationality: "Côte d'Ivoire", position: "Forward" },
+    { id: "Q2", name: "Elliot Anderson", nationality: "Scotland", position: "Midfielder" },
+    { id: "Q3", name: "Ivan Rakitić", nationality: "Croatia" },
+  ];
+  it("changes only the listed details and players, and keeps the order", () => {
+    expect(
+      correctDetails(players, [
+        { id: "Q2", name: "Elliot Anderson", nationality: "England" },
+        { id: "Q1", name: "Yan Diomande" },
+        { id: "Q9", name: "Not In The Game" },
+      ]),
+    ).toEqual([
+      { id: "Q1", name: "Yan Diomande", nationality: "Côte d'Ivoire", position: "Forward" },
+      { id: "Q2", name: "Elliot Anderson", nationality: "England", position: "Midfielder" },
+      { id: "Q3", name: "Ivan Rakitić", nationality: "Croatia" },
+    ]);
+  });
+  it("raw/right-details.json lists each player once, with a name", () => {
+    const url = new URL("../../raw/right-details.json", import.meta.url);
+    const right = JSON.parse(readFileSync(url, "utf8")) as RightDetails[];
+    expect(new Set(right.map((r) => r.id)).size).toBe(right.length);
+    for (const r of right) {
+      expect(r.id).toMatch(/^Q\d+$/);
+      expect(r.name).toBeTruthy();
+    }
   });
 });
