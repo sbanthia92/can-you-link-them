@@ -17,7 +17,8 @@ import { loadGz, saveGz } from "../wikidata/raw";
 import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
-import { DetailsCollector, withFallback } from "./details";
+import type { RightDetails } from "./details";
+import { DetailsCollector, correctDetails, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { META, publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
@@ -194,6 +195,24 @@ async function main() {
     shown.set(p.id, r.name);
     if (r.why) nameFixes.push(`- ${p.id}: "${p.name}" -> "${r.name}" (${r.why})`);
   }
+  // names and nationalities the sources get wrong, put right last
+  const rightDetails = JSON.parse(readFileSync("raw/right-details.json", "utf8")) as RightDetails[];
+  const shownPlayers = correctDetails(
+    pool.map((p) => ({
+      id: p.id,
+      name: shown.get(p.id)!,
+      fame: p.sitelinks,
+      ...(apiId.has(p.id)
+        ? withFallback(details.get(apiId.get(p.id)), p.position)
+        : withFallback({ nationality: wikiNationality(p.nationality) }, p.position)),
+    })),
+    rightDetails,
+  );
+  for (const p of shownPlayers) {
+    const was = shown.get(p.id)!;
+    if (p.name !== was)
+      nameFixes.push(`- ${p.id}: "${was}" -> "${p.name}" (raw/right-details.json)`);
+  }
   console.log(`${pool.length} players found; ${links.size} linked pairs`);
   // sanity check: famous recent players not found (a matching problem would show here)
   const notFound = players
@@ -216,7 +235,7 @@ async function main() {
       source: META.source,
     },
     // most famous first: [Wikidata id, name, Wikipedia language count]
-    players: pool.map((p) => [p.id, shown.get(p.id)!, p.sitelinks]),
+    players: shownPlayers.map((p) => [p.id, p.name, p.fame]),
     // [id, id, club, first season shared (start year)]
     links: [...links].map(([k, ts]) => {
       const [a, b] = k.split("|");
@@ -229,14 +248,7 @@ async function main() {
   const published = publishPack(
     "../apps/web/public/data",
     now.toISOString().slice(0, 10),
-    pool.map((p) => ({
-      id: p.id,
-      name: shown.get(p.id)!,
-      fame: p.sitelinks,
-      ...(apiId.has(p.id)
-        ? withFallback(details.get(apiId.get(p.id)), p.position)
-        : withFallback({ nationality: wikiNationality(p.nationality) }, p.position)),
-    })),
+    shownPlayers,
     squadsFrom(seasons, teamName),
   );
   console.log(`Game pack ${published.manifest.file}: ${published.changed ? "new" : "no change"}`);

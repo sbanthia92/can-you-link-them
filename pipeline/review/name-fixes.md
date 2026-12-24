@@ -12,3 +12,4 @@ Wikidata names with odd characters are cleaned; names that still look wrong use 
 - Q60050172: "Valentin Gendrey" -> "Valentin Gendrey" (cleaned odd characters)
 - Q127375659: "Reigan Heskey" -> "Reigan Heskey" (cleaned odd characters)
 - Q60050116: "Clément Vidal" -> "Clément Vidal" (cleaned odd characters)
+- Q133698867: "Yan Diomandi" -> "Yan Diomande" (raw/right-details.json)
