@@ -146,13 +146,9 @@ https://fiveasidelink.com/
 
 **App Store versions**
 
-| Version | What was new                                                        |
-| ------- | ------------------------------------------------------------------- |
-| 1.0     | First release, with iCloud sync, widget and reminder                |
-| 1.1     | Yellow and red cards, better-known players, streak at the top       |
-| 1.2     | Navy and orange look, shared links open the app, super cups counted |
-| 1.3     | New logo and icon                                                   |
-| 1.4     | Front page, pitch, and a hint that describes a player               |
+The list of what each version brought is in `apps/web/src/releases.ts`. Players see it on the "What's new" page, linked
+from About. Before each release, add an entry there. Give it a `popup` only for big news: players who already know the
+game see that once, on the front page.
 
 **Next, in this order**
 

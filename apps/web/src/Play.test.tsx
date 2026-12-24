@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { buildSquadPack, loadPack } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
 import { Play } from "./Play";
+import { RELEASES, unseenNews } from "./releases";
 
 /** Opens the app and taps through the front page to the pitch. */
 function render(ui: Parameters<typeof renderPlay>[0]) {
@@ -544,6 +545,69 @@ describe("search keys", () => {
     expect((await screen.findByRole("status")).textContent).toMatch(
       /Copied to clipboard|Couldn't copy/,
     );
+  });
+});
+
+describe("What's new", () => {
+  const memory = (entries: [string, string][]) => {
+    const m = new Map(entries);
+    return {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+    };
+  };
+  const popup = () => screen.queryByRole("alertdialog", { name: "What's new" });
+  const latest = unseenNews(null)!;
+
+  it("tells a returning player the big news once", async () => {
+    const user = userEvent.setup();
+    const store = memory([["fsl:help-seen", "1"]]);
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(popup()!.textContent).toContain(latest.popup!.title);
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(popup()).toBeNull();
+    cleanup();
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(popup()).toBeNull();
+  });
+
+  it("doesn't bother a new player, then or on the next visit", async () => {
+    const user = userEvent.setup();
+    const store = memory([]);
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(popup()).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    cleanup();
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(popup()).toBeNull();
+  });
+
+  it("shows it to anyone with ?news=on, for testing", () => {
+    window.history.replaceState({}, "", "?news=on");
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={memory([])} />);
+    expect(popup()).toBeTruthy();
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("opens the full list from the pop-up, and goes back to the front page", async () => {
+    const user = userEvent.setup();
+    const store = memory([["fsl:help-seen", "1"]]);
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    await user.click(screen.getByRole("button", { name: "See all changes" }));
+    expect(screen.getByRole("heading", { name: "What's new" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+    expect(popup()).toBeNull();
+  });
+
+  it("opens from About, and goes back to About", async () => {
+    const user = userEvent.setup();
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await user.click(screen.getByRole("button", { name: "About" }));
+    await user.click(screen.getByRole("button", { name: "What's new" }));
+    expect(screen.getAllByRole("heading", { name: /^Version / })).toHaveLength(RELEASES.length);
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { name: "About" })).toBeTruthy();
   });
 });
 
