@@ -8,7 +8,7 @@ Built 2026-12-24. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fres
 - Linked pairs: 462796. Every other pair is not linked. Unsure: 0.
 - Players added to a club season only by Club World Cup or super cup games the API files under another season: 37
 - Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): 623
-- API calls this run: 319 (cached: 4081)
+- API calls this run: 214 (cached: 4186)
 
 Players added to a club season by its Club World Cup or super cup games (first 30):
 - L. Delap: Chelsea 2024-25 (cup games the API files under 2025-26)
