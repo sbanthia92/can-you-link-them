@@ -542,7 +542,8 @@ button.spot {
   background: none;
   border: 0;
   outline: none;
-  font-size: 17px;
+  /* iPhones zoom in on a box under 16px, and stay zoomed. 19px keeps it above 16 at 85% page zoom. */
+  font-size: 19px;
   font-weight: 500;
   color: var(--ink);
   min-width: 0;
