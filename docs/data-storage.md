@@ -28,7 +28,7 @@ Files in `apps/web/public/data`:
 - `pack-<version>.json`: every player, plus who appeared for each club in each season. About 290 KB when compressed.
   Links are not stored: the game works them out from the squads each time it loads.
 - `latest.json`: the version and file name of the newest pack.
-- `puzzles.json`: one row per day with the number, date, start player and end player. It now runs to Dec 13, 2027.
+- `puzzles.json`: one row per day with the number, date, start player and end player. It now runs to Dec 6, 2027.
   Answers are not stored: the engine finds them.
 
 **How it changes**
@@ -58,6 +58,7 @@ Saved as small text entries, by key:
 | `cylt:game:<puzzle number>` | The whole game for that day: picks, tries, hint, lifeline, result. A refresh picks up where you left off.  |
 | `fsl:results`               | One number per finished puzzle: 1 to 3 stars, or 0 for a loss. Stats and streaks are worked out from this. |
 | `fsl:help-seen`             | The player has opened a game, so the first-visit line is hidden.                                           |
+| `fsl:news-seen`             | The last version whose "What's new" pop-up was seen, so it shows only once.                                |
 | `fsl:reminder`              | The daily reminder is on or off (iPhone app only).                                                         |
 | `fsl:counted:<date>`        | That day was already added to our totals, so it is never counted twice.                                    |
 | `fsl:admin`                 | Admin mode is on in this browser (testing only, never synced).                                             |

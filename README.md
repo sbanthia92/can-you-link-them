@@ -33,7 +33,7 @@ pnpm --filter @cylt/pipeline puzzles --fix-broken   # swap only upcoming puzzles
 ```
 
 To test in a browser, add `?admin=on` to the address: you can replay a puzzle and jump between days.
-`?admin=off` turns it off.
+`?admin=off` turns it off. `?news=on` shows the latest "What's new" pop-up, even if you have seen it.
 
 ## How it ships
 

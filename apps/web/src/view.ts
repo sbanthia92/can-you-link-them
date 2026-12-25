@@ -2,11 +2,14 @@
 import {
   bestAnswer,
   checkLink,
+  getHint,
   getPlayer,
   MIN_MIDDLE_PLAYERS,
+  newGame,
   score,
   seasonsLabel,
   type Game,
+  type Hint,
   type Link,
   type Pack,
 } from "@cylt/engine";
@@ -91,18 +94,60 @@ export function answerViews(
 }
 
 /**
- * The hint: describes the first player of one shortest answer by position, club
- * and seasons with the start player, never by name. Empty until the hint is used.
+ * The game's hint. One saved before hints followed the picks (engine 0.4) was
+ * always the hint for an empty chain, so it is worked out again.
  */
-export function hintText(pack: Pack, game: Game): string {
-  if (!game.hint) return "";
-  const { start, end } = game.puzzle;
-  const first = bestAnswer(pack, start, end)?.[0];
-  const link = (first && checkLink(pack, start, first)) || game.hint.withFirst;
-  const position = positionName(first && getPlayer(pack, first)?.position)?.toLowerCase();
-  const startName = getPlayer(pack, start)?.name ?? start;
+function savedHint(pack: Pack, game: Game): Hint | null {
+  if (!game.hint || "link" in game.hint) return game.hint;
+  return getHint(pack, newGame(game.puzzle)).hint;
+}
+
+export interface HintView {
+  title: string;
+  /** Describes the player by position, club and seasons, never by name. */
+  text: string;
+  /** What to do with the picks already made, if anything. */
+  notes: string[];
+  /** The slot to fill next, or null once it is filled or the picks have changed. */
+  next: number | null;
+}
+
+/** What the hint says, or null until it is used. */
+export function hintView(pack: Pack, game: Game): HintView | null {
+  const hint = savedHint(pack, game);
+  if (!hint) return null;
+  const name = (id: string) => getPlayer(pack, id)?.name ?? id;
+  const names = (ids: string[]) => ids.map(name).join(" and ");
+  const position = positionName(hint.position)?.toLowerCase();
   const who = position === "attacker" ? "An attacker" : `A ${position ?? "player"}`;
-  return `${who} who played with ${startName} at ${link.club}, ${seasons(link)}.`;
+
+  const notes: string[] = [];
+  const kept = hint.keep.filter((id): id is string => id !== null);
+  // The hint stays as given; the notes follow the picks as they are now.
+  const drop = hint.drop.filter((id) => game.slots.includes(id));
+  if (kept.some((id) => !game.slots.includes(id)))
+    notes.push("You've changed your picks since this hint.");
+  if (drop.length && kept.length)
+    notes.push(
+      `Take out ${names(drop)}: ${drop.length > 1 ? "they don't" : "that pick doesn't"} fit with ${names(kept)}.`,
+    );
+  else if (drop.length)
+    notes.push(
+      `Take out ${names(drop)}: ${drop.length > 1 ? "they" : "that pick"} can't link these two in 3 players or fewer.`,
+    );
+  hint.keep.forEach((id, slot) => {
+    if (id && game.slots.includes(id) && game.slots[slot] !== id)
+      notes.push(`Move ${name(id)} to Player ${slot + 1}.`);
+  });
+  if (hint.skip !== null) notes.push(`You can leave Player ${hint.skip + 1} empty.`);
+
+  const ready = hint.keep.every((id, slot) => !id || game.slots[slot] === id);
+  return {
+    title: `Player ${hint.slot + 1} could be`,
+    text: `${who} who played with ${name(hint.with)} at ${hint.link.club}, ${seasons(hint.link)}.`,
+    notes,
+    next: ready && game.slots[hint.slot] === null ? hint.slot : null,
+  };
 }
 
 /**

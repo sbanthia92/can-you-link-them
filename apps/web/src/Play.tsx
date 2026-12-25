@@ -21,7 +21,8 @@ import { buzz, setReminder, updateWidget } from "./native";
 import { ChallengeStrip, Home } from "./Home";
 import { Icon, Logo, Stars } from "./icons";
 import { Pitch } from "./Pitch";
-import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
+import { About, HowToPlay, StatsPanel, StatsRow, WhatsNew } from "./Panels";
+import { unseenNews } from "./releases";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
@@ -29,7 +30,7 @@ import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
 import { widgetData } from "./widget";
-import { answerViews, hintText, linkViews, shorterAnswer, shownChain, starsShown } from "./view";
+import { answerViews, hintView, linkViews, shorterAnswer, shownChain, starsShown } from "./view";
 import { brokenPlayers } from "./cards";
 
 interface Props {
@@ -50,6 +51,8 @@ interface Props {
 }
 
 const HELP_SEEN = "fsl:help-seen";
+/** The last version whose pop-up this player saw. */
+const NEWS_SEEN = "fsl:news-seen";
 const safeGet = (store: Pick<Storage, "getItem">, key: string) => {
   try {
     return store.getItem(key);
@@ -90,6 +93,23 @@ export function Play({
   // The app opens on the front page; a tap on the card opens the pitch.
   const [view, setView] = useState<"home" | "game">("home");
   const [firstVisit, setFirstVisit] = useState(() => !!store && !safeGet(store, HELP_SEEN));
+  // Big news shows once, on the front page. A new player has nothing to catch up on.
+  // For testing, `?news=on` shows it every time.
+  const [news, setNews] = useState(() =>
+    new URLSearchParams(location.search).get("news") === "on"
+      ? unseenNews(null)
+      : store && !firstVisit
+        ? unseenNews(safeGet(store, NEWS_SEEN))
+        : null,
+  );
+  useEffect(() => {
+    const latest = unseenNews(null);
+    if (store && firstVisit && latest) safeSet(store, NEWS_SEEN, latest.version);
+  }, [store, firstVisit]);
+  const closeNews = () => {
+    if (store && news) safeSet(store, NEWS_SEEN, news.version);
+    setNews(null);
+  };
   const [showHint, setShowHint] = useState(false);
   const [confirmHint, setConfirmHint] = useState(false);
   const [showShorter, setShowShorter] = useState(false);
@@ -105,7 +125,9 @@ export function Play({
   }, [toast]);
   /** The yellow or red card pop-up after a wrong submit. */
   const [card, setCard] = useState<"yellow" | "red" | null>(null);
-  const [panel, setPanel] = useState<"help" | "stats" | "about" | null>(null);
+  const [panel, setPanel] = useState<"help" | "stats" | "about" | "news" | null>(null);
+  /** "What's new" goes back to where it was opened: About, or the front page. */
+  const [newsFrom, setNewsFrom] = useState<"about" | null>(null);
   const [results, setResults] = useState(() => (store ? loadResults(store) : {}));
   const stats = computeStats(results, preview ? undefined : puzzle.number);
   useEffect(() => {
@@ -176,9 +198,20 @@ export function Play({
   });
   const filled = picked >= MIN_MIDDLE_PLAYERS;
   // The place to fill next is orange: the first empty one, not counting the optional 3rd.
-  const nextSlot = game.slots.slice(0, MIN_MIDDLE_PLAYERS).indexOf(null);
+  // After a hint, it is the place the hint is about.
+  const hint = hintView(pack, game);
+  const nextSlot = hint?.next ?? game.slots.slice(0, MIN_MIDDLE_PLAYERS).indexOf(null);
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
+
+  const takeHint = () => {
+    const next = getHint(pack, game);
+    play(next);
+    // Open the 3rd place if the hint needs it.
+    if (next.hint && (next.hint.slot === 2 || next.hint.keep[2])) setAddThird(true);
+    setConfirmHint(false);
+    setShowHint(true);
+  };
 
   const submit = () => {
     let next = applyMove(pack, game, { type: "submit" });
@@ -199,13 +232,23 @@ export function Play({
 
   if (panel === "about")
     return (
-      <AboutPage onBack={closePanel}>
+      <InfoPage title="About" onBack={closePanel}>
         <About
           reportHref={reportHref}
           reminder={app && store ? store : undefined}
           playedToday={over}
+          onNews={() => {
+            setNewsFrom("about");
+            setPanel("news");
+          }}
         />
-      </AboutPage>
+      </InfoPage>
+    );
+  if (panel === "news")
+    return (
+      <InfoPage key="news" title="What's new" onBack={() => setPanel(newsFrom)}>
+        <WhatsNew />
+      </InfoPage>
     );
 
   const sheets = (
@@ -279,6 +322,27 @@ export function Play({
         </main>
         <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
         {sheets}
+        {news?.popup && (
+          <Popup label="What's new" onClose={closeNews}>
+            <h2>{news.popup.title}</h2>
+            <p>{news.popup.text}</p>
+            <button className="btn primary" onClick={closeNews}>
+              Got it
+            </button>
+            <p className="small all-news">
+              <button
+                className="foot-btn"
+                onClick={() => {
+                  closeNews();
+                  setNewsFrom(null);
+                  setPanel("news");
+                }}
+              >
+                See all changes
+              </button>
+            </p>
+          </Popup>
+        )}
       </div>
     );
 
@@ -399,40 +463,46 @@ export function Play({
             <button className="btn" onClick={() => setConfirmHint(false)}>
               Keep playing
             </button>
-            <button
-              className="btn primary"
-              onClick={() => {
-                play(getHint(pack, game));
-                setConfirmHint(false);
-                setShowHint(true);
-              }}
-            >
+            <button className="btn primary" onClick={takeHint}>
               Use hint
             </button>
           </div>
         </Popup>
       )}
-      {showHint && game.hint && !over && (
+      {showHint && !over && (hint || game.error === "already-linked") && (
         <Popup label="Hint" onClose={() => setShowHint(false)}>
           <div className="hint-icon" aria-hidden="true">
             <Icon name="bulb" size={28} />
           </div>
-          <h2>Player 1 could be</h2>
-          <p>
-            {hintText(pack, game)
-              .split(/(\d{4}-\d{2})/)
-              .map((part, k) =>
-                // Odd parts are seasons: keep "2022-23" on one line.
-                k % 2 ? (
-                  <span key={k} className="season">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                ),
-              )}
-          </p>
-          <p className="card-note">Any proven link works, not only this one.</p>
+          {hint ? (
+            <>
+              <h2>{hint.title}</h2>
+              <p>
+                {hint.text.split(/(\d{4}-\d{2})/).map((part, k) =>
+                  // Odd parts are seasons: keep "2022-23" on one line.
+                  k % 2 ? (
+                    <span key={k} className="season">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+              {hint.notes.map((note) => (
+                <p key={note} className="hint-note">
+                  {note}
+                </p>
+              ))}
+              <p className="card-note">This is just one option. Other players can work too.</p>
+            </>
+          ) : (
+            <>
+              <h2>No hint needed</h2>
+              <p>Your players already link these two. Close this and tap Check my link.</p>
+              <p className="card-note">You keep your hint and your star.</p>
+            </>
+          )}
           <button className="btn primary" onClick={() => setShowHint(false)}>
             Got it
           </button>
@@ -501,8 +571,9 @@ function Popup(props: { label: string; onClose: () => void; children: ReactNode 
   );
 }
 
-/** About as its own page, like Privacy, with a way back to the game. */
-export function AboutPage({ onBack, children }: { onBack: () => void; children: ReactNode }) {
+/** About and "What's new" as their own pages, like Privacy, with a way back. */
+function InfoPage(props: { title: string; onBack: () => void; children: ReactNode }) {
+  const { title, onBack, children } = props;
   useEffect(() => {
     window.scrollTo?.(0, 0);
   }, []);
@@ -512,7 +583,7 @@ export function AboutPage({ onBack, children }: { onBack: () => void; children: 
         <Icon name="back" size={16} />
         Back
       </button>
-      <h1 className="page-title">About</h1>
+      <h1 className="page-title">{title}</h1>
       {children}
     </div>
   );

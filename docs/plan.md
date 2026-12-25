@@ -54,9 +54,10 @@ One puzzle a day, the same for everyone: link the start player to the end player
 - **Yellow card:** the first wrong submit. The right links are named and kept, the other players are cleared, and you
   get one more try. This is the one lifeline.
 - **Red card:** a second wrong submit. The game is lost and one valid answer is shown, with clubs and seasons.
-- **Hint (one per game):** describes the first player of one shortest answer by position, club and seasons, with no
-  name. For example: "An attacker who played with John Stones at Manchester City, 2022-23 to 2025-26." It can be read
-  again for free. Any other proven link works too.
+- **Hint (one per game):** describes one player by position, club and seasons, with no name. For example: "An attacker
+  who played with John Stones at Manchester City, 2022-23 to 2025-26." It builds on the picks already made: it keeps as
+  many as it can and says which to move or take out. If the picks already link the two players, the hint isn't used up.
+  It can be read again for free. Any other proven link works too.
 - **Score:** 3 stars for a clean win, minus 1 for the hint and minus 1 for the lifeline. A loss or give up scores 0.
 - **Shortest link:** winning with the fewest players possible earns a 🎯 badge.
 - **Give up:** ends the game as a loss and shows an answer.
@@ -70,7 +71,7 @@ One puzzle a day, the same for everyone: link the start player to the end player
 ## Daily puzzles
 
 `pnpm --filter @cylt/pipeline puzzles` adds days to `apps/web/public/data/puzzles.json`. It is filled up to
-Dec 13, 2027.
+Dec 6, 2027.
 
 - Start and end players come from the 400 most viewed players on English Wikipedia with a page in 40 or more languages.
 - Each one started their senior career in 2010-11 or later and played for a Premier League club or one of 10 other
@@ -145,13 +146,9 @@ https://fiveasidelink.com/
 
 **App Store versions**
 
-| Version | What was new                                                        |
-| ------- | ------------------------------------------------------------------- |
-| 1.0     | First release, with iCloud sync, widget and reminder                |
-| 1.1     | Yellow and red cards, better-known players, streak at the top       |
-| 1.2     | Navy and orange look, shared links open the app, super cups counted |
-| 1.3     | New logo and icon                                                   |
-| 1.4     | Front page, pitch, and a hint that describes a player               |
+The list of what each version brought is in `apps/web/src/releases.ts`. Players see it on the "What's new" page, linked
+from About. Before each release, add an entry there. Give it a `popup` only for big news: players who already know the
+game see that once, on the front page.
 
 **Next, in this order**
 

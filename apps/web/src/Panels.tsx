@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, contactLink } from "./contact";
 import { setReminder } from "./native";
+import { releaseDay, RELEASES } from "./releases";
 import type { Stats } from "./stats";
 
 export function HowToPlay({ onStart }: { onStart: () => void }) {
@@ -30,7 +31,8 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
           submit is a <b>🟥 red card</b> and ends the game.
         </li>
         <li>
-          <b>💡 1 hint:</b> it describes one player you could use, and costs a star.
+          <b>💡 1 hint:</b> it describes a player who fits the picks you&apos;ve made, and costs a
+          star.
         </li>
         <li>⭐⭐⭐ for a clean win, minus 1 for the hint and 1 for the lifeline.</li>
         <li>
@@ -108,12 +110,15 @@ export function About({
   reportHref,
   reminder,
   playedToday = false,
+  onNews,
 }: {
   reportHref: string;
   /** In the app: the store, to show the daily reminder switch. */
   reminder?: Pick<Storage, "getItem" | "setItem">;
   /** Today's puzzle is done, so today's reminder is skipped. */
   playedToday?: boolean;
+  /** Opens the "What's new" page. */
+  onNews: () => void;
 }) {
   return (
     <div className="help">
@@ -153,9 +158,34 @@ export function About({
       <p className="small center">
         Anything else: <a href={contactLink()}>{CONTACT_EMAIL}</a>
         <br />
+        <button className="foot-btn" onClick={onNews}>
+          What&apos;s new
+        </button>
+        {" · "}
         <a href="./privacy.html">Privacy</a>
       </p>
     </div>
+  );
+}
+
+/** What each version brought, newest first. */
+export function WhatsNew() {
+  return (
+    <>
+      {RELEASES.map(({ version, date, notes }) => (
+        <section className="release" key={version}>
+          <h2>
+            Version {version}
+            {date && <span className="small">{releaseDay(date)}</span>}
+          </h2>
+          <ul>
+            {notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
   );
 }
 

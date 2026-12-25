@@ -4,7 +4,7 @@
  * players in between (3 or 4 links); fewest players earns a 🎯 badge. Checked only on submit, link by link,
  * against the teammate links in the pack. 1 hint and 1 lifeline per game.
  */
-export const ENGINE_VERSION = "0.4.0";
+export const ENGINE_VERSION = "0.5.0";
 
 export { loadPack, getPlayer, normalize, seasonLabel, seasonsLabel } from "./pack";
 export type { Pack, PackFile, Player, PlayerRow, SquadPackFile } from "./pack";
@@ -24,4 +24,5 @@ export type { Puzzle } from "./puzzle";
 export { addDays, generatePuzzles, isCrossEraDay, seededRandom } from "./generate";
 export type { GenerateOptions } from "./generate";
 export { newGame, applyMove, undo, giveUp, getHint, score, shareText } from "./game";
-export type { Game, Hint, LinkResult, Move, MoveError, Score, Submission } from "./game";
+export type { Game, LinkResult, Move, MoveError, Score, Submission } from "./game";
+export type { Hint } from "./hint";

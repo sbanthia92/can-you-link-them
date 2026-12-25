@@ -1,4 +1,5 @@
-import { bestAnswer, checkLink, shortestPath, type Link } from "./graph";
+import { areTeammates, bestAnswer, checkLink, shortestPath, type Link } from "./graph";
+import { findHint, type Hint } from "./hint";
 import type { Pack } from "./pack";
 import type { Puzzle } from "./puzzle";
 import { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS } from "./rules";
@@ -19,18 +20,14 @@ export interface Submission {
   ok: boolean;
 }
 
-/**
- * The hint, from one shortest answer: the club and season of its first link
- * (start + first player) and of its last link (last player + end). Names no player.
- */
-export interface Hint {
-  /** Club and season the first player shared with the start player. */
-  withFirst: Link;
-  /** Club and season the last player shared with the end player. */
-  withLast: Link;
-}
-
-export type MoveError = "game-over" | "bad-slot" | "unknown-player" | "already-used" | "not-filled";
+export type MoveError =
+  | "game-over"
+  | "bad-slot"
+  | "unknown-player"
+  | "already-used"
+  | "not-filled"
+  /** Asked for a hint when the picks already link the two players. */
+  | "already-linked";
 
 export interface Game {
   puzzle: Puzzle;
@@ -145,23 +142,23 @@ export function giveUp(pack: Pack, game: Game): Game {
 }
 
 /**
- * Use the game's one hint: the first and last links (club and season) of one
- * shortest answer. Asking again returns the same hint.
+ * Use the game's one hint, built on the picks made so far (see findHint).
+ * Asking again returns the same hint, even if the picks have changed. If the
+ * picks already link the two players, no hint is used: `error` says so.
  */
 export function getHint(pack: Pack, game: Game): Game {
   if (game.hint) return { ...game, error: null };
   if (game.status !== "playing") return refuse(game, "game-over");
   const { start, end } = game.puzzle;
-  const answer = bestAnswer(pack, start, end);
-  if (!answer) return game; // a valid puzzle always has an answer
-  return {
-    ...game,
-    error: null,
-    hint: {
-      withFirst: checkLink(pack, start, answer[0]!)!,
-      withLast: checkLink(pack, answer[answer.length - 1]!, end)!,
-    },
-  };
+  const picked = game.slots.filter((s): s is string => s !== null);
+  const chain = [start, ...picked, end];
+  if (
+    picked.length >= MIN_MIDDLE_PLAYERS &&
+    chain.slice(1).every((to, k) => areTeammates(pack, chain[k]!, to))
+  )
+    return refuse(game, "already-linked");
+  const hint = findHint(pack, game.puzzle, game.slots);
+  return hint ? { ...game, error: null, hint } : game; // a valid puzzle always has an answer
 }
 
 export interface Score {

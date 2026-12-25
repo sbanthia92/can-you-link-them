@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { file, pack } from "./fixture.test-util";
-import { bestAnswer, checkLink, findAnswer, shortestPath } from "./graph";
+import { areTeammates, bestAnswer, checkLink, findAnswer, shortestPath } from "./graph";
 import { loadPack } from "./pack";
 
 describe("checkLink", () => {
@@ -78,5 +78,15 @@ describe("bestAnswer", () => {
   it("falls back to a 3-player answer when the shortest has fewer than 2", () => {
     expect(bestAnswer(pack, "S", "M1")).toBeNull(); // no 3-player answer to M1
     expect(bestAnswer(pack, "S", "L")).toBeNull();
+  });
+});
+
+describe("areTeammates", () => {
+  it("is true for a link either way round, false otherwise", () => {
+    expect(areTeammates(pack, "S", "A1")).toBe(true);
+    expect(areTeammates(pack, "A1", "S")).toBe(true);
+    expect(areTeammates(pack, "S", "E")).toBe(false);
+    expect(areTeammates(pack, "S", "S")).toBe(false);
+    expect(areTeammates(pack, "S", "nobody")).toBe(false);
   });
 });

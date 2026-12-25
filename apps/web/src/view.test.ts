@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyMove, getHint, giveUp, newGame, type Move } from "@cylt/engine";
+import { applyMove, getHint, giveUp, newGame, type Game, type Move } from "@cylt/engine";
 import { pack, puzzle } from "./fixture.test-util";
 import {
   detailLine,
-  hintText,
+  hintView,
   initials,
   linkViews,
   passHeight,
@@ -73,30 +73,96 @@ describe("2 players", () => {
   });
 });
 
-describe("hintText", () => {
+describe("hintView", () => {
+  const hinted = (...ps: (string | null)[]) =>
+    getHint(
+      pack,
+      play(ps.flatMap((player, slot) => (player ? [{ type: "set" as const, slot, player }] : []))),
+    );
+
   it("describes the first player of an answer without naming them", () => {
-    const text = hintText(pack, getHint(pack, newGame(puzzle)));
-    expect(text).toBe("A midfielder who played with Start Striker at Dortmund, 2019-20.");
-    expect(text).not.toContain("Alpha Ace");
+    const view = hintView(pack, hinted())!;
+    expect(view).toEqual({
+      title: "Player 1 could be",
+      text: "A midfielder who played with Start Striker at Dortmund, 2019-20.",
+      notes: [],
+      next: 0,
+    });
+    expect(JSON.stringify(view)).not.toContain("Alpha Ace");
   });
 
   it("says nothing before the hint is used", () => {
-    expect(hintText(pack, newGame(puzzle))).toBe("");
+    expect(hintView(pack, newGame(puzzle))).toBeNull();
   });
 
   it("says an attacker for a forward", () => {
     const back = { ...puzzle, start: "E", end: "S" };
-    expect(hintText(pack, getHint(pack, newGame(back)))).toBe(
+    expect(hintView(pack, getHint(pack, newGame(back)))!.text).toBe(
       "An attacker who played with End Forward at Barcelona, 2017-18.",
     );
   });
 
-  it("says player when the position isn't known", () => {
-    const players = pack.players.map((p) => ({ ...p, position: undefined }));
-    const noPositions = { ...pack, players } as unknown as typeof pack;
-    expect(hintText(noPositions, getHint(pack, newGame(puzzle)))).toBe(
-      "A player who played with Start Striker at Dortmund, 2019-20.",
+  it("builds on a pick, and says player when the position isn't known", () => {
+    expect(hintView(pack, hinted("A2"))).toEqual({
+      title: "Player 2 could be",
+      text: "A player who played with Alpha Two at Lyon, 2016-17.",
+      notes: [],
+      next: 1,
+    });
+  });
+
+  it("says where to move a pick, until it is moved", () => {
+    const g = hinted("M");
+    expect(hintView(pack, g)).toMatchObject({
+      title: "Player 1 could be",
+      notes: ["Move Mid Man to Player 2."],
+    });
+    const moved = play(
+      [
+        { type: "clear", slot: 0 },
+        { type: "set", slot: 1, player: "M" },
+      ],
+      g,
     );
+    expect(hintView(pack, moved)!.notes).toEqual([]);
+  });
+
+  it("points at the place to fill, until it is filled or the picks change", () => {
+    const g = hinted("A", "M");
+    expect(hintView(pack, g)!.next).toBe(2);
+    expect(hintView(pack, play([{ type: "set", slot: 2, player: "C" }], g))!.next).toBeNull();
+    expect(hintView(pack, play([{ type: "clear", slot: 0 }], g))!.next).toBeNull();
+  });
+
+  it("says which pick to take out, until it is gone", () => {
+    const g = hinted("A", "M2");
+    expect(hintView(pack, g)!.notes).toEqual([
+      "Take out Mid Two: that pick doesn't fit with Alpha Ace.",
+    ]);
+    expect(hintView(pack, play([{ type: "clear", slot: 1 }], g))!.notes).toEqual([]);
+  });
+
+  it("says when a pick can't be used at all", () => {
+    expect(hintView(pack, hinted("L"))).toMatchObject({
+      title: "Player 1 could be",
+      notes: ["Take out Lone Wolf: that pick can't link these two in 3 players or fewer."],
+    });
+  });
+
+  it("says when the picks it was built on have changed", () => {
+    const g = play([{ type: "set", slot: 0, player: "A2" }], hinted("A"));
+    const view = hintView(pack, g)!;
+    expect(view.text).toContain("played with Alpha Ace");
+    expect(view.notes).toEqual(["You've changed your picks since this hint."]);
+  });
+
+  it("still reads a hint saved by an older version", () => {
+    const old = {
+      withFirst: { club: "Dortmund", season: 2019 },
+      withLast: { club: "Barcelona", season: 2017 },
+    };
+    const g = { ...newGame(puzzle), hint: old } as unknown as Game;
+    expect(hintView(pack, g)).toEqual(hintView(pack, hinted()));
   });
 });
 
