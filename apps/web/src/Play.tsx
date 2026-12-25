@@ -441,7 +441,7 @@ export function Play({
                   {note}
                 </p>
               ))}
-              <p className="card-note">Any proven link works, not only this one.</p>
+              <p className="card-note">This is just one option. Other players can work too.</p>
             </>
           ) : (
             <>

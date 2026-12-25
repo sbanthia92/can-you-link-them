@@ -141,14 +141,14 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
     await user.click(screen.getByRole("button", { name: "Use hint" }));
-    // The hint is a pop-up, saying other paths work too.
+    // The hint is a pop-up, saying other players can work too.
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
     expect(pop.textContent).toContain("Player 1 could be");
     expect(pop.textContent).toContain(
       "A midfielder who played with Start Striker at Dortmund, 2019-20.",
     );
     expect(pop.textContent).not.toContain("Alpha Ace");
-    expect(pop.textContent).toContain("Any proven link works");
+    expect(pop.textContent).toContain("This is just one option.");
     await user.click(screen.getByRole("button", { name: "Got it" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     // It can be read again, at no extra cost.
