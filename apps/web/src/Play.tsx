@@ -21,7 +21,8 @@ import { buzz, setReminder, updateWidget } from "./native";
 import { ChallengeStrip, Home } from "./Home";
 import { Icon, Logo, Stars } from "./icons";
 import { Pitch } from "./Pitch";
-import { About, HowToPlay, StatsPanel, StatsRow } from "./Panels";
+import { About, HowToPlay, StatsPanel, StatsRow, WhatsNew } from "./Panels";
+import { unseenNews } from "./releases";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
@@ -50,6 +51,8 @@ interface Props {
 }
 
 const HELP_SEEN = "fsl:help-seen";
+/** The last version whose pop-up this player saw. */
+const NEWS_SEEN = "fsl:news-seen";
 const safeGet = (store: Pick<Storage, "getItem">, key: string) => {
   try {
     return store.getItem(key);
@@ -90,6 +93,23 @@ export function Play({
   // The app opens on the front page; a tap on the card opens the pitch.
   const [view, setView] = useState<"home" | "game">("home");
   const [firstVisit, setFirstVisit] = useState(() => !!store && !safeGet(store, HELP_SEEN));
+  // Big news shows once, on the front page. A new player has nothing to catch up on.
+  // For testing, `?news=on` shows it every time.
+  const [news, setNews] = useState(() =>
+    new URLSearchParams(location.search).get("news") === "on"
+      ? unseenNews(null)
+      : store && !firstVisit
+        ? unseenNews(safeGet(store, NEWS_SEEN))
+        : null,
+  );
+  useEffect(() => {
+    const latest = unseenNews(null);
+    if (store && firstVisit && latest) safeSet(store, NEWS_SEEN, latest.version);
+  }, [store, firstVisit]);
+  const closeNews = () => {
+    if (store && news) safeSet(store, NEWS_SEEN, news.version);
+    setNews(null);
+  };
   const [showHint, setShowHint] = useState(false);
   const [confirmHint, setConfirmHint] = useState(false);
   const [showShorter, setShowShorter] = useState(false);
@@ -105,7 +125,9 @@ export function Play({
   }, [toast]);
   /** The yellow or red card pop-up after a wrong submit. */
   const [card, setCard] = useState<"yellow" | "red" | null>(null);
-  const [panel, setPanel] = useState<"help" | "stats" | "about" | null>(null);
+  const [panel, setPanel] = useState<"help" | "stats" | "about" | "news" | null>(null);
+  /** "What's new" goes back to where it was opened: About, or the front page. */
+  const [newsFrom, setNewsFrom] = useState<"about" | null>(null);
   const [results, setResults] = useState(() => (store ? loadResults(store) : {}));
   const stats = computeStats(results, preview ? undefined : puzzle.number);
   useEffect(() => {
@@ -210,13 +232,23 @@ export function Play({
 
   if (panel === "about")
     return (
-      <AboutPage onBack={closePanel}>
+      <InfoPage title="About" onBack={closePanel}>
         <About
           reportHref={reportHref}
           reminder={app && store ? store : undefined}
           playedToday={over}
+          onNews={() => {
+            setNewsFrom("about");
+            setPanel("news");
+          }}
         />
-      </AboutPage>
+      </InfoPage>
+    );
+  if (panel === "news")
+    return (
+      <InfoPage key="news" title="What's new" onBack={() => setPanel(newsFrom)}>
+        <WhatsNew />
+      </InfoPage>
     );
 
   const sheets = (
@@ -290,6 +322,27 @@ export function Play({
         </main>
         <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
         {sheets}
+        {news?.popup && (
+          <Popup label="What's new" onClose={closeNews}>
+            <h2>{news.popup.title}</h2>
+            <p>{news.popup.text}</p>
+            <button className="btn primary" onClick={closeNews}>
+              Got it
+            </button>
+            <p className="small all-news">
+              <button
+                className="foot-btn"
+                onClick={() => {
+                  closeNews();
+                  setNewsFrom(null);
+                  setPanel("news");
+                }}
+              >
+                See all changes
+              </button>
+            </p>
+          </Popup>
+        )}
       </div>
     );
 
@@ -518,8 +571,9 @@ function Popup(props: { label: string; onClose: () => void; children: ReactNode 
   );
 }
 
-/** About as its own page, like Privacy, with a way back to the game. */
-export function AboutPage({ onBack, children }: { onBack: () => void; children: ReactNode }) {
+/** About and "What's new" as their own pages, like Privacy, with a way back. */
+function InfoPage(props: { title: string; onBack: () => void; children: ReactNode }) {
+  const { title, onBack, children } = props;
   useEffect(() => {
     window.scrollTo?.(0, 0);
   }, []);
@@ -529,7 +583,7 @@ export function AboutPage({ onBack, children }: { onBack: () => void; children: 
         <Icon name="back" size={16} />
         Back
       </button>
-      <h1 className="page-title">About</h1>
+      <h1 className="page-title">{title}</h1>
       {children}
     </div>
   );

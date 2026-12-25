@@ -1027,6 +1027,39 @@ pre.share {
   margin: 0 0 12px;
 }
 
+/* What's new: one block per version. */
+.release {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.release:first-of-type {
+  padding-top: 4px;
+  border-top: 0;
+}
+.release h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.release h2 .small {
+  font-weight: 400;
+}
+.release ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.release li {
+  margin: 3px 0;
+}
+.card-pop .all-news {
+  margin: 14px 0 0;
+}
+
 /* Yellow and red card pop-up. */
 .overlay.center {
   align-items: center;
