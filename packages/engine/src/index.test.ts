@@ -20,6 +20,6 @@ describe("engine", () => {
       "seasonsLabel",
     ])
       expect(typeof (engine as Record<string, unknown>)[name]).toBe("function");
-    expect(engine.ENGINE_VERSION).toBe("0.4.0");
+    expect(engine.ENGINE_VERSION).toBe("0.5.0");
   });
 });

@@ -12,6 +12,7 @@ export const file = buildSquadPack(
     { id: "A2", name: "Alpha Two", fame: 50 },
     { id: "M2", name: "Mid Two", fame: 40 },
     { id: "C2", name: "Carl Two", fame: 30 },
+    { id: "L", name: "Lone Wolf", fame: 20 },
   ],
   [
     { club: "Dortmund", season: 2019, players: ["S", "A"] },

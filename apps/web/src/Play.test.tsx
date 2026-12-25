@@ -141,14 +141,14 @@ describe("Play", () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "Get hint" }));
     await user.click(screen.getByRole("button", { name: "Use hint" }));
-    // The hint is a pop-up, saying other paths work too.
+    // The hint is a pop-up, saying other players can work too.
     const pop = screen.getByRole("alertdialog", { name: "Hint" });
     expect(pop.textContent).toContain("Player 1 could be");
     expect(pop.textContent).toContain(
       "A midfielder who played with Start Striker at Dortmund, 2019-20.",
     );
     expect(pop.textContent).not.toContain("Alpha Ace");
-    expect(pop.textContent).toContain("Any proven link works");
+    expect(pop.textContent).toContain("This is just one option.");
     await user.click(screen.getByRole("button", { name: "Got it" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     // It can be read again, at no extra cost.
@@ -160,6 +160,39 @@ describe("Play", () => {
     await pick(user, 3, "carl close", "Carl Close");
     await user.click(screen.getByRole("button", { name: "Check my link" }));
     expect(screen.getByRole("img", { name: "2 of 3 stars" })).toBeTruthy();
+  });
+
+  it("follows the picks, and opens the 3rd place when the hint needs it", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
+    const pop = screen.getByRole("alertdialog", { name: "Hint" });
+    expect(pop.textContent).toContain("Player 3 could be");
+    expect(pop.textContent).toContain("played with Mid Man at Barcelona, 2022-23.");
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.getByRole("button", { name: "Player 3: search a player" })).toBeTruthy();
+  });
+
+  it("keeps the hint and the star when the chain already works", async () => {
+    const user = userEvent.setup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} />);
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Get hint" }));
+    // Asked first here too, or the question itself would tell a right chain from a wrong one.
+    expect(screen.queryByText("No hint needed")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Use hint" }));
+    expect(screen.getByRole("alertdialog", { name: "Hint" }).textContent).toContain(
+      "No hint needed",
+    );
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.getByRole("button", { name: "Get hint" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
   });
 
   it("asks before using the hint, so a stray tap costs nothing", async () => {
