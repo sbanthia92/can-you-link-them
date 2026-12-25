@@ -28,7 +28,7 @@ Files in `apps/web/public/data`:
 - `pack-<version>.json`: every player, plus who appeared for each club in each season. About 290 KB when compressed.
   Links are not stored: the game works them out from the squads each time it loads.
 - `latest.json`: the version and file name of the newest pack.
-- `puzzles.json`: one row per day with the number, date, start player and end player. It now runs to Dec 13, 2027.
+- `puzzles.json`: one row per day with the number, date, start player and end player. It now runs to Dec 6, 2027.
   Answers are not stored: the engine finds them.
 
 **How it changes**
