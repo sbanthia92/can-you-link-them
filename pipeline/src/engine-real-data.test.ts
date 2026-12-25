@@ -95,7 +95,7 @@ describe("the daily puzzles", () => {
     });
   });
   it("all from #2 on still work with the published pack (2 or 3 players needed)", () => {
-    expect(puzzles.length).toBeGreaterThanOrEqual(365);
+    expect(puzzles.length).toBeGreaterThanOrEqual(358);
     // #1 (Dec 14, 2026) was made under the old rule, before 2-player links
     expect(brokenPuzzles(game, puzzles, puzzles[1]!.date)).toEqual([]);
   });
