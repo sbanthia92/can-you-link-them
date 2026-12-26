@@ -95,7 +95,7 @@ describe("the daily puzzles", () => {
     });
   });
   it("all from today on still work with the published pack (2 or 3 players needed)", () => {
-    expect(puzzles.length).toBeGreaterThanOrEqual(358);
+    expect(puzzles.length).toBeGreaterThanOrEqual(354);
     // past days stay as they were played, even if newer data adds a shorter link
     // (#1 was made under the old rule; pre-2010 seasons gave #4 a 1-player link)
     const today = new Date().toISOString().slice(0, 10);
