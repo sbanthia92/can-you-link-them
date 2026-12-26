@@ -1,6 +1,8 @@
 name: Data teammates
 
-# Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).
+# Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on),
+# plus 2005-06 to 2009-10 from Wikipedia squad lists (pipeline/raw/wiki-squads*.json) and,
+# where no Wikipedia has one, FootballSquads (pipeline/raw/squads-footballsquads.json).
 # Pulls API-Football season player lists and commits only derived data:
 # links (pipeline/raw/season-links.json.gz), a report, and the game pack
 # (apps/web/public/data: pack-<version>.json + latest.json, served by the website).
@@ -15,6 +17,10 @@ on:
     branches-ignore: [main]
     paths:
       - "pipeline/src/apifootball/**"
+      - "pipeline/src/wikipedia/merge.ts"
+      - "pipeline/raw/wiki-squads.json"
+      - "pipeline/raw/wiki-squads-local.json"
+      - "pipeline/raw/squads-footballsquads.json"
       - "packages/engine/src/squads.ts"
       - ".github/workflows/data-teammates.yml"
 

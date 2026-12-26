@@ -753,16 +753,16 @@ function CardPopup(props: {
               </div>
             ))}
             <p className="card-bad">
-              ✕ {bad.map(pair).join("; ")} never played together from 2010-11 on.
+              ✕ {bad.map(pair).join("; ")} never played together from 2005-06 on.
             </p>
             <p className="card-note">
-              We only count seasons from 2010-11 on, so older spells don&apos;t link.
+              We only count seasons from 2005-06 on, so older spells don&apos;t link.
             </p>
           </>
         ) : (
           <>
             <p>
-              {bad.length ? `${pair(bad[0]!)} never played together from 2010-11 on. ` : ""}One way
+              {bad.length ? `${pair(bad[0]!)} never played together from 2005-06 on. ` : ""}One way
               to link them:
             </p>
             {reveal && (

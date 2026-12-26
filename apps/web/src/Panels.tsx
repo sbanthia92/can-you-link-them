@@ -11,12 +11,13 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         Link the <b>start</b> player to the <b>end</b> player with <b>2 or 3 players</b> in between.
       </p>
       <p>
-        Each player must be a <b>club teammate</b> of the one before: they appeared for the same
-        club in the same season.
+        Each player must be a <b>club teammate</b> of the one before: they played for the same club
+        in the same season.
       </p>
       <p>
-        <b>We count seasons from 2010-11 on</b>, in the top 5 European leagues: Premier League, La
-        Liga, Serie A, Bundesliga and Ligue 1. Older spells and other leagues don&apos;t link.
+        <b>We count seasons from 2005-06 on</b>, in the top 5 European leagues: Premier League, La
+        Liga, Serie A, Bundesliga and Ligue 1. Older spells and other leagues don&apos;t link. For
+        2005-06 to 2009-10 we use the club squad lists on Wikipedia and FootballSquads.
       </p>
       <ul>
         <li>
@@ -129,12 +130,25 @@ export function About({
         Player and squad data come from{" "}
         <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">
           API-Football
-        </a>{" "}
-        and{" "}
+        </a>
+        ,{" "}
         <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
           Wikidata
+        </a>{" "}
+        and{" "}
+        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
+          Wikipedia
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+          CC BY-SA
         </a>
-        , and are refreshed every week. We&apos;re not affiliated with any club, league or player.
+        ), and are refreshed every week. Some 2005-06 to 2009-10 squads: source of material is{" "}
+        <a href="http://www.footballsquads.com" target="_blank" rel="noreferrer">
+          www.footballsquads.com
+        </a>
+        . Material: © FootballSquads.com, 1999 - , All Rights Reserved. We&apos;re not affiliated
+        with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
       {reminder && <ReminderSwitch store={reminder} playedToday={playedToday} />}

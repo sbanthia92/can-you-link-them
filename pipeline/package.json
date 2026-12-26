@@ -9,7 +9,10 @@
     "teammates": "tsx src/apifootball/season-run.ts",
     "puzzles": "tsx src/puzzles/make.ts",
     "puzzles:review": "tsx src/puzzles/review.ts",
-    "pageviews": "tsx src/wikipedia/pageviews.ts"
+    "pageviews": "tsx src/wikipedia/pageviews.ts",
+    "wiki:squads": "tsx src/wikipedia/squads.ts",
+    "wiki:local": "tsx src/wikipedia/local.ts",
+    "squads:fs": "tsx src/wikipedia/footballsquads.ts"
   },
   "dependencies": {
     "@cylt/engine": "workspace:*"
