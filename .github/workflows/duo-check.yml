@@ -1,0 +1,98 @@
+name: Duo simulator check (temporary)
+
+# Builds the app with Xcode 27, runs it on Apple's iPhone Duo simulator and saves screenshots.
+# Uses no secrets and uploads nothing to Apple. Removed again before this PR is merged.
+on:
+  push:
+    branches: [claude/project-thread-w4bpto]
+
+permissions:
+  contents: read
+
+jobs:
+  duo:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - name: Build the website, with a script that plays the game by itself
+        working-directory: apps/web
+        run: |
+          pnpm build
+          cat > dist/auto.js <<'JS'
+          const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
+          const q = (s) => document.querySelector(s);
+          const byText = (t) => [...document.querySelectorAll("button")].find((b) => b.textContent.includes(t));
+          const step = async (name) => {
+            await wait(1.5);
+            const p = document.createElement("div");
+            p.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";
+            document.body.append(p);
+            const pad = getComputedStyle(p).padding;
+            p.remove();
+            console.log(`DUO_STEP ${name} window ${innerWidth}x${innerHeight} insets ${pad} page ${document.documentElement.scrollHeight}`);
+            await wait(12);
+          };
+          (async () => {
+            while (!q(".card")) await wait(0.5);
+            await step("home");
+            byText("Play").click();
+            await step("play");
+            q(".token.next").closest("button").click();
+            await step("search");
+            q('[aria-label="Close search"]').click();
+            byText("Give up").click();
+            await wait(1);
+            q(".card-pop .row .btn:last-child").click();
+            await step("result");
+            console.log("DUO_END");
+          })().catch((e) => console.log("DUO_END error " + e));
+          JS
+          sed -i '' 's#</body>#<script src="./auto.js"></script></body>#' dist/index.html
+          npx cap sync ios
+      - name: Build for the simulator
+        working-directory: apps/web/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild build -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/build.log" 2>&1 \
+            || { grep -E "error:|BUILD" "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -3 "$RUNNER_TEMP/build.log"
+      - name: Run on the iPhone Duo simulator
+        run: |
+          # "hinge" folds and turns the simulator; Apple's own command line can't.
+          brew install artemnovichkov/tap/hinge
+          D=$(xcrun simctl list devices available | grep "iPhone Duo" | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1
+          mkdir -p shots
+          APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+          run() {
+            hinge posture || true
+            xcrun simctl io "$D" enumerate > "shots/$1-displays.txt"
+            xcrun simctl uninstall "$D" com.fiveasidelink.app || true
+            xcrun simctl install "$D" "$APP"
+            xcrun simctl launch --console-pty "$D" com.fiveasidelink.app > "shots/$1.log" 2>&1 &
+            for s in home play search result; do
+              for i in $(seq 90); do grep -q "DUO_STEP $s" "shots/$1.log" && break; sleep 1; done
+              for n in 1 2 3; do xcrun simctl io "$D" screenshot --display=$n "shots/$1-$s-$n.png" 2>/dev/null || true; done
+            done
+            grep -aE "DUO_" "shots/$1.log" || tail -30 "shots/$1.log"
+            xcrun simctl terminate "$D" com.fiveasidelink.app || true
+          }
+          hinge close; sleep 3; run closed
+          hinge open; hinge orient landscape-left; sleep 3; run open
+          hinge orient portrait; sleep 3; run turned
+          sips -g pixelWidth -g pixelHeight shots/*.png | paste - - - || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-shots
+          path: shots
