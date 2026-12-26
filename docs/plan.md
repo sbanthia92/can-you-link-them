@@ -71,7 +71,7 @@ One puzzle a day, the same for everyone: link the start player to the end player
 ## Daily puzzles
 
 `pnpm --filter @cylt/pipeline puzzles` adds days to `apps/web/public/data/puzzles.json`. It is filled up to
-Dec 6, 2027.
+Dec 2, 2027.
 
 - Start and end players come from the 400 most viewed players on English Wikipedia with a page in 40 or more languages.
 - Each one started their senior career in 2010-11 or later and played for a Premier League club or one of 10 other
