@@ -126,7 +126,7 @@ export function Play({
   /** The yellow or red card pop-up after a wrong submit. */
   const [card, setCard] = useState<"yellow" | "red" | null>(null);
   const [panel, setPanel] = useState<"help" | "stats" | "about" | "news" | null>(null);
-  /** "What's new" goes back to where it was opened: About, or the front page. */
+  /** The release log goes back to where it was opened: About, or the front page. */
   const [newsFrom, setNewsFrom] = useState<"about" | null>(null);
   const [results, setResults] = useState(() => (store ? loadResults(store) : {}));
   const stats = computeStats(results, preview ? undefined : puzzle.number);
@@ -246,7 +246,7 @@ export function Play({
     );
   if (panel === "news")
     return (
-      <InfoPage key="news" title="What's new" onBack={() => setPanel(newsFrom)}>
+      <InfoPage key="news" title="Release log" onBack={() => setPanel(newsFrom)}>
         <WhatsNew />
       </InfoPage>
     );
@@ -571,7 +571,7 @@ function Popup(props: { label: string; onClose: () => void; children: ReactNode 
   );
 }
 
-/** About and "What's new" as their own pages, like Privacy, with a way back. */
+/** About and the release log as their own pages, like Privacy, with a way back. */
 function InfoPage(props: { title: string; onBack: () => void; children: ReactNode }) {
   const { title, onBack, children } = props;
   useEffect(() => {

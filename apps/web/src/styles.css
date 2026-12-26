@@ -1027,7 +1027,7 @@ pre.share {
   margin: 0 0 12px;
 }
 
-/* What's new: one block per version. */
+/* Release log: one block per version. */
 .release {
   padding: 16px 0;
   border-top: 1px solid var(--line);
