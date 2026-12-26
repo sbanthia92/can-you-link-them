@@ -372,70 +372,78 @@ export function Play({
           />
         </section>
 
-        {over ? (
-          <Result
-            game={game}
-            fewer={shorter && shorter.length - 2}
-            onFewer={() => setShowShorter(true)}
-          />
-        ) : (
-          <button
-            className="add-third"
-            onClick={() => {
-              if (third && game.slots[2] !== null)
-                play(applyMove(pack, game, { type: "clear", slot: 2 }));
-              setAddThird(!third);
-            }}
-          >
-            <Icon name={third ? "minus" : "plus"} size={14} />
-            {third ? "Remove 3rd player" : "Add a 3rd player (optional)"}
-          </button>
-        )}
-        {!over && game.lifelineUsed && (
-          <p className="booked">
-            <span className="mini-card yellow" aria-hidden="true" />
-            Booked: last try before a red card.
-          </p>
-        )}
-        {game.error === "already-used" && (
-          <p className="alert small" role="alert">
-            That player is already in your chain.
-          </p>
-        )}
-
-        <div className={over ? "bottom done" : "bottom"}>
-          {over ? (
-            <>
-              {store && <StatsRow stats={stats} />}
-              <ShareBox game={game} shareUrl={shareUrl} setToast={setToast} />
-            </>
-          ) : (
-            <>
-              <button className="btn primary" disabled={!filled} onClick={submit}>
-                Check my link
-              </button>
-              <div className="tools">
-                <button
-                  className="btn tool"
-                  aria-label={game.hint ? "See hint again" : "Get hint"}
-                  title={game.hint ? "See your hint again" : "Get a hint (costs a star)"}
-                  onClick={() => (game.hint ? setShowHint(true) : setConfirmHint(true))}
-                >
-                  <Icon name="bulb" size={18} />
-                  <span className="stack">
-                    Hint
-                    <span className="left">{game.hint ? "Used · see again" : "1 left"}</span>
-                  </span>
-                </button>
-                <button className="btn tool" onClick={() => setConfirmGiveUp(true)}>
-                  <Icon name="flag" size={18} />
-                  Give up
-                </button>
-              </div>
-            </>
+        <div className="side">
+          {!over && (
+            // Shown on an open iPhone Duo, where this half has room.
+            <p className="side-note" aria-hidden="true">
+              Link <b>{name(puzzle.start)}</b> to <b>{name(puzzle.end)}</b> with 2 or 3 club
+              teammates.
+            </p>
           )}
-          <div className="sr-only" aria-live="polite">
-            {game.status === "won" ? "Solved." : ""}
+          {over ? (
+            <Result
+              game={game}
+              fewer={shorter && shorter.length - 2}
+              onFewer={() => setShowShorter(true)}
+            />
+          ) : (
+            <button
+              className="add-third"
+              onClick={() => {
+                if (third && game.slots[2] !== null)
+                  play(applyMove(pack, game, { type: "clear", slot: 2 }));
+                setAddThird(!third);
+              }}
+            >
+              <Icon name={third ? "minus" : "plus"} size={14} />
+              {third ? "Remove 3rd player" : "Add a 3rd player (optional)"}
+            </button>
+          )}
+          {!over && game.lifelineUsed && (
+            <p className="booked">
+              <span className="mini-card yellow" aria-hidden="true" />
+              Booked: last try before a red card.
+            </p>
+          )}
+          {game.error === "already-used" && (
+            <p className="alert small" role="alert">
+              That player is already in your chain.
+            </p>
+          )}
+          <div className={over ? "bottom done" : "bottom"}>
+            {over ? (
+              <>
+                {store && <StatsRow stats={stats} />}
+                <ShareBox game={game} shareUrl={shareUrl} setToast={setToast} />
+              </>
+            ) : (
+              <>
+                <button className="btn primary" disabled={!filled} onClick={submit}>
+                  Check my link
+                </button>
+                <div className="tools">
+                  <button
+                    className="btn tool"
+                    aria-label={game.hint ? "See hint again" : "Get hint"}
+                    title={game.hint ? "See your hint again" : "Get a hint (costs a star)"}
+                    onClick={() => (game.hint ? setShowHint(true) : setConfirmHint(true))}
+                  >
+                    <Icon name="bulb" size={18} />
+                    <span className="stack">
+                      Hint
+                      <span className="left">{game.hint ? "Used · see again" : "1 left"}</span>
+                    </span>
+                  </button>
+                  <button className="btn tool" onClick={() => setConfirmGiveUp(true)}>
+                    <Icon name="flag" size={18} />
+                    Give up
+                  </button>
+                </div>
+              </>
+            )}
+            <div className="sr-only" aria-live="polite">
+              {game.status === "won" ? "Solved." : ""}
+            </div>
           </div>
         </div>
       </main>
