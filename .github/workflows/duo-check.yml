@@ -12,7 +12,7 @@ permissions:
 jobs:
   duo:
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,24 +38,22 @@ jobs:
             const pad = getComputedStyle(p).padding;
             p.remove();
             console.log(`DUO_STEP ${name} window ${innerWidth}x${innerHeight} insets ${pad} page ${document.documentElement.scrollHeight}`);
-            await wait(12);
           };
           (async () => {
             while (!q(".card")) await wait(0.5);
-            await step("home");
-            byText("Play").click();
-            await step("play");
-            q(".token.next").closest("button").click();
-            await step("search");
-            q('[aria-label="Close search"]').click();
-            byText("Give up").click();
+            if (GOTO !== "home") byText("Play").click();
             await wait(1);
-            q(".card-pop .row .btn:last-child").click();
-            await step("result");
-            console.log("DUO_END");
-          })().catch((e) => console.log("DUO_END error " + e));
+            if (GOTO === "search") q(".token.next").closest("button").click();
+            if (GOTO === "result") {
+              byText("Give up").click();
+              await wait(1);
+              q(".card-pop .row .btn:last-child").click();
+            }
+            await step(GOTO);
+          })().catch((e) => console.log("DUO_STEP error " + e));
           JS
-          sed -i '' 's#</body>#<script src="./auto.js"></script></body>#' dist/index.html
+          sed -i '' 's#</body>#<script src="./goto.js"></script><script src="./auto.js"></script></body>#' dist/index.html
+          echo 'const GOTO = "home";' > dist/goto.js
           npx cap sync ios
       - name: Build for the simulator
         working-directory: apps/web/ios/App
@@ -74,23 +72,30 @@ jobs:
           xcrun simctl boot "$D"; xcrun simctl bootstatus "$D" -b | tail -1
           mkdir -p shots
           APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
-          run() {
+          run() { # name, screen number
             hinge posture || true
-            xcrun simctl io "$D" enumerate > "shots/$1-displays.txt"
             xcrun simctl uninstall "$D" com.fiveasidelink.app || true
             xcrun simctl install "$D" "$APP"
-            xcrun simctl launch --console-pty "$D" com.fiveasidelink.app > "shots/$1.log" 2>&1 &
             for s in home play search result; do
-              for i in $(seq 90); do grep -q "DUO_STEP $s" "shots/$1.log" && break; sleep 1; done
-              for n in 1 2 3; do xcrun simctl io "$D" screenshot --display=$n "shots/$1-$s-$n.png" 2>/dev/null || true; done
+              echo "const GOTO = \"$s\";" > "$(xcrun simctl get_app_container "$D" com.fiveasidelink.app app)/public/goto.js"
+              xcrun simctl launch --console-pty "$D" com.fiveasidelink.app > "shots/$1-$s.log" 2>&1 &
+              if [ $s = home ]; then sleep 45; else sleep 25; fi
+              xcrun simctl io "$D" screenshot --display=$2 "shots/$1-$s.png" || true
+              xcrun simctl terminate "$D" com.fiveasidelink.app || true
+              sleep 2
+              grep -aE "DUO_" "shots/$1-$s.log" || tail -5 "shots/$1-$s.log" || true
             done
-            grep -aE "DUO_" "shots/$1.log" || tail -30 "shots/$1.log"
-            xcrun simctl terminate "$D" com.fiveasidelink.app || true
           }
-          hinge close; sleep 3; run closed
-          hinge open; hinge orient landscape-left; sleep 3; run open
-          hinge orient portrait; sleep 3; run turned
-          sips -g pixelWidth -g pixelHeight shots/*.png | paste - - - || true
+          hinge close; sleep 3; run closed 1
+          hinge open; hinge orient portrait; sleep 3; run open 3
+          hinge orient landscape-left; sleep 3; run turned 3
+      - name: Print the screenshots into the log
+        if: always()
+        run: |
+          for f in shots/*.png; do
+            sips -s format jpeg -s formatOptions 85 -Z 1430 "$f" --out "${f%.png}.jpg" > /dev/null || continue
+            echo "IMG_BEGIN $(basename "$f" .png)"; base64 -b 2000 -i "${f%.png}.jpg"; echo "IMG_END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
