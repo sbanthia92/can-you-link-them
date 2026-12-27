@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { pack, puzzle } from "./fixture.test-util";
+import { file, pack, puzzle } from "./fixture.test-util";
 import { findHint } from "./hint";
+import { loadPack } from "./pack";
 
 const hint = (...slots: (string | null)[]) => findHint(pack, puzzle, slots);
 
@@ -102,5 +103,44 @@ describe("findHint", () => {
   it("is null when the puzzle has no answer", () => {
     expect(findHint(pack, { ...puzzle, end: "L" }, [null, null, null])).toBeNull();
     expect(findHint(pack, { ...puzzle, end: "L" }, ["A1", null, null])).toBeNull();
+  });
+});
+
+describe("findHint, a pick that only makes the chain longer", () => {
+  // R played with C2 and the end player: S-X-C2-E works, and so does S-X-C2-R-E.
+  const more = loadPack({
+    ...file,
+    players: [...file.players, ["R", "Not Needed", 5]],
+    links: [...file.links, ["C2", "R", "Roma", 2021], ["R", "E", "Roma", 2021]],
+  });
+  const hinted = (...slots: (string | null)[]) => findHint(more, puzzle, slots);
+
+  it("takes it out when it isn't a teammate of the pick before it", () => {
+    expect(hinted("X", "R", null)).toMatchObject({
+      slot: 1,
+      with: "X",
+      link: { club: "Milan" },
+      keep: ["X", null, null],
+      drop: ["R"],
+      skip: null,
+    });
+  });
+  it("starts again when it isn't a teammate of the start player", () => {
+    expect(hinted("R", null, null)).toMatchObject({
+      slot: 0,
+      with: "S",
+      keep: [null, null, null],
+      drop: ["R"],
+    });
+  });
+  it("keeps it when the pick before it is still to be found", () => {
+    expect(hinted(null, null, "R")).toMatchObject({ keep: [null, null, "R"], drop: [] });
+  });
+  it("keeps it when the chain can't be shorter with the good picks", () => {
+    // A2 needs M2 and C2 to reach the end, so C2 still helps.
+    expect(hinted("A2", "C2", null)).toMatchObject({ keep: ["A2", null, "C2"], drop: [] });
+  });
+  it("keeps a good pick even off the shortest route", () => {
+    expect(hinted("A1", null, null)).toMatchObject({ keep: ["A1", null, null], drop: [] });
   });
 });

@@ -56,7 +56,8 @@ One puzzle a day, the same for everyone: link the start player to the end player
 - **Red card:** a second wrong submit. The game is lost and one valid answer is shown, with clubs and seasons.
 - **Hint (one per game):** describes one player by position, club and seasons, with no name. For example: "An attacker
   who played with John Stones at Manchester City, 2022-23 to 2025-26." It builds on the picks already made: it keeps as
-  many as it can and says which to move or take out. If the picks already link the two players, the hint isn't used up.
+  many as it can and says which to move or take out. A pick that doesn't link to the one before it goes if the chain is
+  shorter without it. If the picks already link the two players, the hint isn't used up.
   It can be read again for free. Any other proven link works too.
 - **Score:** 3 stars for a clean win, minus 1 for the hint and minus 1 for the lifeline. A loss or give up scores 0.
 - **Shortest link:** winning with the fewest players possible earns a 🎯 badge.
