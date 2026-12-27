@@ -136,16 +136,14 @@ describe("hintView", () => {
 
   it("says which pick to take out, until it is gone", () => {
     const g = hinted("A", "M2");
-    expect(hintView(pack, g)!.notes).toEqual([
-      "Take out Mid Two: that pick doesn't fit with Alpha Ace.",
-    ]);
+    expect(hintView(pack, g)!.notes).toEqual(["Take out Mid Two. You don't need that pick."]);
     expect(hintView(pack, play([{ type: "clear", slot: 1 }], g))!.notes).toEqual([]);
   });
 
   it("says when a pick can't be used at all", () => {
     expect(hintView(pack, hinted("L"))).toMatchObject({
       title: "Player 1 could be",
-      notes: ["Take out Lone Wolf: that pick can't link these two in 3 players or fewer."],
+      notes: ["Take out Lone Wolf. You don't need that pick."],
     });
   });
 

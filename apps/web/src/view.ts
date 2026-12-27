@@ -127,13 +127,9 @@ export function hintView(pack: Pack, game: Game): HintView | null {
   const drop = hint.drop.filter((id) => game.slots.includes(id));
   if (kept.some((id) => !game.slots.includes(id)))
     notes.push("You've changed your picks since this hint.");
-  if (drop.length && kept.length)
+  if (drop.length)
     notes.push(
-      `Take out ${names(drop)}: ${drop.length > 1 ? "they don't" : "that pick doesn't"} fit with ${names(kept)}.`,
-    );
-  else if (drop.length)
-    notes.push(
-      `Take out ${names(drop)}: ${drop.length > 1 ? "they" : "that pick"} can't link these two in 3 players or fewer.`,
+      `Take out ${names(drop)}. You don't need ${drop.length > 1 ? "those picks" : "that pick"}.`,
     );
   hint.keep.forEach((id, slot) => {
     if (id && game.slots.includes(id) && game.slots[slot] !== id)
