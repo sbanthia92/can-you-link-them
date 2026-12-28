@@ -102,34 +102,11 @@ tap "Player 1"
 adb shell input text "messi"
 sleep 2
 shot 3-search
-# Back: the keyboard (if the emulator shows one), then search, then the pitch.
+# Back three times: the keyboard, then search, then the pitch.
+adb shell dumpsys input_method | grep "mInputShown=true"
 back
-SEEN=$(screen)
-if grep -q "Close search" <<<"$SEEN"; then back; fi
-SEEN=$(screen)
-if grep -q "Close search" <<<"$SEEN"; then
-  echo "Back didn't close the search." >&2
-  exit 1
-fi
-wait_for "Check my link"
-probe() { # PROBE
-  PID=$(adb shell pidof "$APP" | tr -d "\r")
-  adb forward tcp:9333 localabstract:webview_devtools_remote_"$PID" >/dev/null
-  node .github/scripts/probe.mjs "$1" || true
-}
-probe "location.href + ' ' + history.length + ' ' + JSON.stringify(history.state) + ' ' + navigator.userAgent"
 back
-probe "history.length + ' ' + JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top') + ' ' + !!document.querySelector('.search-page')"
-if grep -q "Check my link" <<<"$(screen)"; then
-  echo "PROBE: still on the pitch after back"
-  probe "String(window.fslBack && window.fslBack())"
-  sleep 2
-  probe "JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top')"
-  probe "history.go(-1), 'go'"
-  sleep 2
-  probe "JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top')"
-  back
-fi
+back
 wait_for "Stats"
 tap "Stats"
 wait_for "Google backup"
