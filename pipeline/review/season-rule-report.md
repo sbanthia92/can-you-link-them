@@ -1,14 +1,14 @@
 # Teammates: appeared for the same club in the same season
 
-Built 2026-12-24. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
+Built 2026-12-28. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
-- Players who appeared: 13490; listed but never appeared (left out): 18807
+- Players who appeared: 13490; listed but never appeared (left out): 18809
 - Found in the Wikidata player list: 12047 of 13490
-- Linked pairs: 462796. Every other pair is not linked. Unsure: 0.
+- Linked pairs: 462802. Every other pair is not linked. Unsure: 0.
 - Players added to a club season only by Club World Cup or super cup games the API files under another season: 37
 - Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): 623
-- API calls this run: 214 (cached: 4186)
+- API calls this run: 319 (cached: 4081)
 
 Players added to a club season by its Club World Cup or super cup games (first 30):
 - L. Delap: Chelsea 2024-25 (cup games the API files under 2025-26)
