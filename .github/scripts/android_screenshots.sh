@@ -43,9 +43,15 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb install -r "$APK"
 
-# What is on the screen, as text.
+# What is on the screen, as text. The countdown changes every second, so reading it can take a few tries.
 screen() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb shell cat /sdcard/ui.xml
+  adb shell rm -f /sdcard/ui.xml
+  for _ in $(seq 8); do
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep "<hierarchy"; then return 0; fi
+    sleep 1
+  done
+  return 1
 }
 wait_for() {
   for _ in $(seq 40); do
@@ -53,6 +59,8 @@ wait_for() {
     sleep 2
   done
   echo "Never saw \"$1\" on the screen." >&2
+  echo "On the screen instead:" >&2
+  screen | grep -oE '(text|content-desc)="[^"]+"' >&2 || true
   adb exec-out screencap -p >"$OUT/failed.png"
   return 1
 }
@@ -90,9 +98,15 @@ tap "Player 1"
 adb shell input text "messi"
 sleep 2
 shot 3-search
-# Back: the keyboard, then search, then the pitch, then out of the app.
+# Back: the keyboard (if the emulator shows one), then search, then the pitch.
 back
-if grep -q "Close search" <<<"$(screen)"; then back; fi
+SEEN=$(screen)
+if grep -q "Close search" <<<"$SEEN"; then back; fi
+SEEN=$(screen)
+if grep -q "Close search" <<<"$SEEN"; then
+  echo "Back didn't close the search." >&2
+  exit 1
+fi
 wait_for "Check my link"
 back
 wait_for "Stats"
