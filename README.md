@@ -43,8 +43,13 @@ To test in a browser, add `?admin=on` to the address: you can replay a puzzle an
 - **iPhone test build:** run "iOS app to TestFlight" by hand.
 - **Android test build:** the "Android test app" workflow builds an installable APK and takes screenshots on an
   emulator. It runs on pull requests that touch the Android app, or by hand.
-- **App Store release:** run "Release to App Store" by hand. It never runs on a merge. Raise the app version
-  (`MARKETING_VERSION` in the Xcode project) before making the build.
+- **App Store release:** started by hand, never on a merge. In this order:
+  1. Raise the app version (`MARKETING_VERSION` in the Xcode project), and add the version to
+     `apps/web/src/releases.ts`. Test it with an iPhone test build.
+  2. When it is time to send it to Apple, commit that day's date (Pacific time) for the version in `releases.ts`.
+  3. Make a new iPhone build from that commit. The release log is packed inside the build, so an older build won't show
+     the date.
+  4. Run "Release to App Store" with the new build, on the same day.
 
 ## Docs
 

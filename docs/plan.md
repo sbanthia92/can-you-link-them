@@ -152,7 +152,8 @@ https://fiveasidelink.com/
 **App Store versions**
 
 The list of what each version brought is in `apps/web/src/releases.ts`. Players see it on the "Release log" page, linked
-from About. Before each release, add an entry there. Give it a `popup` only for big news: players who already know the
+from About. Before each release, add an entry there. Its date is the day it is sent to Apple (steps in the
+[README](../README.md#how-it-ships)). Give it a `popup` only for big news: players who already know the
 game see that once, on the front page.
 
 **Next, in this order**
