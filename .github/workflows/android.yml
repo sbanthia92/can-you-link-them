@@ -52,6 +52,7 @@ jobs:
           name: five-a-side-link-test-apk
           path: ${{ runner.temp }}/five-a-side-link-test.apk
       - name: Open it on an emulator and take screenshots
+        timeout-minutes: 15
         run: |
           # GitHub's Linux machines have hardware emulation, but it needs switching on.
           sudo chmod 666 /dev/kvm

@@ -9,17 +9,36 @@ APP=com.fiveasidelink.app.test
 IMAGE="system-images;android-36;google_apis;x86_64"
 SDK=${ANDROID_HOME:?}
 PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH"
-mkdir -p "$OUT"
+# Both tools must agree on where the emulator's files are; on GitHub's machines they don't.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$OUT" "$ANDROID_AVD_HOME"
 
 yes 2>/dev/null | sdkmanager --licenses >/dev/null || true
 sdkmanager "platform-tools" "emulator" "$IMAGE" >/dev/null
 echo no | avdmanager create avd --force --name fsl --device pixel_7 --package "$IMAGE"
 emulator -avd fsl -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect \
   >"$OUT/emulator.log" 2>&1 &
-trap 'adb logcat -d >"$OUT/logcat.txt" 2>/dev/null || true; adb emu kill || true' EXIT
+EMULATOR=$!
+finish() {
+  status=$?
+  if [ $status != 0 ]; then
+    echo "--- emulator log" && tail -40 "$OUT/emulator.log"
+    timeout 20 adb logcat -d >"$OUT/logcat.txt" 2>/dev/null || true
+  fi
+  kill $EMULATOR 2>/dev/null || true
+}
+trap finish EXIT
 
-timeout 600 adb wait-for-device
-timeout 600 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+booted() { [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; }
+for _ in $(seq 100); do
+  if booted; then break; fi
+  if ! kill -0 $EMULATOR 2>/dev/null; then
+    echo "The emulator stopped." >&2
+    exit 1
+  fi
+  sleep 3
+done
+booted
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb install -r "$APK"
