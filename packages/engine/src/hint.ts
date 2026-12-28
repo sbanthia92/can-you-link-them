@@ -1,6 +1,7 @@
 import { areTeammates, bestAnswer, checkLink, type Link } from "./graph";
 import type { Pack } from "./pack";
 import type { Puzzle } from "./puzzle";
+import { MIDDLE_PLAYERS, MIN_MIDDLE_PLAYERS } from "./rules";
 
 /**
  * The hint: one player who takes the chain further from the picks already made.
@@ -17,7 +18,7 @@ export interface Hint {
   link: Link;
   /** The picks this hint builds on, each in the slot it belongs in. */
   keep: (string | null)[];
-  /** Picks that can't be part of the chain this hint builds. */
+  /** Picks the chain this hint builds doesn't need. */
   drop: string[];
   /** A slot before the last pick that can stay empty, or null. */
   skip: number | null;
@@ -72,6 +73,8 @@ function fillGaps(pack: Pack, chain: (string | null)[]): string[] | null {
 /**
  * The hint for these picks. In order, it tries to: keep the most picks, move
  * the fewest to another slot, use the fewest players, keep the earliest picks.
+ * But a pick that isn't a teammate of the player right before it goes, if the
+ * chain is shorter without it.
  * With no picks, or none that can be kept, it follows the shortest answer.
  * Picks stay in the order they were given. Null if the puzzle has no answer.
  */
@@ -97,17 +100,20 @@ export function findHint(pack: Pack, puzzle: Puzzle, slots: (string | null)[]): 
     };
   };
 
-  for (let n = picks.length; n > 0; n--) {
-    const options = choose(picks, n).flatMap((kept) =>
-      // A hint needs at least one player left to find.
-      LAYOUTS.filter((layout) => layout.length > n).flatMap((layout) =>
-        choose(layout, n).map((to) => ({
-          layout,
-          places: new Map(to.map((slot, k) => [slot, kept[k]!.id])),
-          moves: to.filter((slot, k) => slot !== kept[k]!.slot).length,
-        })),
-      ),
-    );
+  /** The first hint that works, keeping n picks. `must` always stay; at most `max` players in all. */
+  const keeping = (n: number, must: string[] = [], max = MIDDLE_PLAYERS): Hint | null => {
+    const options = choose(picks, n)
+      .filter((kept) => must.every((id) => kept.some((p) => p.id === id)))
+      .flatMap((kept) =>
+        // A hint needs at least one player left to find.
+        LAYOUTS.filter((layout) => layout.length > n && layout.length <= max).flatMap((layout) =>
+          choose(layout, n).map((to) => ({
+            layout,
+            places: new Map(to.map((slot, k) => [slot, kept[k]!.id])),
+            moves: to.filter((slot, k) => slot !== kept[k]!.slot).length,
+          })),
+        ),
+      );
     // Stable: equal options stay in the order above.
     options.sort((a, b) => a.moves - b.moves || a.layout.length - b.layout.length);
     for (const { layout, places } of options) {
@@ -115,9 +121,29 @@ export function findHint(pack: Pack, puzzle: Puzzle, slots: (string | null)[]): 
       const full = fillGaps(pack, chain);
       if (full) return build(layout, places, full.slice(1, -1));
     }
+    return null;
+  };
+
+  // A pick that isn't a teammate of the player right before it only stays if
+  // the chain is no longer for it.
+  const loose = picks.filter(({ id, slot }) => {
+    const before = slot === 0 ? start : slots[slot - 1];
+    return before && !areTeammates(pack, before, id);
+  });
+  if (loose.length) {
+    const good = picks.filter((p) => !loose.includes(p)).map((p) => p.id);
+    for (let n = picks.length; n >= Math.max(1, good.length); n--) {
+      const hint = keeping(n, good, MIN_MIDDLE_PLAYERS);
+      if (hint) return hint;
+    }
   }
   const answer = bestAnswer(pack, start, end);
   if (!answer) return null;
+  const startAgain = loose.length === picks.length && answer.length === MIN_MIDDLE_PLAYERS;
+  for (let n = startAgain ? 0 : picks.length; n > 0; n--) {
+    const hint = keeping(n);
+    if (hint) return hint;
+  }
   return build(
     answer.map((_, k) => k),
     new Map(),

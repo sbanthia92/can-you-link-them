@@ -117,7 +117,7 @@ export function About({
   reminder?: Pick<Storage, "getItem" | "setItem">;
   /** Today's puzzle is done, so today's reminder is skipped. */
   playedToday?: boolean;
-  /** Opens the "What's new" page. */
+  /** Opens the release log. */
   onNews: () => void;
 }) {
   return (
@@ -159,7 +159,7 @@ export function About({
         Anything else: <a href={contactLink()}>{CONTACT_EMAIL}</a>
         <br />
         <button className="foot-btn" onClick={onNews}>
-          What&apos;s new
+          Release log
         </button>
         {" · "}
         <a href="./privacy.html">Privacy</a>

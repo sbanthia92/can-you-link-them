@@ -1,5 +1,5 @@
 /**
- * What each version brought, newest first. The "What's new" page shows all of it.
+ * What each version brought, newest first. The "Release log" page shows all of it.
  * Add an entry before each App Store release, in words a player would use.
  */
 export interface Release {
@@ -17,7 +17,7 @@ export const RELEASES: Release[] = [
     notes: [
       "The hint now follows the players you've already picked.",
       "Fixed the country or name of 147 players.",
-      "This page, so you can see what changed.",
+      "A release log, so you can see what changed.",
     ],
     popup: {
       title: "A smarter hint",

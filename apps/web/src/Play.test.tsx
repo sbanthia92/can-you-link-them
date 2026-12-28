@@ -594,7 +594,7 @@ describe("What's new", () => {
     const store = memory([["fsl:help-seen", "1"]]);
     renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
     await user.click(screen.getByRole("button", { name: "See all changes" }));
-    expect(screen.getByRole("heading", { name: "What's new" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Release log" })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
     expect(popup()).toBeNull();
@@ -604,7 +604,7 @@ describe("What's new", () => {
     const user = userEvent.setup();
     renderPlay(<Play pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "About" }));
-    await user.click(screen.getByRole("button", { name: "What's new" }));
+    await user.click(screen.getByRole("button", { name: "Release log" }));
     expect(screen.getAllByRole("heading", { name: /^Version / })).toHaveLength(RELEASES.length);
     await user.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByRole("heading", { name: "About" })).toBeTruthy();
