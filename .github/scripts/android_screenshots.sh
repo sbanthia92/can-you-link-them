@@ -24,6 +24,7 @@ finish() {
   if [ $status != 0 ]; then
     echo "--- emulator log" && tail -40 "$OUT/emulator.log"
     timeout 20 adb logcat -d >"$OUT/logcat.txt" 2>/dev/null || true
+    echo "--- app log" && grep -iE "capacitor|chromium|AndroidRuntime|InputMethod.*(show|hide)" "$OUT/logcat.txt" | tail -60 || true
   fi
   kill $EMULATOR 2>/dev/null || true
 }
@@ -54,7 +55,8 @@ screen() {
   return 1
 }
 wait_for() {
-  for _ in $(seq 40); do
+  echo "$(date +%T) waiting for: $1"
+  for _ in $(seq 15); do
     if grep -q -- "$1" <<<"$(screen || true)"; then return 0; fi
     sleep 2
   done
@@ -78,12 +80,14 @@ for n in ET.fromstring(xml[xml.index("<"):]).iter("node"):
         print((x1 + x2) // 2, (y1 + y2) // 2)
         break
 ' "$1")
+  echo "$(date +%T) tap: $1"
   # shellcheck disable=SC2086
   adb shell input tap $xy
   sleep 2
 }
 shot() { adb exec-out screencap -p >"$OUT/$1.png"; }
 back() {
+  echo "$(date +%T) back"
   adb shell input keyevent KEYCODE_BACK
   sleep 2
 }
@@ -108,7 +112,24 @@ if grep -q "Close search" <<<"$SEEN"; then
   exit 1
 fi
 wait_for "Check my link"
+probe() { # PROBE
+  PID=$(adb shell pidof "$APP" | tr -d "\r")
+  adb forward tcp:9333 localabstract:webview_devtools_remote_"$PID" >/dev/null
+  node .github/scripts/probe.mjs "$1" || true
+}
+probe "location.href + ' ' + history.length + ' ' + JSON.stringify(history.state) + ' ' + navigator.userAgent"
 back
+probe "history.length + ' ' + JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top') + ' ' + !!document.querySelector('.search-page')"
+if grep -q "Check my link" <<<"$(screen)"; then
+  echo "PROBE: still on the pitch after back"
+  probe "String(window.fslBack && window.fslBack())"
+  sleep 2
+  probe "JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top')"
+  probe "history.go(-1), 'go'"
+  sleep 2
+  probe "JSON.stringify(history.state) + ' ' + !!document.querySelector('.game-top')"
+  back
+fi
 wait_for "Stats"
 tap "Stats"
 wait_for "Google backup"
