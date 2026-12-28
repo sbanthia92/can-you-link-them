@@ -44,43 +44,50 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb install -r "$APK"
 
-# What is on the screen, as text. The countdown changes every second, so reading it can take a few tries.
-screen() {
-  adb shell rm -f /sdcard/ui.xml
-  for _ in $(seq 8); do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-    if adb shell cat /sdcard/ui.xml 2>/dev/null | grep "<hierarchy"; then return 0; fi
-    sleep 1
-  done
-  return 1
+# What the app shows, as text. Android's own screen reader view (uiautomator)
+# misses pop-ups that have just opened, so ask the page itself.
+page() {
+  local pid
+  pid=$(adb shell pidof "$APP" | tr -d "\r")
+  adb forward tcp:9333 localabstract:webview_devtools_remote_"$pid" >/dev/null
+  node "$(dirname "$0")/android_page.mjs" 2>/dev/null
 }
 wait_for() {
   echo "$(date +%T) waiting for: $1"
-  for _ in $(seq 15); do
-    if grep -q -- "$1" <<<"$(screen || true)"; then return 0; fi
-    sleep 2
+  local text
+  for _ in $(seq 20); do
+    text=$(page || true)
+    if grep -q -- "$1" <<<"$text"; then return 0; fi
+    sleep 1
   done
-  echo "Never saw \"$1\" on the screen." >&2
-  echo "On the screen instead:" >&2
-  screen | grep -oE '(text|content-desc)="[^"]+"' >&2 || true
+  echo "Never saw \"$1\" on the screen. It showed:" >&2
+  echo "$text" >&2
   adb exec-out screencap -p >"$OUT/failed.png"
   return 1
 }
 # Taps the first thing whose text or label starts with $1.
 tap() {
-  wait_for "=\"$1"
-  local xy
-  xy=$(screen | python3 -c '
+  local xy=""
+  # The countdown changes every second, so finding it can take a few tries.
+  for _ in $(seq 10); do
+    adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    xy=$(adb shell cat /sdcard/ui.xml 2>/dev/null | python3 -c '
 import re, sys
 import xml.etree.ElementTree as ET
 xml = sys.stdin.read()
-for n in ET.fromstring(xml[xml.index("<"):]).iter("node"):
+nodes = ET.fromstring(xml[xml.index("<"):]).iter("node") if "<hierarchy" in xml else []
+for n in nodes:
     if n.get("text", "").startswith(sys.argv[1]) or n.get("content-desc", "").startswith(sys.argv[1]):
         x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", n.get("bounds")))
         print((x1 + x2) // 2, (y1 + y2) // 2)
         break
-' "$1")
-  echo "$(date +%T) tap: $1"
+' "$1") || true
+    if [ -n "$xy" ]; then break; fi
+    sleep 1
+  done
+  echo "$(date +%T) tap: $1 at ${xy:-nowhere}"
+  if [ -z "$xy" ]; then return 1; fi
   # shellcheck disable=SC2086
   adb shell input tap $xy
   sleep 2
@@ -99,20 +106,24 @@ tap "Play"
 wait_for "Check my link"
 shot 2-pitch
 tap "Player 1"
+wait_for "Close search"
 adb shell input text "messi"
-sleep 2
+wait_for "Lionel Messi"
 shot 3-search
 # Back three times: the keyboard, then search, then the pitch.
 adb shell dumpsys input_method | grep "mInputShown=true"
 back
+wait_for "Close search"
 back
+wait_for "Check my link"
 back
-wait_for "Stats"
+wait_for "About"
 tap "Stats"
 wait_for "Google backup"
 shot 4-stats
 back
 tap "About"
+wait_for "Spotted a wrong link"
 shot 5-about
 back
 tap "Privacy"

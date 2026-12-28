@@ -10,7 +10,7 @@ on:
       - apps/web/capacitor.config.ts
       - apps/web/src/native.ts
       - .github/workflows/android.yml
-      - .github/scripts/android_screenshots.sh
+      - .github/scripts/android_*
 
 permissions:
   contents: read
