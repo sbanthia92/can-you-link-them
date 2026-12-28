@@ -130,6 +130,11 @@ tap "Privacy"
 wait_for "Back to the game"
 back
 wait_for "Stats"
+# The same way back, by the page's own link.
+tap "Privacy"
+tap "Back to the game"
+wait_for "Stats"
+shot 6-front-page-again
 adb shell pidof "$APP"
 back
 adb shell dumpsys activity activities >"$OUT/activities.txt"

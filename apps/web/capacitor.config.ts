@@ -10,6 +10,11 @@ const config: CapacitorConfig = {
     contentInset: "never",
     backgroundColor: "#0b1530",
   },
+  android: {
+    // Capacitor's newer bridge sends the first answer after a page load to the page
+    // before it, so coming back from the privacy page the game never got its saved data.
+    useLegacyBridge: true,
+  },
   plugins: {
     // Both are read on Android only.
     SystemBars: { initialViewportFitValueHint: "cover" },
