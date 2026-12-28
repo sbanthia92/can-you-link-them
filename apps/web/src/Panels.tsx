@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, contactLink } from "./contact";
-import { setReminder } from "./native";
+import { setReminder, type Backup } from "./native";
 import { releaseDay, RELEASES } from "./releases";
 import type { Stats } from "./stats";
 
@@ -66,7 +66,12 @@ export function StatsRow({ stats }: { stats: Stats }) {
   );
 }
 
-export function StatsPanel({ stats, cloud = false }: { stats: Stats; cloud?: boolean }) {
+const KEPT: Record<Exclude<Backup, null>, string> = {
+  icloud: "☁️ Synced with iCloud. Your stats follow you to a new iPhone.",
+  google: "☁️ Kept on this phone, and in your Google backup if you have it on.",
+};
+
+export function StatsPanel({ stats, backup = null }: { stats: Stats; backup?: Backup }) {
   const rows: [string, number][] = [
     ["★★★", stats.dist[3]],
     ["★★", stats.dist[2]],
@@ -96,9 +101,7 @@ export function StatsPanel({ stats, cloud = false }: { stats: Stats; cloud?: boo
         ))}
       </div>
       <p className="small" style={{ marginTop: 14 }}>
-        {cloud
-          ? "☁️ Synced with iCloud. Your stats follow you to a new iPhone."
-          : "Kept on this device only."}
+        {backup ? KEPT[backup] : "Kept on this device only."}
       </p>
     </div>
   );

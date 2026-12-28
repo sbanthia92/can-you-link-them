@@ -3,13 +3,14 @@
 Last checked against the code: Dec 23, 2026.
 
 **In short:** the game's data is plain files served by the website. A player's progress stays on their own
-device (and in their own iCloud in the iPhone app). Our only database holds anonymous daily totals.
+device (and in their own iCloud or Google backup in the apps). Our only database holds anonymous daily totals.
 
 | What                                 | Where it lives                                 | Who can see it            |
 | ------------------------------------ | ---------------------------------------------- | ------------------------- |
 | Teammate data and puzzles            | JSON files in this repo, served by the website | Everyone                  |
-| A player's games, stats and settings | Their browser, or the iPhone app's own storage | Only the player           |
-| Copy of the app's saved data         | The player's own iCloud                        | Only the player and Apple |
+| A player's games, stats and settings | Their browser, or the app's own storage        | Only the player           |
+| Copy of the iPhone app's saved data  | The player's own iCloud                        | Only the player and Apple |
+| Copy of the Android app's saved data | The phone's backup to the player's Google account, if it is on | Only the player and Google |
 | Streak and week for the widget       | Shared storage on the iPhone                   | Only the player           |
 | Totals of how each day's puzzle went | Cloudflare D1 database `fiveasidelink-stats`   | Only us                   |
 
@@ -45,7 +46,7 @@ Files in `apps/web/public/data`:
 - **Website:** it asks for the newest files each time it opens. A service worker (`apps/web/sw/sw.js`) keeps a copy of
   the page, the newest pack and all the puzzles, so the game opens offline after one visit. Each new site build
   replaces the old copy.
-- **iPhone app:** the app ships with a copy of the data. Each time it opens, it first asks fiveasidelink.com for the
+- **iPhone and Android apps:** the app ships with a copy of the data. Each time it opens, it first asks fiveasidelink.com for the
   newest files. If that takes over 5 seconds or fails, it uses the copy it shipped with. The newer files are used for
   that session only and are not saved.
 
@@ -59,13 +60,15 @@ Saved as small text entries, by key:
 | `fsl:results`               | One number per finished puzzle: 1 to 3 stars, or 0 for a loss. Stats and streaks are worked out from this. |
 | `fsl:help-seen`             | The player has opened a game, so the first-visit line is hidden.                                           |
 | `fsl:news-seen`             | The last version whose "What's new" pop-up was seen, so it shows only once.                                |
-| `fsl:reminder`              | The daily reminder is on or off (iPhone app only).                                                         |
+| `fsl:reminder`              | The daily reminder is on or off (apps only).                                                               |
 | `fsl:counted:<date>`        | That day was already added to our totals, so it is never counted twice.                                    |
 | `fsl:admin`                 | Admin mode is on in this browser (testing only, never synced).                                             |
 
 - **Website:** kept in the browser's `localStorage`. Clearing the site's data, or using another browser, starts fresh.
 - **iPhone app:** kept in the app's native storage (Capacitor Preferences), which iOS does not clear the way it can
   clear browser storage. It is read once at start, then every change is written straight away.
+- **Android app:** also Capacitor Preferences. Only that file goes into the phone's Google backup, set in
+  `apps/web/android/app/src/main/res/xml`. Android restores it on a new phone or after a reinstall.
 - The website and the app do not share progress.
 - If storage is full or blocked on the website, the game can still be played, but it won't resume.
 

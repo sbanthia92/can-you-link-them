@@ -1,5 +1,5 @@
 /**
- * The iPhone app's native layer (Capacitor). On the website every function
+ * The native layer of the iPhone and Android apps (Capacitor). On the website every function
  * here does nothing or falls back to the browser, so the game code stays the same.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
@@ -9,7 +9,7 @@ import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
 import type { WidgetData } from "./widget";
 
-/** The app's own Swift plugin (ios/App/App/FslNativePlugin.swift): iCloud sync and the widget. */
+/** The iPhone app's own Swift plugin (ios/App/App/FslNativePlugin.swift): iCloud sync and the widget. */
 interface FslNative {
   cloudGetAll(): Promise<{ values: Record<string, string> }>;
   cloudSet(o: { key: string; value: string | null }): Promise<void>;
@@ -20,6 +20,12 @@ const Native = registerPlugin<FslNative>("FslNative");
 export const SITE = "https://fiveasidelink.com/";
 
 export const isApp = (): boolean => Capacitor.isNativePlatform();
+const isIphone = (): boolean => Capacitor.getPlatform() === "ios";
+
+/** Where a player's saved data is kept, besides the device itself. */
+export type Backup = "icloud" | "google" | null;
+/** iPhone: synced with iCloud. Android: the phone's own backup (res/xml/data_extraction_rules.xml). */
+export const backup = (): Backup => (!isApp() ? null : isIphone() ? "icloud" : "google");
 
 /** Keys the game saves (progress, results, settings). */
 const SAVED = /^(fsl:|cylt:)/;
@@ -98,7 +104,7 @@ export function oldGameKeys(keys: string[], keep = CLOUD_GAMES): string[] {
   return games.slice(keep).map(([k]) => k);
 }
 
-/** On the web: the browser's storage. In the app: native storage, synced with iCloud. */
+/** On the web: the browser's storage. In the app: native storage, synced with iCloud on iPhone. */
 export async function openStore(): Promise<SyncStore> {
   if (!isApp()) return localStorage;
   const { keys } = await Preferences.keys();
@@ -111,10 +117,12 @@ export async function openStore(): Promise<SyncStore> {
         if (value !== null) local[k] = value;
       }),
   );
-  const cloud = await Native.cloudGetAll().then(
-    (r) => r.values ?? {},
-    () => null,
-  );
+  const cloud = isIphone()
+    ? await Native.cloudGetAll().then(
+        (r) => r.values ?? {},
+        () => null,
+      )
+    : null;
   const initial = cloud ? mergeSaved(local, cloud) : local;
   if (cloud) {
     for (const [k, v] of Object.entries(initial)) {
@@ -131,13 +139,13 @@ export async function openStore(): Promise<SyncStore> {
   });
 }
 
-/** App only: hands the Home Screen widget its streak and last 7 days. */
+/** iPhone app only: hands the Home Screen widget its streak and last 7 days. */
 export async function updateWidget(data: WidgetData): Promise<void> {
-  if (!isApp()) return;
+  if (!isIphone()) return;
   await Native.setWidget({ json: JSON.stringify(data) }).catch(() => {});
 }
 
-/** The iPhone share sheet in the app; null on the web (the caller falls back). */
+/** The phone's share sheet in the app; null on the web (the caller falls back). */
 export async function nativeShare(text: string): Promise<"shared" | "failed" | null> {
   if (!isApp()) return null;
   try {

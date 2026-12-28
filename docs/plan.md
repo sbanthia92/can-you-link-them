@@ -22,7 +22,7 @@ teammates, with 2 or 3 players in between.
 - The game runs on the device and works offline. The only server code is one small endpoint for the daily totals.
 - No club crests, logos or player photos. Player and club names are plain text.
 - No data from sites that forbid scraping.
-- One shared engine powers the website and the iPhone app.
+- One shared engine powers the website and the phone apps.
 
 ## Game rules
 
@@ -120,11 +120,15 @@ https://fiveasidelink.com/
 - **Hosting:** a Cloudflare Worker (`wrangler.jsonc`) serves the files and `/api/count`.
 - **iPhone app** (`apps/web/ios`): Capacitor around the same website, plus sharing, haptics, saved progress, iCloud
   sync, a 9:00 AM reminder and a Home Screen widget.
+- **Android app** (`apps/web/android`): the same Capacitor wrap, with sharing, haptics, saved progress, the phone's own
+  Google backup and the reminder, which may come a few minutes after 9:00. The phone's back button closes one thing at a
+  time (`src/back.ts`). No Home Screen widget yet.
 - **Workflows** (`.github/workflows`):
   - `ci.yml`: checks on every pull request.
   - `data-teammates.yml`: the weekly data job.
   - `data-pull.yml`: refreshes the player list.
   - `ios.yml`: iPhone test build, started by hand.
+  - `android.yml`: Android test build with emulator screenshots.
   - `release.yml`: App Store release, started by hand.
   - `wikipedia-coverage.yml`: a report only; it changes no game data.
 
@@ -143,7 +147,7 @@ https://fiveasidelink.com/
 | M8 · Web launch         | Live. Left: post in football communities (#63) and check daily players each week against the target of 100 (#64) |
 | M9 · Extra features     | Not started: endless mode (#65, #66), only if players ask                                                        |
 | M10 · iPhone app        | Done, live on the App Store                                                                                      |
-| M11 · Android app       | Not planned for now. Android players use the website                                                             |
+| M11 · Android app       | Test build made. Left: a Google Play account, app signing, the store page and Google's testing rules             |
 
 **App Store versions**
 

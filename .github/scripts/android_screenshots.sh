@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Installs the test APK on an Android emulator, opens it and takes screenshots.
+# Fails if the app doesn't start, crashes, or the back button doesn't work.
+# Usage: android_screenshots.sh <apk> <output folder>
+set -euo pipefail
+APK=$1
+OUT=$2
+APP=com.fiveasidelink.app.test
+IMAGE="system-images;android-36;google_apis;x86_64"
+SDK=${ANDROID_HOME:?}
+PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH"
+mkdir -p "$OUT"
+
+yes 2>/dev/null | sdkmanager --licenses >/dev/null || true
+sdkmanager "platform-tools" "emulator" "$IMAGE" >/dev/null
+echo no | avdmanager create avd --force --name fsl --device pixel_7 --package "$IMAGE"
+emulator -avd fsl -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect \
+  >"$OUT/emulator.log" 2>&1 &
+trap 'adb logcat -d >"$OUT/logcat.txt" 2>/dev/null || true; adb emu kill || true' EXIT
+
+timeout 600 adb wait-for-device
+timeout 600 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb install -r "$APK"
+
+# What is on the screen, as text.
+screen() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb shell cat /sdcard/ui.xml
+}
+wait_for() {
+  for _ in $(seq 40); do
+    if grep -q -- "$1" <<<"$(screen || true)"; then return 0; fi
+    sleep 2
+  done
+  echo "Never saw \"$1\" on the screen." >&2
+  adb exec-out screencap -p >"$OUT/failed.png"
+  return 1
+}
+# Taps the first thing whose text or label starts with $1.
+tap() {
+  wait_for "=\"$1"
+  local xy
+  xy=$(screen | python3 -c '
+import re, sys
+import xml.etree.ElementTree as ET
+xml = sys.stdin.read()
+for n in ET.fromstring(xml[xml.index("<"):]).iter("node"):
+    if n.get("text", "").startswith(sys.argv[1]) or n.get("content-desc", "").startswith(sys.argv[1]):
+        x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", n.get("bounds")))
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+' "$1")
+  # shellcheck disable=SC2086
+  adb shell input tap $xy
+  sleep 2
+}
+shot() { adb exec-out screencap -p >"$OUT/$1.png"; }
+back() {
+  adb shell input keyevent KEYCODE_BACK
+  sleep 2
+}
+
+adb shell am start -W -n "$APP/com.fiveasidelink.app.MainActivity"
+wait_for "Play"
+shot 1-front-page
+tap "Play"
+wait_for "Check my link"
+shot 2-pitch
+tap "Player 1"
+adb shell input text "messi"
+sleep 2
+shot 3-search
+# Back: the keyboard, then search, then the pitch, then out of the app.
+back
+if grep -q "Close search" <<<"$(screen)"; then back; fi
+wait_for "Check my link"
+back
+wait_for "Stats"
+tap "Stats"
+wait_for "Google backup"
+shot 4-stats
+back
+tap "About"
+shot 5-about
+back
+tap "Privacy"
+wait_for "Back to the game"
+back
+wait_for "Stats"
+adb shell pidof "$APP"
+back
+adb shell dumpsys activity activities >"$OUT/activities.txt"
+if grep "ResumedActivity" "$OUT/activities.txt" | grep "$APP"; then
+  echo "Back on the front page should leave the app." >&2
+  exit 1
+fi
+adb logcat -d >"$OUT/logcat.txt"
+if grep -A2 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep "$APP"; then
+  echo "The app crashed." >&2
+  exit 1
+fi

@@ -1,0 +1,64 @@
+name: Android test app
+
+# Builds an APK that installs straight onto an Android phone, then opens it on an
+# emulator and takes screenshots. Both are under "Artifacts" on the run's page.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - apps/web/android/**
+      - apps/web/capacitor.config.ts
+      - apps/web/src/native.ts
+      - .github/workflows/android.yml
+      - .github/scripts/android_screenshots.sh
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+      - name: Build the website and copy it into the Android project
+        working-directory: apps/web
+        run: |
+          pnpm build
+          npx cap sync android
+      - name: Keep the test key, so a new test build installs over the last one
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: android-test-key
+      - name: Build the APK (build number = run number)
+        working-directory: apps/web/android
+        run: |
+          ./gradlew assembleDebug -PbuildNumber=${{ github.run_number }}
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/five-a-side-link-test.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-a-side-link-test-apk
+          path: ${{ runner.temp }}/five-a-side-link-test.apk
+      - name: Open it on an emulator and take screenshots
+        run: |
+          # GitHub's Linux machines have hardware emulation, but it needs switching on.
+          sudo chmod 666 /dev/kvm
+          bash .github/scripts/android_screenshots.sh "$RUNNER_TEMP/five-a-side-link-test.apk" "$RUNNER_TEMP/screens"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-screenshots
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: ignore

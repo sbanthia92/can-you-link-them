@@ -17,7 +17,7 @@ import {
 } from "@cylt/engine";
 import { dayLink } from "./admin";
 import { reportLink } from "./contact";
-import { buzz, setReminder, updateWidget } from "./native";
+import { backup, buzz, setReminder, updateWidget } from "./native";
 import { ChallengeStrip, Home } from "./Home";
 import { Icon, Logo, Stars } from "./icons";
 import { Pitch } from "./Pitch";
@@ -42,7 +42,7 @@ interface Props {
   shareUrl?: string;
   /** Admin mode: replay and jump between days (see admin.ts). */
   admin?: boolean;
-  /** Running inside the iPhone app: haptics and the daily reminder. */
+  /** Running inside the iPhone or Android app: haptics and the daily reminder. */
   app?: boolean;
   /** Data pack version, for problem reports. */
   dataVersion?: number;
@@ -260,7 +260,7 @@ export function Play({
       )}
       {panel === "stats" && (
         <Sheet title="Stats" onClose={closePanel}>
-          <StatsPanel stats={stats} cloud={app} />
+          <StatsPanel stats={stats} backup={backup()} />
         </Sheet>
       )}
     </>
