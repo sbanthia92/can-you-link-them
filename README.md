@@ -43,6 +43,8 @@ To test in a browser, add `?admin=on` to the address: you can replay a puzzle an
 - **iPhone test build:** run "iOS app to TestFlight" by hand.
 - **Android test build:** the "Android test app" workflow builds an installable APK and takes screenshots on an
   emulator. It runs on pull requests that touch the Android app, or by hand.
+- **Google Play build:** run "Android app for Google Play" by hand, then upload the bundle in Play Console. Raise
+  `versionName` in `apps/web/android/app/build.gradle` first, to match the iPhone version.
 - **App Store release:** started by hand, never on a merge. In this order:
   1. Raise the app version (`MARKETING_VERSION` in the Xcode project), and add the version to
      `apps/web/src/releases.ts`. Test it with an iPhone test build.

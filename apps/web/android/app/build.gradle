@@ -26,8 +26,8 @@ android {
             versionNameSuffix "-test"
         }
         release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Same code as the test build, so what the emulator checks is what players get.
+            minifyEnabled false
         }
     }
 }

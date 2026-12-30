@@ -1,0 +1,54 @@
+name: Android app for Google Play
+
+# Builds the signed app bundle that is uploaded to Google Play by hand, in Play Console.
+# Run it by hand from the Actions tab; the bundle is under "Artifacts" on the run's page.
+# Needs repo secrets: ANDROID_UPLOAD_KEY (the upload key, a .p12 file as base64)
+# and ANDROID_UPLOAD_PASSWORD. Google keeps the key that signs what players install.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+      - name: Build the website and copy it into the Android project
+        working-directory: apps/web
+        run: |
+          pnpm build
+          npx cap sync android
+      - name: Build the bundle (build number = run number)
+        working-directory: apps/web/android
+        run: ./gradlew bundleRelease -PbuildNumber=${{ github.run_number }}
+      - name: Sign it with the upload key
+        env:
+          ANDROID_UPLOAD_KEY: ${{ secrets.ANDROID_UPLOAD_KEY }}
+          ANDROID_UPLOAD_PASSWORD: ${{ secrets.ANDROID_UPLOAD_PASSWORD }}
+        run: |
+          KEY="$RUNNER_TEMP/upload.p12"
+          OUT="$RUNNER_TEMP/five-a-side-link-${{ github.run_number }}.aab"
+          trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$ANDROID_UPLOAD_KEY" | base64 -d > "$KEY"
+          jarsigner -keystore "$KEY" -storetype PKCS12 -storepass:env ANDROID_UPLOAD_PASSWORD \
+            -signedjar "$OUT" apps/web/android/app/build/outputs/bundle/release/app-release.aab upload
+          # jarsigner -verify also passes on an unsigned file, so look for its answer.
+          jarsigner -verify "$OUT" | tee /dev/stderr | grep -q "jar verified"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-a-side-link-google-play
+          path: ${{ runner.temp }}/five-a-side-link-*.aab
