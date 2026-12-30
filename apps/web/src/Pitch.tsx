@@ -1,6 +1,7 @@
 /** The chain drawn on a pitch: start at the top, end at the bottom, passes in between. */
 import { getPlayer, type Pack } from "@cylt/engine";
 import { Icon } from "./icons";
+import type { Special } from "./special";
 import {
   initials,
   passHeight,
@@ -18,9 +19,11 @@ export function Pitch(props: {
   /** The empty slot to fill next, or -1. */
   nextSlot: number;
   over: boolean;
+  /** Set on the day of a big game: the start and end wear their club's colour. */
+  special?: Special | null;
   onOpen: (slot: number) => void;
 }) {
-  const { pack, chain, links, nextSlot, over, onOpen } = props;
+  const { pack, chain, links, nextSlot, over, special, onOpen } = props;
   const spots = pitchSpots(chain.length);
   const last = chain.length - 1;
   const names = chain.map((c) => (c.id ? (getPlayer(pack, c.id)?.name ?? c.id) : null));
@@ -52,6 +55,7 @@ export function Pitch(props: {
             const { x, y } = spots[k]!;
             const end = k === 0 || k === last;
             const name = names[k] ?? null;
+            const side = k === 0 ? special?.start : k === last ? special?.end : undefined;
             const into = k > 0 ? links[k - 1]! : null;
             const look = name
               ? over && !end
@@ -65,15 +69,19 @@ export function Pitch(props: {
               : k === 0
                 ? links[0]?.text
                   ? "" // the club takes its place
-                  : "Start"
+                  : (side?.club ?? "Start")
                 : k === last
-                  ? "End"
+                  ? (side?.club ?? "End")
                   : name
                     ? ""
                     : `Player ${item.slot! + 1}`;
             const body = (
               <>
-                <span className={look} aria-hidden="true">
+                <span
+                  className={look}
+                  style={side && { background: side.color, color: side.text }}
+                  aria-hidden="true"
+                >
                   {name ? initials(name) : <Icon name="plus" size={20} />}
                 </span>
                 <span className="tag">

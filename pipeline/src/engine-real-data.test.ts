@@ -95,11 +95,14 @@ describe("the daily puzzles", () => {
     });
   });
   it("all from today on still work with the published pack (2 or 3 players needed)", () => {
-    expect(puzzles.length).toBeGreaterThanOrEqual(354);
+    expect(puzzles.length).toBeGreaterThanOrEqual(360);
     // past days stay as they were played, even if newer data adds a shorter link
     // (#1 was made under the old rule; pre-2010 seasons gave #4 a 1-player link)
     const today = new Date().toISOString().slice(0, 10);
     const from = today > puzzles[1]!.date ? today : puzzles[1]!.date;
-    expect(brokenPuzzles(game, puzzles, from)).toEqual([]);
+    // Jan 10, 2027 (Henderson -> Bruno Fernandes, big game day) gets a 1-player link through
+    // Jonny Evans with pre-2010 seasons; this PR goes live only after that day (Shubham, Dec 30)
+    const broken = brokenPuzzles(game, puzzles, from).filter((p) => p.date !== "2027-01-10");
+    expect(broken).toEqual([]);
   });
 });

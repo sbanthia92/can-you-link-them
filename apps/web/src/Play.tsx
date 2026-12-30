@@ -26,6 +26,7 @@ import { unseenNews } from "./releases";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
+import { specialOf, withSpecial, type Special } from "./special";
 import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
 import { loadGame, saveGame } from "./storage";
@@ -53,6 +54,8 @@ interface Props {
 const HELP_SEEN = "fsl:help-seen";
 /** The last version whose pop-up this player saw. */
 const NEWS_SEEN = "fsl:news-seen";
+/** The last big-game day whose pop-up this player saw. */
+const BIG_GAME_SEEN = "fsl:big-game-seen";
 const safeGet = (store: Pick<Storage, "getItem">, key: string) => {
   try {
     return store.getItem(key);
@@ -93,12 +96,25 @@ export function Play({
   // The app opens on the front page; a tap on the card opens the pitch.
   const [view, setView] = useState<"home" | "game">("home");
   const [firstVisit, setFirstVisit] = useState(() => !!store && !safeGet(store, HELP_SEEN));
+  const special = specialOf(puzzle);
+  // On the day of a big game, a pop-up says so the first time the game opens.
+  const [bigGame, setBigGame] = useState(
+    () =>
+      !!store &&
+      !!special &&
+      game.status === "playing" &&
+      safeGet(store, BIG_GAME_SEEN) !== puzzle.date,
+  );
+  const closeBigGame = () => {
+    if (store) safeSet(store, BIG_GAME_SEEN, puzzle.date);
+    setBigGame(false);
+  };
   // Big news shows once, on the front page. A new player has nothing to catch up on.
   // For testing, `?news=on` shows it every time.
   const [news, setNews] = useState(() =>
     new URLSearchParams(location.search).get("news") === "on"
       ? unseenNews(null)
-      : store && !firstVisit
+      : store && !firstVisit && !bigGame // one pop-up a visit: news waits for the next
         ? unseenNews(safeGet(store, NEWS_SEEN))
         : null,
   );
@@ -318,10 +334,42 @@ export function Play({
         </header>
         <main className="play">
           {adminBar}
-          <Home pack={pack} game={game} now={now} firstVisit={firstVisit} onPlay={openGame} />
+          <Home
+            pack={pack}
+            game={game}
+            special={special}
+            now={now}
+            firstVisit={firstVisit}
+            onPlay={openGame}
+          />
         </main>
         <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />
         {sheets}
+        {bigGame && special && (
+          <Popup label="Big game day" onClose={closeBigGame}>
+            <div className="big-clubs" aria-hidden="true">
+              {[special.start, special.end].map((side) => (
+                <span key={side.club} style={{ background: side.color, color: side.text }}>
+                  {side.club}
+                </span>
+              ))}
+            </div>
+            <h2>It&apos;s a big game day!</h2>
+            <p>
+              {special.start.club} play {special.end.club} today, so here&apos;s a special edition:
+              link a current player from each club.
+            </p>
+            <button
+              className="btn primary"
+              onClick={() => {
+                closeBigGame();
+                openGame();
+              }}
+            >
+              Let&apos;s play
+            </button>
+          </Popup>
+        )}
         {news?.popup && (
           <Popup label="What's new" onClose={closeNews}>
             <h2>{news.popup.title}</h2>
@@ -368,6 +416,7 @@ export function Play({
             links={links}
             nextSlot={nextSlot}
             over={over}
+            special={special}
             onOpen={setActive}
           />
         </section>
@@ -414,7 +463,7 @@ export function Play({
             {over ? (
               <>
                 {store && <StatsRow stats={stats} />}
-                <ShareBox game={game} shareUrl={shareUrl} setToast={setToast} />
+                <ShareBox game={game} special={special} shareUrl={shareUrl} setToast={setToast} />
               </>
             ) : (
               <>
@@ -460,7 +509,14 @@ export function Play({
       )}
       {showShorter && shorter && (
         <Sheet title={shorterTitle} onClose={() => setShowShorter(false)}>
-          <Pitch pack={pack} {...answerViews(pack, shorter)} nextSlot={-1} over onOpen={() => {}} />
+          <Pitch
+            pack={pack}
+            {...answerViews(pack, shorter)}
+            nextSlot={-1}
+            over
+            special={special}
+            onOpen={() => {}}
+          />
         </Sheet>
       )}
       {confirmHint && !over && (
@@ -679,9 +735,14 @@ function Result(props: { game: Game; fewer: number | null; onFewer: () => void }
   );
 }
 
-function ShareBox(props: { game: Game; shareUrl?: string; setToast: (t: string) => void }) {
-  const { game, shareUrl, setToast } = props;
-  const text = shareText(game, shareUrl);
+function ShareBox(props: {
+  game: Game;
+  special: Special | null;
+  shareUrl?: string;
+  setToast: (t: string) => void;
+}) {
+  const { game, special, shareUrl, setToast } = props;
+  const text = withSpecial(shareText(game, shareUrl), special);
   const said = (r: string) =>
     setToast(
       r === "copied" ? "✓ Copied to clipboard" : r === "failed" ? "Couldn't copy. Try Share." : "",
@@ -689,7 +750,7 @@ function ShareBox(props: { game: Game; shareUrl?: string; setToast: (t: string) 
   return (
     <>
       <pre className="share" aria-label="Share preview">
-        {shareText(game)}
+        {withSpecial(shareText(game), special)}
       </pre>
       <button className="btn primary" onClick={async () => said(await shareResult(text))}>
         <Icon name="share" size={18} />

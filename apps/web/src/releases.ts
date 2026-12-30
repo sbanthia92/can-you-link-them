@@ -4,7 +4,7 @@
  */
 export interface Release {
   version: string;
-  /** The day it went live, "YYYY-MM-DD". Left out until then. */
+  /** The day it was sent to Apple for review (Pacific time), "YYYY-MM-DD". Left out until then. */
   date?: string;
   notes: string[];
   /** Only for big news: said once in a pop-up. Small fixes leave this out. */
@@ -13,7 +13,12 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.6",
+    notes: ["Big game days: when two big clubs meet, the puzzle links a current player from each."],
+  },
+  {
     version: "1.5",
+    date: "2026-12-27",
     notes: [
       "The hint now follows the players you've already picked.",
       "Fixed the country or name of 147 players.",

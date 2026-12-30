@@ -657,6 +657,53 @@ describe("Front page", () => {
     expect(screen.getByText("You linked them.")).toBeTruthy();
   });
 
+  const special = {
+    competition: "Cup",
+    start: { club: "Dortmund", color: "#111111", text: "#ffffff" },
+    end: { club: "Barcelona", color: "#eeeeee", text: "#111111" },
+  };
+  const day = { ...puzzle, special };
+
+  it("shows the match and the clubs on the day of a big game, and in the shared text", async () => {
+    const user = userEvent.setup();
+    renderPlay(<Play pack={pack} puzzle={day} now={now} />);
+    expect(screen.getByRole("heading", { name: "Dortmund vs Barcelona" })).toBeTruthy();
+    expect(card()).toContain("Big game day");
+    expect(card()).toContain("Start · Dortmund");
+    expect(card()).toContain("End · Barcelona");
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    const pitch = screen.getByRole("region", { name: "Pitch" }).textContent;
+    expect(pitch).toContain("Dortmund");
+    expect(pitch).toContain("Barcelona");
+    await pick(user, 1, "alpha ace", "Alpha Ace");
+    await pick(user, 2, "mid man", "Mid Man");
+    await pick(user, 3, "carl close", "Carl Close");
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+    expect(screen.getByLabelText("Share preview").textContent).toMatch(
+      /^Five-a-Side Link · Jan 1\nBig game: Dortmund vs Barcelona\n⭐⭐⭐/,
+    );
+  });
+
+  it("opens with a pop-up on the day of a big game, once, and never on a normal day", async () => {
+    const user = userEvent.setup();
+    const pop = () => screen.queryByRole("alertdialog");
+    const store = memory();
+    renderPlay(<Play pack={pack} puzzle={day} now={now} store={store} />);
+    // one pop-up only: the news waits for the next visit
+    expect(pop()!.textContent).toContain("Dortmund play Barcelona today");
+    await user.click(screen.getByRole("button", { name: "Let's play" }));
+    expect(screen.getByRole("region", { name: "Pitch" })).toBeTruthy();
+    cleanup();
+    store.setItem("fsl:news-seen", unseenNews(null)!.version);
+    renderPlay(<Play pack={pack} puzzle={day} now={now} store={store} />);
+    expect(pop()).toBeNull();
+    cleanup();
+    const other = memory();
+    other.setItem("fsl:news-seen", unseenNews(null)!.version);
+    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={other} />);
+    expect(pop()).toBeNull();
+  });
+
   it("says when you gave up", async () => {
     const user = userEvent.setup();
     const store = memory();
