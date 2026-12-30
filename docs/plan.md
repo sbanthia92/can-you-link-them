@@ -72,7 +72,7 @@ One puzzle a day, the same for everyone: link the start player to the end player
 ## Daily puzzles
 
 `pnpm --filter @cylt/pipeline puzzles` adds days to `apps/web/public/data/puzzles.json`. It is filled up to
-Dec 2, 2027.
+Dec 8, 2027.
 
 - Start and end players come from the 400 most viewed players on English Wikipedia with a page in 40 or more languages.
 - Each one started their senior career in 2010-11 or later and played for a Premier League club or one of 10 other
@@ -82,6 +82,14 @@ Dec 2, 2027.
 - Every 7th puzzle includes a player whose first season in our data is 2020-21 or later.
 - `puzzles:review` prints the next 30 with an answer and lists any that new data broke. `puzzles --fix-broken` swaps
   only those days.
+- On 6 big game days (Jan 10 to May 9, 2027), a hand-picked pair links a current player from each club. A `special` entry
+  in `puzzles.json` turns on the pop-up, the badge and the club colors. These pairs can break the popularity and 2010-11
+  debut rules, not the link rule.
+- Each club has one color and one text color, the same in every big game. If the two clubs look alike, the away club's
+  two colors swap, like an away kit.
+- For 30 days before and after a big game, other puzzles leave out both clubs' current players. Making room for that
+  brought some players back sooner than 30 days, but never sooner than 21.
+- Check each big game pair again a week before its match: the date can move, and so can the players.
 
 The first few days were made with earlier rules. The exact lists are in `pipeline/src/puzzles/puzzles.ts`.
 
@@ -161,7 +169,7 @@ game see that once, on the front page.
 1. Smart hint that follows the player's picks, for version 1.5 (#151, PR 161).
 2. Older seasons, from 2005-06 (PR 154), then from 2000-01.
 
-**Later ideas:** big-game puzzles the day before a derby or final, a page with the last 7 days, an email report from the
+**Later ideas:** a page with the last 7 days, an email report from the
 weekly data job (#138), national team teammates (#91), Game Center and Siri.
 
 ## Working rules

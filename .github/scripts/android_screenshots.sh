@@ -101,6 +101,7 @@ back() {
 
 adb shell am start -W -n "$APP/com.fiveasidelink.app.MainActivity"
 wait_for "Play"
+sleep 2 # the words are there a moment before they are drawn
 shot 1-front-page
 tap "Play"
 wait_for "Check my link"
@@ -142,6 +143,37 @@ if grep "ResumedActivity" "$OUT/activities.txt" | grep "$APP"; then
   echo "Back on the front page should leave the app." >&2
   exit 1
 fi
+
+# The day of a big game: the pop-up shows once, and Back closes it.
+open_again() {
+  adb shell am force-stop "$APP"
+  adb shell am start -W -n "$APP/com.fiveasidelink.app.MainActivity"
+  wait_for "Chelsea vs Man United"
+  sleep 2
+}
+no_popup() {
+  if page | grep "a big game day!"; then
+    echo "The big game pop-up should be gone." >&2
+    exit 1
+  fi
+}
+adb root
+adb wait-for-device
+adb shell settings put global auto_time 0
+adb shell date 011012002027.00
+open_again
+wait_for "a big game day!"
+shot 7-big-game-pop-up
+back
+wait_for "Chelsea vs Man United"
+no_popup
+shot 8-big-game-front-page
+open_again
+no_popup
+tap "Play"
+wait_for "Check my link"
+shot 9-big-game-pitch
+
 adb logcat -d >"$OUT/logcat.txt"
 if grep -A2 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep "$APP"; then
   echo "The app crashed." >&2

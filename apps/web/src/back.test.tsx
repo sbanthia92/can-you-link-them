@@ -33,6 +33,33 @@ describe("Android's back button", () => {
     expect(back()).toBe(false);
   });
 
+  it("closes the big game pop-up, then leaves, and the pop-up stays away", () => {
+    const side = { color: "#111111", text: "#ffffff" };
+    const special = {
+      competition: "Cup",
+      start: { club: "Dortmund", ...side },
+      end: { club: "Barcelona", ...side },
+    };
+    localStorage.clear();
+    const day = () =>
+      render(
+        <Play
+          pack={pack}
+          puzzle={{ ...puzzle, special } as typeof puzzle}
+          now={() => new Date(2027, 0, 1, 12)}
+          store={localStorage}
+        />,
+      );
+    day();
+    expect(screen.getByRole("alertdialog", { name: "Big game day" })).toBeTruthy();
+    expect(back()).toBe(true);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(back()).toBe(false);
+    cleanup();
+    day();
+    expect(screen.queryByRole("alertdialog", { name: "Big game day" })).toBeNull();
+  });
+
   it("goes from the release log to About to the front page", () => {
     open();
     click("About");
