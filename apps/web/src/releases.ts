@@ -13,6 +13,10 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.6",
+    notes: ["Big game days: when two big clubs meet, the puzzle links a current player from each."],
+  },
+  {
     version: "1.5",
     date: "2026-12-27",
     notes: [
