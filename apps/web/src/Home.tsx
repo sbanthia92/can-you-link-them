@@ -3,6 +3,7 @@ import { getPlayer, type Game, type Pack } from "@cylt/engine";
 import { useEffect, useState } from "react";
 import { untilMidnight } from "./data";
 import { Stars } from "./icons";
+import { matchName, type Special, type SpecialSide } from "./special";
 import { detailLine, starsShown } from "./view";
 
 /** The top of the card, on the front page and over the pitch, with a countdown to midnight. */
@@ -27,12 +28,14 @@ export function ChallengeStrip({ over, now }: { over: boolean; now: () => Date }
 export function Home(props: {
   pack: Pack;
   game: Game;
+  /** Set on the day of a big game. */
+  special?: Special | null;
   now: () => Date;
   /** First visit: say how to play in one line. */
   firstVisit: boolean;
   onPlay: () => void;
 }) {
-  const { pack, game, now, firstVisit, onPlay } = props;
+  const { pack, game, special, now, firstVisit, onPlay } = props;
   const over = game.status !== "playing";
   const started = game.history.length > 0 || game.hint !== null || game.submissions.length > 0;
   const stars = starsShown(game);
@@ -40,12 +43,19 @@ export function Home(props: {
     <div className="home">
       <section className="card" aria-label="Today's challenge">
         <ChallengeStrip over={over} now={now} />
-        <div className="matchup">
-          <Side pack={pack} id={game.puzzle.start} label="Start" />
+        {special && (
+          <div className="fixture">
+            <span className="big-day">Big game day</span>
+            <h2>{matchName(special)}</h2>
+            <p>{special.competition}</p>
+          </div>
+        )}
+        <div className={special ? "matchup special" : "matchup"}>
+          <Side pack={pack} id={game.puzzle.start} label="Start" side={special?.start} />
           <div className="to" aria-hidden="true">
             TO
           </div>
-          <Side pack={pack} id={game.puzzle.end} label="End" />
+          <Side pack={pack} id={game.puzzle.end} label="End" side={special?.end} />
         </div>
         {over && (
           <div className="home-result">
@@ -71,11 +81,12 @@ export function Home(props: {
   );
 }
 
-function Side({ pack, id, label }: { pack: Pack; id: string; label: string }) {
+function Side(props: { pack: Pack; id: string; label: string; side?: SpecialSide }) {
+  const { pack, id, label, side } = props;
   const p = getPlayer(pack, id);
   return (
-    <div>
-      <div className="side-label">{label}</div>
+    <div style={side && { background: side.color, color: side.text }}>
+      <div className="side-label">{side ? `${label} · ${side.club}` : label}</div>
       <div className="side-name">{p?.name ?? id}</div>
       <div className="side-detail">{p ? detailLine(p) : ""}</div>
     </div>
