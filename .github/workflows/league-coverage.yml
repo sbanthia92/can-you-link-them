@@ -1,0 +1,44 @@
+name: League coverage check
+
+# Report only: how complete API-Football is for Portugal, the Netherlands and Turkey.
+# Changes no game data and commits nothing. The report is on the run's page.
+# Needs the repo secret API_FOOTBALL_KEY.
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "pipeline/src/leagues/**"
+      - ".github/workflows/league-coverage.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      AF_MAX_CALLS: "4000"
+      AF_GAP_MS: "250"
+      REPORT: league-coverage.md
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Restore API cache (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: pipeline/.cache/apifootball
+          key: apifootball-${{ github.run_id }}
+          restore-keys: apifootball-
+      - run: pnpm --filter @cylt/pipeline exec tsx src/leagues/coverage-run.ts
+      - run: cat pipeline/league-coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: league-coverage
+          path: pipeline/league-coverage.md
