@@ -1,29 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { compare, competitions, fsRows, isoBirth, playedInMatches, samePerson } from "./compare";
-
-const tr = (...c: string[]) => `<tr>${c.map((x) => `<td x="1">${x}</td>`).join("")}</tr>`;
-const row = (name: string, born: string) => tr("1", name, "TUR", "M", "1.8", "76", `\n${born}`);
-
-describe("FootballSquads pages", () => {
-  it("reads names, birth dates and who left", () => {
-    const page =
-      row("Name", "x") +
-      row("Murat&nbsp;Tosun", "26-02-84") +
-      row("", "") +
-      "Players no longer at this club" +
-      row("New Kid", "01-02-05");
-    expect(fsRows(page)).toEqual([
-      { name: "Murat Tosun", born: "1984-02-26", left: false },
-      { name: "New Kid", born: "2005-02-01", left: true },
-    ]);
-  });
-  it("turns a short date round", () => {
-    expect([isoBirth("04-03-85"), isoBirth("n/a")]).toEqual(["1985-03-04", null]);
-  });
-});
+import { compare, competitions, playedInMatches, samePerson } from "./compare";
 
 describe("compare", () => {
-  const f = (name: string, born: string | null = null, left = false) => ({ name, born, left });
+  const f = (name: string, born = "1980-01-01") => ({ name, born });
   const a = (name: string, born: string | null, played = true) => ({ name, born, played });
   it("matches on birth date or last name", () => {
     expect(samePerson(f("Alex", "1990-01-01"), a("A. Souza", "1990-01-01"))).toBe(true);
@@ -32,11 +11,8 @@ describe("compare", () => {
   });
   it("sorts players into played, unused and missing", () => {
     expect(
-      compare(
-        [f("A One"), f("B Two"), f("C Three", null, true)],
-        [a("One", null), a("Two", null, false)],
-      ),
-    ).toEqual({ played: ["A One"], unused: ["B Two"], missing: ["C Three (left)"] });
+      compare([f("A One"), f("B Two"), f("C Three")], [a("One", null), a("Two", null, false)]),
+    ).toEqual({ played: ["A One"], unused: ["B Two"], missing: ["C Three"] });
   });
 });
 

@@ -1,6 +1,6 @@
 name: League coverage check
 
-# Report only: checks the gaps (Turkey 2010-11, Estrela da Amadora) and how far back European leagues go.
+# Report only: checks the gaps (Turkey 2010-11, Estrela da Amadora) and the player lists before 2010-11.
 # Changes no game data and commits nothing. The report is in the run's log.
 # Needs the repo secret API_FOOTBALL_KEY.
 on:
@@ -35,4 +35,4 @@ jobs:
           path: pipeline/.cache/apifootball
           key: apifootball-${{ github.run_id }}
           restore-keys: apifootball-
-      - run: pnpm --filter @cylt/pipeline exec tsx src/leagues/europe-run.ts
+      - run: pnpm --filter @cylt/pipeline exec tsx src/leagues/lists-run.ts

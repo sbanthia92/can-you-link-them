@@ -1,41 +1,13 @@
-/** Comparing API-Football lists with FootballSquads pages. Pure functions, no network. */
+/** Comparing API-Football lists with FootballSquads squads. Pure functions, no network. */
 import { friendly } from "../apifootball/season";
 import type { SeasonStat } from "../apifootball/season";
 import { plain } from "./gaps";
 
-export interface FsRow {
+/** One of our players in a FootballSquads squad (matched by birth date and name beforehand). */
+export interface Ours {
   name: string;
   /** "1985-03-04" */
-  born: string | null;
-  /** Listed under "no longer at this club". */
-  left: boolean;
-}
-
-/** "04-03-85" → "1985-03-04" (years up to 20 are 20xx: no one here was born before 1921). */
-export function isoBirth(d: string): string | null {
-  const m = /^(\d\d)-(\d\d)-(\d\d)$/.exec(d.trim());
-  return m ? `${Number(m[3]) > 20 ? 19 : 20}${m[3]}-${m[2]}-${m[1]}` : null;
-}
-
-/** Every player row on a FootballSquads club page. */
-export function fsRows(page: string): FsRow[] {
-  const cut = page.search(/no longer at this club/i);
-  const out: FsRow[] = [];
-  for (const m of page.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const cells = [...m[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) =>
-      c[1]!
-        .replace(/<[^>]+>/g, "")
-        .replace(/&nbsp;/g, " ")
-        .replace(/&#39;/g, "'")
-        .replace(/\s+/g, " ")
-        .trim(),
-    );
-    const name = cells[1];
-    if (cells.length < 6 || !name || name === "Name") continue;
-    const born = cells.map(isoBirth).find((b) => b) ?? null;
-    out.push({ name, born, left: cut !== -1 && m.index > cut });
-  }
-  return out;
+  born: string;
 }
 
 export interface ApiPlayer {
@@ -51,9 +23,9 @@ const lastWord = (s: string) =>
     .split(/\s+/)
     .pop()!;
 
-/** Same birth date, or same last name when a birth date is missing or differs. */
-export const samePerson = (f: FsRow, a: ApiPlayer): boolean =>
-  (!!f.born && f.born === a.born) || lastWord(f.name) === lastWord(a.name);
+/** Same birth date or same last name: loose on purpose, so "missing" means really not there. */
+export const samePerson = (f: Ours, a: ApiPlayer): boolean =>
+  f.born === a.born || lastWord(f.name) === lastWord(a.name);
 
 export interface Compared {
   /** On both, and the API says he played. */
@@ -63,13 +35,11 @@ export interface Compared {
   /** On FootballSquads only: a possible hole in the API. */
   missing: string[];
 }
-export function compare(fs: FsRow[], api: ApiPlayer[]): Compared {
+export function compare(fs: Ours[], api: ApiPlayer[]): Compared {
   const out: Compared = { played: [], unused: [], missing: [] };
   for (const f of fs) {
     const hit = api.filter((a) => samePerson(f, a));
-    (!hit.length ? out.missing : hit.some((a) => a.played) ? out.played : out.unused).push(
-      f.left ? `${f.name} (left)` : f.name,
-    );
+    (!hit.length ? out.missing : hit.some((a) => a.played) ? out.played : out.unused).push(f.name);
   }
   return out;
 }
