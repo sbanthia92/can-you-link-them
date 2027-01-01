@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PlayerRow } from "./coverage";
 import {
+  LATER_LEAGUES,
   NEW_LEAGUES,
   checkClubSeason,
   leagueAnswer,
@@ -51,6 +52,9 @@ describe("report", () => {
   });
   it("knows Turkey's club count changed", () => {
     expect([2010, 2020, 2022, 2025].map(NEW_LEAGUES[2]!.clubs)).toEqual([18, 21, 19, 18]);
+  });
+  it("knows Belgium had 18 clubs for three seasons", () => {
+    expect([2019, 2020, 2022, 2023].map(LATER_LEAGUES[0]!.clubs)).toEqual([16, 18, 18, 16]);
   });
   it("answers yes, not all or no", () => {
     const two = { ...NEW_LEAGUES[1]!, clubs: () => 1 };

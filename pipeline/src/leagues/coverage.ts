@@ -25,6 +25,16 @@ export const NEW_LEAGUES: League[] = [
     clubs: (season) => ({ 2020: 21, 2021: 20, 2022: 19, 2023: 20, 2024: 19 })[season] ?? 18,
   },
 ];
+/** Next in line after those three. */
+export const LATER_LEAGUES: League[] = [
+  {
+    id: 144,
+    name: "Jupiler Pro League",
+    country: "Belgium",
+    clubs: (season) => (season >= 2020 && season <= 2022 ? 18 : 16),
+  },
+  { id: 179, name: "Premiership", country: "Scotland", clubs: () => 12 },
+];
 /** Already in the game: shows what "normal" looks like in the same source. */
 export const BASELINE: League = { id: 135, name: "Serie A", country: "Italy", clubs: () => 20 };
 

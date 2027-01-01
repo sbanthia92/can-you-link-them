@@ -1,6 +1,6 @@
 name: League coverage check
 
-# Report only: checks the gaps (Turkey 2010-11, Estrela da Amadora) and the player lists before 2010-11.
+# Report only: what API-Football is missing, for the one data release planned for January.
 # Changes no game data and commits nothing. The report is in the run's log.
 # Needs the repo secret API_FOOTBALL_KEY.
 on:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 60
     env:
       API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-      AF_MAX_CALLS: "1500"
+      AF_MAX_CALLS: "3000"
       AF_GAP_MS: "250"
     steps:
       - uses: actions/checkout@v4
@@ -35,4 +35,4 @@ jobs:
           path: pipeline/.cache/apifootball
           key: apifootball-${{ github.run_id }}
           restore-keys: apifootball-
-      - run: pnpm --filter @cylt/pipeline exec tsx src/leagues/lists-run.ts
+      - run: pnpm --filter @cylt/pipeline exec tsx src/leagues/one-release-run.ts
