@@ -11,7 +11,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSquadPack, loadPack } from "@cylt/engine";
 import { cloneElement, type ReactElement } from "react";
-import { pack, puzzle } from "./fixture.test-util";
+import { pack, puzzle, recordingCanvas } from "./fixture.test-util";
 import { Play } from "./Play";
 import { RELEASES, unseenNews } from "./releases";
 
@@ -726,7 +726,7 @@ describe("Front page", () => {
   });
 });
 
-describe("Referee's check and team photo", () => {
+describe("The show between an answer and its result", () => {
   // Frames come from here, 100 ms apart, so a 15-second show takes a moment.
   let clock = 0;
   let frames: FrameRequestCallback[] = [];
@@ -734,8 +734,17 @@ describe("Referee's check and team photo", () => {
     clock = 0;
     frames = [];
     vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => frames.push(f));
+    vi.stubGlobal("cancelAnimationFrame", () => (frames = []));
+    const { context, words } = recordingCanvas();
+    written = words;
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(context as never);
   });
-  afterEach(() => void vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+  let written: Set<string>;
+  const playing = () => document.querySelector("canvas.show") !== null;
   /** Runs the show until `done`, and returns how long it took. */
   const runUntil = async (done: () => boolean) => {
     const from = clock;
@@ -755,56 +764,46 @@ describe("Referee's check and team photo", () => {
       setItem: (k: string, v: string) => void data.set(k, v),
     };
   };
-  const numbers = { clubs: ["Dortmund"], players: { S: [0, 2019, 2019, 9] } };
   const fill = async (...names: [string, string, string]) => {
     const user = userEvent.setup();
     for (const [i, n] of names.entries()) await pick(user, i + 1, n.toLowerCase(), n);
     await user.click(screen.getByRole("button", { name: "Check my link" }));
   };
-  const shirts = () => [...document.querySelectorAll(".spots .shirt")].map((s) => s.textContent);
 
-  it("gives each link in turn, takes the photo, then shows the result", async () => {
-    render(<Play pack={pack} puzzle={puzzle} now={now} numbers={numbers} />, true);
+  it("shows each link and the goal, then the result", async () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
     await fill("Alpha Ace", "Mid Man", "Carl Close");
     expect(screen.queryByText("You linked them.")).toBeNull();
     expect(screen.queryByRole("button", { name: "Hint" })).toBeNull();
-    expect(shirts()[0]).toBe("STRIKER");
-    await runUntil(() => document.querySelector(".verdict")!.textContent === "Dortmund2019-20");
-    // the number is the one from that club and season; unknown ones stay off
-    expect(shirts().slice(0, 2)).toEqual(["STRIKER9", "ACE"]);
-    await runUntil(() => document.querySelector(".team-photo") !== null);
-    expect(document.querySelector(".photo p")!.textContent).toBe("Linked");
-    expect(document.querySelectorAll(".photo-stars svg")).toHaveLength(3);
-    await runUntil(() => document.querySelector(".team-photo") === null);
+    await runUntil(() => written.has("Linked"));
+    expect([...written]).toEqual(expect.arrayContaining(["Dortmund", "2019-20", "Barcelona"]));
+    expect(playing()).toBe(true);
+    await runUntil(() => !playing());
     expect(screen.getByText("You linked them.")).toBeTruthy();
     expect(passes()).toContain("Dortmund · 2019-20");
   });
 
-  it("stops at the broken link, and keeps the photo for the end of the game", async () => {
+  it("stops at the broken link, then the referee shows the card", async () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
     await fill("Alpha Ace", "Mid Two", "Carl Two");
     await runUntil(() => screen.queryByRole("alertdialog", { name: "Yellow card" }) !== null);
-    expect(document.querySelector(".team-photo")).toBeNull();
+    expect([...written]).toEqual(expect.arrayContaining(["No link", "Yellow card"]));
+    expect(written.has("Linked")).toBe(false);
+    expect(playing()).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     fireEvent.click(screen.getByRole("button", { name: "Check my link" }));
-    await runUntil(() => document.querySelector(".team-photo") !== null);
-    // torn in two
-    expect([...document.querySelectorAll(".photo p")].map((p) => p.textContent)).toEqual([
-      "Not linked",
-      "Not linked",
-    ]);
     await runUntil(() => screen.queryByRole("alertdialog", { name: "Red card" }) !== null);
+    expect(written.has("Red card")).toBe(true);
   });
 
-  it("leaves gaps in the photo after giving up", async () => {
+  it("misses the goal after giving up, with no check first", async () => {
     render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
     fireEvent.click(screen.getByRole("button", { name: "Give up" }));
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", { name: "Give up" }),
     );
-    expect(document.querySelector(".photo p")!.textContent).toBe("Two players short");
-    expect(document.querySelectorAll(".photo .shirt")).toHaveLength(2);
-    await runUntil(() => document.querySelector(".team-photo") === null);
+    expect(await runUntil(() => !playing())).toBeLessThan(4000);
+    expect([...written]).toEqual(["No\u00a0goal", "You gave up"]);
     expect(screen.getByText("Gave up")).toBeTruthy();
   });
 
