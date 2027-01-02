@@ -134,7 +134,15 @@ export function About({
         <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
           Wikidata
         </a>
-        , and are refreshed every week. We&apos;re not affiliated with any club, league or player.
+        , and are refreshed every week. Shirt numbers come from{" "}
+        <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">
+          Wikipedia
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
+          CC BY-SA
+        </a>
+        ). We&apos;re not affiliated with any club, league or player.
       </p>
       <p>Spotted a wrong link or a missing player? Tell us and we&apos;ll fix it.</p>
       {reminder && <ReminderSwitch store={reminder} playedToday={playedToday} />}

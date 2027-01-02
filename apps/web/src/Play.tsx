@@ -20,7 +20,8 @@ import { reportLink } from "./contact";
 import { buzz, setReminder, updateWidget } from "./native";
 import { ChallengeStrip, Home } from "./Home";
 import { Icon, Logo, Stars } from "./icons";
-import { Pitch } from "./Pitch";
+import type { ShirtNumbers } from "./numbers";
+import { Pitch, type Scene } from "./Pitch";
 import { About, HowToPlay, StatsPanel, StatsRow, WhatsNew } from "./Panels";
 import { unseenNews } from "./releases";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
@@ -36,6 +37,7 @@ import { brokenPlayers } from "./cards";
 
 interface Props {
   pack: Pack;
+  numbers?: ShirtNumbers | null;
   puzzle: Puzzle;
   preview?: boolean;
   store?: Pick<Storage, "getItem" | "setItem">;
@@ -49,6 +51,8 @@ interface Props {
   dataVersion?: number;
   /** Every puzzle date, for the admin day links. */
   dates?: string[];
+  /** False in tests: no referee's check or team photo, straight to the result. */
+  animate?: boolean;
 }
 
 const HELP_SEEN = "fsl:help-seen";
@@ -80,6 +84,7 @@ const dayName = (date: string) =>
 
 export function Play({
   pack,
+  numbers,
   puzzle,
   preview,
   store,
@@ -89,6 +94,7 @@ export function Play({
   app = false,
   dataVersion,
   dates = [],
+  animate = true,
 }: Props) {
   const [game, setGame] = useState<Game>(
     () => (store && loadGame(store, puzzle)) || newGame(puzzle),
@@ -167,6 +173,7 @@ export function Play({
   useEffect(() => {
     const back = () => {
       setView("home");
+      setPlaying(null);
       setActive(null);
       setShowHint(false);
       setConfirmHint(false);
@@ -192,15 +199,38 @@ export function Play({
     setGame(next);
     setActive(null);
   };
-  const over = game.status !== "playing";
+  /**
+   * An answer playing out. The game itself is already saved, so closing the app halfway
+   * is no free look; the screen shows the game as it was until this ends.
+   */
+  const [playing, setPlaying] = useState<
+    (Omit<Scene, "onDone"> & { before: Game; card: "yellow" | "red" | null }) | null
+  >(null);
+  const endScene = () => {
+    if (playing?.card) setCard(playing.card);
+    setPlaying(null);
+  };
+  const scene: Scene | null = playing && {
+    ...playing,
+    onDone: () =>
+      playing.at === "check" && playing.end ? setPlaying({ ...playing, at: "photo" }) : endScene(),
+  };
+  const finished = game.status !== "playing";
+  const over = finished && !playing;
+  const shown = playing?.before ?? game;
   // App: keep the next two weeks of reminders queued, and drop today's once played.
   useEffect(() => {
-    if (app && store?.getItem("fsl:reminder") === "1") void setReminder(true, over).catch(() => {});
-  }, [app, store, over]);
+    if (app && store?.getItem("fsl:reminder") === "1")
+      void setReminder(true, finished).catch(() => {});
+  }, [app, store, finished]);
   // Player 3 is optional: hidden until asked for (or already filled).
-  const third = addThird || game.slots[2] !== null;
-  const chain = shownChain(game, third);
-  const links = linkViews(pack, game, third);
+  const third = addThird || shown.slots[2] !== null;
+  const chain = shownChain(
+    shown,
+    // No empty 3rd place while an answer plays out.
+    playing ? shown.slots[2] !== null : third,
+  );
+  const links = linkViews(pack, shown, third);
   const shorter = shorterAnswer(pack, game);
   const shorterTitle = shorter ? `A ${shorter.length - 2}-player link` : "";
   const picked = game.slots.filter((x) => x !== null).length;
@@ -220,6 +250,12 @@ export function Play({
   const lastSub = game.submissions[game.submissions.length - 1];
   const name = (id: string) => getPlayer(pack, id)?.name ?? id;
 
+  /** When the check started: a quick double tap on the button must not skip it. */
+  const began = useRef(0);
+  const skip = () => {
+    if (Date.now() - began.current > 900) endScene();
+  };
+
   const takeHint = () => {
     const next = getHint(pack, game);
     play(next);
@@ -229,10 +265,31 @@ export function Play({
     setShowHint(true);
   };
 
+  /** Plays out a submit or a give-up from the game as it was before it. */
+  const show = (next: Game, card: "yellow" | "red" | null) => {
+    if (!animate) return setCard(card);
+    began.current = Date.now();
+    const before = game;
+    const end =
+      next.status === "won" ? "win" : next.gaveUp ? "quit" : next.status === "lost" ? "lose" : null;
+    // The links of what was submitted; for a give-up, those already proven.
+    const asked = next.gaveUp ? before : { ...before, submissions: next.submissions };
+    setPlaying({
+      before,
+      card,
+      end,
+      at: next.gaveUp ? "photo" : "check",
+      links: linkViews(pack, asked, before.slots[2] !== null),
+      stars: starsShown(next).count,
+    });
+    window.scrollTo?.({ top: 0, behavior: "smooth" });
+  };
+
   const submit = () => {
     let next = applyMove(pack, game, { type: "submit" });
     if (next.submissions.length === game.submissions.length) return play(next);
-    buzz(next.status === "won" ? "won" : "wrong");
+    if (!animate) buzz(next.status === "won" ? "won" : "wrong");
+    const card = next.status === "playing" ? "yellow" : next.status === "lost" ? "red" : null;
     if (next.status === "playing") {
       // Yellow card: keep the players joined to the start or end by proven
       // links, clear the rest for the second try.
@@ -241,9 +298,9 @@ export function Play({
         const slot = next.slots.indexOf(id);
         if (slot >= 0) next = applyMove(pack, next, { type: "clear", slot });
       }
-      setCard("yellow");
-    } else if (next.status === "lost") setCard("red");
+    }
     play(next);
+    show(next, card);
   };
 
   if (panel === "about")
@@ -406,7 +463,7 @@ export function Play({
       <main className="play">
         {adminBar}
         <section
-          className={`card${!over && game.lifelineUsed ? " booked-card" : ""}`}
+          className={`card${!over && shown.lifelineUsed ? " booked-card" : ""}`}
           aria-label="Pitch"
         >
           <ChallengeStrip over={over} now={now} />
@@ -417,6 +474,8 @@ export function Play({
             nextSlot={nextSlot}
             over={over}
             special={special}
+            numbers={numbers}
+            scene={scene}
             onOpen={setActive}
           />
         </section>
@@ -429,7 +488,7 @@ export function Play({
               teammates.
             </p>
           )}
-          {over ? (
+          {scene ? null : over ? (
             <Result
               game={game}
               fewer={shorter && shorter.length - 2}
@@ -448,7 +507,7 @@ export function Play({
               {third ? "Remove 3rd player" : "Add a 3rd player (optional)"}
             </button>
           )}
-          {!over && game.lifelineUsed && (
+          {!over && !scene && game.lifelineUsed && (
             <p className="booked">
               <span className="mini-card yellow" aria-hidden="true" />
               Booked: last try before a red card.
@@ -460,7 +519,11 @@ export function Play({
             </p>
           )}
           <div className={over ? "bottom done" : "bottom"}>
-            {over ? (
+            {scene ? (
+              <button className="btn" onClick={skip}>
+                Skip
+              </button>
+            ) : over ? (
               <>
                 {store && <StatsRow stats={stats} />}
                 <ShareBox game={game} special={special} shareUrl={shareUrl} setToast={setToast} />
@@ -491,7 +554,7 @@ export function Play({
               </>
             )}
             <div className="sr-only" aria-live="polite">
-              {game.status === "won" ? "Solved." : ""}
+              {over && game.status === "won" ? "Solved." : ""}
             </div>
           </div>
         </div>
@@ -515,6 +578,7 @@ export function Play({
             nextSlot={-1}
             over
             special={special}
+            numbers={numbers}
             onOpen={() => {}}
           />
         </Sheet>
@@ -582,7 +646,12 @@ export function Play({
             </button>
             <button
               className="btn"
-              onClick={() => (play(giveUp(pack, game)), setConfirmGiveUp(false))}
+              onClick={() => {
+                const next = giveUp(pack, game);
+                play(next);
+                setConfirmGiveUp(false);
+                show(next, null);
+              }}
             >
               Give up
             </button>

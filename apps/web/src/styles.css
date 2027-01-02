@@ -406,8 +406,166 @@ button.spot {
   border-color: var(--good);
   color: var(--bg);
 }
-.token.proven {
+/* A picked player: a shirt in the place of the round token. */
+.kit {
+  display: block;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  margin-top: -4px;
+}
+/* Just picked, or just dressed in the club of a good link. */
+button.spot .kit,
+.kit.turn {
+  animation: turn 0.5s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.shirt {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+@keyframes turn {
+  from {
+    transform: scale(0, 1.2);
+  }
+}
+/* What the referee's camera moves. */
+.world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.pitch:has(.ref-check),
+.pitch:has(.team-photo) {
+  overflow: hidden;
+}
+/* The photo has its own shirts. */
+.pitch:has(.team-photo) .spots {
+  opacity: 0.25;
+}
+.ref-check,
+.team-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0 0 20px 20px;
+}
+.wash {
+  position: absolute;
+  width: 1500px;
+  height: 1500px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.corners {
+  position: absolute;
+  inset: 14px;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / 26px 3px,
+    linear-gradient(var(--ink) 0 0) 0 0 / 3px 26px,
+    linear-gradient(var(--ink) 0 0) 100% 0 / 26px 3px,
+    linear-gradient(var(--ink) 0 0) 100% 0 / 3px 26px,
+    linear-gradient(var(--ink) 0 0) 0 100% / 26px 3px,
+    linear-gradient(var(--ink) 0 0) 0 100% / 3px 26px,
+    linear-gradient(var(--ink) 0 0) 100% 100% / 26px 3px,
+    linear-gradient(var(--ink) 0 0) 100% 100% / 3px 26px;
+  background-repeat: no-repeat;
+}
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin-top: -1.5px;
   background: var(--good);
+  opacity: 0;
+}
+.scan.second {
+  background: var(--ink);
+}
+.verdict {
+  position: absolute;
+  left: 50%;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--good);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+}
+.verdict.no {
+  background: var(--ink);
+}
+.verdict small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* The team photo at the end of a game. */
+.line-up > .kit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -27px;
+}
+.photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(88%, 360px);
+  height: 250px;
+  margin: -136px 0 0 max(-44%, -180px);
+  background: #f5f1e8;
+  opacity: 0;
+}
+.photo-in {
+  position: absolute;
+  inset: 12px 12px 56px;
+  overflow: hidden;
+  background: linear-gradient(#2a418c 0 62%, #1c6a48 62%);
+}
+.photo-in.off {
+  background: linear-gradient(#26304f 0 62%, #222c48 62%);
+}
+.photo-in > .kit {
+  position: absolute;
+  bottom: 20px;
+  height: auto;
+  margin: 0;
+  transform: translateX(-50%);
+}
+.photo p {
+  position: absolute;
+  inset: auto 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  margin: 0;
+  color: #14224a;
+  font-weight: 700;
+  font-size: 19px;
+}
+.photo-stars {
+  display: flex;
+  gap: 3px;
+  color: #e0651a;
+}
+.photo-stars svg {
+  width: 22px;
+  fill: currentColor;
+  transform: scale(0);
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
 }
 /* The name hides the pass line behind it. */
 .tag {

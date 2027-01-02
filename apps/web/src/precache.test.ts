@@ -16,6 +16,7 @@ describe("precacheList", () => {
     expect(list).toContain("./");
     expect(list).toContain("./data/pack-3.json");
     expect(list).toContain("./data/puzzles.json");
+    expect(list).toContain("./data/numbers.json");
     expect(list).toContain("./assets/index-abc.js");
     expect(list).toContain("./assets/index-def.css");
     expect(list).toContain("./assets/inter-latin-400.woff2");

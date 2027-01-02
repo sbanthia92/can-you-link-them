@@ -14,7 +14,11 @@ export interface Release {
 export const RELEASES: Release[] = [
   {
     version: "1.6",
-    notes: ["Big game days: when two big clubs meet, the puzzle links a current player from each."],
+    notes: [
+      "Big game days: when two big clubs meet, the puzzle links a current player from each.",
+      "The referee checks your link pair by pair, and the players wear the clubs they shared.",
+      "A team photo at the end of every game.",
+    ],
   },
   {
     version: "1.5",

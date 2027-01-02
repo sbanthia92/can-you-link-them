@@ -18,6 +18,20 @@ describe("loadData", () => {
     expect(d.puzzles).toHaveLength(2);
     expect(d.pack.players[0]!.nationality).toBe("Norway");
     expect(asked).toContain("/d/pack-3.json");
+    expect(asked).toContain("/d/numbers.json");
+  });
+  it("loads the shirt numbers, and plays on without them", async () => {
+    const files: Record<string, unknown> = {
+      "latest.json": packManifest(file),
+      "pack-3.json": file,
+      "puzzles.json": puzzles,
+      "numbers.json": { clubs: [], players: {} },
+    };
+    const get = async (u: string) => files[u];
+    expect((await loadData("", get)).numbers).toEqual({ clubs: [], players: {} });
+    const broken = (u: string) =>
+      u === "numbers.json" ? Promise.reject(new Error("404")) : get(u);
+    expect((await loadData("", broken)).numbers).toBeNull();
   });
 });
 

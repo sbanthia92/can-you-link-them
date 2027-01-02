@@ -8,9 +8,12 @@ import {
   type Puzzle,
   type SquadPackFile,
 } from "@cylt/engine";
+import type { ShirtNumbers } from "./numbers";
 
 export interface GameData {
   pack: Pack;
+  /** For the shirts on the pitch. Null when they didn't load: the game works without. */
+  numbers: ShirtNumbers | null;
   puzzles: Puzzle[];
   version: number;
 }
@@ -23,14 +26,16 @@ const fetchJson: FetchJson = async (url) => {
   return res.json();
 };
 
-/** latest.json, then the pack it names, and the puzzles. */
+/** latest.json, then the pack it names, the puzzles and the shirt numbers. */
 export async function loadData(base = "./data/", get: FetchJson = fetchJson): Promise<GameData> {
+  const loadingNumbers = (get(`${base}numbers.json`) as Promise<ShirtNumbers>).catch(() => null);
   const [manifest, puzzles] = await Promise.all([
     get(`${base}latest.json`) as Promise<PackManifest>,
     get(`${base}puzzles.json`) as Promise<Puzzle[]>,
   ]);
   const file = (await get(`${base}${manifest.file}`)) as SquadPackFile;
-  return { pack: loadPack(file), puzzles, version: manifest.version };
+  const numbers = await loadingNumbers;
+  return { pack: loadPack(file), numbers, puzzles, version: manifest.version };
 }
 
 /**

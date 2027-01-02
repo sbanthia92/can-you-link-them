@@ -38,6 +38,7 @@ export function App({ admin = false }: { admin?: boolean }) {
     <Play
       key="today"
       pack={data.pack}
+      numbers={data.numbers}
       puzzle={picked.puzzle}
       preview={picked.preview}
       store={store}

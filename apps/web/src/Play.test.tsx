@@ -1,15 +1,23 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render as renderPlay, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render as renderPlay,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildSquadPack, loadPack } from "@cylt/engine";
+import { cloneElement, type ReactElement } from "react";
 import { pack, puzzle } from "./fixture.test-util";
 import { Play } from "./Play";
 import { RELEASES, unseenNews } from "./releases";
 
-/** Opens the app and taps through the front page to the pitch. */
-function render(ui: Parameters<typeof renderPlay>[0]) {
-  const r = renderPlay(ui);
+/** Opens the app and taps through the front page to the pitch. Answers show their result at once. */
+function render(ui: ReactElement, animate = false) {
+  const r = renderPlay(cloneElement(ui as ReactElement<{ animate?: boolean }>, { animate }));
   fireEvent.click(screen.getByRole("button", { name: /^(Play|Continue|See result)$/ }));
   return r;
 }
@@ -405,7 +413,7 @@ describe("Play: help and stats", () => {
   it("says how to play in one line on the first visit only, with the full rules behind ?", async () => {
     const store = memory();
     const user = userEvent.setup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.getByText(/New here\?/).textContent).toBe(
       "New here? Link them with 2 or 3 club teammates.",
     );
@@ -419,7 +427,7 @@ describe("Play: help and stats", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByRole("region", { name: "Pitch" })).toBeTruthy();
     cleanup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(screen.queryByText(/New here\?/)).toBeNull();
   });
 
@@ -481,7 +489,7 @@ describe("search keys", () => {
 
   it("has a pre-filled problem report and an About sheet with the contact email", async () => {
     const user = userEvent.setup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} dataVersion={3} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} dataVersion={3} />);
     const report = screen.getAllByRole("link", { name: "Report a problem" })[0]!;
     const href = report.getAttribute("href")!;
     expect(href.startsWith("mailto:hello@fiveasidelink.com?")).toBe(true);
@@ -514,6 +522,7 @@ describe("search keys", () => {
     const n = p5.number;
     renderPlay(
       <Play
+        animate={false}
         pack={pack}
         puzzle={p5}
         now={now}
@@ -525,6 +534,7 @@ describe("search keys", () => {
     cleanup();
     renderPlay(
       <Play
+        animate={false}
         pack={pack}
         puzzle={p5}
         now={now}
@@ -562,29 +572,29 @@ describe("What's new", () => {
   it("tells a returning player the big news once", async () => {
     const user = userEvent.setup();
     const store = memory([["fsl:help-seen", "1"]]);
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(popup()!.textContent).toContain(latest.popup!.title);
     await user.click(screen.getByRole("button", { name: "Got it" }));
     expect(popup()).toBeNull();
     cleanup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(popup()).toBeNull();
   });
 
   it("doesn't bother a new player, then or on the next visit", async () => {
     const user = userEvent.setup();
     const store = memory([]);
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(popup()).toBeNull();
     await user.click(screen.getByRole("button", { name: "Play" }));
     cleanup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(popup()).toBeNull();
   });
 
   it("shows it to anyone with ?news=on, for testing", () => {
     window.history.replaceState({}, "", "?news=on");
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={memory([])} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={memory([])} />);
     expect(popup()).toBeTruthy();
     window.history.replaceState({}, "", "/");
   });
@@ -592,7 +602,7 @@ describe("What's new", () => {
   it("opens the full list from the pop-up, and goes back to the front page", async () => {
     const user = userEvent.setup();
     const store = memory([["fsl:help-seen", "1"]]);
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     await user.click(screen.getByRole("button", { name: "See all changes" }));
     expect(screen.getByRole("heading", { name: "Release log" })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Back" }));
@@ -602,7 +612,7 @@ describe("What's new", () => {
 
   it("opens from About, and goes back to About", async () => {
     const user = userEvent.setup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} />);
     await user.click(screen.getByRole("button", { name: "About" }));
     await user.click(screen.getByRole("button", { name: "Release log" }));
     expect(screen.getAllByRole("heading", { name: /^Version / })).toHaveLength(RELEASES.length);
@@ -623,7 +633,7 @@ describe("Front page", () => {
 
   it("shows today's match-up and a countdown, and opens the pitch", async () => {
     const user = userEvent.setup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} />);
     expect(card()).toMatch(/Today's challengeEnds in \d+:\d\d:\d\d/);
     expect(card()).toContain("Start Striker");
     expect(card()).toContain("End Forward");
@@ -650,7 +660,7 @@ describe("Front page", () => {
     await pick(user, 3, "carl close", "Carl Close");
     await user.click(screen.getByRole("button", { name: "Check my link" }));
     cleanup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(card()).toContain("Next in");
     expect(screen.getByRole("img", { name: "3 of 3 stars" })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "See result" }));
@@ -666,7 +676,7 @@ describe("Front page", () => {
 
   it("shows the match and the clubs on the day of a big game, and in the shared text", async () => {
     const user = userEvent.setup();
-    renderPlay(<Play pack={pack} puzzle={day} now={now} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={day} now={now} />);
     expect(screen.getByRole("heading", { name: "Dortmund vs Barcelona" })).toBeTruthy();
     expect(card()).toContain("Big game day");
     expect(card()).toContain("Start · Dortmund");
@@ -688,19 +698,19 @@ describe("Front page", () => {
     const user = userEvent.setup();
     const pop = () => screen.queryByRole("alertdialog");
     const store = memory();
-    renderPlay(<Play pack={pack} puzzle={day} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={day} now={now} store={store} />);
     // one pop-up only: the news waits for the next visit
     expect(pop()!.textContent).toContain("Dortmund play Barcelona today");
     await user.click(screen.getByRole("button", { name: "Let's play" }));
     expect(screen.getByRole("region", { name: "Pitch" })).toBeTruthy();
     cleanup();
     store.setItem("fsl:news-seen", unseenNews(null)!.version);
-    renderPlay(<Play pack={pack} puzzle={day} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={day} now={now} store={store} />);
     expect(pop()).toBeNull();
     cleanup();
     const other = memory();
     other.setItem("fsl:news-seen", unseenNews(null)!.version);
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={other} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={other} />);
     expect(pop()).toBeNull();
   });
 
@@ -711,7 +721,110 @@ describe("Front page", () => {
     await user.click(screen.getByRole("button", { name: "Give up" }));
     await user.click(screen.getAllByRole("button", { name: "Give up" }).at(-1)!);
     cleanup();
-    renderPlay(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} store={store} />);
     expect(card()).toContain("Gave up");
+  });
+});
+
+describe("Referee's check and team photo", () => {
+  // Frames come from here, 100 ms apart, so a 15-second show takes a moment.
+  let clock = 0;
+  let frames: FrameRequestCallback[] = [];
+  beforeEach(() => {
+    clock = 0;
+    frames = [];
+    vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => frames.push(f));
+  });
+  afterEach(() => void vi.unstubAllGlobals());
+  /** Runs the show until `done`, and returns how long it took. */
+  const runUntil = async (done: () => boolean) => {
+    const from = clock;
+    while (!done()) {
+      if (clock - from > 30_000) throw new Error("The show never ended");
+      await act(async () => {
+        clock += 100;
+        for (const f of frames.splice(0)) f(clock);
+      });
+    }
+    return clock - from;
+  };
+  const memory = () => {
+    const data = new Map<string, string>();
+    return {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+    };
+  };
+  const numbers = { clubs: ["Dortmund"], players: { S: [0, 2019, 2019, 9] } };
+  const fill = async (...names: [string, string, string]) => {
+    const user = userEvent.setup();
+    for (const [i, n] of names.entries()) await pick(user, i + 1, n.toLowerCase(), n);
+    await user.click(screen.getByRole("button", { name: "Check my link" }));
+  };
+  const shirts = () => [...document.querySelectorAll(".spots .shirt")].map((s) => s.textContent);
+
+  it("gives each link in turn, takes the photo, then shows the result", async () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} numbers={numbers} />, true);
+    await fill("Alpha Ace", "Mid Man", "Carl Close");
+    expect(screen.queryByText("You linked them.")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Hint" })).toBeNull();
+    expect(shirts()[0]).toBe("STRIKER");
+    await runUntil(() => document.querySelector(".verdict")!.textContent === "Dortmund2019-20");
+    // the number is the one from that club and season; unknown ones stay off
+    expect(shirts().slice(0, 2)).toEqual(["STRIKER9", "ACE"]);
+    await runUntil(() => document.querySelector(".team-photo") !== null);
+    expect(document.querySelector(".photo p")!.textContent).toBe("Linked");
+    expect(document.querySelectorAll(".photo-stars svg")).toHaveLength(3);
+    await runUntil(() => document.querySelector(".team-photo") === null);
+    expect(screen.getByText("You linked them.")).toBeTruthy();
+    expect(passes()).toContain("Dortmund · 2019-20");
+  });
+
+  it("stops at the broken link, and keeps the photo for the end of the game", async () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
+    await fill("Alpha Ace", "Mid Two", "Carl Two");
+    await runUntil(() => screen.queryByRole("alertdialog", { name: "Yellow card" }) !== null);
+    expect(document.querySelector(".team-photo")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check my link" }));
+    await runUntil(() => document.querySelector(".team-photo") !== null);
+    // torn in two
+    expect([...document.querySelectorAll(".photo p")].map((p) => p.textContent)).toEqual([
+      "Not linked",
+      "Not linked",
+    ]);
+    await runUntil(() => screen.queryByRole("alertdialog", { name: "Red card" }) !== null);
+  });
+
+  it("leaves gaps in the photo after giving up", async () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
+    fireEvent.click(screen.getByRole("button", { name: "Give up" }));
+    fireEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", { name: "Give up" }),
+    );
+    expect(document.querySelector(".photo p")!.textContent).toBe("Two players short");
+    expect(document.querySelectorAll(".photo .shirt")).toHaveLength(2);
+    await runUntil(() => document.querySelector(".team-photo") === null);
+    expect(screen.getByText("Gave up")).toBeTruthy();
+  });
+
+  it("skips on a tap, but not on a quick double tap", async () => {
+    render(<Play pack={pack} puzzle={puzzle} now={now} />, true);
+    await fill("Alpha Ace", "Mid Man", "Carl Close");
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    expect(screen.queryByText("You linked them.")).toBeNull();
+    const later = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 1000);
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    later.mockRestore();
+    expect(screen.getByText("You linked them.")).toBeTruthy();
+  });
+
+  it("saves the answer before it plays, so closing the app is no free look", async () => {
+    const store = memory();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />, true);
+    await fill("Alpha Ace", "Mid Two", "Carl Two");
+    cleanup();
+    render(<Play pack={pack} puzzle={puzzle} now={now} store={store} />);
+    expect(screen.getByText(/Booked: last try/)).toBeTruthy();
   });
 });
