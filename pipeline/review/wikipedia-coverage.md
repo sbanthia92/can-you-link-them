@@ -41,7 +41,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2006–07 | Tottenham Hotspur F.C. | 2006–07 Tottenham Hotspur F.C. season | 32 | yes |
 | Premier League | 2006–07 | Everton F.C. | 2006–07 Everton F.C. season | 23 | yes |
 | Premier League | 2006–07 | Bolton Wanderers F.C. | 2006–07 Bolton Wanderers F.C. season | 29 | yes |
-| Premier League | 2006–07 | Reading F.C. | 2006–07 Reading F.C. season | 58 | yes |
+| Premier League | 2006–07 | Reading F.C. | 2006–07 Reading F.C. season | 55 | yes |
 | Premier League | 2006–07 | Portsmouth F.C. | 2006–07 Portsmouth F.C. season | 23 | yes |
 | Premier League | 2006–07 | Blackburn Rovers F.C. | 2006–07 Blackburn Rovers F.C. season | 33 | yes |
 | Premier League | 2006–07 | Aston Villa F.C. | 2006–07 Aston Villa F.C. season | 28 | no |
@@ -60,7 +60,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2007–08 | Liverpool F.C. | 2007–08 Liverpool F.C. season | 36 | yes |
 | Premier League | 2007–08 | Everton F.C. | 2007–08 Everton F.C. season | 24 | yes |
 | Premier League | 2007–08 | Aston Villa F.C. | 2007–08 Aston Villa F.C. season | 21 | yes |
-| Premier League | 2007–08 | Blackburn Rovers F.C. | 2007–08 Blackburn Rovers F.C. season | 27 | yes |
+| Premier League | 2007–08 | Blackburn Rovers F.C. | 2007–08 Blackburn Rovers F.C. season | 24 | yes |
 | Premier League | 2007–08 | Portsmouth F.C. | 2007–08 Portsmouth F.C. season | 31 | yes |
 | Premier League | 2007–08 | Manchester City F.C. | 2007–08 Manchester City F.C. season | 35 | yes |
 | Premier League | 2007–08 | West Ham United F.C. | 2007–08 West Ham United F.C. season | 34 | yes |
@@ -71,7 +71,7 @@ Club seasons: 489; with a page: 325; with a squad list (15+ players): 297; with 
 | Premier League | 2007–08 | Sunderland A.F.C. | 2007–08 Sunderland A.F.C. season | 41 | yes |
 | Premier League | 2007–08 | Bolton Wanderers F.C. | 2007–08 Bolton Wanderers F.C. season | 35 | yes |
 | Premier League | 2007–08 | Fulham F.C. | 2007–08 Fulham F.C. season | 41 | yes |
-| Premier League | 2007–08 | Reading F.C. | 2007–08 Reading F.C. season | 89 | yes |
+| Premier League | 2007–08 | Reading F.C. | 2007–08 Reading F.C. season | 88 | yes |
 | Premier League | 2007–08 | Birmingham City F.C. | 2007–08 Birmingham City F.C. season | 32 | yes |
 | Premier League | 2007–08 | Derby County F.C. | 2007–08 Derby County F.C. season | 37 | yes |
 | Premier League | 2008–09 | Manchester United F.C. | 2008–09 Manchester United F.C. season | 41 | yes |
