@@ -310,6 +310,7 @@ export function Play({
           reportHref={reportHref}
           reminder={app && store ? store : undefined}
           playedToday={over}
+          app={app}
           onNews={() => {
             setNewsFrom("about");
             setPanel("news");
@@ -398,6 +399,7 @@ export function Play({
             now={now}
             firstVisit={firstVisit}
             onPlay={openGame}
+            app={app}
           />
         </main>
         <Footer reportHref={reportHref} onAbout={() => setPanel("about")} />

@@ -3,6 +3,7 @@ import { getPlayer, type Game, type Pack } from "@cylt/engine";
 import { useEffect, useState } from "react";
 import { untilMidnight } from "./data";
 import { Stars } from "./icons";
+import { StoreLinks } from "./stores";
 import { matchName, type Special, type SpecialSide } from "./special";
 import { detailLine, starsShown } from "./view";
 
@@ -34,8 +35,10 @@ export function Home(props: {
   /** First visit: say how to play in one line. */
   firstVisit: boolean;
   onPlay: () => void;
+  /** Running inside a phone app, where store links make no sense. */
+  app?: boolean;
 }) {
-  const { pack, game, special, now, firstVisit, onPlay } = props;
+  const { pack, game, special, now, firstVisit, onPlay, app = false } = props;
   const over = game.status !== "playing";
   const started = game.history.length > 0 || game.hint !== null || game.submissions.length > 0;
   const stars = starsShown(game);
@@ -77,6 +80,7 @@ export function Home(props: {
           New here? Link them with <b>2 or 3 club teammates</b>.
         </p>
       )}
+      {!app && <StoreLinks />}
     </div>
   );
 }

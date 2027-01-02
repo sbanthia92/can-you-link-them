@@ -34,6 +34,7 @@ const paths = {
     </>
   ),
   back: <path d="m15 18-6-6 6-6" />,
+  next: <path d="m9 18 6-6-6-6" />,
   plus: (
     <>
       <path d="M12 5v14" />

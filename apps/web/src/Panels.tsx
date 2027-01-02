@@ -3,6 +3,7 @@ import { CONTACT_EMAIL, contactLink } from "./contact";
 import { setReminder } from "./native";
 import { releaseDay, RELEASES } from "./releases";
 import type { Stats } from "./stats";
+import { StoreLinks } from "./stores";
 
 export function HowToPlay({ onStart }: { onStart: () => void }) {
   return (
@@ -109,6 +110,7 @@ export function About({
   reportHref,
   reminder,
   playedToday = false,
+  app = false,
   onNews,
 }: {
   reportHref: string;
@@ -116,6 +118,8 @@ export function About({
   reminder?: Pick<Storage, "getItem" | "setItem">;
   /** Today's puzzle is done, so today's reminder is skipped. */
   playedToday?: boolean;
+  /** Running inside a phone app, where store links make no sense. */
+  app?: boolean;
   /** Opens the release log. */
   onNews: () => void;
 }) {
@@ -149,6 +153,7 @@ export function About({
       <a className="btn primary" href={reportHref}>
         Report a problem
       </a>
+      {!app && <StoreLinks />}
       <p className="small center">
         Anything else: <a href={contactLink()}>{CONTACT_EMAIL}</a>
         <br />
