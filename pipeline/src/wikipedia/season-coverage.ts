@@ -9,19 +9,23 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { TOP5 } from "../apifootball/season";
 
-const WIKI = "https://en.wikipedia.org/w/api.php";
+/** English Wikipedia by default; other languages pass their host ("fr.wikipedia.org"). */
+const EN = "en.wikipedia.org";
 const UA = "FiveASideLink-data-check/1.0 (season coverage)";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let lastCall = 0;
-async function wiki(params: Record<string, string>): Promise<any> {
-  const url = `${WIKI}?${new URLSearchParams({ format: "json", formatversion: "2", maxlag: "30", ...params })}`;
+export async function wiki(params: Record<string, string>, host = EN): Promise<any> {
+  const url = `https://${host}/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", maxlag: "30", ...params })}`;
   for (let i = 0; i < 8; i++) {
     const wait = lastCall + 1000 - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
     const r = await fetch(url, { headers: { "user-agent": UA, "api-user-agent": UA } });
-    if (r.ok) return r.json();
+    if (r.ok) {
+      const body: any = await r.json();
+      if (!body.error) return body;
+    }
     const after = Number(r.headers.get("retry-after")) || 10 * (i + 1);
     console.warn(`HTTP ${r.status} from Wikipedia; waiting ${after}s`);
     await sleep(after * 1000);
@@ -29,7 +33,7 @@ async function wiki(params: Record<string, string>): Promise<any> {
   throw new Error(`Wikipedia failed: ${url}`);
 }
 
-const dash = (s: number) => `${s}–${String(s + 1).slice(2)}`;
+export const dash = (s: number) => `${s}–${String(s + 1).slice(2)}`;
 
 /** Words that identify the club in a page title ("Manchester United" -> manchester, united). */
 const words = (name: string) =>
@@ -124,7 +128,7 @@ export function squadTable(wikitext: string): number {
 }
 
 const WD = "https://www.wikidata.org/w/api.php";
-const LEAGUES: Record<string, string> = {
+export const LEAGUES: Record<string, string> = {
   "Premier League": "Premier League",
   "La Liga": "La Liga",
   "Serie A": "Serie A",
@@ -132,7 +136,7 @@ const LEAGUES: Record<string, string> = {
   "Ligue 1": "Ligue 1",
 };
 
-async function wd(params: Record<string, string>): Promise<any> {
+export async function wd(params: Record<string, string>): Promise<any> {
   const url = `${WD}?${new URLSearchParams({ format: "json", maxlag: "30", ...params })}`;
   for (let i = 0; i < 15; i++) {
     const wait = lastCall + 1000 - Date.now();
@@ -151,16 +155,19 @@ async function wd(params: Record<string, string>): Promise<any> {
 }
 
 /** Wikidata ids for English Wikipedia titles (redirects followed). */
-async function qids(titles: string[]): Promise<Map<string, string>> {
+export async function qids(titles: string[], host = EN): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   for (let i = 0; i < titles.length; i += 50) {
-    const r = await wiki({
-      action: "query",
-      prop: "pageprops",
-      ppprop: "wikibase_item",
-      redirects: "1",
-      titles: titles.slice(i, i + 50).join("|"),
-    });
+    const r = await wiki(
+      {
+        action: "query",
+        prop: "pageprops",
+        ppprop: "wikibase_item",
+        redirects: "1",
+        titles: titles.slice(i, i + 50).join("|"),
+      },
+      host,
+    );
     const back = new Map<string, string>();
     for (const x of r.query?.normalized ?? []) back.set(x.to, x.from);
     for (const x of r.query?.redirects ?? []) back.set(x.to, back.get(x.from) ?? x.from);
@@ -172,7 +179,9 @@ async function qids(titles: string[]): Promise<Map<string, string>> {
 }
 
 /** Clubs in a league season: Wikidata "participating team", else linked football clubs. */
-async function clubsOf(leagueSeasonTitle: string): Promise<{ title: string; how: string }[]> {
+export async function clubsOf(
+  leagueSeasonTitle: string,
+): Promise<{ title: string; how: string }[]> {
   const q = (await qids([leagueSeasonTitle])).get(leagueSeasonTitle);
   let ids: string[] = [];
   let how = "wikidata";
@@ -222,17 +231,20 @@ async function clubsOf(leagueSeasonTitle: string): Promise<{ title: string; how:
 }
 
 /** Wikitext of existing pages, by asked title (redirects followed), 20 at a time. */
-async function pages(titles: string[]): Promise<Map<string, string>> {
+export async function pages(titles: string[], host = EN): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   for (let i = 0; i < titles.length; i += 20) {
-    const r = await wiki({
-      action: "query",
-      prop: "revisions",
-      rvprop: "content",
-      rvslots: "main",
-      redirects: "1",
-      titles: titles.slice(i, i + 20).join("|"),
-    });
+    const r = await wiki(
+      {
+        action: "query",
+        prop: "revisions",
+        rvprop: "content",
+        rvslots: "main",
+        redirects: "1",
+        titles: titles.slice(i, i + 20).join("|"),
+      },
+      host,
+    );
     const back = new Map<string, string>();
     for (const x of r.query?.normalized ?? []) back.set(x.to, x.from);
     for (const x of r.query?.redirects ?? []) back.set(x.to, back.get(x.from) ?? x.from);

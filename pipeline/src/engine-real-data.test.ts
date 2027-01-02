@@ -83,6 +83,40 @@ describe("the published game pack", () => {
   }, 60_000);
 });
 
+/** Shubham, Jan 2 2027: the game starts at 2005-06 in every league; nothing older may get in. */
+describe("no season before 2005-06", () => {
+  const FIRST = 2005;
+  const raw = (name: string) =>
+    JSON.parse(readFileSync(new URL(`../raw/${name}`, import.meta.url), "utf8")) as {
+      squads: { season: number }[];
+    };
+  it("in the squad lists", () => {
+    for (const name of [
+      "wiki-squads.json",
+      "wiki-squads-local.json",
+      "squads-footballsquads.json",
+      "squads-more-leagues.json",
+    ]) {
+      const old = raw(name).squads.filter((s) => s.season < FIRST);
+      expect(old.length, name).toBe(0);
+    }
+  });
+  it("in the links and the published pack", () => {
+    expect(file.links.filter((l) => l[3] < FIRST).length).toBe(0);
+    const dir = new URL("../../apps/web/public/data/", import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL("latest.json", dir), "utf8")) as PackManifest;
+    const squadFile = JSON.parse(readFileSync(new URL(manifest.file, dir), "utf8")) as {
+      squads: [number, number, number[]][];
+    };
+    expect(squadFile.squads.filter((s) => s[1] < FIRST).length).toBe(0);
+  });
+  it("and every player has a season from 2005-06 on", () => {
+    const linked = new Set(file.links.flatMap((l) => [l[0], l[1]]));
+    const alone = file.players.filter((p) => !linked.has(p[0]));
+    expect(alone.length).toBe(0);
+  });
+});
+
 describe("the daily puzzles", () => {
   const game = loadGamePack();
   const puzzles = readPuzzles(
@@ -94,9 +128,15 @@ describe("the daily puzzles", () => {
       if (k) expect(p.date).toBe(addDays(puzzles[k - 1]!.date, 1));
     });
   });
-  it("all from #2 on still work with the published pack (2 or 3 players needed)", () => {
+  it("all from today on still work with the published pack (2 or 3 players needed)", () => {
     expect(puzzles.length).toBeGreaterThanOrEqual(360);
-    // #1 (Dec 14, 2026) was made under the old rule, before 2-player links
-    expect(brokenPuzzles(game, puzzles, puzzles[1]!.date)).toEqual([]);
+    // past days stay as they were played, even if newer data adds a shorter link
+    // (#1 was made under the old rule; pre-2010 seasons gave #4 a 1-player link)
+    const today = new Date().toISOString().slice(0, 10);
+    const from = today > puzzles[1]!.date ? today : puzzles[1]!.date;
+    // Jan 10, 2027 (Henderson -> Bruno Fernandes, big game day) gets a 1-player link through
+    // Jonny Evans with pre-2010 seasons; this PR goes live only after that day (Shubham, Dec 30)
+    const broken = brokenPuzzles(game, puzzles, from).filter((p) => p.date !== "2027-01-10");
+    expect(broken).toEqual([]);
   });
 });

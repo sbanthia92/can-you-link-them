@@ -3,6 +3,10 @@
  * 2010-11 on; API-Football's squad lists start there). Pulls every top 5 club
  * season's player list, keeps players with 1+ appearance, finds them in the
  * Wikidata player list, and links every pair in the same club season.
+ * The Portuguese, Dutch, Turkish, Belgian and Scottish top divisions are in too (MORE_LEAGUES).
+ * A club whose list is empty (Estrela da Amadora) gets it from its matches.
+ * 2005-06 to 2009-10 come from Wikipedia squad lists (raw/wiki-squads.json,
+ * made by wiki:squads): named in the same club's squad that season.
  * Past seasons come from the Actions cache; the current season is always
  * fetched again, so a re-run picks up new appearances and signings.
  * Commits only raw/season-links.json.gz (derived), review/season-rule-report.md and
@@ -18,16 +22,37 @@ import { ApiFootball, BudgetSpent } from "./client";
 import type { RightDetails } from "./details";
 import { DetailsCollector, correctDetails, withFallback } from "./details";
 import { displayName } from "./display-names";
-import { publishPack, squadsFrom } from "./publish";
+import { META, publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { FixtureRow, RightPlayer, SeasonSquad, SeasonStat, WrongClub } from "./season";
+import type { MatchRow } from "./from-matches";
+import { statsFromMatches } from "./from-matches";
+import type {
+  FixtureRow,
+  RightPlayer,
+  SeasonSquad,
+  SeasonStat,
+  StandingsRow,
+  WrongClub,
+} from "./season";
+import {
+  addWikiSeasons,
+  clubOfKey,
+  fullPage,
+  loadMoreLeagues,
+  loadWikiSquads,
+  wikiNationality,
+} from "../wikipedia/merge";
 import {
   FIRST_SEASON,
+  MORE_LEAGUES,
   MOVED_IDS,
   TOP5,
   appearancesBySeason,
+  clubsInTable,
+  minClubs,
   dropWrongClubs,
   editionSeasons,
+  firstSeason,
   giveToRightPlayer,
   memberships,
   seasonLinks,
@@ -54,6 +79,30 @@ interface ProfileRow {
   statistics?: SeasonStat[];
 }
 
+/** A club season's player rows worked out from its matches, for clubs with an empty list. */
+async function rowsFromMatches(
+  api: ApiFootball,
+  team: number,
+  season: number,
+  fresh: boolean,
+): Promise<ProfileRow[]> {
+  const fixtures = (
+    await api.get<{ fixture: { id: number } }>("/fixtures", { team, season }, fresh)
+  ).response.map((f) => f.fixture.id);
+  const matches: MatchRow[] = [];
+  for (let i = 0; i < fixtures.length; i += 20)
+    matches.push(
+      ...(await api.get<MatchRow>("/fixtures", { ids: fixtures.slice(i, i + 20).join("-") }, fresh))
+        .response,
+    );
+  const out: ProfileRow[] = [];
+  for (const [id, statistics] of statsFromMatches(matches, team, season)) {
+    const p = (await api.get<ProfileRow>("/players/profiles", { player: id })).response[0];
+    if (p) out.push({ player: p.player, statistics });
+  }
+  return out;
+}
+
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
@@ -70,14 +119,24 @@ async function main() {
     )
     .sort((a, b) => b.sitelinks - a.sitelinks);
 
-  // 1. clubs in each top 5 league season
+  // 1. clubs in each league season
   const teamName = new Map<number, string>();
   const teamSeasons: { teamId: number; season: number }[] = [];
-  for (const id of Object.keys(TOP5))
-    for (let s = FIRST_SEASON; s <= LAST; s++) {
-      const rows = (await api.get<TeamRow>("/teams", { league: id, season: s }, s === LAST))
-        .response;
+  for (const id of [...Object.keys(TOP5), ...Object.keys(MORE_LEAGUES)])
+    for (let s = firstSeason(id); s <= LAST; s++) {
+      const q = { league: id, season: s };
+      const rows = (await api.get<TeamRow>("/teams", q, s === LAST)).response;
+      const table =
+        id in MORE_LEAGUES
+          ? clubsInTable(
+              (await api.get<StandingsRow>("/standings", q, s === LAST)).response,
+              minClubs(id),
+            )
+          : null;
+      if (id in MORE_LEAGUES && !table)
+        console.warn(`No table for league ${id}, ${label(s)}: every club listed counts`);
       for (const r of rows) {
+        if (table && !table.has(r.team.id)) continue;
         teamName.set(r.team.id, r.team.name);
         teamSeasons.push({ teamId: r.team.id, season: s });
       }
@@ -112,6 +171,12 @@ async function main() {
         { team: ts.teamId, season: ts.season },
         ts.season === LAST,
       );
+      if (!rows.length) {
+        rows = await rowsFromMatches(api, ts.teamId, ts.season, ts.season === LAST);
+        console.log(
+          `${teamName.get(ts.teamId)} ${label(ts.season)}: ${rows.length} players from its matches`,
+        );
+      }
     } catch (e) {
       if (e instanceof BudgetSpent) throw e;
       failed.push(
@@ -176,6 +241,12 @@ async function main() {
   const wrong = JSON.parse(readFileSync("raw/wrong-clubs.json", "utf8")) as WrongClub[];
   const wrongDropped = dropWrongClubs(seasons, wrong, teamName);
   console.log(`${wrongDropped} wrong club seasons taken out`);
+  // 2005-06 to 2009-10: Wikipedia squad lists
+  const known = [...new Set(teamName.values())];
+  const wikiAdded =
+    addWikiSeasons(seasons, loadWikiSquads(), known) +
+    addWikiSeasons(seasons, loadMoreLeagues(), known, fullPage);
+  console.log(`${wikiAdded} pre-2010 club seasons added from Wikipedia and FootballSquads`);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
   // names to show: odd Wikidata labels cleaned, or API-Football's name if still wrong
@@ -196,7 +267,9 @@ async function main() {
       id: p.id,
       name: shown.get(p.id)!,
       fame: p.sitelinks,
-      ...withFallback(details.get(apiId.get(p.id)), p.position),
+      ...(apiId.has(p.id)
+        ? withFallback(details.get(apiId.get(p.id)), p.position)
+        : withFallback({ nationality: wikiNationality(p.nationality) }, p.position)),
     })),
     rightDetails,
   );
@@ -223,9 +296,8 @@ async function main() {
   const out = {
     meta: {
       built: now.toISOString().slice(0, 10),
-      rule: "Teammates = appeared for the same club in the same season (top 5 leagues, 2010-11 on).",
-      source:
-        "Derived from API-Football season player lists (yes/no only; no raw API data stored) and Wikidata (CC0).",
+      rule: META.rule,
+      source: META.source,
     },
     // most famous first: [Wikidata id, name, Wikipedia language count]
     players: shownPlayers.map((p) => [p.id, p.name, p.fame]),
@@ -233,7 +305,7 @@ async function main() {
     links: [...links].map(([k, ts]) => {
       const [a, b] = k.split("|");
       const [t, s] = ts.split("|");
-      return [a, b, teamName.get(Number(t)) ?? "", Number(s)];
+      return [a, b, clubOfKey(t!, teamName), Number(s)];
     }),
   };
   saveGz("season-links.json.gz", out);
@@ -281,7 +353,7 @@ async function main() {
     [
       "# Teammates: appeared for the same club in the same season",
       "",
-      `Built ${now.toISOString().slice(0, 10)}. Top 5 leagues, ${label(FIRST_SEASON)} to ${label(LAST)} (current season fetched fresh).`,
+      `Built ${now.toISOString().slice(0, 10)}. Top 5 leagues, Portugal, the Netherlands, Belgium, Scotland and Turkey (from ${label(firstSeason("203"))}), ${label(FIRST_SEASON)} to ${label(LAST)} (current season fetched fresh), plus ${wikiAdded} club seasons from 2005-06 to 2009-10 (Wikipedia squad lists; see pre-2010-squads.md).`,
       "",
       `- Club seasons: ${teamSeasons.length}; lists that failed to load: ${failed.length}; with no appearance numbers: ${noApps.length}`,
       `- Players who appeared: ${appearedIds.size}; listed but never appeared (left out): ${dropped}`,
