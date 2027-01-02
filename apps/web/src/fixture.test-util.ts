@@ -27,3 +27,15 @@ export const file = buildSquadPack(
 );
 export const pack = loadPack(file);
 export const puzzle: Puzzle = { number: 1, date: "2027-01-01", start: "S", end: "E" };
+
+/** A canvas that draws nothing and keeps the words written on it: jsdom has none of its own. */
+export function recordingCanvas() {
+  const words = new Set<string>();
+  const known: Record<string, unknown> = {
+    measureText: (text: string) => ({ width: text.length * 55 }),
+    fillText: (text: string) => void words.add(text),
+    createRadialGradient: () => ({ addColorStop: () => {} }),
+  };
+  const context = new Proxy(known, { get: (o, k: string) => (k in o ? o[k] : () => {}) });
+  return { context: context as unknown as CanvasRenderingContext2D, words };
+}

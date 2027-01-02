@@ -11,6 +11,7 @@ import {
   score,
   shareText,
   type Game,
+  type LinkResult,
   type Pack,
   type Puzzle,
   type Submission,
@@ -21,12 +22,13 @@ import { buzz, setReminder, updateWidget } from "./native";
 import { ChallengeStrip, Home } from "./Home";
 import { Icon, Logo, Stars } from "./icons";
 import type { ShirtNumbers } from "./numbers";
-import { Pitch, type Scene } from "./Pitch";
+import { Pitch } from "./Pitch";
 import { About, HowToPlay, StatsPanel, StatsRow, WhatsNew } from "./Panels";
 import { unseenNews } from "./releases";
 import { copyText, redditUrl, shareResult, whatsappUrl, xUrl } from "./share";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
+import { ShowCanvas, type Ending } from "./show/Show";
 import { specialOf, withSpecial, type Special } from "./special";
 import { computeStats, loadResults, recordResult } from "./stats";
 import { countPlay } from "./count";
@@ -51,7 +53,7 @@ interface Props {
   dataVersion?: number;
   /** Every puzzle date, for the admin day links. */
   dates?: string[];
-  /** False in tests: no referee's check or team photo, straight to the result. */
+  /** False in tests: nothing plays out, straight to the result. */
   animate?: boolean;
 }
 
@@ -203,17 +205,16 @@ export function Play({
    * An answer playing out. The game itself is already saved, so closing the app halfway
    * is no free look; the screen shows the game as it was until this ends.
    */
-  const [playing, setPlaying] = useState<
-    (Omit<Scene, "onDone"> & { before: Game; card: "yellow" | "red" | null }) | null
-  >(null);
+  const [playing, setPlaying] = useState<{
+    before: Game;
+    card: "yellow" | "red" | null;
+    links: LinkResult[];
+    ending: Ending;
+    stars: number;
+  } | null>(null);
   const endScene = () => {
     if (playing?.card) setCard(playing.card);
     setPlaying(null);
-  };
-  const scene: Scene | null = playing && {
-    ...playing,
-    onDone: () =>
-      playing.at === "check" && playing.end ? setPlaying({ ...playing, at: "photo" }) : endScene(),
   };
   const finished = game.status !== "playing";
   const over = finished && !playing;
@@ -225,11 +226,7 @@ export function Play({
   }, [app, store, finished]);
   // Player 3 is optional: hidden until asked for (or already filled).
   const third = addThird || shown.slots[2] !== null;
-  const chain = shownChain(
-    shown,
-    // No empty 3rd place while an answer plays out.
-    playing ? shown.slots[2] !== null : third,
-  );
+  const chain = shownChain(shown, third);
   const links = linkViews(pack, shown, third);
   const shorter = shorterAnswer(pack, game);
   const shorterTitle = shorter ? `A ${shorter.length - 2}-player link` : "";
@@ -269,17 +266,11 @@ export function Play({
   const show = (next: Game, card: "yellow" | "red" | null) => {
     if (!animate) return setCard(card);
     began.current = Date.now();
-    const before = game;
-    const end =
-      next.status === "won" ? "win" : next.gaveUp ? "quit" : next.status === "lost" ? "lose" : null;
-    // The links of what was submitted; for a give-up, those already proven.
-    const asked = next.gaveUp ? before : { ...before, submissions: next.submissions };
     setPlaying({
-      before,
+      before: game,
       card,
-      end,
-      at: next.gaveUp ? "photo" : "check",
-      links: linkViews(pack, asked, before.slots[2] !== null),
+      ending: card ?? (next.gaveUp ? "quit" : "win"),
+      links: next.submissions[next.submissions.length - 1]?.links ?? [],
       stars: starsShown(next).count,
     });
     window.scrollTo?.({ top: 0, behavior: "smooth" });
@@ -467,17 +458,26 @@ export function Play({
           aria-label="Pitch"
         >
           <ChallengeStrip over={over} now={now} />
-          <Pitch
-            pack={pack}
-            chain={chain}
-            links={links}
-            nextSlot={nextSlot}
-            over={over}
-            special={special}
-            numbers={numbers}
-            scene={scene}
-            onOpen={setActive}
-          />
+          {playing ? (
+            <ShowCanvas
+              pack={pack}
+              links={playing.links}
+              ending={playing.ending}
+              stars={playing.stars}
+              onDone={endScene}
+            />
+          ) : (
+            <Pitch
+              pack={pack}
+              chain={chain}
+              links={links}
+              nextSlot={nextSlot}
+              over={over}
+              special={special}
+              numbers={numbers}
+              onOpen={setActive}
+            />
+          )}
         </section>
 
         <div className="side">
@@ -488,7 +488,7 @@ export function Play({
               teammates.
             </p>
           )}
-          {scene ? null : over ? (
+          {playing ? null : over ? (
             <Result
               game={game}
               fewer={shorter && shorter.length - 2}
@@ -507,7 +507,7 @@ export function Play({
               {third ? "Remove 3rd player" : "Add a 3rd player (optional)"}
             </button>
           )}
-          {!over && !scene && game.lifelineUsed && (
+          {!over && !playing && game.lifelineUsed && (
             <p className="booked">
               <span className="mini-card yellow" aria-hidden="true" />
               Booked: last try before a red card.
@@ -519,7 +519,7 @@ export function Play({
             </p>
           )}
           <div className={over ? "bottom done" : "bottom"}>
-            {scene ? (
+            {playing ? (
               <button className="btn" onClick={skip}>
                 Skip
               </button>
