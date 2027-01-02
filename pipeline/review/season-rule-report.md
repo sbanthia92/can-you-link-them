@@ -1,14 +1,16 @@
 # Teammates: appeared for the same club in the same season
 
-Built 2026-12-28. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
+Built 2027-01-02. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fresh).
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
-- Players who appeared: 13490; listed but never appeared (left out): 18809
-- Found in the Wikidata player list: 12047 of 13490
-- Linked pairs: 462802. Every other pair is not linked. Unsure: 0.
+- Players who appeared: 13492; listed but never appeared (left out): 18811
+- Found in the Wikidata player list: 12182 of 13492
+- Linked pairs: 470167. Every other pair is not linked. Unsure: 0.
 - Players added to a club season only by Club World Cup or super cup games the API files under another season: 37
 - Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): 623
-- API calls this run: 319 (cached: 4081)
+- Club seasons added because the API leaves the player out (raw/missing-players.json): 369
+- Lines in that file not used (club or player not found): none
+- API calls this run: 214 (cached: 4186)
 
 Players added to a club season by its Club World Cup or super cup games (first 30):
 - L. Delap: Chelsea 2024-25 (cup games the API files under 2025-26)
@@ -49,7 +51,6 @@ Lists with no appearance numbers:
 Most famous players not found whose last name is in API-Football (check for matching problems):
 - Ronaldo (born 1976-09-18, 125 languages): no API player born that day or with this full name; same last name in API: Cristiano Ronaldo 1985-02-05, Naldo 1982-09-10, A. Tibidi 2003-11-03
 - Joao Grimaldo (born 2003-02-20, 84 languages): API players born that day have other names: X. Simons, B. Greenwood, D. Herold; same last name in API: Álex Grimaldo 1995-09-20
-- Gennaro Gattuso (born 1978-01-09, 65 languages): API players born that day have other names: Raffaele Rubino; same last name in API: Ivan Gennaro Gattuso 1970-01-01
 - Ricardo Quaresma (born 1983-09-26, 65 languages): API players born that day have other names: Archimede Morleo; same last name in API: Eduardo Quaresma 2002-03-02
 - Yasuhito Endo (born 1980-01-28, 64 languages): no API player born that day or with this full name; same last name in API: W. Endo 1993-02-09, K. Endo 1997-11-22
 - Fred (born 1983-10-03, 64 languages): no API player born that day or with this full name; same last name in API: Fred 1993-03-05, C. Adams 1996-07-13
@@ -64,7 +65,6 @@ Most famous players not found whose last name is in API-Football (check for matc
 - Takayuki Suzuki (born 1976-06-05, 54 languages): no API player born that day or with this full name; same last name in API: Z. Suzuki 2002-08-21, Y. Suzuki 2001-10-25
 - Shoji Jo (born 1975-06-17, 54 languages): API players born that day have other names: Juan Carlos Valerón Santana; same last name in API: G. Shōji 1992-12-11
 - Nwankwo Kanu (born 1976-08-01, 53 languages): no API player born that day or with this full name; same last name in API: Thomas Henry Alex Robson-Kanu 1989-05-21
-- Obafemi Martins (born 1984-10-28, 53 languages): no API player born that day or with this full name; same last name in API: Daniel Filipe Martins Carriço 1988-08-04, B. Martins Indi 1992-02-08, Tetê 2000-02-15
 - Yūki Mutō (born 1988-11-07, 53 languages): API players born that day have other names: Anthony Lippini, G. Margreitter, João Victor; same last name in API: Y. Muto 1992-07-15
 - Daisuke Suzuki (born 1990-01-29, 53 languages): API players born that day have other names: G. Krychowiak, Isma López; same last name in API: Z. Suzuki 2002-08-21, Y. Suzuki 2001-10-25
 - Guti (born 1976-10-31, 52 languages): no API player born that day or with this full name; same last name in API: Raúl Guti 1996-12-30
@@ -107,3 +107,5 @@ Most famous players not found whose last name is in API-Football (check for matc
 - Jesús Castillo (born 2001-06-11, 47 languages): API players born that day have other names: B. Gilmour, O. Sahraoui; same last name in API: S. Agüero 1988-06-02, Kevin Mirallas 1987-10-05, Adrián 1987-01-03
 - Sebastián Abreu (born 1976-10-17, 46 languages): no API player born that day or with this full name; same last name in API: Anderson 1988-04-13, Gabriel Paulista 1990-11-26, A. Gomes 2000-08-31
 - Magno Alves (born 1976-01-13, 46 languages): API players born that day have other names: M. Yepes; same last name in API: Jô 1987-03-20, Hilário 1975-10-21, Cédric Soares 1991-08-31
+- Márcio Rodrigues (born 1978-12-20, 46 languages): no API player born that day or with this full name; same last name in API: Fábio Aurélio Rodrigues 1979-09-24, Alexandre Pato 1989-09-02, Lucas Moura 1992-08-13
+- Fábio Júnior (born 1977-11-20, 46 languages): no API player born that day or with this full name; same last name in API: J. Stanislas 1989-11-26, J. Hoilett 1990-06-05, D. Campbell 1981-11-12

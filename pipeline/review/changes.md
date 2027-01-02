@@ -1,12 +1,147 @@
-# Teammates data: changes in the run of 2026-12-28
+# Teammates data: changes in the run of 2027-01-02
 
-- Players added: 0; removed: 0
-- Links added: 6; removed: 0
+- Players added: 136; removed: 1
+- Links added: 7387; removed: 22
 
 ## Players added
 
-None.
+- Gennaro Gattuso (Q116980, 65 languages): AC Milan
+- Cacau (Q57148, 61 languages): VfB Stuttgart
+- Benedikt Höwedes (Q152897, 60 languages): FC Schalke 04, Juventus
+- Obafemi Martins (Q207548, 53 languages): Birmingham, Levante
+- Peter Odemwingie (Q311329, 52 languages): Cardiff, Stoke City, West Brom
+- Beto (Q313955, 46 languages): Sevilla
+- Nelson Valdez (Q157584, 44 languages): Eintracht Frankfurt, Hércules, Valencia
+- Éder (Q273776, 44 languages): Lille, Swansea
+- Diego Laxalt (Q6999245, 42 languages): AC Milan, Bologna, Empoli, Genoa, Torino
+- Serdar Taşçı (Q63720, 40 languages): Bayern München, VfB Stuttgart
+- Ryan Nelsen (Q208557, 39 languages): Blackburn, QPR, Tottenham
+- Doni (Q223229, 39 languages): AS Roma, Liverpool
+- Petit (Q294881, 38 languages): 1. FC Köln
+- Filip Mladenović (Q638504, 37 languages): 1. FC Köln
+- Radoslav Kováč (Q299604, 35 languages): West Ham
+- Jermaine Jones (Q280829, 35 languages): Blackburn, FC Schalke 04
+- Mancini (Q296814, 32 languages): Inter
+- Duda (Q329533, 31 languages): Malaga
+- Nicolás Pareja (Q357766, 31 languages): Sevilla
+- Ulrich Ramé (Q225254, 30 languages): Bordeaux
+- Alejandro Domínguez (Q361196, 30 languages): Rayo Vallecano, Valencia
+- Christopher Samba (Q334554, 30 languages): Blackburn, QPR
+- Hamza Abdelkarim (Q134513932, 30 languages): Barcelona
+- Cata Díaz (Q350270, 29 languages): Atletico Madrid, Getafe
+- Pablo Orbaiz (Q325886, 28 languages): Athletic Club
+- Chris Kirkland (Q314235, 28 languages): Wigan
+- Meschak Elia (Q22162731, 28 languages): Nantes
+- Miku (Q359179, 27 languages): Getafe, Rayo Vallecano
+- Juanfran (Q372879, 26 languages): Levante
+- Xisco (Q301390, 26 languages): Levante
+- Zoumana Camara (Q227053, 26 languages): Paris Saint Germain
+- Marko Baša (Q705220, 26 languages): Lille
+- Xavi Espart (Q136221128, 26 languages): Barcelona
+- Bara Sapoko Ndiaye (Q137733792, 26 languages): Bayern München
+- Simy (Q16762728, 25 languages): Crotone, Salernitana
+- Luka Lochoshvili (Q31355135, 23 languages): 1. FC Köln, Cremonese
+- Ayoube Amaimouni (Q137705019, 23 languages): Eintracht Frankfurt
+- Jordan Pefok (Q21055234, 22 languages): Borussia Mönchengladbach, Reims, Rennes, Union Berlin
+- Shefki Kuqi (Q381488, 21 languages): Newcastle
+- Vadim Demidov (Q520116, 21 languages): Celta Vigo, Eintracht Frankfurt, Real Sociedad
+- Anderson Bamba (Q81587, 21 languages): Eintracht Frankfurt
+- Bobo Baldé (Q529376, 20 languages): Arles, Valenciennes
+- Shaun Derry (Q1319870, 20 languages): QPR
+- Apoño (Q159110, 20 languages): Zaragoza
+- Valdo (Q519020, 19 languages): Levante
+- Ibson (Q938963, 18 languages): Bologna
+- William Vainqueur (Q2525331, 18 languages): AS Roma, Marseille, Monaco
+- Edinho (Q166974, 17 languages): Malaga
+- Verza (Q2840907, 17 languages): Almeria, Levante
+- Marcos Antônio (Q60497160, 17 languages): Lazio
+- Darío Osorio (Q110805295, 17 languages): Crystal Palace
+- Iñigo Díaz de Cerio (Q716575, 16 languages): Athletic Club
+- Cristian Pulhac (Q927217, 16 languages): Hércules
+- Toché (Q2687046, 16 languages): Deportivo La Coruna
+- Ian Evatt (Q1324468, 15 languages): Blackpool
+- Adryelson (Q55759804, 15 languages): Lyon
+- Farid El Melali (Q55989692, 15 languages): Angers
+- Enzo Tchato (Q113469390, 15 languages): Montpellier
+- Edson Ratinho (Q2451164, 13 languages): Mallorca
+- Cristian Portilla (Q3002858, 13 languages): Sporting Gijon
+- Emyr Huws (Q5374906, 13 languages): Manchester City
+- Ben Wilmot (Q41573175, 13 languages): Watford
+- Brian Fariñas (Q122175057, 13 languages): Barcelona
+- Sam Winnall (Q4470166, 12 languages): Wolves
+- Igor Silva (Q43087541, 12 languages): Lorient
+- Dan Neil (Q58756408, 12 languages): Sunderland
+- Tom Watson (Q122878833, 12 languages): Brighton
+- Jorge Cestero (Q136396748, 12 languages): Real Madrid
+- Luca Reggiani (Q134546606, 12 languages): Borussia Dortmund
+- Tiago Gomes (Q973230, 12 languages): Hércules
+- Jerry Vandam (Q2194828, 11 languages): Caen, Lille
+- Ilan Boccara (Q129058, 11 languages): Evian TG
+- Soufyan Ahannach (Q16069417, 11 languages): Brighton
+- Filip Pavić (Q137435622, 11 languages): Bayern München
+- Aloys Nong (Q2433969, 10 languages): Levante
+- Davor Lovren (Q28835090, 10 languages): Fortuna Düsseldorf
+- Tanguy Zoukrou (Q107988704, 10 languages): Estac Troyes
+- Maycon Cardozo (Q135728711, 10 languages): Bayern München
+- Rafita (Q3823621, 9 languages): Almeria
+- Salim Moizini (Q27845, 9 languages): Bastia
+- Michael Doughty (Q1122474, 9 languages): QPR
+- Joe Walsh (Q16235144, 9 languages): Swansea
+- Alexis Busin (Q18022196, 9 languages): Nancy
+- Luis Balbo (Q134434289, 9 languages): Fiorentina
+- Believe Munongo (Q134614635, 9 languages): Metz
+- Riccardo Perpetuini (Q2364180, 8 languages): Lazio
+- Adam King (Q15715913, 8 languages): Swansea
+- Fred Onyedinma (Q16239723, 8 languages): Luton
+- Jano Monserrate (Q128220582, 8 languages): Atletico Madrid
+- Robinho Júnior (Q131693296, 8 languages): Genoa
+- Mezian Mesloub (Q139714508, 8 languages): Lens
+- Floyd Samba (Q139889492, 8 languages): Manchester City
+- Emanuele Lulli (Q141169429, 8 languages): AS Roma
+- Mirco Gasparetto (Q2260194, 7 languages): Chievo
+- Dominique Agostini (Q4216910, 7 languages): Bastia
+- Jamar Loza (Q16236308, 7 languages): Norwich
+- Marvin Gakpa (Q22004442, 7 languages): Lorient
+- Bil Nsongo (Q137432242, 7 languages): Deportivo La Coruna
+- Will Alves (Q110479672, 7 languages): Leicester
+- Kim Min-su (Q130945629, 7 languages): Girona
+- Riyad Idrissi (Q135402391, 7 languages): Cagliari
+- Tadjidine Mmadi (Q136709731, 7 languages): Marseille
+- Carlos Maciá (Q137690915, 7 languages): Villarreal
+- Selton Sánchez (Q136718467, 7 languages): Athletic Club
+- Ryan Kavuma-McQueen (Q136678018, 7 languages): Chelsea
+- Louis Lemke (Q138007069, 7 languages): Hamburger SV
+- Niko Iličević (Q139762960, 7 languages): Eintracht Frankfurt
+- Jorge Domínguez (Q139892525, 7 languages): Atletico Madrid
+- Fabrizio Poli (Q16232860, 6 languages): Carpi
+- Benny Ashley-Seal (Q56289678, 6 languages): Wolves
+- Oliver Arblaster (Q113512770, 6 languages): Sheffield Utd
+- Kenny Quetant (Q137970998, 6 languages): Le Havre
+- Christian Imga (Q136481124, 6 languages): Athletic Club
+- Deniz Ofli (Q137435615, 6 languages): Bayern München
+- Alexander Staff (Q137396469, 6 languages): Eintracht Frankfurt
+- Marco Libra (Q139906802, 6 languages): Bologna
+- Federico Croci (Q140065551, 6 languages): Fiorentina
+- Reggie Watson (Q140775528, 6 languages): Chelsea
+- Paolo Grossi (Q3894143, 5 languages): Robur Siena
+- Daniele Messina (Q16234812, 5 languages): Sampdoria
+- Jerome Binnom-Williams (Q16237079, 5 languages): Crystal Palace
+- Gabriele Rolando (Q63349235, 5 languages): Sampdoria
+- Akin Famewo (Q26704927, 5 languages): Norwich
+- Charlie Hughes (Q116413058, 5 languages): Hull City
+- Asier Hierro (Q123738735, 5 languages): Athletic Club
+- Javi Morcillo (Q139073564, 5 languages): Atletico Madrid
+- Jacobo Ortega (Q135654220, 5 languages): Strasbourg
+- Cheveyo Balentien (Q136002157, 5 languages): AC Milan
+- Tom Edozie (Q138510273, 5 languages): Wolves
+- Yanik Spalt (Q136384878, 5 languages): VfB Stuttgart
+- David Boly (Q134608954, 5 languages): Paris Saint Germain
+- Jan Bürger (Q137040698, 5 languages): VfL Wolfsburg
+- Fynn Schenten (Q137753552, 5 languages): 1. FC Köln
+- Ife Ibrahim (Q137920955, 5 languages): Arsenal
+- Nathan Mbala (Q138330483, 5 languages): Metz
+- Malik Pimpong (Q140435636, 5 languages): Eintracht Frankfurt
 
 ## Players removed
 
-None.
+- Tiago Gomes (Q2617601)
