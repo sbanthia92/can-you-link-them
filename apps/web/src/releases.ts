@@ -16,8 +16,8 @@ export const RELEASES: Release[] = [
     version: "1.6",
     notes: [
       "Big game days: when two big clubs meet, the puzzle links a current player from each.",
-      "The referee checks your link pair by pair, and the players wear the clubs they shared.",
-      "A team photo at the end of every game.",
+      "See your link proven: two careers run side by side until the seasons they shared line up.",
+      "A goal when you link them, and a referee who shows you the card when you don't.",
     ],
   },
   {
