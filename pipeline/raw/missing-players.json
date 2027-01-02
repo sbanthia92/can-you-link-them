@@ -227,5 +227,8 @@
   {"id": "Q16237079", "name": "Jerome Binnom-Williams", "nationality": "England", "position": "Defender", "seasons": [["Crystal Palace", 2013], ["Crystal Palace", 2014]]},
   {"id": "Q26704927", "name": "Akin Famewo", "nationality": "England", "position": "Defender", "seasons": [["Norwich", 2019]]},
   {"id": "Q3894143", "name": "Paolo Grossi", "nationality": "Italy", "position": "Forward", "seasons": [["Robur Siena", 2011]]},
-  {"id": "Q63349235", "name": "Gabriele Rolando", "nationality": "Italy", "position": "Forward", "seasons": [["Sampdoria", 2018]]}
+  {"id": "Q63349235", "name": "Gabriele Rolando", "nationality": "Italy", "position": "Forward", "seasons": [["Sampdoria", 2018]]},
+  {"id": "Q623113", "name": "Chico Flores", "nationality": "Spain", "position": "Defender", "seasons": [["Genoa", 2010], ["Mallorca", 2011], ["Swansea", 2012], ["Swansea", 2013]]},
+  {"id": "Q14568381", "name": "Samu García", "nationality": "Spain", "position": "Midfielder", "seasons": [["Malaga", 2013], ["Malaga", 2014], ["Villarreal", 2015], ["Leganes", 2016], ["Malaga", 2017]]},
+  {"id": "Q1337375", "name": "Milorad Peković", "nationality": "Montenegro", "position": "Midfielder", "seasons": [["SpVgg Greuther Fürth", 2012]]}
 ]
