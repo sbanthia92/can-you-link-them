@@ -642,6 +642,18 @@ describe("Front page", () => {
     expect(screen.getAllByText("Search a player")).toHaveLength(2);
   });
 
+  it("links to the App Store on the website, but not inside the app", async () => {
+    const link = () => screen.queryByRole("link", { name: /Get the iPhone app/ });
+    const user = userEvent.setup();
+    for (const app of [false, true]) {
+      renderPlay(<Play animate={false} pack={pack} puzzle={puzzle} now={now} app={app} />);
+      expect(link() !== null).toBe(!app);
+      await user.click(screen.getByRole("button", { name: "About" }));
+      expect(link() !== null).toBe(!app);
+      cleanup();
+    }
+  });
+
   it("keeps the game when you go back, and says Continue", async () => {
     const user = userEvent.setup();
     render(<Play pack={pack} puzzle={puzzle} now={now} />);

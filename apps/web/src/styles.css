@@ -998,6 +998,40 @@ pre.share {
   text-decoration: underline;
   cursor: pointer;
 }
+.stores {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.home .stores {
+  margin: 14px 16px 0;
+}
+.stores + .small {
+  margin-top: 16px;
+}
+.stores a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--good);
+  border-radius: var(--r);
+  color: var(--ink);
+  text-decoration: none;
+}
+.stores img {
+  border-radius: 10px;
+}
+.stores a > span {
+  flex: 1;
+  line-height: 1.3;
+}
+.stores .small {
+  display: block;
+}
+.stores svg {
+  color: var(--good);
+}
 .help a:not(.btn) {
   color: var(--ink);
 }
