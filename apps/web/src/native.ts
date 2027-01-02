@@ -3,7 +3,7 @@
  * here does nothing or falls back to the browser, so the game code stays the same.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { Haptics, NotificationType } from "@capacitor/haptics";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
@@ -148,9 +148,16 @@ export async function nativeShare(text: string): Promise<"shared" | "failed" | n
   }
 }
 
-/** A short buzz when a submit is checked: success for a win, error for a broken link. */
-export function buzz(kind: "won" | "wrong"): void {
+/**
+ * A short buzz when a submit is checked: success for a win, error for a broken link, and a
+ * light tick each time the referee decides on a pair.
+ */
+export function buzz(kind: "won" | "wrong" | "tick"): void {
   if (!isApp()) return;
+  if (kind === "tick") {
+    void Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+    return;
+  }
   void Haptics.notification({
     type: kind === "won" ? NotificationType.Success : NotificationType.Error,
   }).catch(() => {});

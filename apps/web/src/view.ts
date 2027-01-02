@@ -17,6 +17,8 @@ import {
 export interface LinkView {
   state: "none" | "good" | "bad" | "answer";
   text: string;
+  /** For a proven link: where, and the first season they shared. The shirts use it. */
+  at?: { club: string; season: number };
 }
 
 /** One place in the chain as shown. `slot` is 0-2 for a middle slot, else null. */
@@ -41,7 +43,11 @@ export function shownChain(game: Game, third = true): ChainItem[] {
 }
 
 const seasons = (l: Link) => seasonsLabel(l.seasons ?? [l.season]);
-const linkText = (l: Link) => `${l.club} · ${seasons(l)}`;
+const proven = (state: "good" | "answer", l: Link): LinkView => ({
+  state,
+  text: `${l.club} · ${seasons(l)}`,
+  at: { club: l.club, season: Math.min(...(l.seasons ?? [l.season])) },
+});
 
 /**
  * The link under each place but the last, to the next place when both are
@@ -61,9 +67,7 @@ export function linkViews(pack: Pack, game: Game, third = true): LinkView[] {
     if (!from || !to) return { state: "none", text: "" };
     const r = last?.links.find((x) => x.from === from && x.to === to);
     if (!r) return { state: "none", text: "" };
-    return r.link
-      ? { state: "good", text: linkText(r.link) }
-      : { state: "bad", text: "Never teammates" };
+    return r.link ? proven("good", r.link) : { state: "bad", text: "Never teammates" };
   });
 }
 
@@ -88,7 +92,7 @@ export function answerViews(
     chain: answer.map((id) => ({ id, slot: null })),
     links: answer.slice(1).map((to, k) => {
       const l = checkLink(pack, answer[k]!, to);
-      return { state: "answer", text: l ? linkText(l) : "" };
+      return l ? proven("answer", l) : { state: "answer", text: "" };
     }),
   };
 }
@@ -166,14 +170,6 @@ export function detailLine(p: { position?: string; nationality?: string }): stri
   return [positionName(p.position), p.nationality].filter(Boolean).join(" · ");
 }
 
-/** "Cody Gakpo" is CG; one name gives its first two letters. */
-export function initials(name: string): string {
-  const words = name.split(/\s+/).filter(Boolean);
-  const first = words[0] ?? "";
-  if (words.length < 2) return first.slice(0, 2).toUpperCase();
-  return (first[0]! + words[words.length - 1]![0]!).toUpperCase();
-}
-
 /** A place on the pitch, in % of the space from the first token to the last. */
 export interface Spot {
   x: number;
@@ -190,6 +186,15 @@ export function pitchSpots(n: number): Spot[] {
 
 /** Names this long can take two lines under a token. */
 export const wraps = (name: string): boolean => name.length > 21;
+
+/**
+ * What a player wears: the club of the link into them, of the link out of them, or both
+ * when they differ. None while no link of theirs is proven.
+ */
+export function clubsWorn(links: LinkView[], k: number): { club: string; season: number }[] {
+  const both = [links[k - 1]?.at, links[k]?.at].filter((x) => x !== undefined);
+  return both[1] && both[0]!.club === both[1].club ? [both[0]!] : both;
+}
 
 /** Seasons as shown in a club box: long lists with gaps break into lines at the commas. */
 export function seasonLines(seasons: string): string[] {
@@ -210,7 +215,7 @@ export function passHeight(links: LinkView[], names: (string | null)[]): number 
   const need = links.map((l, k) => {
     if (!l.text) return 0;
     const lines = seasonLines(l.text.split(" · ")[1] ?? "").length;
-    return 121 + (wraps(names[k] ?? "") ? 18 : 0) + 15 * (lines - 1);
+    return 129 + (wraps(names[k] ?? "") ? 18 : 0) + 15 * (lines - 1);
   });
   return Math.max(0, ...need);
 }
@@ -222,5 +227,5 @@ export function passHeight(links: LinkView[], names: (string | null)[]): number 
 export function passSpot(from: Spot, to: Spot, fromName: string): { left: string; top: string } {
   const long = wraps(fromName);
   const x = from.x + (to.x - from.x) * (long ? 0.65 : 0.6);
-  return { left: `${x}%`, top: `calc(${(from.y + to.y) / 2}% + ${long ? 21 : 12}px)` };
+  return { left: `${x}%`, top: `calc(${(from.y + to.y) / 2}% + ${long ? 24 : 15}px)` };
 }

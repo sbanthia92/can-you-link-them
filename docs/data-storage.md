@@ -29,6 +29,7 @@ Files in `apps/web/public/data`:
   Links are not stored: the game works them out from the squads each time it loads.
 - `latest.json`: the version and file name of the newest pack.
 - `puzzles.json`: one row per day with the number, date, start player and end player. It now runs to Dec 8, 2027.
+- `numbers.json`: shirt numbers by player, club and season, from English Wikipedia season pages (CC BY-SA). Only for the shirts on the pitch; links never use it. Refresh with `pnpm --filter @cylt/pipeline numbers --refresh`.
   The day of a big game also has a `special`: the competition, and the two clubs with their colors.
   Answers are not stored: the engine finds them.
 

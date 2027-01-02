@@ -14,6 +14,7 @@ export function precacheList(bundleFiles: string[], packFile: string): string[] 
     "./icons/favicon-32.png",
     "./data/latest.json",
     "./data/puzzles.json",
+    "./data/numbers.json",
     `./data/${packFile}`,
   ];
   return [...fixed, ...keep.sort().map((f) => `./${f}`)];
