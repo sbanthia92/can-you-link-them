@@ -19,7 +19,7 @@ import {
 import { clubOfKey } from "../wikipedia/merge";
 
 export const META = {
-  rule: "Teammates = in the same club's squad in the same season (top 5 leagues, 2005-06 on). 2010-11 on: appeared at least once (API-Football). 2005-06 to 2009-10: named in the club's squad list on its Wikipedia season page (English, else French, Italian or Catalan), else on FootballSquads.",
+  rule: "Teammates = in the same club's squad in the same season (top 5 leagues and the top leagues of Portugal, the Netherlands, Turkey, Belgium and Scotland, 2005-06 on). 2010-11 on: appeared at least once (API-Football). 2005-06 to 2009-10: named in the club's squad list on its Wikipedia season page (English, else French, Italian or Catalan), else on FootballSquads.",
   source:
     "Derived from API-Football season player lists (appearances only; no raw API data stored), Wikipedia season pages (CC BY-SA), Wikidata (CC0) and, for club seasons no Wikipedia has, FootballSquads (Source of Material is http://www.footballsquads.com . Material: © FootballSquads.com, 1999 - , All Rights Reserved; non-commercial use, only player ids kept).",
 };

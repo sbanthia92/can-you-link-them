@@ -14,8 +14,35 @@ export const TOP5 = {
   78: "Bundesliga",
   61: "Ligue 1",
 } as const;
+/** Also in the game, top division only. */
+export const MORE_LEAGUES = {
+  94: "Primeira Liga",
+  88: "Eredivisie",
+  203: "Süper Lig",
+  144: "Jupiler Pro League",
+  179: "Premiership",
+} as const;
+/** Scotland's top division has 12 clubs; the others 16 or more. */
+export const minClubs = (league: string): number => (league === "179" ? 12 : 16);
 /** API-Football season player lists start in 2010-11. */
 export const FIRST_SEASON = 2010;
+/** The first season from API-Football. Turkey's 2010-11 lists miss known players: that one comes from FootballSquads. */
+export const firstSeason = (league: string): number => (league === "203" ? 2011 : FIRST_SEASON);
+
+/** One league table from API-Football /standings. */
+export interface StandingsRow {
+  league: { standings: { team: { id: number } }[][] };
+}
+/**
+ * The clubs in the league's main table. The API's club list for a league also
+ * holds lower-division clubs from its play-offs (24 "Eredivisie" clubs in
+ * 2020-21); the biggest table has only the real ones. Null without a full table.
+ */
+export function clubsInTable(rows: StandingsRow[], min = 16): Set<number> | null {
+  const tables = rows.flatMap((r) => r.league.standings);
+  const main = tables.sort((a, b) => b.length - a.length)[0] ?? [];
+  return main.length >= min ? new Set(main.map((t) => t.team.id)) : null;
+}
 
 /** One club's squad list for one season (season = start year: 2006 is 2006-07). */
 export interface SeasonSquad {
@@ -42,10 +69,10 @@ export const friendly = (st: SeasonStat): boolean =>
  * 2025-26) and the super cups (Kerkez's August 2025 Community Shield came under
  * Liverpool 2024-25). League ids: 15 Club World Cup, 528 Community Shield,
  * 529 DFL-Supercup, 526 Trophée des Champions, 547 Supercoppa, 556 Supercopa,
- * 531 UEFA Super Cup. These count, but under the season of the club's first
+ * 531 UEFA Super Cup, and the Dutch (543), Portuguese (550) and Turkish (551) super cups. These count, but under the season of the club's first
  * game in that edition (see editionSeasons); without that date they don't count.
  */
-export const MOVED_IDS = [15, 528, 529, 526, 547, 556, 531] as const;
+export const MOVED_IDS = [15, 528, 529, 526, 547, 556, 531, 543, 550, 551] as const;
 const MOVED_NAMES =
   /club world cup|community shield|super ?cup|supercopa|supercoppa|troph[ée]e des champions/i;
 export const moved = (st: SeasonStat): boolean =>

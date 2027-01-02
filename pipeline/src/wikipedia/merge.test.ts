@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { seasonLinks } from "../apifootball/season";
 import { squadsFrom } from "../apifootball/publish";
-import { addWikiSeasons, clubOfKey, wikiNationality } from "./merge";
+import { addWikiSeasons, clubOfKey, fullPage, loadMoreLeagues, wikiNationality } from "./merge";
 import type { WikiSquadsFile } from "./squads";
+import { clubLabel } from "./squads";
 
 const ids = (n: number, from = 0) => Array.from({ length: n }, (_, i) => `Q${from + i}`);
 const file: WikiSquadsFile = {
@@ -85,5 +86,38 @@ describe("wikiNationality", () => {
     expect(wikiNationality("Norway")).toBe("Norway");
     expect(wikiNationality("United Kingdom")).toBeUndefined();
     expect(wikiNationality(null)).toBeUndefined();
+  });
+});
+
+describe("Portugal, the Netherlands, Turkey, Belgium and Scotland before 2010-11", () => {
+  const squads = loadMoreLeagues()!.squads;
+  it("has every club season, all full but Ankaraspor's and Mouscron's 2009-10", () => {
+    const count = (l: string) => squads.filter((s) => s.league === l).length;
+    const leagues = [
+      "Primeira Liga",
+      "Eredivisie",
+      "Süper Lig",
+      "Jupiler Pro League",
+      "Premiership",
+    ];
+    expect(leagues.map(count)).toEqual([82, 90, 108, 88, 60]);
+    // both left the league mid-season (Mouscron went bankrupt; its results were annulled)
+    expect(squads.filter((s) => !fullPage(s)).map((s) => `${s.wikiClub} ${s.season}`)).toEqual([
+      "Ankaraspor 2009",
+      "Excelsior Mouscron 2009",
+    ]);
+  });
+  it("never gives two clubs of one season the same name", () => {
+    const known = ["Gençlerbirliği S.K.", "Başakşehir", "SC Braga", "Sporting CP", "FC Porto"];
+    known.push("Guimaraes", "Setubal", "Estrela", "Vitesse", "Roda", "Ajax", "Twente", "Hacettepe");
+    const keys = squads.map((s) => `${clubLabel(s.wikiClub, known)}|${s.season}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(clubLabel("Gençlerbirliği OFTAŞ", known)).toBe("Hacettepe");
+  });
+  it("counts a full page even when we know few of its players", () => {
+    const f2 = { ...file, squads: [{ ...file.squads[1]!, unmatched: 17 }] };
+    const seasons = new Map<string, Set<string>>();
+    expect(addWikiSeasons(seasons, f2, [])).toBe(0);
+    expect(addWikiSeasons(seasons, f2, [], fullPage)).toBe(1);
   });
 });

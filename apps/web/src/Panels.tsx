@@ -15,9 +15,10 @@ export function HowToPlay({ onStart }: { onStart: () => void }) {
         in the same season.
       </p>
       <p>
-        <b>We count seasons from 2005-06 on</b>, in the top 5 European leagues: Premier League, La
-        Liga, Serie A, Bundesliga and Ligue 1. Older spells and other leagues don&apos;t link. For
-        2005-06 to 2009-10 we use the club squad lists on Wikipedia and FootballSquads.
+        <b>We count seasons from 2005-06 on</b>, in 10 European leagues: Premier League, La Liga,
+        Serie A, Bundesliga, Ligue 1, and the top leagues of Portugal, the Netherlands, Turkey,
+        Belgium and Scotland. Older spells and other leagues don&apos;t link. For 2005-06 to 2009-10
+        we use the club squad lists on Wikipedia and FootballSquads.
       </p>
       <ul>
         <li>

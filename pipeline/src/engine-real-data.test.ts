@@ -83,6 +83,40 @@ describe("the published game pack", () => {
   }, 60_000);
 });
 
+/** Shubham, Jan 2 2027: the game starts at 2005-06 in every league; nothing older may get in. */
+describe("no season before 2005-06", () => {
+  const FIRST = 2005;
+  const raw = (name: string) =>
+    JSON.parse(readFileSync(new URL(`../raw/${name}`, import.meta.url), "utf8")) as {
+      squads: { season: number }[];
+    };
+  it("in the squad lists", () => {
+    for (const name of [
+      "wiki-squads.json",
+      "wiki-squads-local.json",
+      "squads-footballsquads.json",
+      "squads-more-leagues.json",
+    ]) {
+      const old = raw(name).squads.filter((s) => s.season < FIRST);
+      expect(old.length, name).toBe(0);
+    }
+  });
+  it("in the links and the published pack", () => {
+    expect(file.links.filter((l) => l[3] < FIRST).length).toBe(0);
+    const dir = new URL("../../apps/web/public/data/", import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL("latest.json", dir), "utf8")) as PackManifest;
+    const squadFile = JSON.parse(readFileSync(new URL(manifest.file, dir), "utf8")) as {
+      squads: [number, number, number[]][];
+    };
+    expect(squadFile.squads.filter((s) => s[1] < FIRST).length).toBe(0);
+  });
+  it("and every player has a season from 2005-06 on", () => {
+    const linked = new Set(file.links.flatMap((l) => [l[0], l[1]]));
+    const alone = file.players.filter((p) => !linked.has(p[0]));
+    expect(alone.length).toBe(0);
+  });
+});
+
 describe("the daily puzzles", () => {
   const game = loadGamePack();
   const puzzles = readPuzzles(

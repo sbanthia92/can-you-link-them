@@ -50,6 +50,19 @@ export function loadWikiSquads(): WikiSquadsFile | null {
 }
 
 /**
+ * Portugal, the Netherlands, Turkey, Belgium and Scotland, 2005-06 to 2009-10 (Turkey to 2010-11), from FootballSquads,
+ * or null when that file isn't there: take it out and those seasons are gone.
+ */
+export const loadMoreLeagues = (): WikiSquadsFile | null => read("squads-more-leagues.json");
+
+/**
+ * A FootballSquads page lists the whole squad, so 20+ rows is a full list even
+ * when our player list knows fewer of them. Ankaraspor 2009-10 (expelled after
+ * a few games) has 16 and doesn't count.
+ */
+export const fullPage = (s: WikiSquad): boolean => s.players.length + s.unmatched >= 20;
+
+/**
  * Add each usable Wikipedia club season to the players' season keys
  * ("w:Liverpool|2005"). Club names follow the game's API-Football names when
  * they match. Returns how many club seasons were added.
@@ -58,11 +71,12 @@ export function addWikiSeasons(
   seasons: Map<string, Set<string>>,
   file: WikiSquadsFile | null,
   knownClubs: string[],
+  counts: (s: WikiSquad) => boolean = usable,
 ): number {
   if (!file) return 0;
   let added = 0;
   for (const sq of file.squads) {
-    if (!usable(sq)) continue;
+    if (!counts(sq)) continue;
     const key = `${WIKI_KEY}${clubLabel(sq.wikiClub, knownClubs)}|${sq.season}`;
     for (const id of sq.players) {
       if (!seasons.has(id)) seasons.set(id, new Set());

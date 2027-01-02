@@ -30,7 +30,8 @@ One puzzle a day, the same for everyone: link the start player to the end player
 
 **What counts as a link**
 
-- Two players link if they both appeared for the same club in the same season: top 5 European leagues, 2010-11 on.
+- Two players link if they both appeared for the same club in the same season: top 5 European leagues, and the top
+  leagues of Portugal, the Netherlands, Turkey, Belgium and Scotland, from 2005-06 on.
 - League, cup and European games count. Super cups and the Club World Cup count in the season they were played.
 - National teams and friendlies don't count.
 - Every link is a sure yes or no.
@@ -95,7 +96,7 @@ The first few days were made with earlier rules. The exact lists are in `pipelin
 
 ## Teammate data
 
-- The weekly "Data teammates" workflow gets every top 5 league club season, keeps players with at least 1 appearance,
+- The weekly "Data teammates" workflow gets every club season in our 8 leagues, keeps players with at least 1 appearance,
   and publishes a new data file for the game if anything changed.
 - It also writes reports to `pipeline/review`: what changed, names it cleaned, and well-known players it could not
   find. Its last step checks that upcoming puzzles still work.

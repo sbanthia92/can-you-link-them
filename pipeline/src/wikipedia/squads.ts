@@ -311,6 +311,12 @@ export function clubWords(name: string): string[] {
 
 /** Wikipedia club titles whose game name the words can't find. */
 const CLUB_NAME: Record<string, string> = {
+  // not Gençlerbirliği: OFTAŞ was another club, renamed Hacettepe in 2008
+  "Gençlerbirliği OFTAŞ": "Hacettepe",
+  "İstanbul Büyükşehir Belediyespor": "Başakşehir",
+  Karabükspor: "Kardemir Karabukspor",
+  "Sporting Braga": "SC Braga",
+  "Vitória Guimarães": "Vitória SC",
   "Wolverhampton Wanderers F.C.": "Wolves",
   "Queens Park Rangers F.C.": "QPR",
   "Sheffield United F.C.": "Sheffield Utd",
