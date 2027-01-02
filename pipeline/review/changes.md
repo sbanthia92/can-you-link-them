@@ -1,2955 +1,9089 @@
-# Teammates data: changes in the run of 2026-12-28
+# Teammates data: changes in the run of 2027-01-02
 
-- Players added: 2944; removed: 0
-- Links added: 130594; removed: 0
+- Players added: 9078; removed: 1
+- Links added: 425027; removed: 57
 
 ## Players added
 
-- Zinedine Zidane (Q1835, 147 languages): Real Madrid
-- Ronaldo (Q529207, 125 languages): AC Milan, Real Madrid
-- Andriy Shevchenko (Q41244, 88 languages): AC Milan, Chelsea
-- Fabio Cannavaro (Q102027, 84 languages): Juventus, Real Madrid
-- Paolo Maldini (Q483027, 83 languages): AC Milan
-- Oliver Kahn (Q131261, 83 languages): Bayern München
-- Roberto Carlos (Q429039, 83 languages): Real Madrid
-- Luís Figo (Q483145, 80 languages): Inter
-- Dennis Bergkamp (Q185389, 77 languages): Arsenal
-- Alan Shearer (Q483583, 75 languages): Newcastle
-- Lilian Thuram (Q180326, 74 languages): Barcelona, Juventus
-- Hidetoshi Nakata (Q128725, 72 languages): Bolton
-- Deco (Q659634, 70 languages): Barcelona, Chelsea
-- Ole Gunnar Solskjær (Q18976, 66 languages): Manchester United
-- Freddie Ljungberg (Q10560, 66 languages): Arsenal, West Ham
-- Cafu (Q178683, 65 languages): AC Milan
-- Pavel Nedvěd (Q171295, 65 languages): Juventus
-- Gennaro Gattuso (Q116980, 65 languages): AC Milan
-- Ricardo Quaresma (Q188241, 65 languages): Barcelona, Chelsea, Inter
-- Aleksandr Kerzhakov (Q201866, 64 languages): Sevilla
-- Fred (Q312772, 64 languages): Lyon
-- Roy Keane (Q188632, 63 languages): Manchester United
-- Fabien Barthez (Q191139, 63 languages): Marseille, Nantes
-- Patrick Kluivert (Q189686, 62 languages): Lille, Valencia
-- Shunsuke Nakamura (Q191138, 61 languages): Espanyol
-- Juan Román Riquelme (Q192965, 61 languages): Villarreal
-- Cacau (Q57148, 61 languages): VfB Stuttgart
-- Giovanni van Bronckhorst (Q173360, 60 languages): Barcelona
-- Benedikt Höwedes (Q152897, 60 languages): FC Schalke 04
-- Bixente Lizarazu (Q44073, 59 languages): Bayern München
-- Henrik Larsson (Q179334, 59 languages): Barcelona, Manchester United
-- Milan Baroš (Q180581, 59 languages): Aston Villa, Liverpool, Lyon, Portsmouth
-- Yoshito Okubo (Q311209, 59 languages): Mallorca, VfL Wolfsburg
-- Rui Costa (Q190608, 58 languages): AC Milan
-- Jari Litmanen (Q209650, 58 languages): Fulham
-- Edgar Davids (Q185115, 58 languages): Tottenham
-- Shinji Ono (Q360580, 58 languages): VfL Bochum
-- Junichi Inamoto (Q311191, 57 languages): Eintracht Frankfurt, Rennes, West Brom
-- Gareth Southgate (Q316681, 56 languages): Middlesbrough
-- Juan Sebastián Verón (Q46502, 56 languages): Inter
-- Dida (Q188544, 55 languages): AC Milan
-- Christian Vieri (Q188696, 55 languages): AC Milan, Atalanta, Fiorentina, Monaco
-- Atsushi Yanagisawa (Q360588, 55 languages): Messina
-- Masashi Oguro (Q359749, 55 languages): Torino
-- Teddy Sheringham (Q234576, 54 languages): West Ham
-- Niko Kovač (Q154305, 54 languages): Hertha BSC
-- Gilberto Silva (Q190142, 54 languages): Arsenal
-- Robert Enke (Q107089, 54 languages): Hannover 96
-- Mitsuo Ogasawara (Q359741, 54 languages): Messina
-- Roberto Ayala (Q189535, 53 languages): Valencia, Zaragoza
-- Nwankwo Kanu (Q599675, 53 languages): Portsmouth, West Brom
-- Naohiro Takahara (Q331975, 53 languages): Eintracht Frankfurt, Hamburger SV
-- Obafemi Martins (Q207548, 53 languages): Inter, Newcastle, VfL Wolfsburg
-- Siniša Mihajlović (Q294351, 52 languages): Inter
-- Andy Cole (Q216928, 52 languages): Manchester City, Portsmouth, Sunderland
-- Alpay Özalan (Q435749, 52 languages): 1. FC Köln
-- Christian Panucci (Q168287, 52 languages): AS Roma, Parma
-- Guti (Q194461, 52 languages): Real Madrid
-- Lucas Neill (Q215358, 52 languages): Blackburn, Everton, West Ham
-- Pablo Aimar (Q130215, 52 languages): Valencia, Zaragoza
-- Peter Odemwingie (Q311329, 52 languages): Lille
-- Alessandro Costacurta (Q213828, 51 languages): AC Milan
-- Jay-Jay Okocha (Q605817, 51 languages): Bolton
-- Dwight Yorke (Q192175, 50 languages): Sunderland
-- Sylvain Wiltord (Q217760, 50 languages): Lyon, Marseille, Rennes
-- Vincenzo Montella (Q297768, 50 languages): AS Roma, Fulham, Sampdoria
-- Jan Koller (Q152340, 50 languages): 1. FC Nürnberg, Borussia Dortmund, Monaco
-- Emerson (Q215952, 50 languages): AC Milan, Juventus
-- Juninho Pernambucano (Q203451, 50 languages): Lyon
-- Nihat Kahveci (Q284359, 50 languages): Real Sociedad, Villarreal
-- Joshua Kennedy (Q311559, 50 languages): 1. FC Nürnberg, Karlsruher SC
-- Mehmet Scholl (Q154156, 49 languages): Bayern München
-- Francesco Toldo (Q234532, 49 languages): Inter
-- Savo Milošević (Q240456, 49 languages): Osasuna
-- Gaizka Mendieta (Q295410, 49 languages): Middlesbrough
-- Simone Inzaghi (Q314670, 49 languages): Atalanta, Lazio
-- Álvaro Recoba (Q204108, 49 languages): Inter, Torino
-- Harry Kewell (Q204429, 49 languages): Liverpool
-- Igor Tudor (Q276544, 49 languages): Robur Siena
-- David James (Q10598, 48 languages): Manchester City, Portsmouth
-- Jaap Stam (Q216917, 48 languages): AC Milan
-- Pauleta (Q218165, 48 languages): Paris Saint Germain
-- Jon Dahl Tomasson (Q203657, 48 languages): VfB Stuttgart, Villarreal
-- Mark Viduka (Q239513, 48 languages): Middlesbrough, Newcastle
-- Fernando Morientes (Q45567, 48 languages): Liverpool, Marseille, Valencia
-- Olof Mellberg (Q192491, 48 languages): Aston Villa, Juventus
-- Alexander Frei (Q193024, 48 languages): Borussia Dortmund, Rennes
-- Vladimir Stojković (Q215460, 48 languages): Getafe, Nantes, Wigan
-- Santiago Cañizares (Q270311, 47 languages): Valencia
-- Jimmy Floyd Hasselbaink (Q223176, 47 languages): Charlton Athletic, Middlesbrough
-- Roy Makaay (Q152725, 47 languages): Bayern München
-- Marko Pantelić (Q207399, 47 languages): Hertha BSC
-- Emerson Sheik (Q59870, 47 languages): Rennes
-- elpisha (Q294204, 47 languages): Real Betis, Valencia
-- Matthew Spiranovic (Q705456, 47 languages): 1. FC Nürnberg
-- Gary Speed (Q202153, 46 languages): Bolton
-- Márcio Amoroso (Q309731, 46 languages): AC Milan
-- Oliver Neuville (Q152972, 46 languages): Borussia Mönchengladbach
-- Vincent Candela (Q299624, 46 languages): Messina, Robur Siena, Udinese
-- Juliano Belletti (Q237561, 46 languages): Barcelona, Chelsea
-- Willy Sagnol (Q44513, 46 languages): Bayern München
-- Tinga (Q531080, 46 languages): Borussia Dortmund
-- Andreas Isaksson (Q205773, 46 languages): Manchester City, Rennes
-- Branko Ilić (Q361024, 46 languages): Real Betis
-- Antonio Puerta (Q207586, 45 languages): Sevilla
-- Piermario Morosini (Q316299, 45 languages): Udinese
-- Zoran Tošić (Q211596, 45 languages): 1. FC Köln, Manchester United
-- Gianluca Pagliuca (Q313480, 44 languages): Ascoli
-- Paolo Di Canio (Q44655, 44 languages): Lazio
-- Angelo Peruzzi (Q294565, 44 languages): Lazio
-- Robert Kovač (Q271882, 44 languages): Borussia Dortmund, Juventus
-- Robbie Fowler (Q206548, 44 languages): Blackburn, Liverpool, Manchester City
-- Klemen Lavrič (Q26276, 44 languages): MSV Duisburg
-- Albert Riera (Q215435, 44 languages): Espanyol, Liverpool, Manchester City
-- Elano (Q207407, 44 languages): Manchester City
-- Nelson Valdez (Q157584, 44 languages): Borussia Dortmund, Werder Bremen
-- Luigi Di Biagio (Q314053, 43 languages): Ascoli
-- Steve Finnan (Q239914, 43 languages): Espanyol, Liverpool, Portsmouth
-- Ricardo (Q492484, 43 languages): Real Betis
-- Françoaldo Sena de Souza (Q712145, 43 languages): Bayer Leverkusen
-- Geremi (Q204230, 43 languages): Newcastle
-- Maniche (Q29339, 43 languages): 1. FC Köln, Atletico Madrid, Chelsea, Inter
-- Dennis Rommedahl (Q207665, 43 languages): Charlton Athletic
-- Mirko Hrgović (Q558809, 43 languages): VfL Wolfsburg
-- Gilberto Ribeiro Gonçalves (Q2349653, 43 languages): Gimnàstic de Tarragona
-- Ebi Smolarek (Q245295, 43 languages): Bolton, Borussia Dortmund, Racing Santander
-- Róbert Vittek (Q207403, 43 languages): 1. FC Nürnberg, Lille
-- Oliver Bozanic (Q446832, 43 languages): Reading
-- André Ooijer (Q208020, 42 languages): Blackburn
-- Sylvinho (Q312002, 42 languages): Barcelona, Manchester City
-- Nicky Butt (Q295506, 42 languages): Birmingham, Newcastle
-- Dario Šimić (Q242193, 42 languages): AC Milan, Monaco
-- Juan Pablo Sorín (Q220746, 42 languages): Hamburger SV, Villarreal
-- Luis García (Q295416, 42 languages): Atletico Madrid, Liverpool, Racing Santander
-- Denílson de Oliveira (Q311641, 42 languages): Real Betis
-- Celestine Babayaro (Q312354, 42 languages): Newcastle
-- Ivan Radeljić (Q965725, 42 languages): Energie Cottbus
-- Achille Emaná (Q311657, 42 languages): Real Betis, Toulouse
-- Gianluca Pessotto (Q319543, 41 languages): Juventus
-- Markus Babbel (Q61225, 41 languages): VfB Stuttgart
-- Dietmar Hamann (Q155903, 41 languages): Liverpool, Manchester City
-- Vladimír Šmicer (Q311342, 41 languages): Bordeaux
-- Rubén Baraja (Q299488, 41 languages): Valencia
-- Gábor Király (Q547455, 41 languages): Bayer Leverkusen, West Ham
-- Papa Bouba Diop (Q313753, 41 languages): Fulham, Portsmouth
-- Māris Verpakovskis (Q217038, 41 languages): Getafe
-- Giourkas Seitaridis (Q299238, 41 languages): Atletico Madrid
-- Daniel Jarque (Q222815, 41 languages): Espanyol
-- David Odonkor (Q160795, 41 languages): Borussia Dortmund, Real Betis
-- Besart Berisha (Q536773, 41 languages): Hamburger SV
-- Jens Nowotny (Q159050, 40 languages): Bayer Leverkusen
-- Cosmin Contra (Q296215, 40 languages): Getafe
-- Iván Helguera (Q296975, 40 languages): Real Madrid, Valencia
-- Aliou Cissé (Q2604671, 40 languages): CS Sedan Ardennes, Portsmouth
-- Justo Villar (Q217095, 40 languages): Valladolid
-- Wilfred Bouma (Q294749, 40 languages): Aston Villa
-- Jean-Alain Boumsong (Q282463, 40 languages): Juventus, Lyon, Newcastle
-- Aaron Mokoena (Q182549, 40 languages): Blackburn, Portsmouth
-- Hugo Viana (Q294963, 40 languages): Osasuna, Valencia
-- Dmytro Chyhrynskyi (Q298140, 40 languages): Barcelona
-- Serdar Taşçı (Q63720, 40 languages): VfB Stuttgart
-- Miroslav Stoch (Q299515, 40 languages): Chelsea
-- Costinha (Q311087, 39 languages): Atalanta, Atletico Madrid
-- Bernd Schneider (Q152458, 39 languages): Bayer Leverkusen
-- Samuel Kuffour (Q951342, 39 languages): AS Roma, Livorno
-- Ryan Nelsen (Q208557, 39 languages): Blackburn
-- Jan Vennegoor of Hesselink (Q222211, 39 languages): Hull City
-- Doni (Q223229, 39 languages): AS Roma
-- Freddy Adu (Q310369, 39 languages): Monaco
-- Dominic Adiyiah (Q310677, 39 languages): AC Milan
-- Fernando Couto (Q313468, 38 languages): Parma
-- Roberto Abbondanzieri (Q296961, 38 languages): Getafe
-- Giuseppe Favalli (Q270359, 38 languages): AC Milan, Inter
-- Giovane Élber (Q44815, 38 languages): Borussia Mönchengladbach
-- Mauricio Pellegrino (Q313131, 38 languages): Alaves
-- Vikash Dhorasoo (Q298338, 38 languages): Livorno, Paris Saint Germain
-- Tomáš Galásek (Q310803, 38 languages): 1. FC Nürnberg, Borussia Mönchengladbach
-- Patrik Berger (Q155924, 38 languages): Aston Villa
-- Petit (Q294881, 38 languages): 1. FC Köln
-- Santiago Solari (Q315471, 38 languages): Inter
-- Roque Júnior (Q315831, 38 languages): Bayer Leverkusen, MSV Duisburg
-- Diego Tristán (Q12278088, 38 languages): Deportivo La Coruna, Livorno, Mallorca, West Ham
-- Joseba Etxeberria (Q310354, 38 languages): Athletic Club
-- Ludovic Magnin (Q122350, 38 languages): VfB Stuttgart
-- Marco Streller (Q122341, 38 languages): 1. FC Köln, VfB Stuttgart
-- Mark González (Q213124, 38 languages): Liverpool, Real Betis, Real Sociedad
-- Rubén (Q212925, 38 languages): Getafe, Real Madrid
-- Serginho (Q312140, 37 languages): AC Milan
-- Mart Poom (Q295452, 37 languages): Arsenal, Sunderland
-- Stelios Giannakopoulos (Q49821, 37 languages): Bolton, Hull City
-- Marco Delvecchio (Q250093, 37 languages): Ascoli, Parma
-- Michael Reiziger (Q34658, 37 languages): Middlesbrough
-- Mark Iuliano (Q353046, 37 languages): Messina, Sampdoria
-- Mladen Krstajić (Q167398, 37 languages): FC Schalke 04
-- Ahn Jung-hwan (Q313968, 37 languages): MSV Duisburg
-- Jacek Krzynówek (Q249669, 37 languages): Bayer Leverkusen, Hannover 96, VfL Wolfsburg
-- Walid Regragui (Q3052128, 37 languages): Grenoble
-- Jesper Grønkjær (Q296457, 37 languages): VfB Stuttgart
-- Sebastian Deisler (Q160106, 37 languages): Bayern München
-- Roberto De Zerbi (Q2032119, 37 languages): Napoli
-- Clemente Rodríguez (Q310727, 37 languages): Espanyol
-- Tomáš Sivok (Q299762, 37 languages): Udinese
-- Sani Kaita (Q310255, 37 languages): Monaco
-- Zeljko Kalac (Q187457, 36 languages): AC Milan
-- Abel Xavier (Q5024, 36 languages): Middlesbrough
-- Sergej Barbarez (Q431455, 36 languages): Bayer Leverkusen, Hamburger SV
-- Iván Campo (Q316692, 36 languages): Bolton
-- Darko Kovačević (Q313050, 36 languages): Real Sociedad
-- Kily González (Q314761, 36 languages): Inter
-- Nuno Valente (Q311968, 36 languages): Everton
-- John Aloisi (Q311216, 36 languages): Alaves
-- Simone Barone (Q299105, 36 languages): Cagliari, Palermo, Torino
-- Zheng Zhi (Q197665, 36 languages): Charlton Athletic
-- Christian Wilhelmsson (Q276284, 36 languages): AS Roma, Bolton, Deportivo La Coruna, Nantes
-- Jan Kromkamp (Q313054, 36 languages): Liverpool, Villarreal
-- Stanislav Šesták (Q315327, 36 languages): VfL Bochum
-- Danko Lazović (Q311054, 36 languages): Bayer Leverkusen
-- Andranik Teymourian (Q314996, 36 languages): Bolton, Fulham
-- Dong Fangzhuo (Q315305, 36 languages): Manchester United
-- Aleksandar Prijović (Q670941, 36 languages): Parma
-- Enrico Chiesa (Q345026, 35 languages): Robur Siena
-- Pascal Zuberbühler (Q315324, 35 languages): Fulham
-- Damiano Tommasi (Q350271, 35 languages): AS Roma, Levante
-- Cristiano Doni (Q350489, 35 languages): Atalanta, Mallorca
-- Aitor Karanka (Q373064, 35 languages): Athletic Club
-- Thomas Gravesen (Q311324, 35 languages): Everton, Real Madrid
-- Martin Jørgensen (Q312516, 35 languages): Fiorentina
-- Sergei Semak (Q312520, 35 languages): Paris Saint Germain
-- Guillermo Franco (Q176119, 35 languages): Villarreal, West Ham
-- Quinton Fortune (Q334564, 35 languages): Bolton, Manchester United
-- Shabani Nonda (Q342439, 35 languages): AS Roma, Blackburn
-- Mehdi Mahdavikia (Q313780, 35 languages): Eintracht Frankfurt, Hamburger SV
-- Sun Jihai (Q375487, 35 languages): Manchester City
-- Radoslav Kováč (Q299604, 35 languages): West Ham
-- Jermaine Jones (Q280829, 35 languages): Eintracht Frankfurt, FC Schalke 04
-- Aleksandar Luković (Q312374, 35 languages): Ascoli, Udinese
-- Charles Itandje (Q299403, 35 languages): Lens, Liverpool
-- Mido (Q294387, 35 languages): AS Roma, Middlesbrough, Tottenham, West Ham, Wigan
-- Marcelo Martins Moreno (Q370507, 35 languages): Werder Bremen, Wigan
-- Zvonimir Soldo (Q231470, 34 languages): VfB Stuttgart
-- Sabri Lamouchi (Q1883, 34 languages): Marseille
-- Roberto Acuña (Q353234, 34 languages): Deportivo La Coruna
-- Ebbe Sand (Q313913, 34 languages): FC Schalke 04
-- Jens Jeremies (Q167962, 34 languages): Bayern München
-- Al-Saadi Gaddafi (Q310406, 34 languages): Sampdoria, Udinese
-- Aílton Gonçalves da Silva (Q160363, 34 languages): Hamburger SV, MSV Duisburg
-- Jared Borgetti (Q312334, 34 languages): Bolton
-- Frank Baumann (Q159803, 34 languages): Werder Bremen
-- Denny Landzaat (Q313206, 34 languages): Wigan
-- Otto Addo (Q472293, 34 languages): FSV Mainz 05, Hamburger SV
-- Émile Mpenza (Q346735, 34 languages): Hamburger SV, Manchester City
-- Wesley Sonck (Q363251, 34 languages): Borussia Mönchengladbach
-- Jorge Andrade (Q311095, 34 languages): Deportivo La Coruna, Juventus
-- Lee Young-pyo (Q312512, 34 languages): Borussia Dortmund, Tottenham
-- Lauren (Q314755, 34 languages): Arsenal, Portsmouth
-- Francesco Coco (Q332645, 34 languages): Livorno, Newcastle, Torino
-- Aruna Dindane (Q311554, 34 languages): Lens, Portsmouth
-- Matteo Ferrari (Q347603, 34 languages): AS Roma, Everton, Genoa
-- Ricardo Osorio (Q315665, 34 languages): VfB Stuttgart
-- Roman Eremenko (Q353074, 34 languages): Robur Siena, Udinese
-- Noureddine Naybet (Q137899, 33 languages): Tottenham
-- Tugay Kerimoğlu (Q347045, 33 languages): Blackburn
-- Claudio Reyna (Q363257, 33 languages): Manchester City
-- Carsten Jancker (Q170150, 33 languages): 1. FC Kaiserslautern
-- Stéphane Henchoz (Q313137, 33 languages): Blackburn, Wigan
-- Sávio (Q372451, 33 languages): Real Sociedad, Zaragoza
-- Marcelo Gallardo (Q266507, 33 languages): Paris Saint Germain
-- Stefano Fiore (Q318226, 33 languages): Fiorentina, Livorno, Torino
-- Juan Pablo Ángel (Q310620, 33 languages): Aston Villa
-- Nikos Liberopoulos (Q312515, 33 languages): Eintracht Frankfurt
-- Gilberto da Silva Melo (Q311335, 33 languages): Hertha BSC, Tottenham
-- Yıldıray Baştürk (Q76322, 33 languages): Blackburn, Hertha BSC, VfB Stuttgart
-- Marek Heinz (Q312920, 33 languages): Borussia Mönchengladbach
-- Marcelo Zalayeta (Q316551, 33 languages): Bologna, Juventus, Napoli
-- Ricardo Oliveira (Q315079, 33 languages): AC Milan, Real Betis, Zaragoza
-- Andrés D'Alessandro (Q313741, 33 languages): Portsmouth, Zaragoza
-- Éric Djemba-Djemba (Q314371, 33 languages): Aston Villa
-- Humberto Suazo (Q314719, 33 languages): Zaragoza
-- Abdul Kader Keïta (Q296780, 33 languages): Lille, Lyon
-- Madjid Bougherra (Q350377, 33 languages): Charlton Athletic
-- Moustapha Salifou (Q311163, 33 languages): Aston Villa
-- Jonathan Soriano (Q371812, 33 languages): Barcelona, Espanyol
-- Rúrik Gíslason (Q686620, 33 languages): Charlton Athletic
-- Christian Wörns (Q167241, 32 languages): Borussia Dortmund
-- Brian McBride (Q314366, 32 languages): Fulham
-- Johan Micoud (Q169995, 32 languages): Bordeaux, Werder Bremen
-- Carsten Ramelow (Q435065, 32 languages): Bayer Leverkusen
-- Mario Frick (Q315787, 32 languages): Robur Siena
-- Alessio Tacchinardi (Q382193, 32 languages): Villarreal
-- Santiago Ezquerro (Q311972, 32 languages): Barcelona, Osasuna
-- Patrick Müller (Q315336, 32 languages): Lyon, Monaco
-- Roy Carroll (Q258824, 32 languages): Derby County, West Ham
-- Hatem Trabelsi (Q265654, 32 languages): Manchester City
-- Miguel Ángel Angulo (Q313308, 32 languages): Valencia
-- Benjamin Huggel (Q316895, 32 languages): Eintracht Frankfurt
-- Bonaventure Kalou (Q343965, 32 languages): Paris Saint Germain
-- Leandro Cufré (Q314770, 32 languages): AS Roma, Hertha BSC, Monaco
-- Henri Camara (Q316799, 32 languages): Stoke City, West Ham, Wigan
-- Pablo Contreras (Q323358, 32 languages): Celta Vigo
-- Christoph Spycher (Q357205, 32 languages): Eintracht Frankfurt
-- Omar Bravo (Q311091, 32 languages): Deportivo La Coruna
-- Rabiu Afolabi (Q147124, 32 languages): Sochaux
-- Mancini (Q296814, 32 languages): AC Milan, AS Roma, Inter
-- Lee Dong-gook (Q347423, 32 languages): Middlesbrough
-- Oleguer Presas (Q313682, 32 languages): Barcelona
-- Zlatko Dedić (Q207158, 32 languages): Parma, VfL Bochum
-- Christian Benítez (Q362315, 32 languages): Birmingham
-- Colin Kâzım-Richards (Q313145, 32 languages): Sheffield Utd, Toulouse
-- Kerlon Moura Souza (Q313580, 32 languages): Chievo
-- Amedeo Carboni (Q460603, 31 languages): Valencia
-- Shaka Hislop (Q318103, 31 languages): West Ham
-- Jaromír Blažek (Q313178, 31 languages): 1. FC Nürnberg
-- Nick Barmby (Q285841, 31 languages): Hull City
-- Olivier Dacourt (Q314879, 31 languages): AS Roma, Fulham, Inter
-- Pablo Cavallero (Q316614, 31 languages): Levante
-- Ümit Davala (Q312494, 31 languages): Werder Bremen
-- Mineiro (Q312687, 31 languages): Chelsea, FC Schalke 04, Hertha BSC
-- Thomas Brdarić (Q62403, 31 languages): Hannover 96
-- Bartosz Bosacki (Q313314, 31 languages): 1. FC Nürnberg
-- Marco Rose (Q542990, 31 languages): FSV Mainz 05
-- Pablo Gabriel García (Q279673, 31 languages): Celta Vigo
-- Johann Vogel (Q312176, 31 languages): AC Milan, Blackburn, Real Betis
-- Edu (Q314750, 31 languages): Valencia
-- Richard Wright (Q375510, 31 languages): Everton, West Ham
-- Martin Laursen (Q313207, 31 languages): Aston Villa
-- Tomas Danilevičius (Q381401, 31 languages): Livorno
-- Mariano Pernía (Q316992, 31 languages): Atletico Madrid
-- Diego Placente (Q346402, 31 languages): Bordeaux, Celta Vigo
-- Orlando Engelaar (Q11944, 31 languages): FC Schalke 04
-- Jurica Vranješ (Q360056, 31 languages): Werder Bremen
-- Jerko Leko (Q314759, 31 languages): Monaco
-- Albert Jorquera (Q313687, 31 languages): Barcelona
-- Dmitri Bulykin (Q459625, 31 languages): Bayer Leverkusen
-- Matthew Amoah (Q313725, 31 languages): Borussia Dortmund
-- Mikel Alonso (Q356439, 31 languages): Bolton
-- Andy van der Meyde (Q311983, 31 languages): Everton, Inter
-- Duda (Q329533, 31 languages): Malaga, Sevilla
-- Segundo Castillo De Barberan (Q316926, 31 languages): Everton, Wolves
-- Ján Ďurica (Q318524, 31 languages): Hannover 96
-- Jan Laštůvka (Q314126, 31 languages): Fulham, VfL Bochum, West Ham
-- Cléber Santana (Q514375, 31 languages): Atletico Madrid, Mallorca
-- Dimitris Papadopoulos (Q540737, 31 languages): Lecce
-- Nicolás Pareja (Q357766, 31 languages): Espanyol
-- Ahmed Fathy (Q1954855, 31 languages): Sheffield Utd
-- Benny Feilhaber (Q84359, 31 languages): Derby County, Hamburger SV
-- Kasey Keller (Q356814, 30 languages): Borussia Mönchengladbach, Fulham
-- Ulrich Ramé (Q225254, 30 languages): Bordeaux
-- Duncan Ferguson (Q465623, 30 languages): Everton
-- Darren Anderton (Q363608, 30 languages): Birmingham
-- Ismael Urzaiz (Q360177, 30 languages): Athletic Club
-- Zisis Vryzas (Q163437, 30 languages): Fiorentina
-- Lee Carsley (Q356404, 30 languages): Birmingham, Everton
-- Ulises Cruz (Q353013, 30 languages): Aston Villa, Reading
-- Julen Guerrero (Q350851, 30 languages): Athletic Club
-- Jörg Böhme (Q706744, 30 languages): Arminia Bielefeld, Borussia Mönchengladbach
-- Thomas Christiansen (Q505800, 30 languages): Hannover 96
-- Radhi Jaïdi (Q331918, 30 languages): Birmingham, Bolton
-- Pável Pardo (Q316222, 30 languages): VfB Stuttgart
-- Curro Torres (Q169983, 30 languages): Real Murcia, Valencia
-- Albert Celades (Q459099, 30 languages): Zaragoza
-- Raphaël Wicky (Q449715, 30 languages): Hamburger SV
-- Marek Saganowski (Q359894, 30 languages): Estac Troyes
-- Erik Edman (Q315459, 30 languages): Rennes, Tottenham, Wigan
-- Philippe Christanval (Q342694, 30 languages): Fulham
-- Paul Stalteri (Q312091, 30 languages): Borussia Mönchengladbach, Fulham, Tottenham
-- Srđan Baljak (Q722576, 30 languages): FSV Mainz 05
-- Fabian Ernst (Q160890, 30 languages): FC Schalke 04
-- Pedro Mendes (Q318520, 30 languages): Portsmouth, Tottenham
-- Gerard López (Q443338, 30 languages): Monaco
-- David Healy (Q313617, 30 languages): Fulham, Sunderland
-- Bakari Koné (Q313142, 30 languages): Marseille, Nice
-- Afonso Alves (Q342237, 30 languages): Middlesbrough
-- Nadir Belhadj (Q350335, 30 languages): CS Sedan Ardennes, Lens, Portsmouth
-- Daniel Fernandes (Q360763, 30 languages): VfL Bochum
-- Christopher Samba (Q334554, 30 languages): Blackburn, Hertha BSC
-- Dean Ashton (Q342246, 30 languages): West Ham
-- Digão (Q316959, 30 languages): AC Milan
-- Nacer Barazite (Q314779, 30 languages): Arsenal
-- Nigel Martyn (Q291022, 29 languages): Everton
-- Ciriaco Sforza (Q372858, 29 languages): 1. FC Kaiserslautern
-- Alessandro Birindelli (Q67995, 29 languages): Juventus
-- Chris Sutton (Q363769, 29 languages): Aston Villa, Birmingham
-- Sander Westerveld (Q342572, 29 languages): Everton
-- Thomas Myhre (Q353623, 29 languages): Charlton Athletic
-- Fabio Pecchia (Q1087530, 29 languages): Ascoli
-- Josip Skoko (Q221824, 29 languages): Wigan
-- Mario Melchiot (Q354629, 29 languages): Birmingham, Rennes, Wigan
-- Ivan Jurić (Q556688, 29 languages): Genoa
-- Wilson Oruma (Q708323, 29 languages): Marseille
-- Pál Dárdai (Q742429, 29 languages): Hertha BSC
-- Milenko Aćimović (Q342406, 29 languages): Lille
-- Mehmet Aurélio (Q361352, 29 languages): Real Betis
-- Ognjen Koroman (Q345308, 29 languages): Portsmouth
-- Jorge Wagner (Q601752, 29 languages): Real Betis
-- Kenny Miller (Q41895, 29 languages): Derby County
-- Teemu Tainio (Q316501, 29 languages): Birmingham, Sunderland, Tottenham
-- Lomana LuaLua (Q316995, 29 languages): Portsmouth
-- Cata Díaz (Q350270, 29 languages): Getafe
-- Julio César Cáceres (Q316728, 29 languages): Gimnàstic de Tarragona
-- Darius Vassell (Q314865, 29 languages): Manchester City
-- Julius Aghahowa (Q144161, 29 languages): Wigan
-- Adriano Ferreira Martins (Q180885, 29 languages): Malaga
-- Tobias Hysén (Q313036, 29 languages): Sunderland
-- Marko Babić (Q318281, 29 languages): Bayer Leverkusen, Hertha BSC, Real Betis, Zaragoza
-- Michael Beauchamp (Q313724, 29 languages): 1. FC Nürnberg
-- Julian de Guzman (Q362857, 29 languages): Deportivo La Coruna
-- Christopher Katongo (Q350278, 29 languages): Arminia Bielefeld
-- Lance Davids (Q316376, 29 languages): Newcastle
-- Nikola Pokrivač (Q370786, 29 languages): Monaco
-- Rafael Sóbis (Q350493, 29 languages): Real Betis
-- Javier Balboa (Q346708, 29 languages): Racing Santander
-- Marc Crosas (Q335613, 29 languages): Barcelona, Lyon
-- David Cotterill (Q971539, 29 languages): Wigan
-- Shō Itō (Q2194619, 29 languages): Grenoble
-- Corry Evans (Q853594, 29 languages): Manchester United
-- José Francisco Molina (Q448451, 28 languages): Deportivo La Coruna, Levante
-- Emerson Thome (Q210056, 28 languages): Wigan
-- Thomas Helveg (Q910192, 28 languages): Borussia Mönchengladbach
-- Robbie Savage (Q350799, 28 languages): Blackburn, Derby County
-- Nolberto Solano (Q378005, 28 languages): Aston Villa, Newcastle, West Ham
-- Agustín Aranzábal (Q338794, 28 languages): Zaragoza
-- Alexey Smertin (Q375295, 28 languages): Charlton Athletic, Fulham
-- Vahid Hashemian (Q276207, 28 languages): Hannover 96, VfL Bochum
-- Ariel Ibagaza (Q314445, 28 languages): Atletico Madrid, Mallorca, Villarreal
-- Lars Ricken (Q506919, 28 languages): Borussia Dortmund
-- Stern John (Q445801, 28 languages): Sunderland
-- Ümit Özat (Q334886, 28 languages): 1. FC Köln
-- Yazid Mansouri (Q367800, 28 languages): Lorient
-- Jürgen Macho (Q346676, 28 languages): 1. FC Kaiserslautern
-- Kevin Kilbane (Q350802, 28 languages): Everton, Hull City, Wigan
-- Danny Mills (Q317317, 28 languages): Derby County, Manchester City
-- Mista (Q1787955, 28 languages): Atletico Madrid, Deportivo La Coruna, Valencia
-- Mihael Mikić (Q114119, 28 languages): 1. FC Kaiserslautern
-- Rodrigo Lacerda Ramos (Q197603, 28 languages): Ajaccio, Strasbourg
-- Ricardo Cabanas (Q366531, 28 languages): 1. FC Köln
-- Rudi Skácel (Q342506, 28 languages): Hertha BSC
-- Mohamed Kallon (Q466127, 28 languages): Monaco
-- Pablo Orbaiz (Q325886, 28 languages): Athletic Club
-- Pierre Womé (Q343950, 28 languages): 1. FC Köln, Inter, Werder Bremen
-- Zurab Khizanishvili (Q318722, 28 languages): Blackburn
-- Chris Kirkland (Q314235, 28 languages): West Brom, Wigan
-- Jonathan Santana (Q318795, 28 languages): VfL Wolfsburg
-- Timothée Atouba (Q359392, 28 languages): Hamburger SV
-- Daniel Gygax (Q362181, 28 languages): 1. FC Nürnberg, Lille, Metz
-- Pape Thiaw (Q924134, 28 languages): Alaves
-- Fredrik Stoor (Q290903, 28 languages): Fulham
-- Fredrik Stenman (Q432747, 28 languages): Bayer Leverkusen
-- Cosmin Moți (Q514341, 28 languages): Robur Siena
-- Gunnar Nielsen (Q301689, 28 languages): Blackburn, Manchester City
-- Djamel Abdoun (Q321649, 28 languages): Ajaccio, Manchester City, Nantes
-- Michael Tarnat (Q142283, 27 languages): Hannover 96
-- Darío Silva (Q359804, 27 languages): Portsmouth
-- Tomasz Wałdoch (Q61568, 27 languages): FC Schalke 04
-- Shaun Bartlett (Q726324, 27 languages): Charlton Athletic
-- Khalilou Fadiga (Q381378, 27 languages): Bolton
-- Ibrahim Ba (Q342599, 27 languages): AC Milan
-- Eddie Lewis (Q350634, 27 languages): Derby County
-- Marcelo Bordon (Q366108, 27 languages): FC Schalke 04
-- Craig Moore (Q177472, 27 languages): Newcastle
-- Emmanuel Olisadebe (Q354346, 27 languages): Portsmouth
-- Ousmane Dabo (Q381672, 27 languages): Lazio, Manchester City
-- Zvonimir Vukić (Q231482, 27 languages): Portsmouth
-- Fabián Carini (Q430729, 27 languages): Cagliari, Real Murcia
-- Francileudo Santos (Q431320, 27 languages): Sochaux, Toulouse
-- Grzegorz Rasiak (Q444453, 27 languages): Bolton, Tottenham
-- Marco Caneira (Q343997, 27 languages): Valencia
-- Luciano Galletti (Q354366, 27 languages): Atletico Madrid
-- Seol Ki-hyeon (Q359789, 27 languages): Fulham, Reading
-- Francisco Yeste (Q431235, 27 languages): Athletic Club
-- Dario Knežević (Q318559, 27 languages): Juventus, Livorno
-- Zlatan Muslimović (Q207129, 27 languages): Atalanta, Messina, Parma
-- Andreas Görlitz (Q169993, 27 languages): Bayern München, Karlsruher SC
-- Luciano Figueroa (Q503165, 27 languages): Genoa
-- Alexei Eremenko (Q359440, 27 languages): Lecce
-- Julio dos Santos (Q431267, 27 languages): Almeria, Bayern München, VfL Wolfsburg
-- Amr Zaki (Q365965, 27 languages): Hull City, Wigan
-- Justin Hoyte (Q319164, 27 languages): Arsenal, Middlesbrough, Sunderland
-- David Degen (Q472327, 27 languages): Borussia Mönchengladbach
-- Daryl Murphy (Q2447742, 27 languages): Sunderland
-- Éverton Santos (Q180952, 27 languages): Paris Saint Germain
-- Adi Rocha (Q356840, 27 languages): Energie Cottbus
-- Miku (Q359179, 27 languages): Getafe
-- Tom De Mul (Q350431, 27 languages): Sevilla
-- Michael Johnson (Q29456, 27 languages): Manchester City
-- Gai Assulin (Q335693, 27 languages): Barcelona
-- Pavel Srniček (Q946679, 26 languages): Newcastle
-- Eduardo Berizzo (Q586415, 26 languages): Cadiz
-- Geert De Vlieger (Q265761, 26 languages): Manchester City
-- Marko Rehmer (Q549542, 26 languages): Eintracht Frankfurt
-- Javi Navarro (Q164073, 26 languages): Sevilla
-- Simon Elliott (Q381154, 26 languages): Fulham
-- Tomasz Radzinski (Q444814, 26 languages): Fulham
-- Jeff Strasser (Q454859, 26 languages): Borussia Mönchengladbach, Metz
-- Max Tonetto (Q342480, 26 languages): AS Roma, Sampdoria
-- Darío Rodríguez (Q541363, 26 languages): FC Schalke 04
-- Nebojša Krupniković (Q1359942, 26 languages): Arminia Bielefeld
-- Juanfran (Q372879, 26 languages): Zaragoza
-- Beto (Q482602, 26 languages): Recreativo de Huelva
-- Sibusiso Zuma (Q733826, 26 languages): Arminia Bielefeld
-- Boris Živković (Q893814, 26 languages): 1. FC Köln, VfB Stuttgart
-- Julio Hernán Rossi (Q135438, 26 languages): Nantes
-- Gavin McCann (Q356457, 26 languages): Aston Villa, Bolton
-- Joseph-Désiré Job (Q370327, 26 languages): CS Sedan Ardennes, Middlesbrough
-- Mario Regueiro (Q361439, 26 languages): Real Murcia, Valencia
-- Kamil Kosowski (Q504729, 26 languages): 1. FC Kaiserslautern, Chievo
-- Xisco (Q301390, 26 languages): Real Betis
-- Zoumana Camara (Q227053, 26 languages): Paris Saint Germain, Saint Etienne
-- Mile Sterjovski (Q266282, 26 languages): Derby County
-- Lincoln (Q447215, 26 languages): FC Schalke 04
-- Jay DeMerit (Q356072, 26 languages): Watford
-- Fábio Rochemback (Q375496, 26 languages): Middlesbrough
-- Liam Miller (Q464846, 26 languages): Manchester United, Sunderland
-- Oleksiy Byelik (Q471745, 26 languages): VfL Bochum
-- Robert Earnshaw (Q342770, 26 languages): Derby County, West Brom
-- Marius Niculae (Q381384, 26 languages): FSV Mainz 05
-- Richard Garcia (Q440584, 26 languages): Hull City
-- Fabián Estoyanoff (Q381787, 26 languages): Cadiz, Deportivo La Coruna
-- Marko Baša (Q705220, 26 languages): Le Mans
-- Dalibor Stevanović (Q372253, 26 languages): Real Sociedad
-- Xavier Margairaz (Q450970, 26 languages): Osasuna
-- Milan Smiljanić (Q358699, 26 languages): Espanyol, Sporting Gijon
-- Tamás Priskin (Q647799, 26 languages): Watford
-- Miki Roqué (Q342497, 26 languages): Liverpool
-- Paul Anderson (Q360217, 26 languages): Liverpool
-- Jahmir Hyka (Q463863, 26 languages): FSV Mainz 05
-- Roberto Bonano (Q464567, 25 languages): Alaves
-- Luca Bucci (Q516460, 25 languages): Napoli, Parma
-- Valerio Fiori (Q316320, 25 languages): AC Milan
-- Paolo Negro (Q561227, 25 languages): Robur Siena
-- Lluís Carreras (Q1876388, 25 languages): Alaves
-- Ray Parlour (Q377746, 25 languages): Middlesbrough
-- Trevor Sinclair (Q433702, 25 languages): Manchester City
-- Matt Holland (Q531183, 25 languages): Charlton Athletic
-- Jiří Štajner (Q241932, 25 languages): Hannover 96
-- Rodolfo Arruabarrena (Q371806, 25 languages): Villarreal
-- Víctor Sánchez (Q545968, 25 languages): Deportivo La Coruna
-- Tony Sylva (Q504393, 25 languages): Lille
-- Lamine Diatta (Q462792, 25 languages): Lyon, Newcastle, Saint Etienne
-- Laurent Robert (Q454220, 25 languages): Derby County, Levante, Newcastle, Portsmouth
-- Mehdi Nafti (Q380173, 25 languages): Birmingham
-- Jimmy Bullard (Q382052, 25 languages): Fulham, Hull City, Wigan
-- Amdy Faye (Q460512, 25 languages): Charlton Athletic, Newcastle, Stoke City
-- César Martín (Q454257, 25 languages): Bolton, Deportivo La Coruna
-- Erik Nevland (Q249488, 25 languages): Fulham
-- José Mari (Q382074, 25 languages): Real Betis, Villarreal
-- Luis Rubiales (Q733637, 25 languages): Levante
-- Josemi (Q358214, 25 languages): Liverpool, Mallorca, Villarreal
-- Shao Jiayi (Q482992, 25 languages): Energie Cottbus
-- Ovidiu Burcă (Q604740, 25 languages): Energie Cottbus
-- Martin Taylor (Q470727, 25 languages): Birmingham
-- Hossam Ghaly (Q375518, 25 languages): Derby County, Tottenham
-- Bartholomew Ogbeche (Q146716, 25 languages): Paris Saint Germain, Valladolid
-- Ivan Saenko (Q361441, 25 languages): 1. FC Nürnberg
-- Luton Shelton (Q289756, 25 languages): Sheffield Utd
-- Adaílson Pereira Coelho (Q352716, 25 languages): VfL Wolfsburg
-- Keirrison (Q314225, 25 languages): Fiorentina
-- Willy Aubameyang (Q440409, 25 languages): AC Milan
-- Anthony Stokes (Q529425, 25 languages): Arsenal, Sunderland
-- José Manuel Flores (Q623113, 25 languages): Almeria
-- Guilherme Santos (Q937218, 25 languages): Almeria
-- Rodrigo Possebon (Q322691, 25 languages): Manchester United
-- David Weir (Q464467, 24 languages): Everton
-- Ian Walker (Q356378, 24 languages): Bolton
-- Stan Lazaridis (Q447458, 24 languages): Birmingham
-- Pedro Contreras (Q705432, 24 languages): Real Betis
-- Igli Tare (Q472159, 24 languages): Lazio
-- Niclas Jensen (Q549559, 24 languages): Fulham
-- Adel Chedli (Q353681, 24 languages): 1. FC Nürnberg
-- Jawhar Mnari (Q504413, 24 languages): 1. FC Nürnberg
-- Ervin Skela (Q717131, 24 languages): 1. FC Kaiserslautern, Ascoli, Energie Cottbus
-- Djamel Belmadi (Q2324197, 24 languages): Valenciennes
-- Ziad Jaziri (Q198291, 24 languages): Estac Troyes
-- Li Tie (Q464533, 24 languages): Everton, Sheffield Utd
-- David Connolly (Q441702, 24 languages): Sunderland, Wigan
-- Roda Antar (Q432218, 24 languages): 1. FC Köln
-- Dave Kitson (Q362281, 24 languages): Reading, Stoke City
-- Joe Bizera (Q464160, 24 languages): Cagliari
-- Riki (Q372386, 24 languages): Deportivo La Coruna, Getafe
-- Marco Engelhardt (Q697062, 24 languages): 1. FC Kaiserslautern, 1. FC Nürnberg, Karlsruher SC
-- Nemanja Vučićević (Q958335, 24 languages): 1. FC Köln
-- Rob Friend (Q128870, 24 languages): Borussia Mönchengladbach
-- Jlloyd Samuel (Q281713, 24 languages): Aston Villa, Bolton
-- Marek Matějovský (Q443755, 24 languages): Reading
-- Michael Chopra (Q547766, 24 languages): Newcastle, Sunderland
-- Habib Bellaïd (Q381147, 24 languages): Boulogne, Eintracht Frankfurt, Strasbourg
-- Sergio Sánchez Ortega (Q523965, 24 languages): Espanyol
-- Olubayo Adefemi (Q458968, 24 languages): Boulogne
-- Damien Plessis (Q316726, 24 languages): Liverpool
-- Anssi Jaakkola (Q570178, 24 languages): Robur Siena
-- Solomon Okoronkwo (Q504911, 24 languages): Hertha BSC
-- Levan Kenia (Q442746, 24 languages): FC Schalke 04
-- Tabaré Viudez (Q366682, 24 languages): AC Milan
-- Marco Ballotta (Q440935, 23 languages): Lazio
-- Antonio Chimenti (Q375457, 23 languages): Cagliari, Juventus, Udinese
-- Kevin Campbell (Q927006, 23 languages): West Brom
-- Enrique Romero (Q538457, 23 languages): Deportivo La Coruna, Real Betis
-- Graham Alexander (Q553382, 23 languages): Burnley
-- Iulian Filipescu (Q29062, 23 languages): MSV Duisburg
-- Ferdinand Coly (Q612823, 23 languages): Parma
-- Steve Marlet (Q504087, 23 languages): Fulham, Lorient, VfL Wolfsburg
-- Zé Maria (Q2089380, 23 languages): Inter
-- Aleksandre Iashvili (Q195317, 23 languages): Karlsruher SC
-- Marcelinho Paraíba (Q262954, 23 languages): Hertha BSC, VfL Wolfsburg
-- Carlos Paredes (Q533712, 23 languages): Reggina
-- Valérien Ismaël (Q456652, 23 languages): Bayern München, Hannover 96
-- Daniel Cousin (Q381515, 23 languages): Hull City, Lens
-- Claus Jensen (Q697271, 23 languages): Fulham
-- Peter Madsen (Q700558, 23 languages): 1. FC Köln
-- Anthony Gardner (Q254800, 23 languages): Everton, Hull City, Tottenham
-- Ján Kozák (Q381199, 23 languages): West Brom
-- Esteban Solari (Q455540, 23 languages): Almeria
-- Luís Eduardo Schmidt (Q460484, 23 languages): Real Betis
-- Michael Ball (Q371096, 23 languages): Manchester City
-- Kasper Bøgelund (Q466316, 23 languages): Borussia Mönchengladbach
-- David Fuster (Q438677, 23 languages): Villarreal
-- Mariano González (Q379414, 23 languages): Inter, Palermo
-- Ruslan Pimenov (Q607676, 23 languages): Metz
-- Moumouni Dagano (Q725452, 23 languages): Sochaux
-- David Aganzo (Q1173535, 23 languages): Racing Santander
-- Sebastián Viera (Q352001, 23 languages): Villarreal
-- Félix Borja (Q678876, 23 languages): FSV Mainz 05
-- Alberto Zapater (Q381242, 23 languages): Genoa, Zaragoza
-- Lee Martin (Q219372, 23 languages): Manchester United
-- Ben Alnwick (Q554336, 23 languages): Sunderland, Tottenham
-- Wellington Luís de Sousa (Q1383449, 23 languages): 1899 Hoffenheim
-- Juan Carlos García (Q3699363, 23 languages): Levante
-- Mark Randall (Q380198, 23 languages): Arsenal
-- Dean Kiely (Q733766, 22 languages): Charlton Athletic, Portsmouth, West Brom
-- Doriva (Q555339, 22 languages): Middlesbrough
-- Antti Niemi (Q351254, 22 languages): Fulham, Portsmouth
-- Ugo Ehiogu (Q1341518, 22 languages): Middlesbrough
-- Diego Klimowicz (Q47029, 22 languages): Borussia Dortmund, VfL Bochum, VfL Wolfsburg
-- Eric Carrière (Q288053, 22 languages): Lens
-- Hermann Hreiðarsson (Q381075, 22 languages): Charlton Athletic, Portsmouth
-- Pascal Cygan (Q180276, 22 languages): Arsenal, Villarreal
-- Radostin Kishishev (Q373985, 22 languages): Charlton Athletic
-- Muzzy Izzet (Q740385, 22 languages): Birmingham
-- Rafik Saïfi (Q381492, 22 languages): Ajaccio, Lorient
-- Fabio Celestini (Q443937, 22 languages): Getafe
-- George Boateng (Q464701, 22 languages): Hull City, Middlesbrough
-- Richard Morales (Q703748, 22 languages): Malaga
-- Gianni Guigou (Q951558, 22 languages): Fiorentina, Treviso
-- Marcos Assunção (Q2089039, 22 languages): Real Betis
-- Sylvain N'Diaye (Q2313836, 22 languages): Levante
-- Alejandro Lembo (Q174391, 22 languages): Real Betis
-- Veljko Paunović (Q612930, 22 languages): Almeria, Getafe
-- Giovanny Espinoza (Q533537, 22 languages): Birmingham
-- Juan Velasco Damas (Q538387, 22 languages): Espanyol
-- Lucas Bernardi (Q735996, 22 languages): Monaco
-- Ferydoon Zandi (Q287918, 22 languages): 1. FC Kaiserslautern
-- Salomon Olembé (Q371437, 22 languages): Marseille, Wigan
-- Carlos Bueno (Q463120, 22 languages): Paris Saint Germain
-- Mauro Esposito (Q362811, 22 languages): AS Roma, Cagliari, Chievo
-- Thomas Dossevi (Q727877, 22 languages): Nantes, Valenciennes
-- Artur Moraes (Q179069, 22 languages): AS Roma
-- Mohamed Shawky (Q460008, 22 languages): Middlesbrough
-- Nasief Morris (Q449589, 22 languages): Racing Santander, Recreativo de Huelva
-- Ewerthon (Q528590, 22 languages): Espanyol, VfB Stuttgart, Zaragoza
-- Kim Do-heon (Q482883, 22 languages): West Brom
-- Coro (Q517943, 22 languages): Espanyol
-- Cho Won-hee (Q494286, 22 languages): Wigan
-- Jacob Mulenga (Q374939, 22 languages): Strasbourg
-- Milan Stepanov (Q464751, 22 languages): Malaga
-- Marco Zoro (Q471682, 22 languages): Messina
-- Karl Svensson (Q706191, 22 languages): Caen
-- Jajá Coelho (Q553213, 22 languages): Getafe
-- Kerrea Gilbert (Q380619, 22 languages): Arsenal
-- Mathías Cardaccio (Q441665, 22 languages): AC Milan
-- Jack Hobbs (Q443691, 22 languages): Liverpool
-- Jay Simpson (Q445953, 22 languages): Arsenal, West Brom
-- David Edgar (Q902611, 22 languages): Burnley, Newcastle
-- Gavin Hoyte (Q380196, 22 languages): Arsenal
-- Bernd Dreher (Q532511, 21 languages): Bayern München
-- Andreas Reinke (Q178495, 21 languages): Werder Bremen
-- Jens Keller (Q63028, 21 languages): Eintracht Frankfurt
-- Frédéric Déhu (Q553578, 21 languages): Levante, Marseille
-- Giuseppe Pancaro (Q545922, 21 languages): Fiorentina, Torino
-- Kenny Cunningham (Q952401, 21 languages): Birmingham
-- Nicola Amoruso (Q62244, 21 languages): Atalanta, Parma, Reggina, Robur Siena, Torino
-- Ade Akinbiyi (Q353455, 21 languages): Sheffield Utd
-- Juan Manuel Peña (Q554944, 21 languages): Villarreal
-- David Jemmali (Q464137, 21 languages): Bordeaux, Grenoble
-- Gary Breen (Q717685, 21 languages): Sunderland
-- Pape Malick (Q2604264, 21 languages): Metz
-- Shefki Kuqi (Q381488, 21 languages): Blackburn, Fulham
-- Caçapa (Q221141, 21 languages): Lyon, Newcastle
-- Gonzalo de los Santos (Q608035, 21 languages): Valencia
-- Rahman Rezaei (Q457623, 21 languages): Livorno, Messina
-- Javi Venta (Q444408, 21 languages): Villarreal
-- Delio Toledo (Q530714, 21 languages): Zaragoza
-- Peter Van der Heyden (Q1689941, 21 languages): FSV Mainz 05, VfL Wolfsburg
-- Talal El Karkouri (Q1987235, 21 languages): Charlton Athletic
-- Bruno Berner (Q115843, 21 languages): Blackburn
-- Adaílton Martins Bolzan (Q352726, 21 languages): Bologna
-- Abdeslam Ouaddou (Q308119, 21 languages): Nancy, Rennes, Valenciennes
-- Bruno Cirillo (Q455809, 21 languages): Reggina
-- Arnold Bruggink (Q694948, 21 languages): Hannover 96
-- Carlos Edwards (Q707180, 21 languages): Sunderland
-- Joël Epalle (Q724466, 21 languages): VfL Bochum
-- Gustavo Varela (Q736488, 21 languages): FC Schalke 04
-- Bernd Thijs (Q824337, 21 languages): Borussia Mönchengladbach
-- Eirik Bakke (Q2332381, 21 languages): Aston Villa
-- Zlatan Bajramović (Q207120, 21 languages): Eintracht Frankfurt, FC Schalke 04
-- Rade Prica (Q278734, 21 languages): Sunderland
-- Peter Luccin (Q359034, 21 languages): Atletico Madrid, Racing Santander, Zaragoza
-- Fabián Canobbio (Q460541, 21 languages): Celta Vigo, Valladolid
-- Antonio Núñez (Q603918, 21 languages): Celta Vigo
-- Seyi Olofinjana (Q524086, 21 languages): Hull City, Stoke City
-- Pontus Farnerud (Q526682, 21 languages): Strasbourg
-- Daniel N'Gom Kome (Q720391, 21 languages): CD Tenerife, Mallorca, Valladolid
-- Iain Turner (Q362565, 21 languages): Everton
-- Dejan Milovanović (Q517302, 21 languages): Lens
-- Mario Mutsch (Q518959, 21 languages): Alemannia Aachen
-- Karim Saidi (Q385235, 21 languages): Lecce
-- Leon Benko (Q1389599, 21 languages): 1. FC Nürnberg
-- Cesar Arzo (Q180769, 21 languages): Real Murcia, Recreativo de Huelva
-- Gabriel Zakuani (Q1029119, 21 languages): Fulham
-- Réver Humberto Alves Araújo (Q1363213, 21 languages): VfL Wolfsburg
-- José Montiel (Q287577, 21 languages): Reggina, Udinese
-- Frank Fielding (Q458223, 21 languages): Blackburn
-- Assimiou Touré (Q700964, 21 languages): Bayer Leverkusen
-- Serge Akakpo (Q981684, 21 languages): Auxerre
-- Ched Evans (Q2277114, 21 languages): Manchester City
-- Sebastián romero (Q133760, 21 languages): West Ham
-- Gianmarco Zigoni (Q351049, 21 languages): AC Milan
-- Eugenio Corini (Q511092, 20 languages): Palermo, Torino
-- Massimo Taibi (Q349011, 20 languages): Torino
-- Dariusz Wosz (Q644323, 20 languages): VfL Bochum
-- Malky Mackay (Q168541, 20 languages): Watford, West Ham
-- Stanislav Varga (Q201724, 20 languages): Sunderland
-- Paul Dickov (Q372272, 20 languages): Blackburn, Manchester City
-- Antonio Pinilla (Q604190, 20 languages): Gimnàstic de Tarragona
-- Bruno Ngotty (Q708079, 20 languages): Bolton
-- Pablo Thiam (Q704880, 20 languages): VfL Wolfsburg
-- José Luís Vidigal (Q726547, 20 languages): Livorno, Udinese
-- Ivica Mornar (Q610550, 20 languages): Portsmouth
-- René Bolf (Q706050, 20 languages): Auxerre
-- Mark Fish (Q782605, 20 languages): Charlton Athletic
-- Tomáš Řepka (Q706379, 20 languages): West Ham
-- Marcelo Romero (Q678795, 20 languages): Malaga
-- Bobo Baldé (Q529376, 20 languages): Valenciennes
-- Franck Jurietti (Q522068, 20 languages): Bordeaux
-- Tiko (Q443597, 20 languages): Athletic Club
-- Toni Kallio (Q204272, 20 languages): Fulham
-- Delron Buckley (Q63866, 20 languages): Borussia Dortmund
-- Bruno Cheyrou (Q455486, 20 languages): Bordeaux, Rennes
-- Jacques Abardonado (Q368200, 20 languages): 1. FC Nürnberg, Nice, Valenciennes
-- Kiki Musampa (Q462340, 20 languages): Manchester City
-- Bradley Carnell (Q478499, 20 languages): Karlsruher SC
-- Nicola Ventola (Q707173, 20 languages): Atalanta, Torino
-- Fabiano Eller (Q503242, 20 languages): Atletico Madrid
-- Vratislav Greško (Q535050, 20 languages): 1. FC Nürnberg, Bayer Leverkusen, Blackburn
-- Vincenzo Italiano (Q1091404, 20 languages): Chievo
-- Jorge Bolaño (Q1341874, 20 languages): Parma
-- Jesús María Lacruz (Q735967, 20 languages): Athletic Club, Espanyol
-- Brian Priske (Q912982, 20 languages): Portsmouth
-- Sean Davis (Q74305, 20 languages): Bolton, Portsmouth, Tottenham
-- Kevin Hofland (Q280287, 20 languages): VfL Wolfsburg
-- Clinton Morrison (Q554381, 20 languages): Birmingham
-- Gonzalo Sorondo (Q726046, 20 languages): Charlton Athletic
-- Pablo Couñago (Q2046138, 20 languages): Malaga
-- Moussa N'Diaye (Q2602947, 20 languages): Ajaccio, Auxerre
-- Ahmad Elrich (Q400634, 20 languages): Fulham
-- Gilles Yapi Yapo (Q539846, 20 languages): Nantes
-- Aquivaldo Mosquera (Q516126, 20 languages): Sevilla
-- Selim Benachour (Q724024, 20 languages): Malaga
-- Mariano Pavone (Q718980, 20 languages): Real Betis
-- Ali Zitouni (Q918983, 20 languages): Estac Troyes
-- Francis Jeffers (Q952335, 20 languages): Blackburn, Charlton Athletic
-- Hicham Aboucherouane (Q2060410, 20 languages): Lille
-- Apoño (Q159110, 20 languages): Malaga
-- Elrio van Heerden (Q438717, 20 languages): Blackburn
-- David Elm (Q442808, 20 languages): Fulham
-- Hosny Abd Rabo (Q720716, 20 languages): Strasbourg
-- Bobby Convey (Q708066, 20 languages): Reading
-- Tore Reginiussen (Q384542, 20 languages): FC Schalke 04
-- Nicolás Navarro (Q713220, 20 languages): Napoli
-- Collins John (Q703648, 20 languages): Fulham
-- Bradley Wright-Phillips (Q897070, 20 languages): Manchester City
-- Stephen Sunday (Q373120, 20 languages): Valencia
-- Amaury Bischoff (Q455870, 20 languages): Arsenal, Werder Bremen
-- Franck Songo'o (Q527845, 20 languages): Portsmouth, Zaragoza
-- Yasin Öztekin (Q573330, 20 languages): Borussia Dortmund
-- Rok Štraus (Q2016907, 20 languages): Messina
-- Richard Eckersley (Q456104, 20 languages): Burnley, Manchester United
-- Davide Ancelotti (Q113627113, 20 languages): AC Milan
-- Alexander Ndoumbou (Q398187, 20 languages): Marseille
-- Pablo Alfaro Armengot (Q667399, 19 languages): Racing Santander
-- Roberto Muzzi (Q1396445, 19 languages): Torino
-- Steffen Baumgart (Q2338559, 19 languages): Energie Cottbus
-- Gharib Amzine (Q690594, 19 languages): Estac Troyes
-- César Aparecido Rodrigues (Q708163, 19 languages): Bologna
-- Marian Hristov (Q819582, 19 languages): VfL Wolfsburg
-- Antoine Sibierski (Q516985, 19 languages): Manchester City, Newcastle, Wigan
-- Juan Luis Mora (Q532971, 19 languages): Valencia
-- Christian Riganò (Q559521, 19 languages): Empoli, Fiorentina, Messina, Robur Siena
-- Blaise Kouassi (Q659182, 19 languages): Estac Troyes
-- Christian Dailly (Q740296, 19 languages): West Ham
-- Daniele Adani (Q868488, 19 languages): Ascoli, Empoli
-- Luis Diego López (Q954307, 19 languages): Cagliari
-- Josico (Q125610, 19 languages): Villarreal
-- Mark Delaney (Q246379, 19 languages): Aston Villa
-- Ian Ashbee (Q606743, 19 languages): Hull City
-- Christian Manfredini (Q463890, 19 languages): Lazio
-- Ibrahima Bakayoko (Q725857, 19 languages): Livorno, Messina
-- Gaizka Garitano Aguirre (Q742677, 19 languages): Real Sociedad
-- Wael Gomaa (Q937134, 19 languages): Newcastle
-- Andy Dawson (Q179024, 19 languages): Hull City
-- Fabio Firmani (Q441352, 19 languages): Lazio
-- Lee McCulloch (Q441897, 19 languages): Wigan
-- Riga Mustapha (Q459076, 19 languages): Bolton
-- Roberto Baronio (Q516528, 19 languages): Lazio
-- Capi (Q556790, 19 languages): Real Betis
-- Peter Enckelman (Q471713, 19 languages): Blackburn
-- Lee Hendrie (Q952994, 19 languages): Aston Villa
-- Michael Brown (Q1328702, 19 languages): Fulham, Portsmouth, Tottenham, Wigan
-- Marlon King (Q10588, 19 languages): Hull City, Middlesbrough, Watford, Wigan
-- Daniel Bierofka (Q66186, 19 languages): VfB Stuttgart
-- Ivica Iliev (Q172188, 19 languages): Energie Cottbus, Messina
-- Paul Freier (Q237159, 19 languages): Bayer Leverkusen, VfL Bochum
-- Efstathios Tavlaridis (Q391248, 19 languages): Lille, Saint Etienne
-- Vicente Sánchez (Q441231, 19 languages): FC Schalke 04
-- Jason Koumas (Q553549, 19 languages): Wigan
-- julio tronco de león (Q529244, 19 languages): Genoa, Reggina
-- Franco Costanzo (Q471556, 19 languages): Alaves
-- Albert Meyong (Q555392, 19 languages): Levante
-- Jason Scotland (Q732591, 19 languages): Wigan
-- Martin Albrechtsen (Q923971, 19 languages): West Brom
-- Eduardo Costa (Q248016, 19 languages): Espanyol, Monaco
-- Andrea Gasbarroni (Q493939, 19 languages): Genoa, Parma, Sampdoria
-- Valdo (Q519020, 19 languages): Espanyol, Malaga, Osasuna
-- Liam Lawrence (Q547454, 19 languages): Stoke City, Sunderland
-- Radomir Đalović (Q715976, 19 languages): Arminia Bielefeld
-- Souleymane Youla (Q705578, 19 languages): Lille, Metz
-- Conor Casey (Q1126533, 19 languages): FSV Mainz 05
-- Anis Ayari (Q954283, 19 languages): Lorient
-- Julio Arca (Q2081225, 19 languages): Middlesbrough, Sunderland
-- Alassane N'Dour (Q2602052, 19 languages): Estac Troyes
-- Hamed Namouchi (Q288910, 19 languages): Lorient, SC Freiburg
-- Mourad Meghni (Q477850, 19 languages): Lazio, Sochaux
-- Ismael Falcón (Q517101, 19 languages): Atletico Madrid
-- David Prieto (Q556025, 19 languages): Sevilla, Xerez
-- Nicky Hunt (Q470769, 19 languages): Bolton
-- Chavdar Yankov (Q709914, 19 languages): Hannover 96
-- Stephen Makinwa (Q712132, 19 languages): Lazio, Palermo, Reggina
-- Nuno Morais (Q704822, 19 languages): Chelsea
-- Efstathios Aloneftis (Q722034, 19 languages): Energie Cottbus
-- Kepa Blanco (Q562731, 19 languages): Getafe, Sevilla, West Ham
-- Leandro Grimi (Q372534, 19 languages): AC Milan, Robur Siena
-- Kamil Zayatte (Q518309, 19 languages): Hull City, Lens, Newcastle
-- Rasmus Bengtsson (Q795433, 19 languages): Hertha BSC
-- Berat Sadik (Q771813, 19 languages): Arminia Bielefeld
-- Pelé (Q277772, 19 languages): Inter, Portsmouth, Valladolid
-- Josip Tadić (Q960957, 19 languages): Bayer Leverkusen, Grenoble
-- Léonard Kweuke (Q933318, 19 languages): Eintracht Frankfurt
-- Márkó Futács (Q1004428, 19 languages): Werder Bremen
-- Macauley Chrisantus (Q1882546, 19 languages): Hamburger SV
-- Giorgi Makaridze (Q2498408, 19 languages): Le Mans
-- David Belenguer (Q942608, 18 languages): Getafe
-- Mickaël Pagis (Q142620, 18 languages): Marseille, Rennes
-- Bill Tchato (Q368635, 18 languages): Nice
-- Giuliano Giannichedda (Q709145, 18 languages): Juventus, Livorno
-- Gerardo García León (Q940696, 18 languages): Malaga, Real Sociedad
-- Laurențiu Reghecampf (Q239971, 18 languages): Alemannia Aachen
-- Aitor López Rekarte (Q410881, 18 languages): Almeria, Real Sociedad
-- Nicolas Gillet (Q429717, 18 languages): Le Havre, Lens
-- Quique Álvarez (Q939408, 18 languages): Recreativo de Huelva, Villarreal
-- Luigi Sartor (Q1876270, 18 languages): AS Roma
-- Rowen Fernández (Q61949, 18 languages): Arminia Bielefeld
-- Thorstein Helstad (Q183233, 18 languages): Le Mans
-- Damien Johnson (Q247608, 18 languages): Birmingham
-- Szilárd Németh (Q464956, 18 languages): Alemannia Aachen, Middlesbrough, Strasbourg
-- Bernardo Romeo (Q464981, 18 languages): Osasuna
-- Walter Baseggio (Q725433, 18 languages): Treviso
-- Julien Rodriguez (Q704488, 18 languages): Marseille
-- Svetoslav Todorov (Q724028, 18 languages): Portsmouth, Wigan
-- Pablo Amo (Q563105, 18 languages): Deportivo La Coruna, Recreativo de Huelva, Zaragoza
-- Lucien Mettomo (Q646143, 18 languages): 1. FC Kaiserslautern
-- Gustavo Nery de Sá da Silva (Q562347, 18 languages): Zaragoza
-- Daniel Moreira (Q2460894, 18 languages): Boulogne, Grenoble, Rennes, Toulouse
-- Youssef Mokhtari (Q61921, 18 languages): 1. FC Köln, MSV Duisburg
-- César Navas (Q558912, 18 languages): Gimnàstic de Tarragona, Malaga, Racing Santander
-- Ceará (Q508690, 18 languages): Paris Saint Germain
-- Mozart (Q937120, 18 languages): Reggina
-- Nicky Weaver (Q745066, 18 languages): Burnley, Manchester City
-- Fernando Baiano (Q707463, 18 languages): Celta Vigo, Real Murcia
-- Mimoun Azaouagh (Q657182, 18 languages): FC Schalke 04, FSV Mainz 05, VfL Bochum
-- Ariza Makukula (Q513580, 18 languages): Bolton, Gimnàstic de Tarragona, Sevilla
-- Oumar Kalabane (Q552486, 18 languages): Auxerre
-- Pekka Lagerblom (Q652499, 18 languages): Werder Bremen
-- Leandro Somoza (Q720572, 18 languages): Real Betis, Villarreal
-- Blagoy Georgiev (Q721248, 18 languages): Alaves, MSV Duisburg
-- Mickaël Tavares (Q918930, 18 languages): 1. FC Nürnberg, Hamburger SV
-- Carlo Zotti (Q710003, 18 languages): AS Roma, Ascoli, Sampdoria
-- Yaniv Katan (Q721901, 18 languages): West Ham
-- Haykel Guemamdia (Q725275, 18 languages): Strasbourg
-- Damián Lanza (Q1158571, 18 languages): Genoa
-- Jürgen Säumel (Q471791, 18 languages): Torino
-- Ander Murillo (Q490540, 18 languages): Athletic Club
-- Njazi Kuqi (Q704454, 18 languages): Birmingham
-- Melli (Q632132, 18 languages): Real Betis
-- Christian Schwegler (Q668086, 18 languages): Arminia Bielefeld
-- Diego Penny (Q905181, 18 languages): Burnley
-- Darren Potter (Q978628, 18 languages): Liverpool
-- Agus (Q383641, 18 languages): Real Madrid
-- Christian Bekamenga (Q2965056, 18 languages): Nantes
-- Craig Lindfield (Q372404, 18 languages): Liverpool
-- David Gray (Q514288, 18 languages): Manchester United
-- Faton Toski (Q707302, 18 languages): Eintracht Frankfurt
-- Martin Paterson (Q1061071, 18 languages): Burnley
-- William Vainqueur (Q2525331, 18 languages): Nantes
-- Ayub Daud (Q793334, 18 languages): Juventus
-- Shane Lowry (Q2067337, 18 languages): Aston Villa
-- Rafael Romo (Q2552091, 18 languages): Udinese
-- Gheorghe Craioveanu (Q719622, 17 languages): Getafe
-- Federico Giunti (Q1378799, 17 languages): Chievo
-- Lilian Laslandes (Q956723, 17 languages): Bordeaux, Nice
-- Fabio Galante (Q287664, 17 languages): Livorno
-- Christian Nerlinger (Q650214, 17 languages): 1. FC Kaiserslautern
-- Víctor (Q636318, 17 languages): Valladolid
-- Gerald Sibon (Q525057, 17 languages): 1. FC Nürnberg
-- Dominic Matteo (Q724268, 17 languages): Blackburn, Stoke City
-- Fernando Sanz (Q1333238, 17 languages): Malaga
-- Nassim Akrour (Q1902330, 17 languages): Grenoble
-- Carl Robinson (Q126360, 17 languages): Sunderland
-- Jean-Claude Darcheville (Q188144, 17 languages): Bordeaux, Valenciennes
-- Idan Tal (Q584000, 17 languages): Bolton
-- Andy Marshall (Q526642, 17 languages): Aston Villa
-- Bastian Reinhardt (Q704317, 17 languages): Hamburger SV
-- Evanílson Aparecido Ferreira (Q720606, 17 languages): 1. FC Köln
-- Dennis Gentenaar (Q956120, 17 languages): Borussia Dortmund
-- José Antonio García Calvo (Q954985, 17 languages): Atletico Madrid, Valladolid
-- Imed Mhedhebi (Q2517420, 17 languages): Nantes
-- Michael Duberry (Q2287704, 17 languages): Reading
-- Andrés Mendoza (Q259758, 17 languages): Marseille
-- Aimo Diana (Q405636, 17 languages): Palermo, Sampdoria, Torino
-- Vladimir Manchev (Q389113, 17 languages): Valladolid
-- Gonzalo Colsa (Q634861, 17 languages): Atletico Madrid, Racing Santander
-- Ricardo Rocha (Q503365, 17 languages): Portsmouth, Tottenham
-- Didier Domi (Q927760, 17 languages): Espanyol
-- Matt Oakley (Q1380749, 17 languages): Derby County
-- Marcelo Sosa (Q2291262, 17 languages): Osasuna
-- Christian Vander (Q204054, 17 languages): Werder Bremen
-- Óscar López Hernández (Q293392, 17 languages): Gimnàstic de Tarragona, Real Betis
-- Zsolt Lőw (Q227356, 17 languages): 1899 Hoffenheim, FSV Mainz 05
-- Andy Griffin (Q526031, 17 languages): Derby County, Portsmouth, Stoke City
-- Emiliano Bonazzoli (Q1337293, 17 languages): Fiorentina, Reggina, Sampdoria
-- Luke Chadwick (Q1877042, 17 languages): West Ham
-- Nourdin Boukhari (Q2143833, 17 languages): Nantes
-- Élson (Q274803, 17 languages): Hannover 96, VfB Stuttgart
-- Benjamin Lauth (Q62814, 17 languages): Hamburger SV, Hannover 96, VfB Stuttgart
-- Aarón Galindo (Q303297, 17 languages): Eintracht Frankfurt
-- Wilfried Dalmat (Q665747, 17 languages): Racing Santander
-- Jason Brown (Q556169, 17 languages): Blackburn
-- Grégory Vignal (Q582792, 17 languages): Birmingham, Portsmouth
-- Gary McSheffrey (Q606902, 17 languages): Birmingham
-- Arzu (Q715268, 17 languages): Real Betis
-- Jamal Alioui (Q925242, 17 languages): Metz
-- Jurgen Colin (Q720029, 17 languages): Sporting Gijon
-- Monsef Zerka (Q937669, 17 languages): Nancy
-- Dino Drpić (Q955490, 17 languages): Karlsruher SC
-- Nathan Ellington (Q1345656, 17 languages): West Brom
-- Óscar Miñambres (Q2012164, 17 languages): Real Madrid
-- Davide Chiumiento (Q115748, 17 languages): Le Mans
-- Matteo Paro (Q548102, 17 languages): Bari, Genoa, Robur Siena
-- Gal Alberman (Q718309, 17 languages): Borussia Mönchengladbach
-- Armando Lozano (Q678578, 17 languages): Levante
-- Leonardo Pisculichi (Q1370377, 17 languages): Mallorca
-- Darren Ambrose (Q2533579, 17 languages): Charlton Athletic
-- Đorđe Rakić (Q342088, 17 languages): Reggina
-- Babacar Gueye (Q456816, 17 languages): Metz
-- Valeri Domovchiyski (Q704086, 17 languages): Hertha BSC
-- Sergei Karimov (Q664728, 17 languages): VfL Wolfsburg
-- Jesús Olmo (Q945268, 17 languages): Barcelona
-- Damián Escudero (Q368571, 17 languages): Valladolid, Villarreal
-- Daniel Adlung (Q659681, 17 languages): VfL Wolfsburg
-- Chris Cohen (Q594951, 17 languages): West Ham
-- Kelvin Etuhu (Q715589, 17 languages): Manchester City
-- Nathan Doyle (Q959723, 17 languages): Hull City
-- Savio Nsereko (Q470632, 17 languages): Bologna, Fiorentina, West Ham
-- Heiko Gerber (Q69689, 16 languages): VfB Stuttgart
-- Stefan Beinlich (Q600987, 16 languages): Hamburger SV, Hansa Rostock
-- Georg Koch (Q470688, 16 languages): MSV Duisburg
-- Armando Ribeiro de Aguiar (Q678786, 16 languages): Athletic Club, Cadiz
-- Giovanni Tedesco (Q736304, 16 languages): Palermo
-- Olivier Echouafni (Q2495106, 16 languages): Nice
-- Lee Clark (Q2608437, 16 languages): Newcastle
-- Akis Zikos (Q419159, 16 languages): Monaco
-- Dejan Stefanović (Q555705, 16 languages): Fulham, Portsmouth
-- Ronan Le Crom (Q716124, 16 languages): Estac Troyes, Grenoble, Lens
-- Christian Eduardo Giménez (Q677117, 16 languages): Hertha BSC, Marseille
-- Darren Moore (Q725692, 16 languages): Derby County, West Brom
-- Petr Gabriel (Q611524, 16 languages): Arminia Bielefeld
-- Alberto Marcos Rey (Q562646, 16 languages): Valladolid
-- Vicente Moreno (Q3321444, 16 languages): Xerez
-- Andrés Fleurquin (Q524150, 16 languages): Cadiz
-- Iñaki Lafuente (Q518991, 16 languages): Athletic Club, Espanyol, Sporting Gijon
-- Javier López Vallejo (Q727388, 16 languages): Recreativo de Huelva, Villarreal, Zaragoza
-- Edwin Congo (Q936772, 16 languages): Recreativo de Huelva
-- Alessandro Pistone (Q945678, 16 languages): Everton
-- Erik Hagen (Q1353958, 16 languages): Wigan
-- Keith Gillespie (Q1366485, 16 languages): Sheffield Utd
-- Ben Thatcher (Q816620, 16 languages): Charlton Athletic, Manchester City
-- Milan Fukal (Q1751109, 16 languages): Borussia Mönchengladbach
-- Armando Sá (Q2498195, 16 languages): Espanyol
-- Chris Iwelumo (Q10726, 16 languages): Wolves
-- Álvaro Luiz Maior de Aquino (Q251040, 16 languages): Zaragoza
-- Abdelaziz Ahanfouf (Q307843, 16 languages): Arminia Bielefeld, MSV Duisburg
-- Carl Hoefkens (Q386907, 16 languages): West Brom
-- Javier Dorado (Q518541, 16 languages): Mallorca
-- Michael Gravgaard (Q943959, 16 languages): Hamburger SV, Nantes
-- Steve Savidan (Q941909, 16 languages): Caen, Valenciennes
-- Christoffer Andersson (Q954339, 16 languages): Hannover 96
-- Victor Agali (Q1937078, 16 languages): Hansa Rostock
-- Igor Mitreski (Q532345, 16 languages): Energie Cottbus
-- Stefan Wessels (Q635412, 16 languages): 1. FC Köln, Everton
-- Lampros Choutos (Q526828, 16 languages): Inter, Reggina
-- Marián Kelemen (Q927808, 16 languages): CD Numancia
-- Ersen Martin (Q819597, 16 languages): Recreativo de Huelva
-- Morten Skoubo (Q718889, 16 languages): Real Sociedad
-- Matias Concha (Q911655, 16 languages): VfL Bochum
-- Fernando Varela Ramos (Q937192, 16 languages): Mallorca, Real Betis
-- Ibán Cuadrado (Q800170, 16 languages): Malaga, Real Murcia
-- Unai Expósito (Q704556, 16 languages): Athletic Club
-- Bolívar (Q1248192, 16 languages): Monaco
-- Douglas Rinaldi (Q3296946, 16 languages): Watford
-- Vlad Munteanu (Q49795, 16 languages): Arminia Bielefeld, Auxerre, Energie Cottbus
-- Gonzalo Vargas (Q242057, 16 languages): Monaco, Sochaux
-- Ibrahima Sonko (Q523818, 16 languages): Hull City, Reading, Stoke City
-- George Forsyth (Q551910, 16 languages): Atalanta
-- Christoph Preuß (Q591508, 16 languages): Eintracht Frankfurt
-- Imre Szabics (Q600599, 16 languages): 1. FC Köln, FSV Mainz 05
-- Amin Erbati (Q607084, 16 languages): Marseille
-- Alain Nef (Q668040, 16 languages): Recreativo de Huelva, Udinese
-- Jaouad Zairi (Q521345, 16 languages): Nantes, Sochaux
-- Tobias Rau (Q697480, 16 languages): Arminia Bielefeld
-- Roberto Colautti (Q952054, 16 languages): Borussia Mönchengladbach
-- Jordi López (Q1703728, 16 languages): Mallorca, Racing Santander, Sevilla
-- Jorge Larena (Q1703860, 16 languages): Celta Vigo
-- Graham Stack (Q1345122, 16 languages): Reading
-- Neil Mellor (Q2469707, 16 languages): Wigan
-- Héctor Font (Q304173, 16 languages): Osasuna, Valladolid, Villarreal
-- Abderrahman Kabous (Q308080, 16 languages): Real Murcia
-- Mikkel Thygesen (Q195330, 16 languages): Borussia Mönchengladbach
-- Andreu Guerao Mayoral (Q503485, 16 languages): Sporting Gijon
-- Calum Davenport (Q517962, 16 languages): Sunderland, Tottenham, West Ham
-- Maceo Rigters (Q633412, 16 languages): Blackburn
-- Iñigo Díaz de Cerio (Q716575, 16 languages): Athletic Club, Real Sociedad
-- Hocine Ragued (Q937043, 16 languages): Paris Saint Germain
-- Lewis Price (Q1049036, 16 languages): Derby County
-- Craig Beattie (Q934548, 16 languages): West Brom
-- Manasseh Ishiaku (Q940787, 16 languages): 1. FC Köln, MSV Duisburg
-- Gláuber (Q911705, 16 languages): 1. FC Nürnberg
-- Kristofer Hæstad (Q1344790, 16 languages): Wigan
-- Vitolo (Q1372644, 16 languages): Racing Santander
-- Iñaki Astiz Ventura (Q1390730, 16 languages): Osasuna
-- Jimmy Abdou (Q1952433, 16 languages): CS Sedan Ardennes
-- Jacobo Sanz Ovejero (Q2267771, 16 languages): Getafe
-- Lucien Aubey (Q2547716, 16 languages): Lens, Portsmouth, Rennes, Toulouse
-- Daniel Gordon (Q322692, 16 languages): Borussia Dortmund
-- Adrian Leijer (Q373393, 16 languages): Fulham
-- André Lima (Q520972, 16 languages): Hertha BSC
-- André Bikey (Q517113, 16 languages): Burnley, Reading
-- Matthew Bates (Q638023, 16 languages): Middlesbrough
-- Neil Kilkenny (Q1370411, 16 languages): Birmingham
-- Joffre Guerrón (Q2457820, 16 languages): Getafe
-- Francis N'Ganga (Q2722930, 16 languages): Grenoble
-- Adam Eckersley (Q3234980, 16 languages): Manchester United
-- Scott Loach (Q10666, 16 languages): Watford
-- Vasilios Pliatsikas (Q683919, 16 languages): FC Schalke 04
-- Steven Thicot (Q946440, 16 languages): CS Sedan Ardennes
-- Yannick Boli (Q1358908, 16 languages): Paris Saint Germain
-- Andrea Russotto (Q2400411, 16 languages): Napoli, Treviso
-- Arturo Lupoli (Q2265728, 16 languages): Arsenal, Fiorentina
-- Jonny Hayes (Q6275766, 16 languages): Reading
-- Thiago Carleto (Q599624, 16 languages): Valencia
-- Miles Addison (Q898676, 16 languages): Derby County
-- Kieran Agard (Q913699, 16 languages): Everton
-- Davide Petrucci (Q3657260, 16 languages): Manchester United
-- Dean Windass (Q1181147, 15 languages): Hull City
-- Guillaume Warmuz (Q897801, 15 languages): Monaco
-- Tomislav Piplica (Q965609, 15 languages): Energie Cottbus
-- Marco Ferrante (Q1851160, 15 languages): Ascoli
-- David Unsworth (Q340077, 15 languages): Sheffield Utd, Wigan
-- Giulio Falcone (Q742369, 15 languages): Parma, Sampdoria
-- Michael Gray (Q497126, 15 languages): Blackburn
-- Sergio Volpi (Q1361215, 15 languages): Atalanta, Bologna, Sampdoria
-- David Castedo (Q1173951, 15 languages): Levante, Sevilla
-- Linvoy Primus (Q2079053, 15 languages): Portsmouth
-- Domenico Morfeo (Q326497, 15 languages): Parma
-- Patrick Paauwe (Q258872, 15 languages): Borussia Mönchengladbach, Valenciennes
-- Michael Thurk (Q427454, 15 languages): Eintracht Frankfurt, FSV Mainz 05
-- Henrik Pedersen (Q533629, 15 languages): Bolton
-- Laurențiu Roșu (Q539694, 15 languages): Recreativo de Huelva
-- Erol Bulut (Q562157, 15 languages): Newcastle
-- Roberto D'Aversa (Q573195, 15 languages): Messina, Robur Siena
-- Krisztián Lisztes (Q655664, 15 languages): Borussia Mönchengladbach
-- Brian Jensen (Q714315, 15 languages): Burnley
-- Fabricio Fuentes (Q562690, 15 languages): Villarreal
-- César Prates (Q584219, 15 languages): Chievo, Livorno
-- Antonio Langella (Q141604, 15 languages): Atalanta, Bari, Cagliari, Chievo
-- Ívar Ingimarsson (Q291858, 15 languages): Reading
-- Alexander Medina (Q371399, 15 languages): Cadiz
-- Soumaila Coulibaly (Q426510, 15 languages): Borussia Mönchengladbach
-- Andreas Johansson (Q498579, 15 languages): Wigan
-- Wade Elliott (Q677975, 15 languages): Burnley
-- Frank Fahrenhorst (Q650123, 15 languages): Hannover 96, Werder Bremen
-- Athirson Mazzoli e Oliveira (Q514376, 15 languages): Bayer Leverkusen
-- Roudolphe Douala (Q614199, 15 languages): Portsmouth, Saint Etienne
-- Gary Naysmith (Q603933, 15 languages): Everton
-- Jon Inge Høiland (Q620549, 15 languages): 1. FC Kaiserslautern
-- David Thompson (Q1176843, 15 languages): Blackburn, Bolton, Portsmouth, Wigan
-- Stanislav Angelov (Q941007, 15 languages): Energie Cottbus
-- Cristian Zenoni (Q955963, 15 languages): Bologna, Sampdoria
-- Josetxo (Q1708466, 15 languages): Osasuna
-- Nyron Nosworthy (Q10667, 15 languages): Sunderland
-- Álvaro Santos (Q251270, 15 languages): Sochaux, Strasbourg
-- Ahmed Reda Madouni (Q401366, 15 languages): Bayer Leverkusen
-- Branko Bošković (Q698113, 15 languages): Estac Troyes
-- Leon Cort (Q569028, 15 languages): Burnley, Stoke City
-- Claude Davis (Q675535, 15 languages): Derby County, Sheffield Utd
-- Antonio Guayre (Q602380, 15 languages): Celta Vigo, Villarreal
-- Hayden Mullins (Q945233, 15 languages): Portsmouth, West Ham
-- Federico Insúa (Q706240, 15 languages): Borussia Mönchengladbach
-- Clarke Carlisle (Q867814, 15 languages): Burnley, Watford
-- Josu Sarriegi (Q704566, 15 languages): Alaves, Athletic Club
-- Nicolas Marin (Q1363722, 15 languages): CS Sedan Ardennes, Lorient
-- Jamie Ashdown (Q1332314, 15 languages): Portsmouth
-- Chris Riggott (Q1077715, 15 languages): Middlesbrough
-- Saša Bjelanović (Q1353985, 15 languages): Ascoli, Torino
-- Weldon (Q1365589, 15 languages): Estac Troyes, Sochaux
-- Mathieu Berson (Q1373206, 15 languages): Auxerre, Levante, Toulouse
-- Emanuel Villa (Q657442, 15 languages): Derby County
-- Jan Rajnoch (Q730563, 15 languages): Energie Cottbus
-- Dady (Q722294, 15 languages): Osasuna
-- Issa Ba (Q717214, 15 languages): Auxerre
-- Nano (Q1364178, 15 languages): Getafe
-- Lloyd Dyer (Q1994973, 15 languages): West Brom
-- Hussein Yasser (Q2546084, 15 languages): Manchester City
-- Edixon Perea (Q283067, 15 languages): Bordeaux
-- Luke Steele (Q618021, 15 languages): Manchester United
-- Tim Sebastian (Q468545, 15 languages): Hansa Rostock, Karlsruher SC
-- Felix Katongo (Q720869, 15 languages): Rennes
-- Alhassane Keita (Q726407, 15 languages): Mallorca
-- Jon Jönsson (Q679778, 15 languages): Toulouse
-- Pierre Boya (Q932985, 15 languages): Grenoble, Newcastle
-- Paul Gallagher (Q1050055, 15 languages): Blackburn
-- Heath Pearce (Q1384815, 15 languages): Hansa Rostock
-- Ľubomír Michalík (Q2360955, 15 languages): Bolton
-- Paulo Pezzolano (Q2740889, 15 languages): Mallorca
-- Kalifa Cissé (Q2721706, 15 languages): Reading
-- James Keene (Q175198, 15 languages): Portsmouth
-- Ángel Martínez (Q251799, 15 languages): Espanyol
-- Rhys Williams (Q248007, 15 languages): Middlesbrough
-- Zoltán Harsányi (Q218934, 15 languages): Bolton
-- Carl Dickinson (Q374317, 15 languages): Stoke City
-- Miguel Palanca (Q525719, 15 languages): Espanyol
-- Dorian Dervite (Q909078, 15 languages): Tottenham
-- Cristian Maidana (Q1140306, 15 languages): Recreativo de Huelva
-- Kieran Lee (Q1278057, 15 languages): Manchester United
-- Driss Fettouhi (Q278898, 15 languages): Le Havre
-- Ibrahim Koné (Q3791590, 15 languages): Boulogne
-- Nadir Çiftçi (Q644315, 15 languages): Portsmouth
-- Jake Jervis (Q13414941, 15 languages): Birmingham
-- Everton Giovanella (Q2735622, 14 languages): Celta Vigo
-- Lorenzo Amoruso (Q738873, 14 languages): Blackburn
-- Jérôme Alonzo (Q1714988, 14 languages): Nantes, Paris Saint Germain
-- Christophe Revault (Q2303612, 14 languages): Le Havre, Rennes, Toulouse
-- Francesco Colonnese (Q1872532, 14 languages): Robur Siena
-- Frédéric Da Rocha (Q317882, 14 languages): Boulogne, Nantes
-- Nelson Abeijón (Q580670, 14 languages): Atalanta, Cagliari
-- Stéphane Porato (Q929226, 14 languages): Ajaccio
-- Tony Warner (Q1085237, 14 languages): Fulham, Hull City
-- Valerio Bertotto (Q1408854, 14 languages): Robur Siena, Udinese
-- Steve Lomas (Q7613178, 14 languages): West Ham
-- Markus Weissenberger (Q701073, 14 languages): Eintracht Frankfurt
-- Christian Fiedler (Q566490, 14 languages): Hertha BSC
-- Khalid Sinouh (Q632045, 14 languages): Hamburger SV
-- Jorge Francisco Vargas (Q697632, 14 languages): Livorno
-- Samuel Slovák (Q983872, 14 languages): 1. FC Nürnberg
-- Luis Carlos Cuartero (Q928394, 14 languages): Zaragoza
-- Benjamín Zarandona (Q2348987, 14 languages): Cadiz
-- Ito (Q2857529, 14 languages): Espanyol
-- Artur Wichniarek (Q255446, 14 languages): Arminia Bielefeld, Hertha BSC
-- Miguel Ángel Lozano (Q240251, 14 languages): Levante, Malaga
-- Damiano Zenoni (Q724020, 14 languages): Parma, Udinese
-- Michael Bridges (Q1028220, 14 languages): Hull City
-- David Rivas (Q1176341, 14 languages): Real Betis
-- Iñaki Muñoz (Q940100, 14 languages): Athletic Club, Osasuna
-- Alioum Saidou (Q1559264, 14 languages): Nantes
-- Bouchaib El Moubarki (Q1863120, 14 languages): Grenoble
-- Nikola Lazetić (Q2581454, 14 languages): Livorno, Torino
-- Stephen Clemence (Q4808571, 14 languages): Birmingham
-- Balázs Borbély (Q371092, 14 languages): 1. FC Kaiserslautern
-- Luis Prieto Zalbidegoitia (Q535798, 14 languages): Athletic Club, Valladolid
-- Patrice Luzi (Q580257, 14 languages): Rennes
-- Steve Simonsen (Q524722, 14 languages): Stoke City
-- Florin Bratu (Q558873, 14 languages): Valenciennes
-- Tobias Grahn (Q748311, 14 languages): Gimnàstic de Tarragona, Hertha BSC
-- Filipe Teixeira (Q935390, 14 languages): Paris Saint Germain, West Brom
-- Luigi Pieroni (Q945716, 14 languages): Auxerre, Nantes, Valenciennes
-- Tomáš Zápotočný (Q723915, 14 languages): Udinese
-- Guillermo Pereyra (Q1372018, 14 languages): Mallorca
-- Lloyd Doyley (Q10606, 14 languages): Watford
-- Mario Carević (Q659612, 14 languages): VfB Stuttgart
-- Craig Fagan (Q573457, 14 languages): Hull City
-- Azar Karadaş (Q725150, 14 languages): Portsmouth
-- Benjamin Auer (Q653463, 14 languages): FSV Mainz 05, VfL Bochum
-- Joseph Enakarhire (Q721235, 14 languages): Bordeaux
-- Robert Popov (Q719118, 14 languages): Auxerre
-- Ricardo Bóvio (Q950670, 14 languages): Malaga
-- Samuele Dalla Bona (Q966590, 14 languages): Napoli, Sampdoria
-- Oriol Lozano (Q936605, 14 languages): Racing Santander
-- Matías Lequi (Q939270, 14 languages): Celta Vigo
-- Javier Casas (Q940075, 14 languages): Athletic Club
-- Julio Álvarez Mosquera (Q1371567, 14 languages): Almeria, Mallorca
-- Sinan Kaloğlu (Q1396846, 14 languages): VfL Bochum
-- Gabriel Rodrigues dos Santos (Q1370869, 14 languages): Malaga
-- Iban Zubiaurre (Q260826, 14 languages): Athletic Club
-- Ahmed Barusso (Q401166, 14 languages): AS Roma
-- Filip Šebo (Q699487, 14 languages): Valenciennes
-- Rosinei Adolfo (Q1606666, 14 languages): Real Murcia
-- Fernando Vega (Q1371965, 14 languages): Real Betis
-- Jonathan Bottinelli (Q1703104, 14 languages): Sampdoria
-- Jon Stead (Q1524891, 14 languages): Sheffield Utd, Sunderland
-- Román Martínez (Q2322099, 14 languages): CD Tenerife, Espanyol
-- Collins Mbesuma (Q2525854, 14 languages): Portsmouth
-- Jan Zimmermann (Q589006, 14 languages): Eintracht Frankfurt
-- Lukas Sinkiewicz (Q593480, 14 languages): 1. FC Köln, Bayer Leverkusen
-- Carlos Villanueva (Q716965, 14 languages): Blackburn
-- Ruben Zadkovich (Q934727, 14 languages): Derby County
-- Yves Ma-Kalambay (Q934207, 14 languages): Chelsea
-- Besart Ibraimi (Q829448, 14 languages): FC Schalke 04
-- Rodrigo Defendi (Q1082991, 14 languages): AS Roma
-- Schumacher (Q950069, 14 languages): Ascoli
-- Michal Papadopulos (Q953497, 14 languages): Bayer Leverkusen, Energie Cottbus
-- Ibrahima Camara (Q1341954, 14 languages): Le Mans
-- Ritchie Jones (Q3057417, 14 languages): Manchester United
-- Rufino Segovia del Burgo (Q2742626, 14 languages): Atletico Madrid
-- Fabien Farnolle (Q3063598, 14 languages): Bordeaux
-- Ľuboš Hanzel (Q345047, 14 languages): FC Schalke 04
-- Stephen O'Halloran (Q704887, 14 languages): Aston Villa
-- Marcus Diniz (Q972716, 14 languages): Livorno
-- Malaury Martin (Q1354663, 14 languages): Monaco
-- Dmytro Nepohodov (Q2667308, 14 languages): Marseille
-- Joel Grant (Q6213501, 14 languages): Watford
-- Moses Ashikodi (Q6915696, 14 languages): Watford, West Ham
-- Ondřej Mazuch (Q703772, 14 languages): Fiorentina
-- David Targamadze (Q935232, 14 languages): SC Freiburg
-- Sakari Mattila (Q2331126, 14 languages): Udinese
-- Idrissa Sylla (Q3147932, 14 languages): Le Mans
-- Aaron Doran (Q478879, 14 languages): Blackburn
-- Marc Hornschuh (Q835991, 14 languages): Borussia Dortmund
-- Alec Chamberlain (Q10594, 13 languages): Watford
-- Mark Pembridge (Q327187, 13 languages): Fulham
-- Alberto López Fernández (Q1381315, 13 languages): Real Sociedad, Valladolid
-- Bernd Meier (Q532637, 13 languages): Borussia Dortmund
-- Alan Stubbs (Q575488, 13 languages): Derby County, Everton, Sunderland
-- Peter Skov-Jensen (Q1389978, 13 languages): VfL Bochum
-- Alain Goma (Q2298554, 13 languages): Fulham
-- Cristian Stellini (Q461177, 13 languages): Bari
-- Luigi Sala (Q763613, 13 languages): Sampdoria, Udinese
-- Graham Kavanagh (Q1345728, 13 languages): Sunderland, Wigan
-- Sebastiano Siviglia (Q1333991, 13 languages): Lazio, Parma
-- Massimo Marazzina (Q2629845, 13 languages): Bologna, Robur Siena
-- Eduardo Nicolás Tuzzio (Q2575408, 13 languages): Mallorca
-- Dimitris Eleftheropoulos (Q537688, 13 languages): AC Milan, AS Roma
-- Tomas Locatelli (Q602158, 13 languages): Robur Siena
-- Javi Guerrero (Q744110, 13 languages): Celta Vigo, Recreativo de Huelva
-- Levan Tskitishvili (Q1358848, 13 languages): VfL Wolfsburg
-- Claudiu Niculescu (Q1098261, 13 languages): MSV Duisburg
-- Mario Cvitanović (Q963281, 13 languages): Energie Cottbus
-- Álvaro Novo (Q251135, 13 languages): Real Sociedad
-- Tommie van der Leegte (Q279327, 13 languages): VfL Wolfsburg
-- Dimitris Grammozis (Q470558, 13 languages): 1. FC Köln
-- Niels Oude Kamphuis (Q605832, 13 languages): Borussia Mönchengladbach
-- Mohamed Camara (Q635212, 13 languages): Espanyol
-- Gionatha Spinesi (Q520587, 13 languages): Catania
-- Aníbal Matellán (Q615168, 13 languages): Getafe
-- Marcel Maltritz (Q568265, 13 languages): VfL Bochum
-- Cristian Bucchi (Q1140277, 13 languages): Robur Siena
-- Jean-Sébastien Jaurès (Q933905, 13 languages): Auxerre, Borussia Mönchengladbach
-- Iñaki Bea Jauregi (Q1283329, 13 languages): Valladolid
-- Alessandro Grandoni (Q1371105, 13 languages): Livorno
-- Mansour Boutabout (Q1886882, 13 languages): CS Sedan Ardennes
-- Ighli Vannucchi (Q2258886, 13 languages): Empoli
-- Jhon Viáfara (Q2499195, 13 languages): Real Sociedad
-- Sebastián Méndez (Q3823801, 13 languages): Celta Vigo
-- Remco van der Schaaf (Q174674, 13 languages): Burnley
-- Omar Pouso (Q372644, 13 languages): Charlton Athletic
-- Antonio Hidalgo (Q602465, 13 languages): Malaga
-- Rubén Pulido (Q658566, 13 languages): Almeria, Getafe, Zaragoza
-- Michael Lamey (Q534215, 13 languages): Arminia Bielefeld, MSV Duisburg
-- Christian Rahn (Q567644, 13 languages): 1. FC Köln, Hansa Rostock
-- Albert Streit (Q704296, 13 languages): 1. FC Köln, Eintracht Frankfurt, FC Schalke 04, Hamburger SV
-- Carl Fletcher (Q722864, 13 languages): West Ham
-- Markus Pröll (Q704630, 13 languages): Eintracht Frankfurt
-- Ludovic Delporte (Q940553, 13 languages): Osasuna
-- Razundara Tjikuzu (Q953765, 13 languages): MSV Duisburg
-- Joey Guðjónsson (Q1102763, 13 languages): Burnley
-- Jofre Mateu (Q1379134, 13 languages): Espanyol, Real Murcia
-- Veigar Páll Gunnarsson (Q979850, 13 languages): Nancy
-- Giovanni Federico (Q1526089, 13 languages): Borussia Dortmund, Karlsruher SC
-- Malcolm Christie (Q2437243, 13 languages): Middlesbrough
-- Henry Antchouet (Q2102795, 13 languages): Alaves
-- Saber Ben Frej (Q2722543, 13 languages): Le Mans
-- Eric Hassli (Q130244, 13 languages): Valenciennes
-- Matt Moussilou (Q254291, 13 languages): Nice, Saint Etienne
-- Amara Diané (Q454773, 13 languages): Paris Saint Germain, Strasbourg
-- Andreas Johansson (Q498576, 13 languages): VfL Bochum
-- Caleb Folan (Q609186, 13 languages): Hull City, Wigan
-- Thomas Broich (Q657192, 13 languages): 1. FC Köln, 1. FC Nürnberg, Borussia Mönchengladbach
-- Aurélien Capoue (Q777514, 13 languages): Nantes
-- Timo Ochs (Q698810, 13 languages): Hertha BSC
-- Lasse Nilsson (Q770690, 13 languages): Saint Etienne
-- Radosław Matusiak (Q725446, 13 languages): Palermo
-- Stephen Jordan (Q924344, 13 languages): Burnley, Manchester City
-- Miloš Marić (Q983674, 13 languages): VfL Bochum
-- Lucas Lobos (Q1111438, 13 languages): Cadiz
-- Mamadou Diallo (Q940763, 13 languages): Nantes
-- Lucas Licht (Q1333717, 13 languages): Getafe
-- Bojan Neziri (Q891145, 13 languages): VfL Wolfsburg
-- Jônatas Domingos (Q1715156, 13 languages): Espanyol
-- Stephen Pearson (Q1388415, 13 languages): Derby County
-- Jan Kristiansen (Q1345030, 13 languages): 1. FC Nürnberg
-- Roberto Nanni (Q2723962, 13 languages): Messina, Robur Siena
-- Neil Danns (Q3874292, 13 languages): Birmingham
-- Hassoun Camara (Q365252, 13 languages): Marseille
-- Tomasz Bandrowski (Q384810, 13 languages): Energie Cottbus
-- Ioannis Masmanidis (Q662971, 13 languages): Arminia Bielefeld
-- Matthias Langkamp (Q663090, 13 languages): Arminia Bielefeld, VfL Wolfsburg
-- Rafael Moura (Q578635, 13 languages): Lorient
-- Rafael Alves dos Santos (Q633586, 13 languages): Bologna
-- Alain Rochat (Q675051, 13 languages): Rennes
-- Stephen Elliott (Q1125100, 13 languages): Sunderland
-- Dean Leacock (Q902970, 13 languages): Derby County, Fulham
-- Carlos Adrián Valdez (Q914222, 13 languages): Reggina, Treviso
-- John Welsh (Q1386748, 13 languages): Hull City, Liverpool
-- Kevin Stuhr Ellegaard (Q1283288, 13 languages): Hertha BSC
-- Rachid Bouaouzan (Q1373711, 13 languages): Wigan
-- Richard Porta (Q1380792, 13 languages): Robur Siena
-- Valéry Mézague (Q2602924, 13 languages): Sochaux
-- Fernando de Abreu Ferreira (Q2603384, 13 languages): Racing Santander
-- Rémi Maréval (Q2449794, 13 languages): Nantes
-- Jarkko Hurme (Q116161, 13 languages): Udinese
-- Markus Neumayr (Q320515, 13 languages): MSV Duisburg
-- Sahr Senesie (Q320751, 13 languages): Borussia Dortmund
-- Sezer Öztürk (Q565412, 13 languages): 1. FC Nürnberg
-- Mike Tullberg (Q460260, 13 languages): Reggina
-- Dennis Grote (Q685780, 13 languages): VfL Bochum
-- Mehmet Akgün (Q643196, 13 languages): Borussia Dortmund
-- Nicky Adler (Q537516, 13 languages): 1. FC Nürnberg
-- Joseba Garmendia (Q940684, 13 languages): Athletic Club
-- Roberto de Sousa Rezende (Q1380520, 13 languages): Celta Vigo
-- Wason Rentería (Q972750, 13 languages): Strasbourg
-- Gladstone Pereira della Valentina (Q1372468, 13 languages): Juventus
-- Maicon Thiago Pereira de Souza (Q1704151, 13 languages): MSV Duisburg
-- Pablo Álvarez Menéndez (Q2045290, 13 languages): Reggina
-- Rachid Hamdani (Q2360454, 13 languages): Nancy
-- Moussa Narry (Q2610239, 13 languages): Auxerre, Le Mans
-- Matt Mills (Q2700592, 13 languages): Manchester City
-- Aitor Fernández López (Q12382615, 13 languages): Racing Santander
-- Ryan Flynn (Q165679, 13 languages): Liverpool
-- Alan Judge (Q575382, 13 languages): Blackburn
-- Bjarni Viðarsson (Q723705, 13 languages): Everton
-- Sam Hewson (Q616705, 13 languages): Manchester United
-- Chris McCann (Q861192, 13 languages): Burnley
-- Eddie Nolan (Q898430, 13 languages): Blackburn
-- Daniel Toribio (Q1953703, 13 languages): Malaga
-- Mikkel Andersen (Q1933702, 13 languages): Reading
-- Eduardo Ratinho (Q2571129, 13 languages): Toulouse
-- Loris Arnaud (Q2301195, 13 languages): Paris Saint Germain
-- Sebastián Rivas (Q2634722, 13 languages): Inter
-- Paul Huntington (Q2607437, 13 languages): Newcastle
-- Lewin Nyatanga (Q2719801, 13 languages): Derby County
-- Cristian Portilla (Q3002858, 13 languages): Racing Santander, Sporting Gijon
-- Sascha Bigalke (Q560139, 13 languages): Hertha BSC
-- Febian Brandy (Q516880, 13 languages): Manchester United
-- Juvhel Tsoumou (Q542784, 13 languages): Eintracht Frankfurt
-- Rafael Acosta (Q929458, 13 languages): Cagliari
-- Guy-Michel Landel (Q5622027, 13 languages): Le Mans
-- Georgi Terziev (Q969069, 13 languages): Newcastle
-- Perry Bräutigam (Q135120, 12 languages): Hansa Rostock
-- Chris Powell (Q713078, 12 languages): Charlton Athletic, Watford
-- Arjan de Zeeuw (Q968235, 12 languages): Wigan
-- Fatmir Vata (Q321650, 12 languages): Arminia Bielefeld
-- Antonio Notario (Q603878, 12 languages): Real Murcia, Sevilla
-- Luis Fernández Gutiérrez (Q362608, 12 languages): Racing Santander
-- Alan Wright (Q936306, 12 languages): Sheffield Utd
-- Marc Edworthy (Q898456, 12 languages): Derby County
-- Yann Lachuer (Q3545535, 12 languages): Auxerre, Estac Troyes
-- Oli (Q3780217, 12 languages): Cadiz
-- Tomasz Zdebel (Q62796, 12 languages): Bayer Leverkusen, VfL Bochum
-- Ian Pearce (Q246651, 12 languages): Fulham
-- Francesco Cozza (Q330245, 12 languages): Reggina, Robur Siena
-- Frank Juric (Q783157, 12 languages): Hannover 96
-- César Cruchaga (Q641946, 12 languages): Osasuna
-- Daniel Stendel (Q879042, 12 languages): Hannover 96
-- David Sommeil (Q721231, 12 languages): Manchester City, Sheffield Utd, Valenciennes
-- Jérôme Bonnissel (Q921960, 12 languages): Marseille
-- Antonino Bernardini (Q1407552, 12 languages): Atalanta
-- Vincent Hognon (Q1383750, 12 languages): Nice, Saint Etienne
-- Sylvain Legwinski (Q2303960, 12 languages): Fulham
-- Yordi (Q1993924, 12 languages): Mallorca
-- Martin Djetou (Q2530250, 12 languages): Bolton
-- Attila Tököli (Q595712, 12 languages): 1. FC Köln
-- Jonathan Bachini (Q987930, 12 languages): Robur Siena
-- Javier Oliva González (Q1363859, 12 languages): Villarreal
-- Matteo Gianello (Q983943, 12 languages): Napoli
-- Rick Hoogendorp (Q1355828, 12 languages): VfL Wolfsburg
-- Fabio Bazzani (Q924087, 12 languages): Sampdoria
-- Juan Carlos Moreno Rodríguez (Q2494806, 12 languages): CD Numancia
-- Óscar Téllez (Q2707825, 12 languages): Alaves
-- Timo Rost (Q96442, 12 languages): Energie Cottbus
-- Ingo Hertzsch (Q462258, 12 languages): 1. FC Kaiserslautern
-- Anthony Lurling (Q573549, 12 languages): 1. FC Köln
-- Daniel Imhof (Q667871, 12 languages): VfL Bochum
-- Sergio Sánchez Sánchez (Q613513, 12 languages): Sporting Gijon
-- Claudio Rivalta (Q1098155, 12 languages): Atalanta
-- Jehad Muntasser (Q1262107, 12 languages): Treviso
-- Fernando Sales (Q1377931, 12 languages): Sevilla
-- Lamine Sakho (Q1801571, 12 languages): Saint Etienne
-- Kewullay Conteh (Q1384568, 12 languages): Atalanta, Palermo
-- John Oster (Q1385547, 12 languages): Reading
-- Mário Silva (Q3054646, 12 languages): Cadiz
-- Sergio Hercules Hector (Q3298061, 12 languages): CD Tenerife
-- Kevin Lisbie (Q6396785, 12 languages): Charlton Athletic
-- Carlos Merino (Q175738, 12 languages): Gimnàstic de Tarragona
-- Jandro (Q362634, 12 languages): Alaves
-- Christian Keller (Q653589, 12 languages): Lazio
-- Francisco Gallardo (Q919854, 12 languages): Deportivo La Coruna, Real Murcia
-- Hervé Tum (Q869717, 12 languages): Metz
-- Sharbel Touma (Q777238, 12 languages): Borussia Mönchengladbach
-- Richard Hughes (Q1386177, 12 languages): Portsmouth
-- Félix Dja Ettien (Q1378148, 12 languages): Levante
-- Stephen Wright (Q2007696, 12 languages): Sunderland
-- Olivier Bernard (Q2497888, 12 languages): Newcastle
-- Julian Gray (Q3268856, 12 languages): Birmingham, Fulham
-- Daniel Bilos (Q2721804, 12 languages): Saint Etienne
-- Dani Mallo (Q3014423, 12 languages): Deportivo La Coruna
-- Sergio Boris González (Q3270989, 12 languages): CD Numancia, Real Sociedad
-- Andy Webster (Q180827, 12 languages): Wigan
-- Zoltán Szélesi (Q219041, 12 languages): Energie Cottbus, Strasbourg
-- Iñigo Vélez (Q291897, 12 languages): Athletic Club, Real Murcia
-- Tuni (Q597705, 12 languages): Mallorca
-- Fredrik Strømstad (Q671893, 12 languages): Le Mans
-- Daniel Martín (Q655588, 12 languages): Real Betis
-- Edu Moya (Q996586, 12 languages): Recreativo de Huelva
-- Piá (Q1302822, 12 languages): Catania, Napoli
-- João Paulo Andrade (Q932515, 12 languages): Le Mans
-- Paolo Zanetti (Q1494098, 12 languages): Ascoli, Atalanta, Empoli, Torino
-- Sebastián Taborda (Q1376902, 12 languages): Deportivo La Coruna
-- Kevin Kyle (Q1396931, 12 languages): Sunderland
-- Stephen Bywater (Q2544022, 12 languages): West Ham
-- Endika Bordas (Q2398773, 12 languages): Athletic Club
-- Lee Williamson (Q10316871, 12 languages): Watford
-- Dragan Paljić (Q349786, 12 languages): 1899 Hoffenheim
-- Markus Brzenska (Q547585, 12 languages): Borussia Dortmund
-- Zoran Rendulić (Q488706, 12 languages): Grenoble
-- Jonatan Valle (Q736255, 12 languages): Racing Santander
-- Rodrigo Alvim (Q662464, 12 languages): VfL Wolfsburg
-- Vangelis Mantzios (Q950291, 12 languages): Eintracht Frankfurt
-- Germán Herrera (Q1115805, 12 languages): Real Sociedad
-- Gionata Mingozzi (Q1332414, 12 languages): Sampdoria
-- Juan Pablo Caffa (Q1357106, 12 languages): Real Betis
-- Nicolás Amodio (Q1363834, 12 languages): Napoli
-- Filip Trojan (Q1384502, 12 languages): FSV Mainz 05, VfL Bochum
-- Sebastian Svärd (Q1384836, 12 languages): Borussia Mönchengladbach
-- Neill Collins (Q1365656, 12 languages): Sunderland, Wolves
-- Andrew Davies (Q1151757, 12 languages): Middlesbrough, Stoke City
-- Laurent Agouazi (Q2022108, 12 languages): Boulogne, Metz
-- Víctor Daniel Bravo (Q2386771, 12 languages): Atletico Madrid
-- Miguel Garcia (Q1932648, 12 languages): Reggina
-- Jonas Sakuwaha (Q2703706, 12 languages): Lorient
-- Stéphane N'Guéma (Q2731862, 12 languages): Rennes
-- Abdelaziz Kamara (Q2821000, 12 languages): Saint Etienne
-- Andrés Lamas (Q2849032, 12 languages): Recreativo de Huelva
-- Josep Maria Comadevall (Q2762546, 12 languages): Barcelona
-- Antônio Carlos dos Santos Aguiar (Q2857778, 12 languages): Ajaccio
-- Kosi Saka (Q284977, 12 languages): Borussia Dortmund
-- Kai Bülow (Q317451, 12 languages): Hansa Rostock
-- Pablo de Lucas (Q382530, 12 languages): Sporting Gijon
-- Marc Stein (Q489945, 12 languages): Hansa Rostock, Hertha BSC
-- Christopher Reinhard (Q566391, 12 languages): Eintracht Frankfurt, Karlsruher SC
-- Michael Delura (Q529451, 12 languages): Borussia Mönchengladbach, Hannover 96
-- Benedikt Fernandez (Q692206, 12 languages): Bayer Leverkusen
-- Mustafa Kučuković (Q662890, 12 languages): Grenoble, Hamburger SV
-- Sascha Dum (Q652413, 12 languages): Alemannia Aachen, Bayer Leverkusen
-- Chhunly Pagenburg (Q874469, 12 languages): 1. FC Nürnberg
-- Iván Carril (Q964568, 12 languages): Deportivo La Coruna
-- Willo Flood (Q1399750, 12 languages): Manchester City
-- Andrew Jacobson (Q2468522, 12 languages): Lorient
-- Alexandre Bonnet (Q2603739, 12 languages): Toulouse
-- Pedro Oldoni (Q2559212, 12 languages): Valladolid
-- Samuel Camille (Q3471078, 12 languages): Lens
-- Attila Filkor (Q250193, 12 languages): Inter
-- Jay O'Shea (Q74311, 12 languages): Birmingham
-- Jarosław Fojut (Q278796, 12 languages): Bolton
-- Kevin Schindler (Q551265, 12 languages): Werder Bremen
-- Scott Jamieson (Q516535, 12 languages): Bolton
-- Krešo Ljubičić (Q682664, 12 languages): Eintracht Frankfurt
-- Daniel Beichler (Q697134, 12 languages): Reggina
-- Sal Zizzo (Q749354, 12 languages): Hannover 96
-- Will Atkinson (Q931313, 12 languages): Hull City
-- Mark Little (Q1401421, 12 languages): Wolves
-- Tomasz Cywka (Q2700689, 12 languages): Wigan
-- José Manuel Rueda (Q2417906, 12 languages): Barcelona
-- Mathías Vidangossy (Q2556710, 12 languages): Almeria
-- Kévin Bru (Q3201148, 12 languages): Rennes
-- Michael Barnes (Q3355621, 12 languages): Manchester United
-- Alex MacDonald (Q621525, 12 languages): Burnley
-- Alex Costa dos Santos (Q2522474, 12 languages): Fiorentina
-- David Templeton (Q3703348, 12 languages): Newcastle
-- Marcos Alvarez (Q509450, 12 languages): Eintracht Frankfurt
-- Harry Forrester (Q2359801, 12 languages): Aston Villa
-- Sam Winnall (Q4470166, 12 languages): Wolves
-- Gennaro Ruotolo (Q2250972, 11 languages): Livorno
-- Dirk Heinen (Q69806, 11 languages): VfB Stuttgart
-- Alexander Bade (Q316801, 11 languages): 1. FC Köln, Arminia Bielefeld, Borussia Dortmund, VfL Bochum
-- Mark Crossley (Q948238, 11 languages): Fulham
-- John Filan (Q2480367, 11 languages): Wigan
-- Antonio Prats Cervera (Q1783639, 11 languages): Mallorca
-- Johann Lonfat (Q673193, 11 languages): Sochaux
-- Nick Colgan (Q771676, 11 languages): Sunderland
-- Andrea Sottil (Q547067, 11 languages): Catania
-- Michael Johnson (Q898451, 11 languages): Derby County
-- Graeme Murty (Q1363193, 11 languages): Reading
-- Steve Watson (Q2347391, 11 languages): West Brom
-- Grégory Malicki (Q2326420, 11 languages): Lille
-- Lionel Potillon (Q2608795, 11 languages): Sochaux
-- Txomin Nagore (Q2606857, 11 languages): CD Numancia
-- Andreas Neuendorf (Q96238, 11 languages): Hertha BSC
-- Ivica Grlić (Q542447, 11 languages): MSV Duisburg
-- Abdelnasser Ouadah (Q479590, 11 languages): CS Sedan Ardennes, Metz
-- Claudio Bellucci (Q607364, 11 languages): Livorno, Sampdoria
-- Carsten Cullmann (Q460462, 11 languages): 1. FC Köln
-- Milorad Peković (Q1337375, 11 languages): FSV Mainz 05
-- Diego Camacho Quesada (Q1220392, 11 languages): Levante, Valladolid
-- Iñaki Descarga (Q1381284, 11 languages): Levante
-- Giacomo Tedesco (Q1522184, 11 languages): Bologna, Catania, Reggina
-- Roberto Sosa (Q1509778, 11 languages): Napoli
-- Johan Radet (Q2371711, 11 languages): Auxerre
-- Martín Posse (Q2470802, 11 languages): Espanyol
-- Christian Kalvenes (Q284090, 11 languages): Burnley
-- Matt Duke (Q582988, 11 languages): Hull City
-- Wayne Brown (Q376816, 11 languages): Hull City
-- Christoph Dabrowski (Q531386, 11 languages): Hannover 96, VfL Bochum
-- Martín Astudillo (Q716570, 11 languages): Alaves, Osasuna
-- Laurent Courtois (Q668031, 11 languages): Grenoble, Levante
-- Vladan Kujović (Q731092, 11 languages): Levante
-- Sanibal Orahovac (Q727314, 11 languages): Karlsruher SC
-- Yves Deroff (Q645570, 11 languages): Strasbourg
-- Jonathan Sesma (Q777755, 11 languages): Cadiz, Valladolid
-- José Ignacio Zahínos (Q1386719, 11 languages): Recreativo de Huelva
-- Gerard Autet (Q1394607, 11 languages): Sporting Gijon
-- Richard Cresswell (Q1426678, 11 languages): Stoke City
-- Stéphane Pignol (Q1393834, 11 languages): Real Murcia
-- Manuel Belleri (Q1308309, 11 languages): Atalanta, Bologna, Lazio
-- Hipólito Fernández Serrano (Q1379618, 11 languages): Alaves
-- Roberto Stellone (Q2255576, 11 languages): Torino
-- Edgar Pacheco (Q2522220, 11 languages): Malaga
-- Marco Zanchi (Q2257599, 11 languages): Messina
-- Nenad Mirosavljević (Q2531646, 11 languages): Cadiz
-- Milivoje Vitakić (Q2719803, 11 languages): Grenoble, Lille
-- Antônio Géder (Q2722584, 11 languages): Le Mans
-- Adriano Rossato (Q2825080, 11 languages): Malaga
-- Iván Ania (Q3779635, 11 languages): Cadiz
-- Çağdaş Atan (Q272727, 11 languages): Energie Cottbus
-- Christian Timm (Q75512, 11 languages): Karlsruher SC
-- David Sousa (Q362418, 11 languages): Getafe
-- David Gutiérrez de Coz (Q362985, 11 languages): Real Murcia
-- James Harper (Q526062, 11 languages): Reading
-- Toni Tapalović (Q832676, 11 languages): FC Schalke 04
-- Karim El Mourabet (Q611185, 11 languages): Nantes
-- César Cervo Luca (Q646471, 11 languages): Catania, Chievo
-- Cedric van der Gun (Q795185, 11 languages): Borussia Dortmund
-- Mirko Savini (Q919299, 11 languages): Napoli, Palermo
-- Tuomas Haapala (Q1368569, 11 languages): Manchester City
-- Emil Jula (Q1336341, 11 languages): Energie Cottbus
-- Gledson (Q1351402, 11 languages): Hansa Rostock, VfB Stuttgart
-- Riccardo Bonetto (Q1363847, 11 languages): Ascoli, Empoli, Lazio
-- Savo Pavićević (Q1384718, 11 languages): Energie Cottbus
-- David Cuéllar (Q1174129, 11 languages): Athletic Club, Gimnàstic de Tarragona
-- Gari Uranga (Q1381211, 11 languages): Real Sociedad
-- José Jesús Perera (Q1378341, 11 languages): Celta Vigo
-- Sam Sodje (Q1753614, 11 languages): Reading
-- Paul Ifill (Q2000565, 11 languages): Sheffield Utd
-- Hristo Yanev (Q2532848, 11 languages): Grenoble
-- Colin Healy (Q2617262, 11 languages): Sunderland
-- Asier Goiria (Q2713245, 11 languages): CD Numancia
-- Gaspar Gálvez Burgos (Q3824692, 11 languages): Alaves
-- René Klingbeil (Q49789, 11 languages): Hamburger SV
-- Marc Pfertzel (Q269007, 11 languages): Livorno, VfL Bochum
-- Kristian Nicht (Q469747, 11 languages): Alemannia Aachen
-- Amir Shapourzadeh (Q468518, 11 languages): Hansa Rostock
-- Jonathan Aspas (Q515288, 11 languages): Celta Vigo
-- Pinga (Q521024, 11 languages): Treviso
-- Jonathan Douglas (Q742372, 11 languages): Blackburn
-- Siyabonga Nkosi (Q724659, 11 languages): Arminia Bielefeld
-- Mathieu Béda (Q710886, 11 languages): 1. FC Kaiserslautern
-- Matt Murray (Q1367644, 11 languages): Wolves
-- Jeffrey Leiwakabessy (Q1079676, 11 languages): Alemannia Aachen
-- Fredson Câmara Pereira (Q1453345, 11 languages): Espanyol
-- José María Calvo (Q1379592, 11 languages): Gimnàstic de Tarragona, Recreativo de Huelva
-- Danny Webber (Q3015330, 11 languages): Portsmouth, Sheffield Utd
-- Farid Talhaoui (Q3066909, 11 languages): Lorient
-- Viktor Budyanskiy (Q626837, 11 languages): Udinese
-- Matías Alustiza (Q592084, 11 languages): Xerez
-- Martin Bergvold (Q1337508, 11 languages): Livorno
-- Demar Phillips (Q973733, 11 languages): Stoke City
-- Yacine Hima (Q1367717, 11 languages): Lyon
-- Alfonso De Lucia (Q1376912, 11 languages): Livorno, Parma
-- Juan Pablo Francia (Q1377348, 11 languages): Bordeaux
-- Jonas Kamper (Q1395096, 11 languages): Arminia Bielefeld
-- Pedro Santa Cecilia (Q2064341, 11 languages): Sporting Gijon
-- Adrian Piț (Q2337390, 11 languages): AS Roma
-- Ivan Stevanović (Q2423845, 11 languages): Sochaux
-- Jérémy Gavanon (Q2526430, 11 languages): Nancy, Sochaux
-- Lloyd Sam (Q2457830, 11 languages): Charlton Athletic
-- Fernando Usero (Q3823910, 11 languages): Malaga
-- Daniel Jones (Q446447, 11 languages): Wolves
-- Mounir Chaftar (Q567486, 11 languages): Eintracht Frankfurt
-- Denis Epstein (Q470552, 11 languages): 1. FC Köln
-- Pascal Bieler (Q664780, 11 languages): 1. FC Nürnberg, Hertha BSC
-- Kévin das Neves (Q745895, 11 languages): Boulogne, Nantes
-- Alexander Huber (Q877176, 11 languages): Eintracht Frankfurt
-- Mario Brkljača (Q1320159, 11 languages): Cagliari
-- Albert Baning (Q1360674, 11 languages): Grenoble, Paris Saint Germain
-- Jemal Johnson (Q1398740, 11 languages): Blackburn
-- Jay McEveley (Q953884, 11 languages): Blackburn, Derby County
-- Mamadou Diakité (Q1404986, 11 languages): Metz
-- Massamba Sambou (Q1907446, 11 languages): Le Havre, Monaco
-- Patrick Cregg (Q2303030, 11 languages): Arsenal
-- Gastón Cellerino (Q2343835, 11 languages): Livorno
-- David Córcoles (Q2011682, 11 languages): Valencia
-- Matty Pattison (Q2590956, 11 languages): Newcastle
-- Juan Gonzalo Lorca (Q2412263, 11 languages): Boulogne
-- Philip Ifil (Q2551084, 11 languages): Tottenham
-- Alsény Camara (Q2840262, 11 languages): Toulouse
-- José Pedrosa Galán (Q5936460, 11 languages): Almeria
-- Tony Kane (Q175266, 11 languages): Blackburn
-- Johann Smith (Q261255, 11 languages): Bolton
-- Anthony Grant (Q328656, 11 languages): Chelsea
-- Christian Dorda (Q349438, 11 languages): Borussia Mönchengladbach
-- Marc-André Kruska (Q531401, 11 languages): Borussia Dortmund
-- Niklas Andersen (Q494608, 11 languages): Werder Bremen
-- Nduka Ozokwo (Q550763, 11 languages): Nice
-- Edgars Gauračs (Q657463, 11 languages): Ascoli
-- Keith Treacy (Q616045, 11 languages): Blackburn
-- Matthias Lepiller (Q949941, 11 languages): Fiorentina
-- Radek Petr (Q1386721, 11 languages): Parma
-- Jonathan Grounds (Q1173070, 11 languages): Middlesbrough
-- Frédéric Nimani (Q1348098, 11 languages): Burnley, Monaco
-- Kyel Reid (Q1370451, 11 languages): West Ham
-- Jerry Van Dam (Q2194828, 11 languages): Lille
-- Jérémy Taravel (Q2552765, 11 languages): Lille
-- Michael Morrison (Q3856232, 11 languages): Newcastle
-- Carles Marc Martínez Embuena (Q8263593, 11 languages): Valencia
-- Matteo Bruscagin (Q433200, 11 languages): AC Milan
-- James Henry (Q582755, 11 languages): Reading
-- Ibrahim Maaroufi (Q719709, 11 languages): Inter
-- Tope Obadeyi (Q840926, 11 languages): Bolton
-- Damián Ísmodes (Q1158583, 11 languages): Racing Santander
-- Rhys Taylor (Q1361619, 11 languages): Chelsea
-- Jordi Pablo Ripollés (Q2192717, 11 languages): Malaga
-- Jared Jeffrey (Q2514292, 11 languages): FSV Mainz 05
-- Silvano Raggio Garibaldi (Q2552013, 11 languages): Genoa
-- Tomeu Nadal Mesquida (Q6148360, 11 languages): Mallorca
-- Lennard Sowah (Q448576, 11 languages): Portsmouth
-- Ousmane N'Diaye (Q1281076, 11 languages): Lyon
-- Thomas Cruise (Q975097, 11 languages): Arsenal
-- Sanchez Watt (Q1887401, 11 languages): Arsenal
-- Óscar Sielva (Q2629046, 11 languages): Espanyol
-- Louis Moult (Q4118611, 11 languages): Stoke City
-- Colin Cooper (Q472373, 10 languages): Middlesbrough
-- Richard Golz (Q460781, 10 languages): Hannover 96
-- Daniele Balli (Q1042582, 10 languages): Empoli
-- Alberto Fontana (Q2252579, 10 languages): Chievo, Palermo
-- Andree Wiedener (Q175316, 10 languages): Eintracht Frankfurt
-- Michele Mignani (Q947752, 10 languages): Robur Siena
-- Fabien Cool (Q2548439, 10 languages): Auxerre
-- Dominique Arribagé (Q3034957, 10 languages): Toulouse
-- Francisco Copado (Q73398, 10 languages): 1899 Hoffenheim, Eintracht Frankfurt
-- Silvio Meißner (Q75219, 10 languages): VfB Stuttgart
-- Arturo Di Napoli (Q325636, 10 languages): Messina
-- Orazio Russo (Q369363, 10 languages): Catania
-- Uwe Gospodarek (Q542976, 10 languages): Borussia Mönchengladbach, Hannover 96
-- Andy Todd (Q769110, 10 languages): Blackburn, Derby County
-- Alexis (Q731521, 10 languages): Levante, Valladolid
-- Ángel Vivar Dorado (Q1379036, 10 languages): Getafe, Valladolid
-- Jimmy Walker (Q1368131, 10 languages): Tottenham, West Ham
-- Facundo Sava (Q1132567, 10 languages): Fulham
-- Marcello Castellini (Q1608303, 10 languages): Bologna, Sampdoria
-- Tomasz Bobel (Q2092036, 10 languages): Bayer Leverkusen
-- Willy Grondin (Q2439650, 10 languages): Paris Saint Germain, Valenciennes
-- Ulrich Le Pen (Q2607857, 10 languages): Lorient, Strasbourg
-- Demetrius Ferreira (Q2855068, 10 languages): Estac Troyes, Marseille
-- César Palacios (Q3780249, 10 languages): CD Numancia
-- Rüdiger Kauf (Q68373, 10 languages): Arminia Bielefeld
-- Mario Cotelo (Q361746, 10 languages): Getafe
-- Kai Michalke (Q315421, 10 languages): MSV Duisburg
-- Stefan Lexa (Q322416, 10 languages): Eintracht Frankfurt
-- Brynjar Gunnarsson (Q591839, 10 languages): Reading
-- Tony Heurtebis (Q636405, 10 languages): Nantes
-- Sebastián Cejas (Q711672, 10 languages): Empoli, Fiorentina
-- Fabrice Fiorèse (Q604757, 10 languages): Lorient
-- Ivan Franceschini (Q656961, 10 languages): Reggina, Torino
-- Mark Edusei (Q1337698, 10 languages): Catania
-- Lukáš Jarolím (Q1384243, 10 languages): Robur Siena
-- Bryan Hughes (Q995049, 10 languages): Charlton Athletic, Hull City
-- Sébastien Hamel (Q1369619, 10 languages): Auxerre, Marseille, Toulouse
-- Enrico Fantini (Q1343780, 10 languages): Fiorentina
-- Marcin Mięciel (Q1370602, 10 languages): VfL Bochum
-- Nzelo Hervé Lembi (Q1125465, 10 languages): 1. FC Kaiserslautern
-- Óscar de Paula (Q2398651, 10 languages): Real Sociedad
-- Yohan Lachor (Q2184530, 10 languages): Boulogne, CS Sedan Ardennes, Lens, Newcastle
-- Fabio Moro (Q2254897, 10 languages): Chievo
-- Gabriele Cioffi (Q1615609, 10 languages): Torino
-- Steve Howard (Q2457386, 10 languages): Derby County
-- Francesco Flachi (Q3080962, 10 languages): Sampdoria
-- Rafel Sastre (Q3049409, 10 languages): Sporting Gijon
-- Sascha Rösler (Q71158, 10 languages): Alemannia Aachen, Borussia Mönchengladbach
-- Zé António (Q247401, 10 languages): Borussia Mönchengladbach, Racing Santander
-- Mihai Tararache (Q519125, 10 languages): MSV Duisburg
-- Ellery Cairo (Q709276, 10 languages): Hertha BSC
-- Luca Ariatti (Q986391, 10 languages): Atalanta, Chievo, Lecce
-- Jean-François Bedenik (Q1684819, 10 languages): Boulogne
-- Sergio Órteman (Q1751471, 10 languages): Racing Santander
-- Patrick Barul (Q2180612, 10 languages): Lens, Nice
-- Juanma (Q2327879, 10 languages): Deportivo La Coruna
-- Marco Malagò (Q2520564, 10 languages): Chievo, Robur Siena
-- Andrea Soncin (Q2846417, 10 languages): Ascoli, Atalanta
-- Gary Teale (Q2546187, 10 languages): Derby County, Wigan
-- Alejandro Campano (Q3776602, 10 languages): Gimnàstic de Tarragona, Mallorca
-- Juan Redondo (Q3497229, 10 languages): Xerez
-- Michael Mutzel (Q91418, 10 languages): Karlsruher SC
-- Enrico Kern (Q49787, 10 languages): Hansa Rostock
-- Benjamin Genton (Q254175, 10 languages): Lorient
-- Óscar Sánchez Fuentes (Q293476, 10 languages): Valladolid
-- Ricardo Sousa (Q325599, 10 languages): Hannover 96
-- Sascha Kirschstein (Q468526, 10 languages): Hamburger SV
-- Juan Cruz Ochoa (Q362424, 10 languages): Real Murcia
-- Juan Elía (Q360166, 10 languages): Osasuna
-- Stefan Buck (Q318635, 10 languages): Karlsruher SC
-- Luis García Conde (Q653796, 10 languages): CD Tenerife
-- Anthony Basso (Q680260, 10 languages): Auxerre
-- Berkant Göktan (Q637710, 10 languages): 1. FC Kaiserslautern
-- Ibrahima Faye (Q550007, 10 languages): Estac Troyes
-- Leigh Bromby (Q594853, 10 languages): Sheffield Utd
-- Javi Ruiz (Q924561, 10 languages): Espanyol
-- Nivaldo Batista Santana (Q781712, 10 languages): Saint Etienne
-- Péter Halmosi (Q1033071, 10 languages): Hull City
-- Frédéric Thomas (Q1395477, 10 languages): Auxerre, Le Mans
-- Dragan Bogavac (Q1254555, 10 languages): FSV Mainz 05
-- Régis Dorn (Q1365389, 10 languages): Hansa Rostock
-- José Paquete Izquierdo (Q1381377, 10 languages): Osasuna
-- Stéphane Noro (Q977410, 10 languages): Le Havre
-- David Wright (Q2631275, 10 languages): Wigan
-- Fabrice Fernandes (Q2778286, 10 languages): Bolton
-- Johnnie Jackson (Q182558, 10 languages): Tottenham
-- Lars Jungnickel (Q94869, 10 languages): Energie Cottbus
-- Selim Teber (Q690129, 10 languages): 1899 Hoffenheim, Eintracht Frankfurt
-- Dennis Sørensen (Q656593, 10 languages): Energie Cottbus
-- Gamal Hamza (Q945241, 10 languages): FSV Mainz 05
-- Nikola Nikezić (Q1852864, 10 languages): Le Havre
-- Jody Viviani (Q1877229, 10 languages): Grenoble, Saint Etienne
-- Kahê (Q1721258, 10 languages): Borussia Mönchengladbach
-- Tomás Guzmán (Q1999736, 10 languages): Robur Siena
-- Florian Boucansaud (Q2294670, 10 languages): Caen, Estac Troyes
-- Ricardo Matias Verón (Q2212374, 10 languages): Robur Siena
-- Joseba Arriaga (Q2398724, 10 languages): Athletic Club
-- Ibrahima Bangoura (Q2482665, 10 languages): Estac Troyes
-- Joseba del Olmo (Q2577270, 10 languages): Athletic Club
-- Grégory Béranger (Q3046462, 10 languages): Espanyol
-- Đorđije Ćetković (Q342096, 10 languages): Hansa Rostock
-- Christian Weber (Q319687, 10 languages): MSV Duisburg
-- Philipp Heerwagen (Q531754, 10 languages): VfL Bochum
-- Alexandre Licata (Q622003, 10 languages): Auxerre, Monaco
-- Damien Perrinelle (Q388530, 10 languages): Boulogne
-- Lee Barnard (Q685579, 10 languages): Tottenham
-- Alexis Zywiecki (Q596841, 10 languages): Lille
-- Mame Niang (Q898435, 10 languages): VfL Wolfsburg
-- Felice Piccolo (Q955430, 10 languages): Chievo, Empoli, Lazio
-- Pavel Fořt (Q952654, 10 languages): Toulouse
-- Diego León (Q1220489, 10 languages): Arminia Bielefeld
-- Gérald Cid (Q1388079, 10 languages): Bolton, Bordeaux, Nice
-- Ikechukwu Kalu (Q1396280, 10 languages): Sampdoria
-- Albert Serrán (Q1377839, 10 languages): Espanyol
-- David de Paula Gallardo (Q1368510, 10 languages): Athletic Club
-- Pollo (Q1913755, 10 languages): Atletico Madrid
-- Lewis Buxton (Q1841141, 10 languages): Stoke City
-- Mamoutou Coulibaly (Q1885937, 10 languages): Auxerre
-- Giuseppe Scurto (Q2257453, 10 languages): Chievo
-- Javier Iturriaga (Q2345440, 10 languages): Athletic Club
-- Dimas Delgado Morgado (Q2472002, 10 languages): CD Numancia
-- Antonio Longás (Q2713982, 10 languages): Zaragoza
-- Javier Tarantino (Q2756686, 10 languages): Athletic Club
-- Bertrand Robert (Q2756109, 10 languages): Lorient
-- Nabil Taïder (Q3174243, 10 languages): Lorient, Toulouse
-- Walter García (Q4017926, 10 languages): Catania
-- Nizamettin Çalışkan (Q317318, 10 languages): Borussia Dortmund
-- Arnaud Bühler (Q325982, 10 languages): Sochaux
-- Ricardo Batista (Q577462, 10 languages): Fulham
-- Bilal Aziz Özer (Q725619, 10 languages): FC Schalke 04
-- Carlos Alcántara (Q749146, 10 languages): Villarreal
-- Richard Duffy (Q642981, 10 languages): Portsmouth
-- Mario Martínez Rubio (Q927813, 10 languages): CD Numancia
-- Sergio Peter (Q819867, 10 languages): Blackburn
-- Kamani Hill (Q871185, 10 languages): VfL Wolfsburg
-- Jonathan Lacourt (Q1384627, 10 languages): Estac Troyes, Lens, Valenciennes
-- Valerio Virga (Q1384696, 10 languages): AS Roma, Ascoli
-- Clément Pinault (Q959623, 10 languages): Le Mans
-- Alan O'Brien (Q1388586, 10 languages): Newcastle
-- Dennis Cagara (Q1189026, 10 languages): Hertha BSC
-- Lee Croft (Q1756578, 10 languages): Manchester City
-- Diego Rodríguez Da Luz (Q2306315, 10 languages): Bologna
-- Jean-Louis Akpa Akpro (Q2054239, 10 languages): Toulouse
-- Antonio Ghomsi (Q2337945, 10 languages): Messina
-- Nicolás Domingo (Q3299109, 10 languages): Genoa
-- Biel Ribas (Q3822752, 10 languages): Espanyol
-- Ion Erice Domínguez (Q3823500, 10 languages): Osasuna
-- Michael Odibe (Q1757821, 10 languages): Robur Siena
-- Youssef Sekour (Q2712348, 10 languages): Bordeaux
-- Romain Beynié (Q2712420, 10 languages): Lyon
-- Miloš Krstić (Q2734053, 10 languages): Marseille
-- Azrack Mahamat (Q2630984, 10 languages): Espanyol
-- Trevor Carson (Q2463140, 10 languages): Sunderland
-- Xabi Etxebarria (Q2722185, 10 languages): Athletic Club
-- Bira Dembélé (Q2467915, 10 languages): Boulogne, Rennes
-- Ben Hutchinson (Q2543113, 10 languages): Middlesbrough
-- Alexander Bittroff (Q2641838, 10 languages): Energie Cottbus
-- Elliot Omozusi (Q2720505, 10 languages): Fulham
-- Boubacar Mansaly (Q2786592, 10 languages): Saint Etienne
-- Israel Bascón (Q3803376, 10 languages): Real Betis
-- Jesús Berrocal (Q3822530, 10 languages): Racing Santander
-- Dieter Elsneg (Q239568, 10 languages): Sampdoria
-- Manuel Fischer (Q71128, 10 languages): VfB Stuttgart
-- Theo Robinson (Q276978, 10 languages): Watford
-- Luca Castiglia (Q741624, 10 languages): Juventus
-- Fernando Guerrero (Q748661, 10 languages): Burnley
-- Oliver Gill (Q1065043, 10 languages): Manchester United
-- Loïc Nestor (Q2472666, 10 languages): Le Havre
-- Frédéric Duplus (Q2451125, 10 languages): Sochaux
-- Daniel Adejo (Q3701543, 10 languages): Reggina
-- César Ortiz (Q5202606, 10 languages): Atletico Madrid
-- Mario Ortiz Ruiz (Q6764857, 10 languages): Racing Santander
-- Mark Oxley (Q10499992, 10 languages): Hull City
-- Gavin Gunning (Q1008587, 10 languages): Blackburn
-- Ben Marshall (Q816557, 10 languages): Stoke City
-- Stefano Cincotta Giordano (Q2338371, 10 languages): Eintracht Frankfurt
-- Arie van Lent (Q316166, 9 languages): Eintracht Frankfurt
-- Tamás Bódog (Q337689, 9 languages): FSV Mainz 05
-- David Balleri (Q722632, 9 languages): Livorno
-- Marco van Hoogdalem (Q323193, 9 languages): FC Schalke 04
-- Grégory Wimbée (Q2716933, 9 languages): Grenoble, Metz, Valenciennes
-- Laurent Dufresne (Q3219196, 9 languages): Valenciennes
-- Maxence Flachez (Q2801453, 9 languages): Grenoble, Valenciennes
-- Lamberto Zauli (Q3826352, 9 languages): Sampdoria
-- Juan José Valencia (Q3810865, 9 languages): Racing Santander
-- Lorenzo D'Anna (Q3836930, 9 languages): Chievo
-- Ramón de Quintana (Q4888956, 9 languages): Cadiz
-- Emanuele Filippini (Q722994, 9 languages): Livorno, Treviso
-- Roberto Bisconti (Q921826, 9 languages): Nice
-- Frédéric Roux (Q726245, 9 languages): Lyon
-- Darren Ward (Q920349, 9 languages): Sunderland
-- Mario Cantaluppi (Q673428, 9 languages): 1. FC Nürnberg
-- Riccardo Zampagna (Q1365363, 9 languages): Atalanta, Messina
-- Markus Anfang (Q1568284, 9 languages): MSV Duisburg
-- Vincenzo Sicignano (Q1060370, 9 languages): Chievo, Lecce
-- Matteo Guardalben (Q2254702, 9 languages): Palermo, Parma, Sampdoria
-- Francisco Javier González Gómez (Q2265936, 9 languages): Athletic Club
-- Brahim Thiam (Q2299266, 9 languages): Caen
-- Radim Kučera (Q1974101, 9 languages): Arminia Bielefeld
-- Edu Alonso (Q2398762, 9 languages): Alaves
-- Angelo Pagotto (Q2811777, 9 languages): Torino
-- Neil Shipperley (Q6989311, 9 languages): Sheffield Utd
-- Santiago Carpintero (Q429925, 9 languages): Alaves
-- Marcelo Pletsch (Q78122, 9 languages): 1. FC Kaiserslautern
-- Abasse Ba (Q305666, 9 languages): Le Havre
-- Manuel Tena (Q361760, 9 languages): Getafe
-- Godfried Aduobe (Q707240, 9 languages): Karlsruher SC
-- François Grenet (Q656757, 9 languages): Nice
-- Pierre Ducrocq (Q682205, 9 languages): Strasbourg
-- Petr Ruman (Q1285292, 9 languages): FSV Mainz 05
-- Marek Nikl (Q1348764, 9 languages): 1. FC Nürnberg
-- Olivier Tébily (Q1381817, 9 languages): Birmingham
-- Salvatore Lanna (Q970864, 9 languages): Bologna, Chievo, Torino
-- Cyril Rool (Q1148683, 9 languages): Marseille, Nice
-- Jamie Clapham (Q1435000, 9 languages): Birmingham
-- Glen Little (Q767794, 9 languages): Portsmouth, Reading
-- Luca Vigiani (Q2262270, 9 languages): Bologna, Livorno, Reggina
-- Felipe Guréndez (Q2398699, 9 languages): Athletic Club, CD Numancia
-- Nicolas Goussé (Q2642398, 9 languages): Nantes
-- Jean-Christophe Devaux (Q3085652, 9 languages): Strasbourg
-- Irurzun (Q5818368, 9 languages): Gimnàstic de Tarragona
-- Nico Frommer (Q96624, 9 languages): Eintracht Frankfurt
-- Andrea Ardito (Q377019, 9 languages): Lecce, Torino
-- Benjamin Lense (Q319271, 9 languages): 1. FC Nürnberg, Hansa Rostock, VfL Bochum
-- Alexander Voigt (Q318211, 9 languages): Borussia Mönchengladbach
-- Christian Bassila (Q723848, 9 languages): Energie Cottbus, Sunderland
-- Mehmet Dragusha (Q567324, 9 languages): Eintracht Frankfurt
-- Nigel Quashie (Q600755, 9 languages): West Brom, West Ham
-- Branko Jelić (Q731022, 9 languages): Energie Cottbus
-- Víctor Rubén López (Q478230, 9 languages): Real Sociedad
-- José Juan Luque (Q631041, 9 languages): Malaga
-- Darren Ward (Q1166685, 9 languages): Wolves
-- Steven Thompson (Q1061264, 9 languages): Burnley
-- Matt Jansen (Q944586, 9 languages): Blackburn, Bolton
-- Joris Van Hout (Q1373708, 9 languages): VfL Bochum
-- Rubén Navarro (Q1428765, 9 languages): Alaves
-- Matej Krajčík (Q1373505, 9 languages): Reggina
-- Pelé (Q1388327, 9 languages): West Brom
-- Moses Sichone (Q1632421, 9 languages): Alemannia Aachen
-- Russell Anderson (Q2453511, 9 languages): Sunderland
-- Sergiu Radu (Q1972904, 9 languages): 1. FC Köln, Energie Cottbus, VfB Stuttgart
-- Lilian Compan (Q2370047, 9 languages): Caen, Montpellier
-- Carles Domingo Pladevall (Q2465912, 9 languages): Gimnàstic de Tarragona
-- Yannis Skopelitis (Q3110444, 9 languages): Portsmouth
-- David Cubillo (Q2893676, 9 languages): Getafe
-- Gorka Brit (Q3780254, 9 languages): CD Numancia
-- Cristian Osvaldo Álvarez (Q3823407, 9 languages): Racing Santander
-- Mehdi Méniri (Q3304536, 9 languages): Metz
-- Jesuli (Q4710784, 9 languages): Real Sociedad, Sevilla
-- Cristian Fiél (Q317071, 9 languages): Alemannia Aachen
-- Emmanuel Duchemin (Q443159, 9 languages): Nancy
-- René Renno (Q322696, 9 languages): VfL Bochum
-- Adaílton da Silva Santos (Q346748, 9 languages): Nancy
-- Bernd Korzynietz (Q466242, 9 languages): VfL Wolfsburg
-- Massimilian Porcello (Q528660, 9 languages): Arminia Bielefeld, Karlsruher SC
-- Javier del Pino González (Q604384, 9 languages): CD Numancia
-- Philipp Bönig (Q543022, 9 languages): VfL Bochum
-- Ryan France (Q929852, 9 languages): Hull City
-- Nicolas Dieuze (Q968062, 9 languages): Grenoble, Le Havre, Toulouse
-- Pascal Johansen (Q978625, 9 languages): Strasbourg
-- Carmine Coppola (Q1043802, 9 languages): Messina
-- Damián Macaluso (Q1158573, 9 languages): Nancy
-- José Moratón Taeño (Q1381499, 9 languages): Racing Santander
-- Adriano Duarte Mansur da Silva (Q1644920, 9 languages): Nantes
-- Rodolphe Roche (Q1828836, 9 languages): Le Mans
-- Vinícius Bergantin (Q1529293, 9 languages): Hannover 96
-- Guillaume Moullec (Q2004608, 9 languages): Nantes
-- Adrian Sarkisian (Q2825050, 9 languages): Nancy
-- Guillaume Norbert (Q3088606, 9 languages): Le Havre
-- Kim (Q2939368, 9 languages): Nancy
-- Kike Mateo (Q3772134, 9 languages): Sporting Gijon
-- Chema (Q3311029, 9 languages): Xerez
-- Mohamed Benhamou (Q3318433, 9 languages): Paris Saint Germain
-- Damien Francis (Q5212437, 9 languages): Watford, Wigan
-- José Luis Cabrera Cava (Q363728, 9 languages): Almeria
-- Fabio Gatti (Q355790, 9 languages): Napoli
-- Dennis Eilhoff (Q466414, 9 languages): Arminia Bielefeld
-- Shelton Martis (Q477250, 9 languages): West Brom
-- José Manuel Serrano (Q360543, 9 languages): Levante
-- Juan Manuel Barrientos (Q432349, 9 languages): Lorient
-- Dušan Vasiljević (Q525582, 9 languages): Energie Cottbus
-- Derek Asamoah (Q497799, 9 languages): Nice
-- Daniel Bautista Pina (Q743856, 9 languages): Recreativo de Huelva
-- Kasper Jensen (Q707380, 9 languages): Werder Bremen
-- David Kobylík (Q1175025, 9 languages): Arminia Bielefeld
-- Björn Schlicke (Q879728, 9 languages): 1. FC Köln, MSV Duisburg
-- Maurizio Ciaramitaro (Q1614667, 9 languages): Palermo, Parma
-- Jess Vanstrattan (Q1077370, 9 languages): Juventus
-- Williams Martínez (Q1406314, 9 languages): Valenciennes, West Brom
-- Francesco Scardina (Q2159204, 9 languages): Chievo
-- Ibrahim Tall (Q2303803, 9 languages): Nantes
-- Leonardo Talamonti (Q2629863, 9 languages): Atalanta
-- Toni Moral (Q2351502, 9 languages): Racing Santander
-- Joe Murphy (Q3180142, 9 languages): Sunderland, West Brom
-- Rico (Q3131492, 9 languages): Fulham
-- Jon Parkin (Q3183222, 9 languages): Stoke City
-- Jordan Stewart (Q3028768, 9 languages): Watford
-- Manuel Borja Calvar Simón (Q3390650, 9 languages): Zaragoza
-- Rafita (Q3823621, 9 languages): Mallorca
-- Nick Montgomery (Q6999963, 9 languages): Sheffield Utd
-- Peter Perchtold (Q65507, 9 languages): VfB Stuttgart
-- Martin Stoll (Q164431, 9 languages): Karlsruher SC
-- Amadou Coulibaly (Q165226, 9 languages): Rennes
-- Salvatore Gambino (Q316718, 9 languages): Borussia Dortmund
-- Andrea Guatelli (Q331356, 9 languages): Portsmouth
-- Badara Sène (Q373668, 9 languages): Le Mans, Sochaux
-- Juan Carlos Menseguez (Q707048, 9 languages): VfL Wolfsburg, West Brom
-- Aritz Solabarrieta (Q654516, 9 languages): Athletic Club
-- Björn Runström (Q879732, 9 languages): Fulham
-- Axel Cédric Konan (Q1386844, 9 languages): Lecce, Torino
-- Erminio Rullo (Q1355981, 9 languages): Lecce, Napoli
-- Khaled Kharroubi (Q1406500, 9 languages): Valenciennes
-- Jimmy Juan (Q1949246, 9 languages): Grenoble
-- Patrick Platins (Q2057884, 9 languages): VfL Wolfsburg
-- Antoine Buron (Q2467950, 9 languages): Lorient
-- Ali Çamdalı (Q2646759, 9 languages): Bayer Leverkusen
-- Natalio Lorenzo Poquet (Q2440520, 9 languages): Almeria
-- Julio Colombo (Q2701555, 9 languages): Montpellier
-- José de la Cuesta (Q2458523, 9 languages): Cadiz
-- Leandro Gioda (Q3497222, 9 languages): Xerez
-- Nicolás Vigneri (Q3268453, 9 languages): Xerez
-- Miguel Escalona (Q3321667, 9 languages): Athletic Club
-- Alberto Aguilar Leiva (Q3822387, 9 languages): Getafe
-- Jon Andoni García Aranbillet (Q3823573, 9 languages): Athletic Club
-- René Román Hinojo (Q6105757, 9 languages): Real Betis
-- Oumar N'Diaye (Q219020, 9 languages): Caen
-- Marco Pischorn (Q73302, 9 languages): VfB Stuttgart
-- Daniyel Cimen (Q201826, 9 languages): Eintracht Frankfurt
-- Filipe Morais (Q205246, 9 languages): Chelsea
-- Jérome Polenz (Q318104, 9 languages): Werder Bremen
-- Marino Defendi (Q600670, 9 languages): Atalanta
-- Markus Heppke (Q470660, 9 languages): FC Schalke 04
-- Manu Hervás (Q656484, 9 languages): Getafe
-- Kristijan Ipša (Q722445, 9 languages): Energie Cottbus
-- Markus Karl (Q875868, 9 languages): Hamburger SV
-- Jonas Troest (Q1360977, 9 languages): Hannover 96
-- Sebastian Schuppan (Q1559767, 9 languages): Energie Cottbus
-- Mame N'Diaye (Q1683130, 9 languages): Boulogne, Marseille
-- Dame Traoré (Q1644747, 9 languages): Valenciennes
-- Juande (Q2192903, 9 languages): Real Betis
-- Roy O'Donovan (Q2459358, 9 languages): Sunderland
-- Ivan Artipoli (Q2668470, 9 languages): Lazio
-- Mikel Dañobeitia Martín (Q2712683, 9 languages): Athletic Club
-- Mourad Benhamida (Q3174746, 9 languages): Lyon, Montpellier
-- Seïd Khiter (Q3481089, 9 languages): Lens, Valenciennes
-- Adrián Ripa (Q3573775, 9 languages): Zaragoza
-- Sergio Díaz (Q3296570, 9 languages): Real Madrid
-- David Raven (Q4402204, 9 languages): Liverpool
-- Alan Baró (Q4706142, 9 languages): Osasuna
-- Andy Barcham (Q4760396, 9 languages): Tottenham
-- Manuel Redondo (Q10400582, 9 languages): Sevilla
-- Kenneth Kronholm (Q14514939, 9 languages): Hansa Rostock
-- Arnaud Anastassowa (Q38321, 9 languages): Metz
-- Selim Bouadla (Q277898, 9 languages): Le Havre
-- Tony Stokes (Q344397, 9 languages): West Ham
-- Robert Fleßers (Q278839, 9 languages): Borussia Mönchengladbach
-- Patrick Fabian (Q324173, 9 languages): VfL Bochum
-- Adrien Goñi (Q390126, 9 languages): Athletic Club
-- Christopher Gäng (Q474877, 9 languages): Hertha BSC
-- Martin Hess (Q475984, 9 languages): Eintracht Frankfurt
-- Igor Djuric (Q457522, 9 languages): Udinese
-- Ángel Bernabé (Q732945, 9 languages): Atletico Madrid
-- Seb Hines (Q610467, 9 languages): Middlesbrough
-- Robert Milsom (Q841568, 9 languages): Fulham
-- Péter Kurucz (Q947554, 9 languages): West Ham
-- Cyriaque Louvion (Q923515, 9 languages): Le Mans
-- Brian Easton (Q841426, 9 languages): Burnley
-- Marcos Paulo Gelmini Gomes (Q1990960, 9 languages): Le Mans
-- Filipe Gomes (Q2288127, 9 languages): AS Roma, Fiorentina, Robur Siena
-- Jan Koprivec (Q2731993, 9 languages): Cagliari, Udinese
-- Sandy Paillot (Q2417313, 9 languages): Grenoble, Lyon
-- Mohamadou Sissoko (Q3318286, 9 languages): Udinese
-- Sebastián Nayar (Q3780253, 9 languages): Recreativo de Huelva
-- Scott Golbourne (Q3476225, 9 languages): Reading
-- Jokin Arcaya (Q3780279, 9 languages): Osasuna
-- Javier Velayos (Q6165753, 9 languages): Real Madrid
-- Nicky Law (Q7028642, 9 languages): Sheffield Utd
-- John Irving (Q16300810, 9 languages): Everton
-- Eke Uzoma (Q291203, 9 languages): SC Freiburg
-- Matteo Gentili (Q531671, 9 languages): Atalanta
-- Bryan Arguez (Q667711, 9 languages): Hertha BSC
-- Florian Riedel (Q820798, 9 languages): Hertha BSC
-- Kingsley Umunegbu (Q941252, 9 languages): AC Milan
-- Pascal Testroet (Q2055334, 9 languages): Werder Bremen
-- Manassé Enza-Yamissi (Q2067118, 9 languages): Sochaux
-- Alex Guerci (Q2667382, 9 languages): AC Milan
-- Michael Woods (Q3267081, 9 languages): Chelsea
-- Brian Sarmiento (Q3822716, 9 languages): Racing Santander
-- Mamadou Wague (Q4118118, 9 languages): Le Mans
-- James Wallace (Q745732, 9 languages): Everton
-- Shervin Radjabali-Fardi (Q481185, 9 languages): Hertha BSC
-- Craig Short (Q869477, 8 languages): Sheffield Utd
-- Gary Walsh (Q3758559, 8 languages): Wigan
-- Carsten Wolters (Q316909, 8 languages): MSV Duisburg
-- Stéphane Lièvre (Q129872, 8 languages): Toulouse
-- Patrick Weiser (Q879474, 8 languages): 1. FC Köln, VfL Wolfsburg
-- Sébastien Maté (Q722669, 8 languages): Marseille
-- Dariusz Żuraw (Q1166076, 8 languages): Hannover 96
-- Cédric Lécluse (Q2234061, 8 languages): Nancy
-- Matt Jackson (Q3299492, 8 languages): Wigan
-- Garry Flitcroft (Q5524127, 8 languages): Blackburn
-- Álvaro Iglesias (Q8076701, 8 languages): Gimnàstic de Tarragona
-- René Rydlewicz (Q319462, 8 languages): Hansa Rostock
-- Dario Passoni (Q350083, 8 languages): Livorno
-- Marco Di Loreto (Q327759, 8 languages): Fiorentina, Torino
-- Valentin Năstase (Q369335, 8 languages): Ascoli
-- Andreas Schmidt (Q317357, 8 languages): Hertha BSC
-- Vittorio Tosto (Q330798, 8 languages): Ascoli, Empoli
-- Yannick Quesnel (Q672597, 8 languages): Marseille
-- Geoff Horsfield (Q533957, 8 languages): West Brom
-- Dick van Burik (Q705931, 8 languages): Hertha BSC
-- William Viali (Q683423, 8 languages): Treviso
-- Neru (Q729167, 8 languages): Racing Santander, Sporting Gijon
-- Michele Fini (Q929209, 8 languages): Ascoli, Cagliari, Robur Siena
-- Frédéric Biancalani (Q937260, 8 languages): Nancy
-- Gustavo Reggi (Q2273754, 8 languages): Levante
-- Fabrizio Ficini (Q3064009, 8 languages): Empoli
-- Frédéric Danjou (Q3089754, 8 languages): Ajaccio
-- Andy Johnson (Q3616274, 8 languages): West Brom
-- Juárez de Souza Teixeira (Q3810963, 8 languages): Udinese
-- Igor Jauregi (Q3825155, 8 languages): Real Sociedad
-- Vicente Valcarce (Q3825396, 8 languages): Malaga
-- Héctor Berenguel (Q3325137, 8 languages): Deportivo La Coruna, Mallorca
-- Yannick Fischer (Q3571753, 8 languages): Le Mans
-- Robbie Elliott (Q7340889, 8 languages): Newcastle
-- Jochen Seitz (Q96279, 8 languages): 1. FC Kaiserslautern, 1899 Hoffenheim
-- Andrea Zanchetta (Q382804, 8 languages): Chievo, Lecce
-- Jacques-Désiré Périatambée (Q692568, 8 languages): Le Mans
-- Gaston Curbelo (Q677380, 8 languages): Nancy
-- Peter Van Houdt (Q1349099, 8 languages): MSV Duisburg
-- Markus Schroth (Q879747, 8 languages): 1. FC Nürnberg
-- Diego De Ascentis (Q1984844, 8 languages): Atalanta, Livorno, Torino
-- Juriy Cannarsa (Q1537609, 8 languages): Reggina
-- Alejandro Limia (Q3823461, 8 languages): Cadiz
-- Jesús Muñoz Calonge (Q11927519, 8 languages): Deportivo La Coruna
-- Gavin Mahon (Q10590, 8 languages): Watford
-- Timo Wenzel (Q86986, 8 languages): 1. FC Kaiserslautern
-- Riccardo Allegretti (Q368833, 8 languages): Bari
-- Stefan Wächter (Q468507, 8 languages): Hamburger SV, Hansa Rostock
-- Fausto Rossini (Q351279, 8 languages): Catania, Livorno
-- Rolf-Christel Guié-Mien (Q706382, 8 languages): 1. FC Köln
-- Fernando Horácio Ávalos (Q732701, 8 languages): MSV Duisburg
-- Daniel Klewer (Q543106, 8 languages): 1. FC Nürnberg
-- Andy Gray (Q525943, 8 languages): Sunderland
-- Ronnie Wallwork (Q518043, 8 languages): West Brom
-- Jon Macken (Q1163856, 8 languages): Derby County
-- Matteo Serafini (Q1337570, 8 languages): Empoli
-- Pascal Delhommeau (Q929370, 8 languages): Metz, Nantes
-- César Jiménez Jiménez (Q933432, 8 languages): Zaragoza
-- Jeovânio (Q1645001, 8 languages): Valenciennes
-- Alan Mahon (Q1646551, 8 languages): Wigan
-- Nicolas Ardouin (Q1365420, 8 languages): Alaves
-- Roberto Pinto (Q2159578, 8 languages): Arminia Bielefeld
-- Nicolas Florentin (Q2181616, 8 languages): Caen
-- Bruno Basto (Q2662720, 8 languages): Saint Etienne
-- Martial Robin (Q3176058, 8 languages): Ajaccio, Grenoble
-- Delfim Teixeira (Q3186264, 8 languages): Marseille
-- Kodjo Afanou (Q3198222, 8 languages): Bordeaux
-- Nicolas Rabuel (Q2740192, 8 languages): Boulogne
-- Raúl Navas (Q3821558, 8 languages): Cadiz
-- Antoñito (Q3334420, 8 languages): Racing Santander, Xerez
-- Marco Zamboni (Q3290185, 8 languages): Sampdoria
-- Abel Buades (Q8183894, 8 languages): Gimnàstic de Tarragona
-- Francis Kioyo (Q88215, 8 languages): Energie Cottbus
-- Cyril Chapuis (Q450783, 8 languages): Metz
-- Dexter Langen (Q319454, 8 languages): Hansa Rostock
-- Domingos Alexandre Martins Costa (Q323223, 8 languages): VfL Wolfsburg
-- Geoffrey Doumeng (Q656611, 8 languages): Lens, Valenciennes
-- Ricardo Esteves (Q491630, 8 languages): Reggina
-- Bogdan Pătrașcu (Q890441, 8 languages): Chievo
-- Bekim Kastrati (Q815021, 8 languages): Borussia Mönchengladbach
-- Markus Daun (Q879238, 8 languages): 1. FC Nürnberg, MSV Duisburg
-- Julien François (Q983002, 8 languages): Metz
-- Filippo Carobbio (Q1541339, 8 languages): Reggina
-- Stefano Fanucci (Q2338400, 8 languages): Livorno
-- Thomas Gaardsøe (Q2419948, 8 languages): West Brom
-- Francesco Pratali (Q2277955, 8 languages): Empoli, Robur Siena, Torino
-- Juan Eluchans (Q2299273, 8 languages): Caen
-- Éric Cubilier (Q2301183, 8 languages): Metz, Monaco, Nantes
-- Manuel Martínez Lara. (Q2394030, 8 languages): Gimnàstic de Tarragona
-- Gaizka Saizar (Q2075144, 8 languages): CD Tenerife
-- Sébastien Mazure (Q2231470, 8 languages): Caen, Saint Etienne
-- Elvis Hammond (Q2620496, 8 languages): Fulham
-- James Chambers (Q3160979, 8 languages): Watford
-- David García Haro (Q2843154, 8 languages): Gimnàstic de Tarragona
-- Antonio López Álvarez (Q3824725, 8 languages): Malaga
-- Rubén Pérez Chueca (Q3571408, 8 languages): Gimnàstic de Tarragona
-- Sergio Ortega González (Q3321107, 8 languages): CD Numancia
-- Rafael Pereira da Silva (Q3928970, 8 languages): Messina
-- Ahmed Abou Moslem (Q263719, 8 languages): Strasbourg
-- Massimo Bonanni (Q460758, 8 languages): Ascoli, Lazio, Palermo
-- Andrea Capone (Q493580, 8 languages): Cagliari
-- Vincent Péricard (Q540625, 8 languages): Portsmouth, Stoke City
-- Nenad Novaković (Q911123, 8 languages): Reggina
-- Mariano Donda (Q948533, 8 languages): Bari
-- Miguel Martínez de Corta (Q1124502, 8 languages): Zaragoza
-- Rowan Vine (Q932658, 8 languages): Birmingham
-- Philippe Billy (Q1098782, 8 languages): Lecce
-- Matt Hill (Q944366, 8 languages): Wolves
-- Mounir Diane (Q1406032, 8 languages): Lens
-- Jean-François Kornetzky (Q1354196, 8 languages): Karlsruher SC
-- Mikkel Bischoff (Q1859053, 8 languages): Manchester City
-- Nicolas Puydebois (Q2303851, 8 languages): Strasbourg
-- Kemal Bourhani (Q2300083, 8 languages): Lorient
-- Pablo Sicilia (Q2437171, 8 languages): Atletico Madrid, CD Tenerife
-- Darius Henderson (Q3016183, 8 languages): Watford
-- John Halls (Q2742530, 8 languages): Reading
-- Loïc Guillon (Q3264509, 8 languages): Nantes
-- Luciano Vella (Q3822816, 8 languages): Cadiz
-- Bojan Vručina (Q165336, 8 languages): MSV Duisburg
-- Alexander Laas (Q319493, 8 languages): Hamburger SV, VfL Wolfsburg
-- Alexander Meyer (Q318086, 8 languages): Bayer Leverkusen, MSV Duisburg
-- Mario Fillinger (Q319465, 8 languages): Hamburger SV
-- Lee Ho-jin (Q484379, 8 languages): Racing Santander
-- Christian Müller (Q575234, 8 languages): Energie Cottbus, Hertha BSC
-- Sylvain Idangar (Q722506, 8 languages): Lyon
-- Jean-Michel Badiane (Q1607487, 8 languages): CS Sedan Ardennes, Paris Saint Germain
-- Gustavo Lazzaretti (Q1607681, 8 languages): Treviso
-- Julián Vara (Q1268602, 8 languages): Atletico Madrid
-- Gianvito Plasmati (Q1747433, 8 languages): Atalanta, Catania
-- Marco Bernacci (Q1407338, 8 languages): Bologna
-- Moreno Aoas Vidal (Q1410745, 8 languages): Udinese
-- Eneko Fernández (Q1847240, 8 languages): Zaragoza
-- Patric Klandt (Q2057083, 8 languages): Hansa Rostock
-- Amadou Alassane (Q2840849, 8 languages): Le Havre
-- Miquel Martínez (Q2888105, 8 languages): Espanyol
-- Jorge Gonçalves (Q3107051, 8 languages): Racing Santander
-- Juanlu (Q3776542, 8 languages): CD Tenerife
-- Iago Iglesias (Q3326061, 8 languages): Deportivo La Coruna
-- Raúl Cámara (Q3822483, 8 languages): Sporting Gijon
-- Manuel Pavón (Q3322965, 8 languages): CD Numancia
-- Fran Moreno (Q3826687, 8 languages): Osasuna
-- Rijat Shala (Q3935773, 8 languages): Cagliari
-- Héctor Simón (Q5906432, 8 languages): Espanyol
-- Pablo Paredes (Q7121716, 8 languages): Athletic Club
-- Daniel Bernhardt (Q225970, 8 languages): 1899 Hoffenheim
-- Zlatko Janjić (Q207152, 8 languages): Arminia Bielefeld
-- Bajram Sadrijaj (Q326808, 8 languages): Borussia Dortmund
-- Andrea Cocco (Q493665, 8 languages): Cagliari
-- Julián Estéban (Q676274, 8 languages): Rennes
-- Arnaud Brocard (Q976259, 8 languages): Lens
-- Héctor Sánchez Cabrera (Q846339, 8 languages): CD Tenerife
-- Emre Öztürk (Q1339600, 8 languages): VfL Wolfsburg
-- James Ashmore (Q1099507, 8 languages): Sheffield Utd
-- Hemza Mihoubi (Q950819, 8 languages): Lecce, Metz
-- Cheikh Gueye (Q964521, 8 languages): Metz
-- Dino Djiba (Q1404996, 8 languages): Metz
-- Nicola Madonna (Q1641582, 8 languages): Atalanta
-- Baptiste Martin (Q1887042, 8 languages): Auxerre
-- Marko Muslin (Q2018047, 8 languages): Monaco
-- Tommaso Vailatti (Q2255135, 8 languages): Livorno, Torino
-- Rubén Rivera Corral (Q2171756, 8 languages): Deportivo La Coruna
-- Rej Volpato (Q2273808, 8 languages): Empoli, Robur Siena
-- Rafael Romero (Q2132272, 8 languages): Barcelona
-- Tony McMahon (Q2293251, 8 languages): Middlesbrough
-- Peter Franquart (Q2300144, 8 languages): Lille
-- Pietro Pipolo (Q3267749, 8 languages): AS Roma
-- Anthony Scaramozzino (Q2852955, 8 languages): Nice
-- Iván Pérez Maceira (Q3392353, 8 languages): Deportivo La Coruna
-- Ian Mackay (Q3392048, 8 languages): Deportivo La Coruna
-- Aitor Ramos (Q3752054, 8 languages): Athletic Club
-- Giuseppe Cozzolino (Q3770372, 8 languages): Chievo, Lecce
-- Ezequiel Luna (Q4118273, 8 languages): CD Tenerife
-- Gaizka Bergara (Q16297754, 8 languages): Athletic Club
-- Ramón Masó (Q196050, 8 languages): Barcelona
-- Martin Männel (Q49772, 8 languages): Energie Cottbus
-- Salvatore Foti (Q251354, 8 languages): Sampdoria
-- José-Alex Ikeng (Q326799, 8 languages): VfB Stuttgart, Werder Bremen
-- Marcel Höttecke (Q324211, 8 languages): Borussia Dortmund
-- Moses Lamidi (Q323938, 8 languages): Borussia Mönchengladbach
-- Torben Joneleit (Q552467, 8 languages): Monaco
-- Daniel Reiche (Q560152, 8 languages): VfL Wolfsburg
-- Alexander Krük (Q477440, 8 languages): Eintracht Frankfurt
-- Jimmy Smith (Q764582, 8 languages): Chelsea
-- Wayne Brown (Q606551, 8 languages): Fulham
-- Juan Surraco (Q958533, 8 languages): Udinese
-- Momar N'Diaye (Q961799, 8 languages): Metz
-- Mirkan Aydın (Q824414, 8 languages): VfL Bochum
-- Matthias Morys (Q834612, 8 languages): VfB Stuttgart
-- Nicky Featherstone (Q843086, 8 languages): Hull City
-- Robbie Threlfall (Q836759, 8 languages): Liverpool
-- Al Bangura (Q1153447, 8 languages): Watford
-- Matías Masiero (Q1083673, 8 languages): Genoa
-- Lhadji Badiane (Q1406475, 8 languages): Rennes
-- Tommaso Bianchi (Q1444099, 8 languages): Chievo
-- Guillaume Borne (Q1993427, 8 languages): Boulogne, Rennes
-- Sebastián Rosano (Q2305193, 8 languages): Cagliari
-- Helton dos Reis (Q2071467, 8 languages): Saint Etienne
-- Cristian Melinte (Q2604457, 8 languages): Palermo
-- Daniel Orozco Álvarez (Q5218348, 8 languages): Malaga
-- Romain Gasmi (Q6111364, 8 languages): Strasbourg
-- Nathan Ashton (Q6968867, 8 languages): Charlton Athletic, Fulham
-- Toumani Diagouraga (Q7828898, 8 languages): Watford
-- Urko Arroyo (Q7900670, 8 languages): Athletic Club
-- Jason Beardsley (Q386032, 8 languages): Derby County
-- Carlos Lázaro Vallejo (Q582094, 8 languages): Valladolid
-- Miroslav Štěpánek (Q930266, 8 languages): Hamburger SV
-- Miguel Ángel Riau (Q732633, 8 languages): Levante
-- Franchel Ibara (Q1441303, 8 languages): Sochaux
-- Michael Gardawski (Q1789681, 8 languages): 1. FC Köln
-- Jan Hable (Q1681802, 8 languages): Fiorentina
-- Jean-Pascal Fontaine (Q1685116, 8 languages): Le Havre
-- Riccardo Perpetuini (Q2364180, 8 languages): Lazio
-- Julio Santa Cruz (Q2351669, 8 languages): Blackburn
-- Goran Slavkovski (Q2568182, 8 languages): Inter
-- Ettore Mendicino (Q2577188, 8 languages): Lazio
-- Yohann Lasimant (Q3572438, 8 languages): Rennes
-- Ben Tozer (Q4886579, 8 languages): Newcastle
-- Dani Jiménez (Q5798460, 8 languages): Sevilla
-- Jorge Galán (Q6278031, 8 languages): Osasuna
-- Lennart Hartmann (Q475976, 8 languages): Hertha BSC
-- Mark Cullen (Q747069, 8 languages): Hull City
-- Danny Philliskirk (Q981671, 8 languages): Chelsea
-- Sébastien Faure (Q1188609, 8 languages): Lyon
-- Daniel Kofi Agyei (Q2618560, 8 languages): Fiorentina
-- Adam Reed (Q4679652, 8 languages): Sunderland
-- Andrea De Vito (Q4156211, 8 languages): AC Milan
-- Kevin Mensah (Q6396994, 8 languages): Newcastle
-- Marlon Pack (Q6771958, 8 languages): Portsmouth
-- Ivan Goranov (Q10514591, 8 languages): Newcastle
-- Thomas Ernst (Q98406, 7 languages): 1. FC Kaiserslautern
-- Detlev Dammeier (Q1201421, 7 languages): Arminia Bielefeld
-- Willi Landgraf (Q896190, 7 languages): FC Schalke 04
-- Oscar Brevi (Q1467050, 7 languages): Torino
-- Fabrizio Casazza (Q944147, 7 languages): Udinese
-- Gaetano Fontana (Q3094280, 7 languages): Ascoli
-- Dirk Lottner (Q113001, 7 languages): MSV Duisburg
-- Matthias Scherz (Q879835, 7 languages): 1. FC Köln
-- Ian Bennett (Q3791464, 7 languages): Sheffield Utd
-- Stéphane Cassard (Q3501660, 7 languages): Strasbourg
-- Davide Bombardini (Q578117, 7 languages): Atalanta, Bologna
-- Vragel da Silva (Q711319, 7 languages): Energie Cottbus
-- Stefano Argilli (Q746898, 7 languages): Livorno
-- Josef Ivanović (Q876703, 7 languages): MSV Duisburg
-- Torben Hoffmann (Q549566, 7 languages): Eintracht Frankfurt
-- Andrea Ivan (Q1098721, 7 languages): Atalanta
-- Chris Perry (Q1077649, 7 languages): Charlton Athletic
-- Philippe Brunel (Q1994940, 7 languages): Sochaux
-- Marco Fortin (Q1893738, 7 languages): Cagliari, Robur Siena
-- Giorgio Corona (Q1876596, 7 languages): Catania
-- Christophe Marichez (Q2966381, 7 languages): Metz
-- Dagui Bakari (Q3011924, 7 languages): Nancy
-- Olivier Thomas (Q2787668, 7 languages): Le Mans, Sochaux
-- Paul Gerrard (Q3898062, 7 languages): Sheffield Utd
-- Jesús María Serrano (Q6188563, 7 languages): Gimnàstic de Tarragona
-- Ibón Begoña (Q5984958, 7 languages): Alaves
-- Ángel Morales (Q367522, 7 languages): Espanyol, Gimnàstic de Tarragona
-- Pavel Drsek (Q325707, 7 languages): VfL Bochum
-- Lorenzo Stovini (Q167174, 7 languages): Catania, Lecce
-- Marino Biliškov (Q708642, 7 languages): MSV Duisburg
-- Christian Amoroso (Q980775, 7 languages): Bologna
-- Fernando Morán (Q945219, 7 languages): Cadiz
-- Mariusz Kukiełka (Q1355313, 7 languages): Energie Cottbus
-- Stéphane Samson (Q1405457, 7 languages): Caen
-- Stéphane Pichot (Q984389, 7 languages): Paris Saint Germain, Sochaux
-- Doudou Diaw (Q1056470, 7 languages): Torino
-- Denis Godeas (Q1602640, 7 languages): Palermo
-- Lars Müller (Q1806299, 7 languages): 1. FC Nürnberg
-- Philippe Delaye (Q3098296, 7 languages): Montpellier
-- Alexandre Dujeux (Q2833638, 7 languages): Estac Troyes
-- Marc Boutruche (Q2300625, 7 languages): Lorient
-- Riccardo Scimeca (Q3430389, 7 languages): West Brom
-- Raúl Valbuena (Q3930849, 7 languages): Zaragoza
-- Fabio Vignaroli (Q3737871, 7 languages): Lazio
-- Manuel Pérez Rodrigo (Q4892723, 7 languages): Cadiz
-- Stefan Blank (Q92300, 7 languages): 1. FC Kaiserslautern
-- Emil Noll (Q469529, 7 languages): Alemannia Aachen
-- Matteo Melara (Q374310, 7 languages): Ascoli, Livorno, Torino
-- Francesco Montervino (Q670232, 7 languages): Napoli
-- Emanuele Manitta (Q661827, 7 languages): Livorno, Robur Siena
-- Fabien Boudarène (Q782987, 7 languages): Sochaux
-- Luca Fusco (Q1079931, 7 languages): Messina
-- Mattia Biso (Q1445299, 7 languages): Ascoli, Catania
-- Neil Clement (Q1469984, 7 languages): West Brom
-- Jean-Michel Lesage (Q2016525, 7 languages): Le Havre
-- Luca Saudati (Q2247063, 7 languages): Empoli, Lecce
-- Sébastien Chabaud (Q3107820, 7 languages): Gimnàstic de Tarragona
-- Alioune Touré (Q2837118, 7 languages): Paris Saint Germain
-- Miguel Areias (Q3106421, 7 languages): Celta Vigo
-- Sergio Pachón (Q3823511, 7 languages): Getafe
-- Miguel Llera (Q3823424, 7 languages): Gimnàstic de Tarragona
-- Marcello Cottafava (Q3845563, 7 languages): Treviso
-- Enrique Fernando Ortiz Moruno (Q3822876, 7 languages): Cadiz
-- Francisco Diego Maciel (Q5483314, 7 languages): Mallorca
-- David Pallas (Q119753, 7 languages): VfL Bochum
-- Oliver Schröder (Q49806, 7 languages): VfL Bochum
-- Daniele De Vezze (Q355769, 7 languages): Bari, Livorno, Messina
-- Marcel Herzog (Q670093, 7 languages): MSV Duisburg
-- Nicola Ascoli (Q597502, 7 languages): Empoli
-- Stéphane Borbiconi (Q522763, 7 languages): Metz
-- Andrea Parola (Q1088920, 7 languages): Ascoli, Cagliari, Sampdoria
-- Nicola Mingazzini (Q784929, 7 languages): Bologna
-- Nicola Santoni (Q1081961, 7 languages): Palermo
-- Andrea Giallombardo (Q1130817, 7 languages): Lazio, Livorno, Messina
-- Corrado Colombo (Q1872075, 7 languages): Ascoli, Sampdoria
-- Mirco Gasparetto (Q2260194, 7 languages): Chievo, Empoli
-- Auriol Guillaume (Q2100068, 7 languages): Estac Troyes
-- Yago Yao (Q2463868, 7 languages): Celta Vigo
-- Damien Tixier (Q3012859, 7 languages): Le Havre, Lens
-- Babù (Q2846138, 7 languages): Catania, Lecce
-- Cheli (Q3823649, 7 languages): Malaga, Recreativo de Huelva
-- Egoitz Jaio Gabiola (Q3822572, 7 languages): CD Numancia
-- José Antonio Culebras (Q3776548, 7 languages): CD Tenerife
-- Rubén Maldonado (Q3942205, 7 languages): Napoli
-- Bob Malcolm (Q3938352, 7 languages): Derby County
-- Jonathan Fortune (Q6273134, 7 languages): Charlton Athletic
-- Gareth Williams (Q195021, 7 languages): Watford
-- Tobias Rathgeb (Q106770, 7 languages): Hansa Rostock
-- Thomas Paulus (Q49801, 7 languages): 1. FC Nürnberg
-- Juan José Bezares Alarcón (Q530727, 7 languages): Cadiz
-- Armando Perna (Q519499, 7 languages): Parma
-- Ivan Živanović (Q685006, 7 languages): Sampdoria
-- Gaël Genevier (Q728380, 7 languages): Robur Siena
-- Davide Marchini (Q1117417, 7 languages): Bologna, Cagliari, Livorno
-- Danilo Sacramento (Q1141483, 7 languages): Genoa
-- Pedro Kamata (Q1644800, 7 languages): Bari
-- Manuel Iori (Q1645043, 7 languages): Chievo
-- Riccardo Colombo (Q1407606, 7 languages): Torino, Udinese
-- Luigi Lavecchia (Q2259439, 7 languages): Bologna, Le Mans, Messina
-- Alan Bennett (Q2059152, 7 languages): Reading
-- Bernabé Ballester (Q2011502, 7 languages): Valencia
-- Yohan Hautcœur (Q2550776, 7 languages): Le Mans, Lorient, Saint Etienne
-- Jean-Hugues Ateba (Q2393312, 7 languages): Newcastle, Paris Saint Germain
-- Leonardo Borzani (Q3044284, 7 languages): Almeria
-- Julien Viale (Q3189700, 7 languages): Lyon
-- Renato Rafael Bondi (Q3424828, 7 languages): Messina
-- Gleison Santos (Q3771942, 7 languages): Genoa, Reggina
-- Mauro Minelli (Q3301759, 7 languages): Catania
-- Pablo Redondo Martínez (Q3823005, 7 languages): Getafe
-- Pere Martí (Q3823979, 7 languages): Malaga
-- Raúl del Campo (Q7299864, 7 languages): Racing Santander
-- Asier Ormazábal (Q11680001, 7 languages): Athletic Club
-- Addy-Waku Menga (Q92125, 7 languages): Hansa Rostock
-- Tobias Nickenig (Q49798, 7 languages): 1. FC Köln
-- Stéphen Drouin (Q60675, 7 languages): Estac Troyes
-- Michal Daněk (Q362328, 7 languages): West Brom
-- Flavien Le Postollec (Q385740, 7 languages): Lille
-- Benjamin Barg (Q817399, 7 languages): Karlsruher SC
-- Alexander Ludwig (Q747402, 7 languages): Hertha BSC
-- Lenny Pidgeley (Q839035, 7 languages): Chelsea
-- Péter Máté (Q898494, 7 languages): Reading
-- Florian Mohr (Q878731, 7 languages): Werder Bremen
-- Giovanni Bartolucci (Q1318037, 7 languages): Robur Siena
-- Jean-Emmanuel Effa Owona (Q1405228, 7 languages): Metz
-- Christian Nadé (Q1406968, 7 languages): Estac Troyes, Sheffield Utd
-- Francesco Lunardini (Q2394737, 7 languages): Parma
-- Alejandro Rebollo (Q2227259, 7 languages): Getafe
-- Marko Marić (Q2549039, 7 languages): Lille
-- Youssef Sofiane (Q2576825, 7 languages): West Ham
-- Jorge Zaparaín (Q2877223, 7 languages): Zaragoza
-- Jimmy Mainfroi (Q3142681, 7 languages): Grenoble
-- Franco Dolci (Q3082371, 7 languages): Nice
-- Senel (Q3323619, 7 languages): Deportivo La Coruna
-- Ibón Gutiérrez (Q3751881, 7 languages): Athletic Club
-- Thomas Job (Q3990659, 7 languages): Ascoli
-- Cristian Molano (Q5186165, 7 languages): Valencia
-- Darren Carter (Q5224831, 7 languages): West Brom
-- José Javier Rubio (Q5940712, 7 languages): Villarreal
-- Diego de Miguel (Q5274872, 7 languages): CD Numancia
-- Mikel Martins (Q6016135, 7 languages): Athletic Club
-- José Antonio Serrano Ramos (Q11929051, 7 languages): Getafe
-- Martin Woods (Q375563, 7 languages): Sunderland
-- Nico Pellatz (Q328984, 7 languages): Hertha BSC, Werder Bremen
-- Roman Prokoph (Q327242, 7 languages): VfL Bochum
-- Saulo Squarsone Rodrigues dos Santos (Q724210, 7 languages): Udinese
-- Polat Keser (Q510428, 7 languages): VfL Bochum
-- Christopher Kullmann (Q509436, 7 languages): Borussia Dortmund
-- Asa Hall (Q639093, 7 languages): Birmingham
-- Alexis Allart (Q736880, 7 languages): Monaco
-- Kai Hesse (Q834605, 7 languages): 1899 Hoffenheim
-- Francis Banecki (Q878718, 7 languages): Werder Bremen
-- Davide Bottone (Q1134213, 7 languages): Torino
-- Roberto Batres (Q955246, 7 languages): Atletico Madrid
-- Danny Galm (Q1164600, 7 languages): Energie Cottbus
-- James Smith (Q2389622, 7 languages): Liverpool
-- Samy Houri (Q2048875, 7 languages): Saint Etienne
-- Alphousseyni Keita (Q2840055, 7 languages): Le Mans
-- Romano Perticone (Q2566793, 7 languages): Livorno
-- Kevan Hurst (Q3195637, 7 languages): Sheffield Utd
-- Joslain Mayebi (Q3186079, 7 languages): Metz
-- Kelly Youga (Q3117312, 7 languages): Charlton Athletic
-- Andrea De Falco (Q3615664, 7 languages): Fiorentina
-- Mathieu Robail (Q3298863, 7 languages): Lille
-- Claudio De Sousa (Q3680011, 7 languages): Torino
-- David Vázquez González (Q3392746, 7 languages): Deportivo La Coruna
-- Marcos Painter (Q3290215, 7 languages): Birmingham
-- Raffaele De Martino (Q3929068, 7 languages): Treviso, Udinese
-- Albert Yagüe Jiménez (Q3822846, 7 languages): Espanyol
-- Phil Marsh (Q4411324, 7 languages): Manchester United
-- Chris Konopka (Q5107147, 7 languages): Charlton Athletic
-- Roberto Platero (Q6109934, 7 languages): Racing Santander
-- Juan Pedro Pina (Q6300763, 7 languages): Real Murcia
-- Oliver Allen (Q7087383, 7 languages): Birmingham
-- Sam Oji (Q7407977, 7 languages): Birmingham
-- Omar Sampedro Bernardo (Q11696563, 7 languages): Sporting Gijon
-- Frederic Löhe (Q122300, 7 languages): Borussia Mönchengladbach
-- David Dowson (Q252105, 7 languages): Sunderland
-- Steve Pinau (Q374647, 7 languages): Monaco
-- Bryan Hodge (Q724723, 7 languages): Blackburn
-- James Sinclair (Q724728, 7 languages): Bolton
-- Jonas Elmer (Q670493, 7 languages): Chelsea
-- Felix Roth (Q836114, 7 languages): SC Freiburg
-- Filippo Savi (Q1074540, 7 languages): Parma
-- Jonas Deumeland (Q1702927, 7 languages): VfL Wolfsburg
-- Tim Heubach (Q1724431, 7 languages): Borussia Mönchengladbach
-- Stéphane Tritz (Q1557327, 7 languages): Strasbourg
-- Sergej Evljuskin (Q2272954, 7 languages): VfL Wolfsburg
-- Jani Tapani Virtanen (Q2292625, 7 languages): Udinese
-- Alessio Manzoni (Q2564767, 7 languages): Atalanta, Parma
-- Jonathan Quartey (Q2700025, 7 languages): Nice
-- Marcel Román (Q3845472, 7 languages): Genoa
-- Alberto Montejo (Q3571178, 7 languages): CD Numancia
-- Peter Hartley (Q3900861, 7 languages): Sunderland
-- Curtis Osano (Q5195846, 7 languages): Reading
-- Ousmane Cissokho (Q5813734, 7 languages): Auxerre
-- Ignacio Zabal (Q5992475, 7 languages): Osasuna
-- Lee Holmes (Q6513935, 7 languages): Derby County
-- Lakdar Boussaha (Q6474582, 7 languages): Boulogne
-- Jean-Yves Mvoto (Q6170057, 7 languages): Paris Saint Germain, Sunderland
-- Robbie Weir (Q7341019, 7 languages): Sunderland
-- Ximo Navarro (Q8044465, 7 languages): Valencia
-- Troy Archibald-Henville (Q7846752, 7 languages): Tottenham
-- Rafik Bouderbal (Q9065954, 7 languages): Lorient
-- Óscar García Guerrero (Q8078826, 7 languages): Malaga
-- Óscar Vega Salinas (Q9099014, 7 languages): Osasuna
-- Mikel Santamaría (Q18127766, 7 languages): Osasuna
-- Sebastian Enderle (Q100301, 7 languages): VfB Stuttgart
-- Lee Sawyer (Q603728, 7 languages): Chelsea
-- Johannes Focher (Q679674, 7 languages): Borussia Dortmund
-- David Vržogić (Q545094, 7 languages): Borussia Dortmund
-- Paul Rodgers (Q725372, 7 languages): Arsenal
-- Josh Walker (Q1173037, 7 languages): Middlesbrough
-- Ray Putterill (Q1246281, 7 languages): Liverpool
-- Yann Ekra (Q1415824, 7 languages): Hull City
-- Federico Laurito (Q1081971, 7 languages): Udinese
-- Mario Kirev (Q1399099, 7 languages): Juventus
-- Krystian Pearce (Q1121443, 7 languages): Birmingham
-- Jonas Acquistapace (Q1702900, 7 languages): VfL Bochum
-- Kevin Wolze (Q1740283, 7 languages): VfL Wolfsburg
-- Mike Vanhamel (Q2455440, 7 languages): Le Havre
-- David Añón González (Q2888034, 7 languages): Deportivo La Coruna
-- Alessandro Bassoli (Q4716293, 7 languages): Bologna
-- Isaac Aketxe (Q6075839, 7 languages): Athletic Club
-- Radoslav Vasilev (Q7281602, 7 languages): Reading
-- Salvatore D'Elia (Q7406641, 7 languages): Juventus
-- Sören Bertram (Q828927, 7 languages): Hamburger SV
-- Sebastián Gallegos (Q7442646, 7 languages): Atletico Madrid
-- Jörg Sievers (Q882436, 6 languages): Hannover 96
-- Nico Vaesen (Q2104079, 6 languages): Birmingham
-- Stefan Schnoor (Q879774, 6 languages): VfL Wolfsburg
-- Alexander Schur (Q1750753, 6 languages): Eintracht Frankfurt
-- Leonardo Colucci (Q1819086, 6 languages): Cagliari
-- Markus Beierle (Q1683833, 6 languages): Eintracht Frankfurt
-- Carl Tourenne (Q2939006, 6 languages): Estac Troyes
-- Renato Olive (Q3932741, 6 languages): Catania
-- Armando Pantanelli (Q3622968, 6 languages): Catania
-- Francesco Galeoto (Q3750021, 6 languages): Treviso
-- Marijan Kovačević (Q108491, 6 languages): VfB Stuttgart
-- Simone Pavan (Q722613, 6 languages): Livorno, Sampdoria
-- Giuseppe Cardone (Q498837, 6 languages): Parma
-- Nicola Zanini (Q3876400, 6 languages): Ascoli
-- Duccio Innocenti (Q387816, 6 languages): Messina
-- Andrea Cupi (Q493721, 6 languages): Napoli
-- Michaël Isabey (Q1406881, 6 languages): Sochaux
-- Daniele Franceschini (Q1089110, 6 languages): Chievo, Sampdoria
-- Thomas Riedl (Q1360508, 6 languages): 1. FC Kaiserslautern
-- Marco Capparella (Q1538683, 6 languages): Napoli
-- Luis Fernando Centi (Q1612259, 6 languages): Ascoli, Atalanta, Livorno
-- Laurent Leroy (Q3219348, 6 languages): Bordeaux
-- Giorgio Lucenti (Q3765560, 6 languages): Catania
-- Gaël Sanz (Q604233, 6 languages): Estac Troyes
-- Marco Kurth (Q871340, 6 languages): Energie Cottbus
-- Maurizio Anastasi (Q981176, 6 languages): Catania
-- Mirko Pieri (Q1089106, 6 languages): Livorno, Sampdoria, Udinese
-- Sebastian Hähnge (Q875090, 6 languages): Hansa Rostock
-- Chris Morgan (Q1077578, 6 languages): Sheffield Utd
-- Volker Schmidt (Q875054, 6 languages): Hamburger SV
-- Emanuele Concetti (Q1873751, 6 languages): Chievo
-- Tiziano Polenghi (Q1752788, 6 languages): Lecce
-- Abdoulaye Khouma Keita (Q2821376, 6 languages): Nancy
-- Antonino D'Agostino (Q3619052, 6 languages): Atalanta, Cagliari
-- Giovanni Morabito (Q3767774, 6 languages): Reggina
-- Pedro Pablo Portocarrero Angulo (Q3898707, 6 languages): Real Murcia
-- Thibault Scotto (Q3524043, 6 languages): Nice
-- Gavin Williams (Q685402, 6 languages): West Ham
-- Romuald Peiser (Q579539, 6 languages): Estac Troyes
-- Jurica Puljiz (Q640844, 6 languages): Eintracht Frankfurt
-- Guillaume Ducatel (Q742908, 6 languages): Boulogne
-- Sven Müller (Q876468, 6 languages): 1. FC Nürnberg
-- Clive Clarke (Q980816, 6 languages): Sunderland, West Ham
-- Laurent Macquet (Q1860443, 6 languages): Grenoble
-- Ranisav Jovanović (Q1376089, 6 languages): FSV Mainz 05
-- Sebastian Hille (Q1608915, 6 languages): VfL Bochum
-- Abdellah Kharbouchi (Q2821142, 6 languages): Le Havre
-- David de Freitas (Q3017747, 6 languages): Nantes
-- Generoso Rossi (Q3100541, 6 languages): Catania
-- Antony Lecointe (Q2852894, 6 languages): Boulogne
-- Matías Pavoni (Q3823433, 6 languages): Cadiz
-- Jérémy Moreau (Q3811743, 6 languages): Nice
-- Éli Kroupi (Q3587684, 6 languages): Nancy
-- Alan Quinn (Q4707566, 6 languages): Sheffield Utd
-- Umberto Del Core (Q4003378, 6 languages): Catania
-- Giuseppe Abruzzese (Q529079, 6 languages): Lecce
-- Jörg Hahnel (Q877473, 6 languages): Hansa Rostock
-- Fouad Bouguerra (Q934118, 6 languages): Nantes
-- Adama Soumaré (Q933357, 6 languages): Le Havre
-- Leonel Ríos (Q1081935, 6 languages): Reggina
-- Lawrence Aidoo (Q1809113, 6 languages): Energie Cottbus
-- Emanuele D'Anna (Q3723911, 6 languages): Chievo
-- Vitangelo Spadavecchia (Q4014994, 6 languages): Catania
-- Salvatore Vicari (Q3946256, 6 languages): Reggina
-- Stefano Dall'Acqua (Q3972459, 6 languages): Treviso
-- Michelangelo Minieri (Q3856451, 6 languages): Ascoli
-- Chris Armstrong (Q5105754, 6 languages): Sheffield Utd
-- Toni Muñoz (Q7821308, 6 languages): Mallorca
-- Rubén García Martínez (Q16221297, 6 languages): Racing Santander
-- Markus Husterer (Q98247, 6 languages): Eintracht Frankfurt
-- Adam Jabiri (Q349832, 6 languages): 1899 Hoffenheim
-- Ludovic Guerriero (Q514631, 6 languages): Nancy
-- Andy Welsh (Q527975, 6 languages): Sunderland
-- Nicholas Caglioni (Q692902, 6 languages): Messina
-- Blažej Vaščák (Q1102716, 6 languages): Treviso
-- Francesco Ruopolo (Q1075016, 6 languages): Parma
-- Antimo Iunco (Q1091400, 6 languages): Chievo
-- Samuel Piètre (Q1321226, 6 languages): Paris Saint Germain
-- Mario Cassano (Q1607785, 6 languages): Sampdoria
-- David Müller (Q1175838, 6 languages): FC Schalke 04
-- Aarón Bueno (Q974913, 6 languages): Levante
-- Massimo Loviso (Q1907707, 6 languages): Livorno
-- Daniele Buzzegoli (Q1489105, 6 languages): Empoli
-- Florian Bague (Q1947111, 6 languages): Boulogne
-- David Leray (Q2400632, 6 languages): Nantes
-- Jean-Jacques Mandrichi (Q3166342, 6 languages): Ajaccio
-- Chiguy Lucau (Q2963537, 6 languages): Le Mans
-- Chris Brown (Q2964666, 6 languages): Sunderland
-- Eyemen Henaini (Q3062755, 6 languages): CS Sedan Ardennes
-- Giuseppe Greco (Q3770715, 6 languages): Bari
-- Anthony McNamee (Q3618514, 6 languages): Watford
-- Fabio Roselli (Q3737821, 6 languages): Treviso
-- Antonio Giosa (Q3619660, 6 languages): Reggina
-- Mariano Stendardo (Q3847809, 6 languages): Atalanta
-- Élton Giovanni (Q3823746, 6 languages): Alaves
-- Riccardo Nardini (Q3934555, 6 languages): Catania, Reggina
-- Aaron Brown (Q4661883, 6 languages): Reading
-- Dominic Blizzard (Q5290469, 6 languages): Watford
-- Pablo Vargas (Q6025176, 6 languages): Sevilla
-- Edorisi Master Ekhosuehi (Q5340200, 6 languages): Le Mans
-- Manuel Diego Tello (Q6752535, 6 languages): Levante
-- Martin Brittain (Q6775062, 6 languages): Newcastle
-- Óscar López Martínez (Q16223238, 6 languages): Villarreal
-- Zafer Yelen (Q140159, 6 languages): Hansa Rostock
-- Tommy Forecast (Q370762, 6 languages): Tottenham
-- Henrik Ernst (Q477111, 6 languages): Hannover 96
-- Christian Eggert (Q1079387, 6 languages): Borussia Dortmund
-- Cristian Agnelli (Q868726, 6 languages): Lecce
-- Erik Domaschke (Q835933, 6 languages): Bayer Leverkusen
-- Marcel Ziemer (Q874806, 6 languages): 1. FC Kaiserslautern
-- Ted Lavie (Q969596, 6 languages): Bordeaux
-- Olivier N'Siabamfumu (Q1101739, 6 languages): Ascoli
-- Stefano Botta (Q1465283, 6 languages): Genoa
-- Ivano Baldanzeddu (Q988782, 6 languages): Empoli
-- Tom Craddock (Q1173076, 6 languages): Middlesbrough
-- Francesco Volpe (Q1441267, 6 languages): Livorno
-- Gaëtan Krebs (Q1496717, 6 languages): Strasbourg
-- Thiago Rockenbach (Q1510193, 6 languages): Werder Bremen
-- Gabriel Gómez Román (Q1488224, 6 languages): Alaves
-- Alessandro Camisa (Q1533123, 6 languages): Lecce
-- Michael Stegmayer (Q1929465, 6 languages): VfL Wolfsburg
-- Kevin Schöneberg (Q1740255, 6 languages): 1. FC Köln
-- Robert Müller (Q2158325, 6 languages): Hertha BSC
-- Amara Karba Bangoura (Q2841191, 6 languages): Valenciennes
-- Ablaï Baldé (Q2821360, 6 languages): Metz
-- Jean-Christophe Vergerolle (Q2691583, 6 languages): Strasbourg
-- Ryan Gyaki (Q3453790, 6 languages): Hansa Rostock
-- Rudy Carlier (Q3446786, 6 languages): Strasbourg
-- Michele Troiano (Q3856827, 6 languages): Chievo
-- Palmiro Di Dio (Q3892808, 6 languages): Reggina
-- Oskitz Estefania (Q3755061, 6 languages): Real Sociedad
-- Vito Falconieri (Q4015069, 6 languages): Catania
-- Raffaele Schiavi (Q3929172, 6 languages): Lecce
-- Lorenzo Del Prete (Q3836940, 6 languages): Robur Siena
-- Andrea Paolucci (Q4755220, 6 languages): Fiorentina
-- Enrique Carreño (Q5379662, 6 languages): Sevilla
-- Michael Timlin (Q6834901, 6 languages): Fulham
-- Sam Ashton (Q7407108, 6 languages): Bolton
-- Peter Till (Q7177325, 6 languages): Birmingham
-- Álex Quillo (Q8076653, 6 languages): Almeria, Atletico Madrid
-- Fernando Carralero (Q16298169, 6 languages): Almeria
-- Baptiste Schmisser (Q13434645, 6 languages): Metz
-- Morten Jensen (Q322662, 6 languages): Hannover 96
-- Mickaël Buscher (Q374781, 6 languages): Nice
-- Alessandro Romeo (Q663790, 6 languages): Sampdoria
-- Timo Kunert (Q873997, 6 languages): FC Schalke 04, Hamburger SV
-- Ben Hinchliffe (Q785193, 6 languages): Derby County
-- Rubic Ghasemi-Nobakht (Q828479, 6 languages): Hannover 96
-- Preston Zimmerman (Q828699, 6 languages): Hamburger SV
-- Salvatore Burrai (Q1488005, 6 languages): Cagliari
-- Dennis Schmidt (Q1189499, 6 languages): Bayer Leverkusen
-- Christian Tiboni (Q1082123, 6 languages): Udinese
-- Emmanuel Françoise (Q1338242, 6 languages): Metz
-- Marc Sand (Q1585721, 6 languages): VfL Bochum
-- Kim Falkenberg (Q1741491, 6 languages): Bayer Leverkusen
-- Franck Patrick Njambe (Q2057852, 6 languages): Borussia Dortmund
-- Kévin Dupuis (Q2213059, 6 languages): Toulouse
-- Charlie Lee (Q2960866, 6 languages): Tottenham
-- Flavien Belson (Q3073471, 6 languages): Metz
-- Gabriele Paonessa (Q3756658, 6 languages): Bologna
-- Ivica Guberac (Q3804885, 6 languages): Cagliari
-- Jack Pelter (Q3433436, 6 languages): Sunderland
-- Michael Carvill (Q3856133, 6 languages): Charlton Athletic
-- Albin Hodza (Q4712373, 6 languages): Udinese
-- Jesús Rubio Martín (Q5930641, 6 languages): Almeria
-- Jimmy Nirlo (Q5931192, 6 languages): Rennes
-- Jean-François Christophe (Q6169238, 6 languages): Portsmouth
-- Jorge Molino (Q6278372, 6 languages): Atletico Madrid
-- Pablo Oliveira (Q7121708, 6 languages): Recreativo de Huelva
-- Pierre Gibaud (Q7192236, 6 languages): Le Mans
-- Vicente Romero Romero (Q7925197, 6 languages): Valencia
-- Sodinha (Q7553277, 6 languages): Udinese
-- Jamie Annerson (Q10410097, 6 languages): Sheffield Utd
-- Francisco Javier Fernández Luque (Q18021151, 6 languages): Almeria
-- Jürgen Prutsch (Q370845, 6 languages): Livorno
-- András Gosztonyi (Q579329, 6 languages): Bari, Newcastle
-- Alex Marrow (Q621536, 6 languages): Blackburn
-- Bondz N'Gala (Q739634, 6 languages): West Ham
-- Josh Payne (Q1101616, 6 languages): West Ham
-- Manuel Junglas (Q1891582, 6 languages): Alemannia Aachen
-- Ovidy Karuru (Q2360696, 6 languages): Boulogne
-- Peter Hackenberg (Q2075390, 6 languages): Energie Cottbus
-- Michał Miśkiewicz (Q2375839, 6 languages): Chievo
-- Jérémy Huyghebaert (Q2372052, 6 languages): Auxerre
-- Gonzalo Herrero (Q2836263, 6 languages): Racing Santander
-- Kyle Bennett (Q3200906, 6 languages): Wolves
-- Emanuele Testardi (Q3724003, 6 languages): Sampdoria
-- Jon Routledge (Q3809949, 6 languages): Wigan
-- Michele Marconi (Q3856691, 6 languages): Atalanta
-- Antonio Cinelli (Q4776529, 6 languages): Lazio
-- Daniel Olcina (Q5218334, 6 languages): Valencia
-- Edoardo Pazzagli (Q5340164, 6 languages): Fiorentina
-- Jamie Chandler (Q6146716, 6 languages): Sunderland
-- Jonathan Franks (Q6273143, 6 languages): Middlesbrough
-- Joe Anderson (Q6208352, 6 languages): Fulham
-- Mihail Ivanov (Q6845140, 6 languages): Robur Siena
-- Simone Esposito (Q7520299, 6 languages): Juventus
-- Joshua Zapata (Q10491562, 6 languages): Atletico Madrid
-- Kevin Conrad (Q15264396, 6 languages): 1899 Hoffenheim
-- Diego Antón (Q17037365, 6 languages): CD Numancia
-- Enrique Márquez Climent (Q16300989, 6 languages): Almeria
-- Aristote Nsiala (Q4791073, 6 languages): Everton
-- Andrea Adamo (Q4754928, 6 languages): Palermo
-- Gianmario Comi (Q5558174, 6 languages): Torino
-- Marco Costantino (Q6757509, 6 languages): Sampdoria
-- Anthony Rogie (Q15783627, 6 languages): Lens
-- Carlos Eduardo (Q96374475, 6 languages): 1899 Hoffenheim
-- Gianluca Berti (Q1408047, 5 languages): Empoli, Fiorentina, Sampdoria
-- Ezio Brevi (Q1467016, 5 languages): Robur Siena
-- Fabio Gallo (Q3737721, 5 languages): Torino, Treviso
-- André Biancarelli (Q2847293, 5 languages): Monaco
-- Luigi Martinelli (Q3839858, 5 languages): Torino
-- Olivier Quint (Q3351316, 5 languages): Nantes
-- Pascal Camadini (Q3367327, 5 languages): Strasbourg
-- Juan-Luis Montero (Q3187541, 5 languages): Estac Troyes
-- Orlando Silvestri (Q3356459, 5 languages): Valenciennes
-- Salvatore Sullo (Q3946236, 5 languages): Messina
-- Federico Cossato (Q3741684, 5 languages): Chievo
-- Russell Hoult (Q3453475, 5 languages): West Brom
-- Stéphane Pédron (Q3502033, 5 languages): Lorient
-- Chris Lucketti (Q5107285, 5 languages): Sheffield Utd
-- Daniele Amerini (Q980218, 5 languages): Reggina
-- Luca Capecchi (Q1537966, 5 languages): Cagliari
-- Luigi Beghetto (Q1319461, 5 languages): Treviso
-- David Coromina i Pararols (Q977033, 5 languages): Alaves
-- Alessandro Conticchio (Q1874836, 5 languages): Cagliari
-- Ivano Della Morte (Q3804839, 5 languages): Ascoli
-- Patrick Regnault (Q3369805, 5 languages): CS Sedan Ardennes
-- Gaetano De Rosa (Q3756967, 5 languages): Genoa, Reggina
-- Mirko Cudini (Q3858861, 5 languages): Ascoli
-- Alejandro Varela López (Q5553797, 5 languages): Cadiz
-- Roberto Suárez Álvarez (Q9069950, 5 languages): Cadiz
-- Iacopo Balestri (Q735689, 5 languages): Reggina, Torino
-- Domenico Cristiano (Q908239, 5 languages): Ascoli
-- Martin Meichelbeck (Q877486, 5 languages): VfL Bochum
-- Marco Küntzel (Q1656022, 5 languages): Arminia Bielefeld, Energie Cottbus
-- Gianluca Falsini (Q3105228, 5 languages): Catania, Robur Siena
-- Marco Roccati (Q3846424, 5 languages): Fiorentina
-- Giovanni Orfei (Q3767849, 5 languages): Torino
-- Stefano Lombardi (Q3972561, 5 languages): Ascoli
-- Stéphane Léoni (Q3501928, 5 languages): Metz
-- Nicolas Savinaud (Q3340780, 5 languages): Nantes
-- Paolo Foglio (Q3894058, 5 languages): Ascoli, Robur Siena
-- Enrico Morello (Q671679, 5 languages): Messina
-- Christian Lenze (Q879831, 5 languages): Eintracht Frankfurt
-- Luca Tognozzi (Q928503, 5 languages): Reggina
-- Jérémy Henin (Q2427957, 5 languages): Le Havre
-- Fabrice Jau (Q3063888, 5 languages): CS Sedan Ardennes
-- Stéphane Morisot (Q3501968, 5 languages): Metz
-- Claudio Ferrarese (Q3680037, 5 languages): Torino
-- Manolo Pestrin (Q3844810, 5 languages): Messina
-- Gabriele Paoletti (Q3756654, 5 languages): Messina, Udinese
-- Massimo Minetti (Q3851365, 5 languages): Messina
-- Filippo Cristante (Q3745162, 5 languages): Messina
-- Gaetano Vastola (Q3757154, 5 languages): Ascoli
-- Ludovic Liron (Q3266143, 5 languages): Valenciennes
-- Stefano Lorenzi (Q3972564, 5 languages): Treviso
-- Michael Niedrig (Q878221, 5 languages): 1. FC Köln
-- Daniel Gunkel (Q1160986, 5 languages): Energie Cottbus
-- Sidney Santos de Brito (Q1273569, 5 languages): Energie Cottbus
-- Davide Carrus (Q1606928, 5 languages): Bologna
-- Salvatore Bruno (Q1486459, 5 languages): Chievo
-- Simone Cavalli (Q1610167, 5 languages): Reggina
-- Riccardo Corallo (Q1875597, 5 languages): Ascoli
-- Francesco Carbone (Q1540252, 5 languages): Ascoli
-- Georges Ba (Q2902356, 5 languages): Estac Troyes
-- Francesco Millesi (Q3750302, 5 languages): Catania
-- Mamadou Seck (Q3284864, 5 languages): Sheffield Utd
-- Vincenzo Marruocco (Q4013387, 5 languages): Cagliari
-- Riccardo Fissore (Q3934458, 5 languages): Atalanta
-- Matthew Spring (Q6791259, 5 languages): Watford
-- Maik Wagefeld (Q880199, 5 languages): 1. FC Nürnberg
-- Paolo Acerbis (Q868139, 5 languages): Catania, Livorno
-- Steve Kabba (Q952620, 5 languages): Sheffield Utd, Watford
-- Marcus Steegmann (Q1894371, 5 languages): Borussia Dortmund
-- Alexis Genet (Q2576848, 5 languages): Lyon
-- Cédric Faivre (Q3009886, 5 languages): Estac Troyes
-- Florian Lucchini (Q3074219, 5 languages): Ajaccio
-- Marcus Mokaké (Q3290289, 5 languages): CS Sedan Ardennes
-- Davide Matteini (Q3703577, 5 languages): Empoli, Parma
-- Mathieu Scarpelli (Q3298869, 5 languages): Ajaccio
-- Angelo Rea (Q3617187, 5 languages): Messina
-- Daniele Ficagna (Q3701961, 5 languages): Robur Siena
-- Richard Lee (Q3934832, 5 languages): Blackburn, Watford
-- Sidny Feitosa dos Santos (Q3960176, 5 languages): Livorno
-- Issoumaila Dao (Q583766, 5 languages): Toulouse
-- David Zajas (Q952250, 5 languages): VfL Bochum
-- Joseph Laumann (Q920785, 5 languages): FC Schalke 04
-- Daniel Ziebig (Q1163252, 5 languages): Energie Cottbus
-- Karsten Fischer (Q1734445, 5 languages): VfL Wolfsburg
-- Michael Lehmann (Q1928411, 5 languages): 1. FC Kaiserslautern
-- Claudio Coralli (Q1875564, 5 languages): Empoli
-- Steffen Bohl (Q2338580, 5 languages): 1. FC Kaiserslautern
-- Albert Jarrett (Q2638248, 5 languages): Watford
-- Luigi Glombard (Q3266455, 5 languages): Nantes
-- Bruno Lança Andrade (Q3645807, 5 languages): Reggina
-- Mattia Marchesetti (Q3852307, 5 languages): Sampdoria
-- Agostino Garofalo (Q3606767, 5 languages): Robur Siena
-- Alessandro Moro (Q4716384, 5 languages): Ascoli
-- Carmelo Yuste Yuste (Q5043395, 5 languages): Zaragoza
-- Carlo Sciarrone (Q5041607, 5 languages): Udinese
-- Barry Fuller (Q4864243, 5 languages): Charlton Athletic
-- Constantino Ibarra Navarro (Q5784481, 5 languages): Villarreal
-- Manuel Mancini (Q6752708, 5 languages): Robur Siena
-- Marco Murriero (Q6757637, 5 languages): Udinese
-- Rob Burch (Q7340007, 5 languages): Tottenham
-- José María Mato Nieto (Q16223269, 5 languages): Racing Santander
-- Hendrik Hahne (Q174661, 5 languages): Hannover 96
-- Amadeus Wallschläger (Q451999, 5 languages): Hertha BSC
-- Jérémy Sapina (Q527640, 5 languages): Nancy
-- David Howland (Q902632, 5 languages): Birmingham
-- Oliver Hampel (Q834628, 5 languages): Hamburger SV
-- Christopher Lamprecht (Q1086810, 5 languages): VfL Wolfsburg
-- Antonio Zito (Q952050, 5 languages): Robur Siena
-- Michael Lerchl (Q1928427, 5 languages): Energie Cottbus
-- Simon Tüting (Q1670006, 5 languages): Hansa Rostock
-- Mario Klinger (Q1676099, 5 languages): FC Schalke 04
-- Toufik Zerara (Q1857376, 5 languages): Sochaux
-- Johannes Rahn (Q1618036, 5 languages): VfB Stuttgart
-- Mark Hughes (Q1494363, 5 languages): Everton
-- Marc Heitmeier (Q1892628, 5 languages): Borussia Dortmund
-- Jared Hodgkiss (Q1683472, 5 languages): West Brom
-- Steve Müller (Q2347200, 5 languages): VfL Wolfsburg
-- Claudio Pani (Q3680168, 5 languages): Cagliari
-- Davide Giorgino (Q3703556, 5 languages): Lecce
-- Yohann Lacroix (Q3572436, 5 languages): Lille
-- Will Hoskins (Q3568289, 5 languages): Watford
-- Flavio Lazzari (Q3746491, 5 languages): Udinese
-- Francesco Cosenza (Q3749834, 5 languages): Reggina
-- Massimo Gotti (Q3851298, 5 languages): Udinese
-- Mat Sadler (Q3852273, 5 languages): Birmingham
-- Giampietro Perrulli (Q3762558, 5 languages): Ascoli
-- Antonio Vera (Q4777021, 5 languages): Sevilla
-- Andy Taylor (Q4761383, 5 languages): Blackburn
-- Darren Blewitt (Q5224797, 5 languages): West Ham
-- Jonathan D'Laryea (Q6272872, 5 languages): Manchester City
-- Mathew Birley (Q6786992, 5 languages): Birmingham
-- Philipp Kreuels (Q7184680, 5 languages): VfL Wolfsburg
-- Nicolas Cousin (Q7029589, 5 languages): Paris Saint Germain
-- Steven Watt (Q7615375, 5 languages): Chelsea
-- Rob Elvins (Q7340113, 5 languages): West Brom
-- Osei Sankofa (Q7106476, 5 languages): Charlton Athletic
-- Jason Kennedy (Q10379648, 5 languages): Middlesbrough
-- Alfonso de la Cruz (Q47509791, 5 languages): Almeria
-- Andrea Migliorini (Q494449, 5 languages): Udinese
-- Adam Watts (Q482265, 5 languages): Fulham
-- Cristiano Novembre (Q723933, 5 languages): Juventus
-- Matthias Schwarz (Q828489, 5 languages): VfB Stuttgart
-- Maodomalick Faye (Q973723, 5 languages): Saint Etienne
-- Lukas Nottbeck (Q1233368, 5 languages): 1. FC Köln
-- Lóránd Szatmári (Q1295132, 5 languages): Reggina
-- Robin Schuster (Q1290637, 5 languages): VfB Stuttgart
-- Sebastian Albert (Q1796644, 5 languages): Hansa Rostock
-- Ivan Castiglia (Q1608326, 5 languages): Reggina
-- Chris Makiese (Q1945299, 5 languages): Lille
-- Nico Hillenbrand (Q1985949, 5 languages): Borussia Dortmund
-- Sebastian Fischer (Q2262705, 5 languages): Karlsruher SC
-- Sam Williamson (Q2216681, 5 languages): Manchester City
-- Oliver Stang (Q2020587, 5 languages): Borussia Mönchengladbach
-- Tobias Feisthammel (Q2437779, 5 languages): VfB Stuttgart
-- Kamil Oziemczuk (Q3192437, 5 languages): Auxerre
-- Billy Dennehy (Q2903620, 5 languages): Sunderland
-- Daniel Maa Boumsong (Q3701667, 5 languages): Inter
-- Federico Gerardi (Q3741734, 5 languages): Udinese
-- Patrick Boyle (Q3777929, 5 languages): Everton
-- Graeme Owens (Q4120364, 5 languages): Middlesbrough
-- Matteo Mandorlini (Q3852154, 5 languages): Parma
-- Alex Campana (Q4716782, 5 languages): Watford
-- Ben Gill (Q4885710, 5 languages): Watford
-- Andy Haworth (Q4760792, 5 languages): Blackburn
-- Domenico Germinale (Q5290096, 5 languages): Inter
-- Francisco Javier López Díaz (Q5483519, 5 languages): Malaga
-- James Bennett (Q6129676, 5 languages): Hull City
-- James Walker (Q6145018, 5 languages): Charlton Athletic
-- Harry Worley (Q5673549, 5 languages): Chelsea
-- Juan Francisco Aranda (Q5949501, 5 languages): Recreativo de Huelva
-- Luke Joyce (Q6702082, 5 languages): Wigan
-- Kelvin Matute (Q6386702, 5 languages): Udinese
-- John Johnson (Q6241936, 5 languages): Middlesbrough
-- Lewis Montrose (Q6536892, 5 languages): Wigan
-- Nordine Assami (Q7050784, 5 languages): Strasbourg
-- Matteo Lanzoni (Q6789678, 5 languages): Sampdoria
-- TJ Moncur (Q7670515, 5 languages): Fulham
-- Scott Davies (Q7436223, 5 languages): Reading
-- Jamie Clarke (Q10441917, 5 languages): Blackburn
-- Adriano Montalto (Q16232290, 5 languages): Messina
-- Aleksander Solli (Q518849, 5 languages): Newcastle
-- Claudio Della Penna (Q843606, 5 languages): AS Roma
-- Kai-Fabian Schulz (Q822227, 5 languages): Hamburger SV
-- Jamie Devitt (Q1099578, 5 languages): Hull City
-- John Paul Kissock (Q1606529, 5 languages): Everton
-- Alessio Viola (Q1821984, 5 languages): Reggina
-- Frédéric Gaillard (Q3089830, 5 languages): Lens
-- Fousseyni Cissé (Q3080156, 5 languages): Le Mans
-- Charley Roussel Fomen (Q2960807, 5 languages): Marseille
-- Oussama Essabr (Q3358532, 5 languages): Juventus
-- Lorenzo Pasqualini (Q3718514, 5 languages): Ascoli
-- Piergiuseppe Maritato (Q3903041, 5 languages): Fiorentina
-- Alessio Luciani (Q4270093, 5 languages): Lazio
-- Alessandro Sbaffo (Q4716425, 5 languages): Chievo
-- Abel Gigli (Q4666562, 5 languages): Parma
-- Adam McGurk (Q4679472, 5 languages): Aston Villa
-- Christopher Anderson (Q5111850, 5 languages): Burnley
-- Badis Lebbihi (Q4840963, 5 languages): Lille
-- Nicolas Seguin (Q7029813, 5 languages): Lyon
-- Leandro Antonio Martínez (Q6509577, 5 languages): Parma
-- Massimiliano Tagliani (Q6784699, 5 languages): Fiorentina
-- Michael Liddle (Q6832248, 5 languages): Sunderland
-- Sofiane Khedairia (Q7553711, 5 languages): Toulouse
-- Sergio García de la Iglesia (Q7454274, 5 languages): Valladolid
-- Samuele Romeo (Q7413025, 5 languages): Palermo
-- Timothy Nocchi (Q7807419, 5 languages): Juventus
-- Ximo Forner (Q18637368, 5 languages): Valencia
-- Javier Amaya Corredera (Q18359102, 5 languages): Almeria
-- Mehdy Guezoui (Q38457706, 5 languages): Lens
-- Ashley Sammons (Q4805582, 5 languages): Birmingham
-- Adama Touré (Q5657385, 5 languages): Paris Saint Germain
-- Francesco Nicastro (Q5479482, 5 languages): Catania
-- Jack Dyer (Q6112242, 5 languages): Aston Villa
-- Umberto Germano (Q15704258, 5 languages): Juventus
-- Daniele Messina (Q16234812, 5 languages): Sampdoria
-- Reece Caira (Q7306566, 5 languages): Aston Villa
-- Borja González Tejada (Q36489547, 5 languages): Atletico Madrid
+- Percy Liza (Q107674650, 82 languages): Maritimo
+- Hulk (Q62786, 67 languages): FC Porto
+- Hakan Şükür (Q192974, 59 languages): Galatasaray
+- Artem Dzyuba (Q713439, 58 languages): Adana Demirspor
+- Shōgo Taniguchi (Q17160970, 58 languages): St. Truiden
+- Shūichi Gonda (Q558874, 57 languages): Portimonense
+- Rüştü Reçber (Q201900, 56 languages): Beşiktaş, Fenerbahçe
+- Mark Milligan (Q247965, 56 languages): Hibernian
+- Kensuke Nagai (Q558902, 56 languages): Standard Liege
+- Michihiro Yasuda (Q76955, 54 languages): Vitesse
+- İlhan Mansız (Q315309, 53 languages): Ankaragücü
+- Kosuke Ota (Q982159, 53 languages): Vitesse
+- Avraam Papadopoulos (Q295002, 52 languages): Trabzonspor
+- Koki Mizuno (Q467219, 52 languages): Celtic
+- Sōta Hirayama (Q733535, 52 languages): Heracles
+- Phillip Cocu (Q11958, 51 languages): PSV Eindhoven
+- Kosuke Nakamura (Q11365943, 51 languages): Portimonense
+- Volkan Demirel (Q209992, 49 languages): Fenerbahçe
+- Junya Tanaka (Q982130, 49 languages): Sporting CP
+- Nuno Gomes (Q193568, 48 languages): Benfica
+- Zlatan Ljubijankič (Q207127, 48 languages): Gent
+- Ryota Morioka (Q2092754, 48 languages): Anderlecht, Charleroi, SK Beveren
+- Shoya Nakajima (Q7503330, 48 languages): Antalyaspor, FC Porto, Portimonense
+- Vítor Baía (Q295887, 47 languages): FC Porto
+- Goce Sedloski (Q464412, 47 languages): Diyarbakırspor
+- Stephen Laybutt (Q2427306, 47 languages): Gent
+- Maxi Pereira (Q214886, 47 languages): Benfica, FC Porto
+- Nejc Pečnik (Q350345, 47 languages): Nacional
+- Daniel Schmidt (Q17159642, 47 languages): Gent, St. Truiden
+- Jesús Castillo (Q110321491, 47 languages): GIL Vicente
+- Arne Slot (Q1029223, 46 languages): NAC Breda, PEC Zwolle, Sparta Rotterdam
+- Beto (Q313955, 46 languages): FC Porto, Leixões
+- Luisão (Q210950, 46 languages): Benfica
+- Johnny Leoni (Q351624, 46 languages): Maritimo
+- Hannes Þór Halldórsson (Q2067320, 46 languages): NEC Nijmegen
+- Ruben Amorim (Q368682, 46 languages): Belenenses, Benfica, SC Braga
+- Irfan Bachdim (Q185344, 46 languages): Utrecht
+- Yōsuke Ideguchi (Q16264162, 46 languages): Celtic
+- Sérgio Conceição (Q317298, 45 languages): Standard Liege
+- Kostas Katsouranis (Q211124, 45 languages): Benfica
+- Siphiwe Tshabalala (Q207647, 45 languages): Erzurumspor FK
+- Edivaldo Hermoza (Q785320, 45 languages): Moreirense, Naval 1893
+- Yuki Kobayashi (Q3390829, 45 languages): Heerenveen, SK Beveren
+- Alessandro Cambalhota (Q197583, 44 languages): Denizlispor
+- Semih Şentürk (Q378275, 44 languages): Antalyaspor, Başakşehir, Fenerbahçe
+- Éder (Q273776, 44 languages): Academica
+- Besart Abdurahimi (Q3512195, 44 languages): Lokeren
+- David Babunski (Q5231014, 44 languages): Dundee Utd
+- Kento Misao (Q18054827, 44 languages): OH Leuven, Santa Clara
+- Tomoki Iwata (Q23005609, 44 languages): Celtic
+- Tsuyoshi Watanabe (Q56253139, 44 languages): Feyenoord, Gent, Kortrijk
+- Óscar Cardozo (Q213437, 43 languages): Benfica, Trabzonspor
+- Dragan Mrđa (Q552870, 43 languages): Lierse
+- Bruno Cortez (Q2476736, 43 languages): Benfica
+- Tomáš Necid (Q299736, 43 languages): ADO Den Haag, Bursaspor, PEC Zwolle
+- Hans Vanaken (Q2359678, 43 languages): Club Brugge KV, Lokeren
+- Yuta Nakayama (Q18817905, 43 languages): PEC Zwolle
+- Koki Ogawa (Q22127681, 43 languages): NEC Nijmegen
+- Diogo Costa (Q26255578, 43 languages): FC Porto
+- Marat Izmailov (Q309826, 42 languages): FC Porto, Sporting CP
+- Marc Janko (Q344107, 42 languages): FC Porto, Trabzonspor, Twente
+- Peter Utaka (Q926378, 42 languages): KVC Westerlo
+- Teófilo Gutiérrez (Q369056, 42 languages): Sporting CP
+- Fyodor Kudryashov (Q2701361, 42 languages): Antalyaspor, Başakşehir
+- Nguyễn Công Phượng (Q18045362, 42 languages): St. Truiden
+- Nuno Espírito Santo (Q372372, 41 languages): Aves, FC Porto
+- Balázs Dzsudzsák (Q314590, 41 languages): Bursaspor, PSV Eindhoven
+- Nicolas Lombaerts (Q437457, 41 languages): Gent, Oostende
+- Gordon Schildenfeld (Q314048, 41 languages): Beşiktaş
+- Nicolás Lodeiro (Q309808, 41 languages): Ajax
+- Stefano Lilipaly (Q528420, 41 languages): Utrecht
+- Aziz Behich (Q2947963, 41 languages): Başakşehir, Bursaspor, Dundee Utd, Giresunspor, Kayserispor, PSV Eindhoven
+- Ramin Rezaeian (Q7289588, 41 languages): Oostende
+- Alireza Beiranvand (Q4726869, 41 languages): Antwerp, Boavista
+- Musashi Suzuki (Q6940160, 41 languages): Beerschot VA
+- Yūki Sōma (Q56349145, 41 languages): Casa Pia
+- Mikael Lustig (Q316932, 40 languages): Celtic, Gent
+- Koki Anzai (Q16263879, 40 languages): Portimonense
+- Hwang In-beom (Q19603924, 40 languages): FC Porto, Feyenoord
+- Orkun Kökçü (Q56788302, 40 languages): Benfica, Beşiktaş, Feyenoord
+- Pierre van Hooijdonk (Q312659, 39 languages): Feyenoord
+- Hakan Balta (Q31564, 39 languages): Galatasaray, Manisaspor
+- Danny (Q310817, 39 languages): Maritimo
+- Demy de Zeeuw (Q214453, 39 languages): AZ Alkmaar, Ajax, Anderlecht, NAC Breda
+- Artem Milevskyi (Q223598, 39 languages): Gaziantepspor
+- Danny Vukovic (Q942164, 39 languages): Genk, NEC Nijmegen
+- Munir Mohand Mohamedi (Q18062338, 39 languages): Hatayspor
+- Quenten Martinus (Q2669695, 39 languages): Heerenveen
+- Andrija Živković (Q12808967, 39 languages): Benfica
+- Andreas Schjelderup (Q106099213, 39 languages): Benfica
+- Abbosbek Fayzullaev (Q117280421, 39 languages): Başakşehir
+- Rigobert Song (Q215533, 38 languages): Trabzonspor
+- Boubacar Barry (Q343106, 38 languages): Lokeren, SK Beveren
+- Stijn Schaars (Q210937, 38 languages): AZ Alkmaar, Heerenveen, PSV Eindhoven, Sporting CP
+- Atiba Hutchinson (Q439030, 38 languages): Beşiktaş, PSV Eindhoven
+- Jefferson (Q514252, 38 languages): Konyaspor, Trabzonspor
+- Pontus Wernbloom (Q313037, 38 languages): AZ Alkmaar
+- Bogdan Stancu (Q681913, 38 languages): Bursaspor, Galatasaray, Gençlerbirliği S.K., Orduspor
+- Reza Ghoochannejhad (Q2119310, 38 languages): Heerenveen, PEC Zwolle, St. Truiden, Standard Liege
+- Rafa Silva (Q15907851, 38 languages): Benfica, Beşiktaş, SC Braga
+- Kyosuke Tagawa (Q29016779, 38 languages): Heart Of Midlothian, Santa Clara
+- Dado Pršo (Q296467, 37 languages): Rangers
+- Hasan Şaş (Q313474, 37 languages): Galatasaray
+- José Kléberson (Q311035, 37 languages): Beşiktaş
+- Oleksandr Kucher (Q355816, 37 languages): Kayserispor
+- Vladimir Gabulov (Q469534, 37 languages): Club Brugge KV
+- Bernard Parker (Q215438, 37 languages): Twente
+- Yevhen Seleznyov (Q348801, 37 languages): Akhisarspor, Kardemir Karabukspor
+- Michał Pazdan (Q718231, 37 languages): Ankaragücü
+- Milan Borjan (Q1360904, 37 languages): Sivasspor
+- Andreas Samaris (Q4755614, 37 languages): Benfica, Fortuna Sittard, Rio Ave
+- Milad Mohammadi (Q17523896, 37 languages): Adana Demirspor, Gent
+- Gonçalo Inácio (Q99955331, 37 languages): Sporting CP
+- Sander Boschker (Q298452, 36 languages): Twente
+- Liédson (Q213676, 36 languages): FC Porto, Sporting CP
+- Andres Oper (Q312412, 36 languages): ADO Den Haag, Roda
+- Kári Árnason (Q2718231, 36 languages): Aberdeen
+- Paweł Brożek (Q312733, 36 languages): Celtic, Trabzonspor
+- Jorge Fucile (Q178599, 36 languages): FC Porto
+- Emilio Izaguirre (Q350415, 36 languages): Celtic
+- Cássio Bramitos (Q920039, 36 languages): PSV Eindhoven, Sparta Rotterdam
+- Ari Freyr Skúlason (Q2861144, 36 languages): Lokeren, Oostende
+- Yaroslav Rakitskiy (Q328882, 36 languages): Adana Demirspor
+- Eren Albayrak (Q936842, 36 languages): Antalyaspor, Başakşehir, Bursaspor, Konyaspor, Orduspor, Rizespor
+- Okan Buruk (Q444318, 35 languages): Başakşehir, Beşiktaş, Galatasaray
+- Libor Sionko (Q297595, 35 languages): Rangers
+- Jason Culina (Q215514, 35 languages): PSV Eindhoven
+- Édison Méndez (Q346789, 35 languages): PSV Eindhoven
+- Osama Hawsawi (Q1120791, 35 languages): Anderlecht
+- Scott Brown (Q314160, 35 languages): Aberdeen, Celtic
+- Yannis Maniatis (Q312048, 35 languages): Alanyaspor, Standard Liege
+- Hillal Soudani (Q922291, 35 languages): Vitória SC
+- Kléber Laube Pinheiro (Q180894, 35 languages): Estoril, FC Porto, Maritimo
+- Denys Harmash (Q348432, 35 languages): Rizespor
+- Taras Stepanenko (Q963580, 35 languages): Eyüpspor
+- Gernot Trauner (Q1514453, 35 languages): Feyenoord
+- Ayoub El Kaabi (Q42948040, 35 languages): Hatayspor
+- İrfan Kahveci (Q17708749, 35 languages): Başakşehir, Fenerbahçe, Gençlerbirliği S.K., Kasımpaşa
+- Everton Sousa Soares (Q17385902, 35 languages): Benfica
+- Stephen Eustáquio (Q35009041, 35 languages): Chaves, FC Porto, Pacos Ferreira
+- Jorge Sánchez Ramos (Q24034870, 35 languages): Ajax, FC Porto
+- Kerem Aktürkoğlu (Q97725322, 35 languages): Benfica, Fenerbahçe, Galatasaray
+- João Vieira Pinto (Q351972, 34 languages): Boavista, SC Braga
+- Saša Ilić (Q316737, 34 languages): Galatasaray
+- Archie Thompson (Q318931, 34 languages): PSV Eindhoven
+- Ayila Yussuf (Q35940, 34 languages): Orduspor
+- Michalis Sifakis (Q310712, 34 languages): Charleroi, Kortrijk
+- Siboniso Gaxa (Q310211, 34 languages): Lierse
+- Johan Vonlanthen (Q302393, 34 languages): NAC Breda
+- Miralem Sulejmani (Q128992, 34 languages): Ajax, Benfica, Heerenveen
+- Rasmus Elm (Q310665, 34 languages): AZ Alkmaar
+- Ivan Tričkovski (Q456927, 34 languages): Club Brugge KV, SK Beveren
+- Joan Oumari (Q1690771, 34 languages): Sivasspor
+- Mert Günok (Q1401328, 34 languages): Başakşehir, Beşiktaş, Bursaspor, Fenerbahçe
+- Hólmar Örn Eyjólfsson (Q939662, 34 languages): KSV Roeselare
+- Sokol Cikalleshi (Q7555159, 34 languages): Akhisarspor, Ankaraspor, Başakşehir, Göztepe, Konyaspor
+- Yuri Lodygin (Q12875294, 34 languages): Gaziantep FK
+- Tomi Juric (Q7818846, 34 languages): Roda
+- Brandon Mechele (Q13444905, 34 languages): Club Brugge KV, St. Truiden
+- Andries Noppert (Q23905451, 34 languages): GO Ahead Eagles, Heerenveen, NAC Breda
+- Otávio (Q3887042, 34 languages): FC Porto, Vitória SC
+- Michal Sadílek (Q28801942, 34 languages): PSV Eindhoven, Twente
+- Nestor Irankunda (Q110486192, 34 languages): Sporting CP
+- Ahmed Hassan (Q42231, 33 languages): Anderlecht, Beşiktaş
+- Helton (Q359481, 33 languages): FC Porto
+- Boško Balaman (Q378297, 33 languages): Club Brugge KV
+- Tim de Cler (Q334405, 33 languages): AZ Alkmaar, Feyenoord
+- Gabri García (Q356399, 33 languages): Ajax
+- Tobias Linderoth (Q313148, 33 languages): Galatasaray
+- Ivan Ergić (Q380059, 33 languages): Bursaspor
+- Remko Pasveer (Q392434, 33 languages): Ajax, Heracles, PSV Eindhoven, Twente, Vitesse
+- Selçuk İnan (Q936379, 33 languages): Galatasaray, Manisaspor, Trabzonspor
+- Calvin Jong-a-Pin (Q936526, 33 languages): Heerenveen, Vitesse
+- Youssef Msakni (Q2409513, 33 languages): AS Eupen
+- Craig Goodwin (Q1138547, 33 languages): Sparta Rotterdam
+- Tom Rogic (Q3391097, 33 languages): Celtic
+- Morteza Pouraliganji (Q6914597, 33 languages): AS Eupen
+- Saleh Al-Shehri (Q7403894, 33 languages): Beira-Mar
+- Talisca (Q9613708, 33 languages): Benfica, Beşiktaş, Fenerbahçe
+- Saeid Ezzatollahi (Q7398276, 33 languages): AS Eupen
+- Alistair Johnston (Q81878309, 33 languages): Celtic
+- Yunus Akgün (Q56043430, 33 languages): Adana Demirspor, Galatasaray
+- Elijah Just (Q64031850, 33 languages): Motherwell
+- Barış Alper Yılmaz (Q107352615, 33 languages): Galatasaray
+- Koki Saito (Q56349862, 33 languages): Sparta Rotterdam
+- Oh Hyeon-gyu (Q63344470, 33 languages): Beşiktaş, Celtic, Genk
+- Zeno Debast (Q106686485, 33 languages): Anderlecht, Sporting CP
+- Ricardinho (Q72886, 32 languages): Beşiktaş
+- Ivan Vicelich (Q329483, 32 languages): Roda, Waalwijk
+- Kew Jaliens (Q316989, 32 languages): AZ Alkmaar
+- Alex de Souza (Q507815, 32 languages): Fenerbahçe
+- Gökhan Zan (Q259179, 32 languages): Beşiktaş, Galatasaray
+- Carlo Costly (Q922706, 32 languages): Gaziantepspor
+- Roland Juhász (Q519299, 32 languages): Anderlecht
+- Mbark Boussoufa (Q570109, 32 languages): Anderlecht, Gent
+- Adrian Mierzejewski (Q47091, 32 languages): Trabzonspor
+- Tim Sparv (Q249485, 32 languages): Groningen
+- Gustav Svensson (Q936854, 32 languages): Bursaspor
+- Vahid Amiri (Q17385558, 32 languages): Trabzonspor
+- Henrik Dalsgaard (Q429044, 32 languages): Zulte Waregem
+- André Almeida (Q1496559, 32 languages): Belenenses, Benfica, União de Leiria
+- Paolo Hurtado (Q2065564, 32 languages): Konyaspor, Pacos Ferreira, Vitória SC
+- Magomed Ozdoyev (Q113575, 32 languages): Fatih Karagümrük
+- Lorenzo Ebecilio (Q128909, 32 languages): Ajax
+- Jakub Słowik (Q325899, 32 languages): Konyaspor
+- Callum McGregor (Q16056060, 32 languages): Celtic
+- Yassine Meriah (Q19956607, 32 languages): Kasımpaşa, Rizespor
+- Fabrice Ondoa (Q17364451, 32 languages): Oostende
+- Erick Gutiérrez (Q18921825, 32 languages): PSV Eindhoven
+- Uğurcan Çakır (Q19610875, 32 languages): Galatasaray, Trabzonspor
+- Fredrik Aursnes (Q20090180, 32 languages): Benfica, Feyenoord
+- Angelo Preciado (Q56599873, 32 languages): Genk
+- Anatoliy Trubin (Q61741633, 32 languages): Benfica
+- Henk Timmer (Q334341, 31 languages): AZ Alkmaar, Feyenoord, Heerenveen
+- Jorge Costa (Q465049, 31 languages): Standard Liege
+- Ivan Leko (Q381805, 31 languages): Club Brugge KV, Germinal Beerschot, Lokeren
+- Gökdeniz Karadeniz (Q352815, 31 languages): Trabzonspor
+- Servet Çetin (Q347327, 31 languages): Eskişehirspor, Fenerbahçe, Galatasaray, Mersin Talimyurdu SK, Sivasspor
+- Lee Chun-soo (Q318757, 31 languages): Feyenoord
+- Sammy Bossut (Q519844, 31 languages): Zulte Waregem
+- Avdija Vršajević (Q678797, 31 languages): Akhisarspor, Ankaraspor
+- Alexandru Epureanu (Q1138420, 31 languages): Başakşehir, Ümraniyespor
+- Mix Diskerud (Q225583, 31 languages): Denizlispor, Gent
+- Krisztián Németh (Q318905, 31 languages): Roda, Waalwijk
+- Jakob Jantscher (Q689503, 31 languages): NEC Nijmegen, Rizespor
+- Nicolai Boilesen (Q128925, 31 languages): Ajax
+- Rogelio Funes Mori (Q594121, 31 languages): Benfica, Eskişehirspor
+- Serhiy Sydorchuk (Q1442391, 31 languages): KVC Westerlo
+- Mateus Uribe (Q20017202, 31 languages): FC Porto
+- Andraž Šporar (Q4754719, 31 languages): Alanyaspor, SC Braga, Sporting CP
+- Duckens Nazon (Q16916422, 31 languages): Kayserispor, ST Mirren, St. Truiden
+- Majid Hosseini (Q18599504, 31 languages): Kayserispor, Trabzonspor
+- Yuma Suzuki (Q18817703, 31 languages): St. Truiden
+- Vangelis Pavlidis (Q24231840, 31 languages): AZ Alkmaar, Benfica, Willem II
+- Luka Ivanušec (Q28325065, 31 languages): Feyenoord
+- Alexander Bah (Q57408482, 31 languages): Benfica
+- Yuki Kobayashi (Q44395385, 31 languages): Celtic
+- Maximiliano Araújo (Q58011167, 31 languages): Sporting CP
+- Milan Rapaić (Q352297, 30 languages): Standard Liege
+- Edgaras Jankauskas (Q380024, 30 languages): Belenenses, Heart Of Midlothian
+- Daniel Majstorović (Q351819, 30 languages): Celtic
+- Krunoslav Lovrek (Q114569, 30 languages): Eskişehirspor
+- Junior Agogo (Q463106, 30 languages): Hibernian
+- Luke Wilkshire (Q121403, 30 languages): Feyenoord, Twente
+- Roland Linz (Q351622, 30 languages): Belenenses, Boavista, SC Braga
+- Andraž Kirm (Q249737, 30 languages): Groningen
+- Samuel Holmén (Q318533, 30 languages): Başakşehir, Bursaspor, Fenerbahçe, Konyaspor
+- Marko Šuler (Q329536, 30 languages): Gent
+- Daniel Kolář (Q334334, 30 languages): Gaziantepspor
+- Robert Cullen (Q862834, 30 languages): VVV Venlo
+- Takayuki Seto (Q2062952, 30 languages): Ankaraspor
+- Milan Škoda (Q3495784, 30 languages): Rizespor
+- Ismaïl Aissati (Q370005, 30 languages): Ajax, Alanyaspor, Antalyaspor, Denizlispor, PSV Eindhoven, Twente, Vitesse
+- Guram Kashia (Q889419, 30 languages): Vitesse
+- Niall McGinn (Q1352049, 30 languages): Aberdeen, Celtic, Dundee
+- Kawin Thamsatchanan (Q452596, 30 languages): OH Leuven
+- Edin Višća (Q550742, 30 languages): Başakşehir, Trabzonspor
+- Alex Teixeira (Q515938, 30 languages): Beşiktaş
+- Essaïd Belkalem (Q2113669, 30 languages): Trabzonspor
+- Tommy Oar (Q795466, 30 languages): Utrecht
+- James Forrest (Q630350, 30 languages): Celtic
+- Renato Ibarra (Q654903, 30 languages): Vitesse
+- Francisco Calvo (Q1100867, 30 languages): Hatayspor, Konyaspor
+- Adam Taggart (Q351052, 30 languages): Dundee Utd
+- Georgi Dzhikiya (Q1093969, 30 languages): Antalyaspor
+- Ramy Rabia (Q501274, 30 languages): Sporting CP
+- Abdelkarim Hassan (Q3603354, 30 languages): AS Eupen
+- Jamie Maclaren (Q16235593, 30 languages): Hibernian
+- Caio Lucas (Q16265104, 30 languages): Benfica
+- Takuma Nishimura (Q18817931, 30 languages): Portimonense
+- Ismael Díaz (Q18921648, 30 languages): FC Porto
+- Fyodor Chalov (Q27049164, 30 languages): Kayserispor
+- Kevin Rodríguez (Q115132592, 30 languages): Union St. Gilloise
+- Benjamin Nygren (Q60677561, 30 languages): Celtic, Genk, Heerenveen
+- Tomás Araújo (Q99617294, 30 languages): Benfica, GIL Vicente
+- Phil O'Donnell (Q314901, 29 languages): Motherwell
+- Neil Lennon (Q437993, 29 languages): Celtic
+- Ricardo Sá Pinto (Q447031, 29 languages): Sporting CP, Standard Liege
+- Philippe Clement (Q1338480, 29 languages): Club Brugge KV, Germinal Beerschot
+- Quim (Q206247, 29 languages): Benfica
+- Blaise Nkufo (Q313887, 29 languages): Twente
+- Eric Addo (Q353602, 29 languages): PSV Eindhoven, Roda
+- Rodrigo Tello (Q356056, 29 languages): Beşiktaş, Elazığspor, Eskişehirspor, Sporting CP
+- Flávio Amado (Q362312, 29 languages): Lierse
+- Márcio Nobre (Q727531, 29 languages): Kayserispor, Mersin Talimyurdu SK
+- Ólafur Ingi Skúlason (Q293007, 29 languages): Gençlerbirliği S.K., Kardemir Karabukspor, Zulte Waregem
+- Kris Boyd (Q239938, 29 languages): Eskişehirspor, Kilmarnock, Rangers
+- Custódio Castro (Q314155, 29 languages): Akhisarspor, SC Braga, Sporting CP, Vitória SC
+- Sabri Sarıoğlu (Q347172, 29 languages): Galatasaray, Göztepe
+- André Bahia (Q516898, 29 languages): Feyenoord, Samsunspor
+- Gabriel Gómez (Q981799, 29 languages): Belenenses
+- Rafael Bastos (Q927066, 29 languages): Belenenses, SC Braga
+- Ákos Elek (Q250483, 29 languages): Eskişehirspor
+- Emir Bajrami (Q317068, 29 languages): Twente
+- Thomas Enevoldsen (Q316625, 29 languages): Groningen, KV Mechelen, NAC Breda
+- Efe Ambrose (Q2110494, 29 languages): Celtic, Hibernian, Livingston, ST Johnstone
+- Grzegorz Sandomierski (Q319875, 29 languages): Genk
+- Zakaria Labyad (Q144616, 29 languages): Ajax, PSV Eindhoven, Sporting CP, Utrecht, Vitesse
+- Abdülkerim Bardakçı (Q318069, 29 languages): Galatasaray, Konyaspor
+- Andy Najar (Q526854, 29 languages): Anderlecht
+- Amir Reza Abedzadeh (Q4746512, 29 languages): Maritimo
+- Ethan Horvath (Q19958114, 29 languages): Club Brugge KV
+- Christian Bassogog (Q21005000, 29 languages): Ankaragücü
+- Uriel Antuna (Q26707066, 29 languages): Groningen
+- Daniel Arzani (Q27663373, 29 languages): Celtic, Utrecht
+- Deroy Duarte (Q39082970, 29 languages): Fortuna Sittard, Sparta Rotterdam
+- Kanya Fujimoto (Q56249912, 29 languages): GIL Vicente
+- Richard Ríos (Q117322318, 29 languages): Benfica
+- Nicolas Raskin (Q48525779, 29 languages): Gent, Rangers, Standard Liege
+- Seiji Kimura (Q56248479, 29 languages): KVC Westerlo
+- Georgiy Sudakov (Q100708799, 29 languages): Benfica
+- Sidny Lopes Cabral (Q124382289, 29 languages): Benfica, Estrela, Trabzonspor
+- Mateo Chávez (Q124420330, 29 languages): AZ Alkmaar
+- Bart Goor (Q446846, 28 languages): Anderlecht, Beerschot, Germinal Beerschot, KVC Westerlo
+- John Hartson (Q356392, 28 languages): Celtic
+- Stjepan Tomas (Q453130, 28 languages): Bucaspor, Galatasaray, Gaziantepspor
+- Ânderson Polga (Q252711, 28 languages): Sporting CP
+- Aleksandar Radosavljević (Q329542, 28 languages): ADO Den Haag, VVV Venlo
+- Arkadiusz Głowacki (Q379786, 28 languages): Trabzonspor
+- Takahito Soma (Q195475, 28 languages): Maritimo
+- Badr El Kaddouri (Q439023, 28 languages): Celtic
+- Víctor Bernárdez (Q462522, 28 languages): Anderlecht, Lierse
+- Rashad Sadygov (Q729634, 28 languages): Eskişehirspor, Kocaelispor
+- Rafik Djebbour (Q316395, 28 languages): Sivasspor
+- Filip Hološko (Q321560, 28 languages): Başakşehir, Beşiktaş, Manisaspor, Rizespor
+- Fellype Gabriel (Q197600, 28 languages): Nacional
+- Erkan Zengin (Q1355014, 28 languages): Beşiktaş, Eskişehirspor, Trabzonspor
+- Andreas Bjelland (Q348674, 28 languages): Twente
+- Dele Adeleye (Q349168, 28 languages): Sparta Rotterdam
+- Gatito Fernández (Q781683, 28 languages): Utrecht
+- Florin Niță (Q5461856, 28 languages): Gaziantep FK
+- Thulani Serero (Q128890, 28 languages): Ajax, Vitesse
+- Eloy Room (Q862963, 28 languages): GO Ahead Eagles, PSV Eindhoven, Vitesse
+- Ögmundur Kristinsson (Q17180713, 28 languages): Excelsior
+- Bohdan Butko (Q508512, 28 languages): Erzurumspor FK
+- Jakub Brabec (Q6125492, 28 languages): Genk, Rio Ave, Rizespor
+- Collins Fai (Q14583342, 28 languages): Standard Liege
+- Conor Washington (Q16235149, 28 languages): Heart Of Midlothian
+- Thomas Lam (Q136583, 28 languages): AZ Alkmaar, PEC Zwolle, Twente
+- Adam Maher (Q170077, 28 languages): AZ Alkmaar, Ankaraspor, PSV Eindhoven, Twente, Utrecht
+- Samet Akaydın (Q69512938, 28 languages): Adana Demirspor, Fenerbahçe, Rizespor, Trabzonspor
+- Sandy Walsh (Q129878, 28 languages): Genk, KV Mechelen, Zulte Waregem
+- Ryoya Ogawa (Q18991202, 28 languages): St. Truiden, Vitória SC
+- Anders Dreyer (Q29430146, 28 languages): Anderlecht, Heerenveen, ST Mirren
+- Thelo Aasgaard (Q100711783, 28 languages): Anderlecht, Rangers
+- Joaquin Seys (Q113510252, 28 languages): Club Brugge KV
+- Ermin Mahmić (Q123139564, 28 languages): Çorum FK
+- Paul Bosvelt (Q442255, 27 languages): Heerenveen
+- Dion Dublin (Q531093, 27 languages): Celtic
+- Éric Deflandre (Q705806, 27 languages): Dender, Standard Liege
+- Marcelo Lipatín (Q126640, 27 languages): Maritimo, Nacional, Trofense
+- Joey Didulica (Q448906, 27 languages): AZ Alkmaar
+- Danny Koevermans (Q359255, 27 languages): AZ Alkmaar, PSV Eindhoven, Utrecht
+- Anthony Šerić (Q375758, 27 languages): Kardemir Karabukspor, Olhanense
+- Marek Sapara (Q349131, 27 languages): Ankaragücü, Gaziantepspor, Trabzonspor
+- Mika Väyrynen (Q350263, 27 languages): Heerenveen, PSV Eindhoven
+- Matt McKay (Q484281, 27 languages): Rangers
+- Enar Jääger (Q558636, 27 languages): Lierse
+- Ousmane Viera (Q241742, 27 languages): Adanaspor, Rizespor
+- Behrang Safari (Q329348, 27 languages): Anderlecht
+- Sacha Kljestan (Q457754, 27 languages): Anderlecht
+- Otman Bakkal (Q459020, 27 languages): PSV Eindhoven, Twente
+- Senijad Ibričić (Q715775, 27 languages): Gaziantepspor, Kasımpaşa, Kayseri Erciyesspor
+- Gökhan Gönül (Q730284, 27 languages): Beşiktaş, Fenerbahçe, Rizespor
+- Diego Tardelli (Q905206, 27 languages): PSV Eindhoven
+- Darren O'Dea (Q370978, 27 languages): Celtic, Dundee
+- Rodney Wallace (Q514594, 27 languages): Arouca
+- Steven Vitória (Q3718823, 27 languages): Benfica, Boavista, Chaves, Estoril, Moreirense
+- Dyanfres Douglas Chagas Matos (Q5318423, 27 languages): Alanyaspor
+- John Ugochukwu (Q10470405, 27 languages): Academica, União de Leiria
+- Esteban Alvarado (Q152791, 27 languages): AZ Alkmaar, Trabzonspor
+- James Holland (Q544059, 27 languages): AZ Alkmaar
+- Vitālijs Maksimenko (Q471507, 27 languages): Kilmarnock
+- Valerică Găman (Q1356558, 27 languages): Kardemir Karabukspor
+- Alexandru Chipciu (Q1346067, 27 languages): Anderlecht
+- Josef Šural (Q1563415, 27 languages): Alanyaspor
+- Josh Magennis (Q3185990, 27 languages): Aberdeen, Kilmarnock, ST Mirren
+- Carlos Alberto Peña (Q5041702, 27 languages): Rangers
+- Michael Ngadeu-Ngadjui (Q22007162, 27 languages): Gent
+- Semih Kaya (Q1366105, 27 languages): Galatasaray, Gaziantepspor, Yeni Malatyaspor
+- Marco Rojas (Q1851874, 27 languages): Heerenveen
+- David Pavelka (Q5238456, 27 languages): Kasımpaşa
+- Oleksandr Karavayev (Q7086249, 27 languages): Fenerbahçe
+- Patrik Hrošovský (Q7147912, 27 languages): Genk
+- Ahmet Çalık (Q13407931, 27 languages): Galatasaray, Gençlerbirliği S.K., Konyaspor
+- Shehu Abdullahi (Q15901384, 27 languages): Bursaspor, U. Madeira
+- John Souttar (Q3238952, 27 languages): Dundee Utd, Heart Of Midlothian, Rangers
+- Hayao Kawabe (Q15401982, 27 languages): Standard Liege
+- Vyacheslav Karavayev (Q16661570, 27 languages): Vitesse
+- Takahiro Sekine (Q17160280, 27 languages): St. Truiden
+- Lawrence Shankland (Q18331623, 27 languages): Aberdeen, Beerschot VA, Dundee Utd, Heart Of Midlothian, Rangers
+- Cherif Ndiaye (Q28811942, 27 languages): Adana Demirspor, Göztepe, SK Beveren, Samsunspor
+- Abdelhak Nouri (Q19655019, 27 languages): Ajax
+- Mahir Emreli (Q24036675, 27 languages): Konyaspor
+- Anthony Ralston (Q24073962, 27 languages): Celtic, ST Johnstone
+- Takuma Ominami (Q24865939, 27 languages): OH Leuven
+- Reo Hatate (Q55541843, 27 languages): Celtic
+- Mohammad Mohebi (Q65515898, 27 languages): Santa Clara
+- Kevin Pina (Q108395046, 27 languages): Chaves
+- Nathaniel Atkinson (Q45228539, 27 languages): Heart Of Midlothian
+- Mohanad Ali (Q45935415, 27 languages): Portimonense
+- Sphephelo Sithole (Q104530871, 27 languages): Belenenses, GIL Vicente, Tondela
+- Lassina Traoré (Q47015355, 27 languages): Ajax
+- Taishi Brandon Nozawa (Q64747450, 27 languages): Antwerp
+- Jordan Bos (Q109768459, 27 languages): Feyenoord, KVC Westerlo
+- Oscar Gloukh (Q111588237, 27 languages): Ajax
+- Relebohile Mofokeng (Q119413564, 27 languages): Union St. Gilloise
+- Esmir Bajraktarević (Q108518721, 27 languages): PSV Eindhoven
+- Gert Verheyen (Q981579, 26 languages): Club Brugge KV
+- Tümer Metin (Q362534, 26 languages): Beşiktaş, Fenerbahçe
+- Mbo Mpenza (Q470246, 26 languages): Anderlecht
+- Adalto Batista da Silva (Q718871, 26 languages): Vitoria Setubal
+- Raio Piiroja (Q375622, 26 languages): Vitesse
+- Adekanmi Olufadé (Q380365, 26 languages): Gent
+- Lucian Sănmărtean (Q1873272, 26 languages): Utrecht
+- Giorgos Fotakis (Q223312, 26 languages): Kilmarnock
+- Michael Silberbauer (Q314360, 26 languages): Utrecht
+- Chris Killen (Q356038, 26 languages): Celtic, Hibernian
+- Alan Mannus (Q1759443, 26 languages): ST Johnstone
+- Tolga Zengin (Q277568, 26 languages): Beşiktaş, Trabzonspor
+- Alberto Rodriguez (Q552066, 26 languages): Rio Ave, SC Braga, Sporting CP
+- Randall Azofeifa (Q706582, 26 languages): Gent, Gençlerbirliği S.K., Kayseri Erciyesspor
+- Rafael Marques (Q1339366, 26 languages): Manisaspor, Samsunspor
+- Francisco Sandaza (Q3751043, 26 languages): Dundee, ST Johnstone
+- Kenneth Vermeer (Q128905, 26 languages): Ajax, Club Brugge KV, Feyenoord, Willem II
+- Pär Hansson (Q439324, 26 languages): Feyenoord
+- Nicklas Pedersen (Q265331, 26 languages): Emmen, Gent, Groningen, KV Mechelen, Oostende
+- Edgar Manucharyan (Q471357, 26 languages): Ajax
+- Gevorg Ghazaryan (Q959978, 26 languages): Chaves, Maritimo
+- Alireza Haghighi (Q2612247, 26 languages): Maritimo, Penafiel
+- Omid Ebrahimi (Q7090171, 26 languages): AS Eupen
+- Owain Fôn Williams (Q7114242, 26 languages): Hamilton Academical, Inverness CT
+- Giuliano (Q713886, 26 languages): Başakşehir, Fenerbahçe
+- Ryan McGowan (Q866723, 26 languages): Dundee, Dundee Utd, Heart Of Midlothian, Livingston, ST Johnstone
+- Godfrey Oboabona (Q3177363, 26 languages): Rizespor
+- Viðar Örn Kjartansson (Q16761684, 26 languages): Yeni Malatyaspor
+- Ricardo van Rhijn (Q126104, 26 languages): AZ Alkmaar, Ajax, Club Brugge KV, Emmen, Heerenveen
+- Britt Assombalonga (Q4971532, 26 languages): Adana Demirspor, Antalyaspor
+- Moussa Marega (Q19754212, 26 languages): FC Porto, Maritimo, Vitória SC
+- Naoki Maeda (Q251506, 26 languages): Utrecht
+- Anastasios Bakasetas (Q2845537, 26 languages): Alanyaspor, Trabzonspor
+- Barnabás Bese (Q4861379, 26 languages): OH Leuven
+- Yūta Toyokawa (Q11633659, 26 languages): AS Eupen
+- Jamiro Monteiro (Q23541080, 26 languages): Cambuur, Gaziantep FK, Heracles, NEC Nijmegen, PEC Zwolle
+- Sam Adekugbe (Q16146319, 26 languages): Galatasaray, Hatayspor
+- Ali Gholizadeh (Q17859780, 26 languages): Charleroi, Kasımpaşa
+- Aaron Boupendza (Q22162696, 26 languages): Hatayspor
+- Lyndon Dykes (Q26405109, 26 languages): Livingston
+- Amir Hadžiahmetović (Q22833412, 26 languages): Beşiktaş, Konyaspor, Rizespor
+- Ryotaro Ito (Q24867094, 26 languages): St. Truiden
+- Gerardo Arteaga (Q27119679, 26 languages): Genk
+- Alexandru Cicâldău (Q27107072, 26 languages): Galatasaray, Konyaspor
+- Owen Wijndal (Q28753836, 26 languages): AZ Alkmaar, Ajax, Antwerp
+- Matthew Smith (Q55421655, 26 languages): ST Johnstone
+- Róbert Boženík (Q55819815, 26 languages): Boavista, Feyenoord
+- Gustaf Lagerbielke (Q107316383, 26 languages): Celtic, SC Braga, Twente
+- Nico Van Kerckhoven (Q1339912, 25 languages): KVC Westerlo
+- Eddy Bosnar (Q264756, 25 languages): Heracles
+- Martin Petráš (Q370546, 25 languages): Heart Of Midlothian
+- Aleksander Šeliga (Q361058, 25 languages): Sparta Rotterdam
+- Hugo Alcântara (Q927135, 25 languages): Academica, Belenenses
+- Thomas Buffel (Q175084, 25 languages): Genk, Zulte Waregem
+- Mauro Rosales (Q359671, 25 languages): Ajax
+- Rory Fallon (Q439949, 25 languages): Aberdeen, ST Johnstone
+- Alessandro Nunes (Q718960, 25 languages): Lierse
+- Nashat Akram (Q443185, 25 languages): Twente
+- Emre Güngör (Q441580, 25 languages): Ankaragücü, Antalyaspor, Eskişehirspor, Galatasaray, Gaziantepspor, Kardemir Karabukspor
+- Carlos Alexandre Souza Silva (Q180959, 25 languages): Pacos Ferreira, SC Braga, União de Leiria
+- Elvedin Džinić (Q441316, 25 languages): Charleroi
+- Ari (Q654041, 25 languages): AZ Alkmaar
+- Onur Kıvrak (Q1372826, 25 languages): Trabzonspor
+- Syarhey Kislyak (Q2570259, 25 languages): Gaziantepspor
+- Volkan Babacan (Q2037568, 25 languages): Başakşehir, Fenerbahçe, Kayserispor, Manisaspor
+- Renan Bressan (Q2752693, 25 languages): Chaves, Rio Ave
+- Kayke Rodrigues (Q2451450, 25 languages): Nacional
+- Tobias Sana (Q128859, 25 languages): Ajax
+- Anderson Carvalho (Q335916, 25 languages): Boavista, Santa Clara
+- Jonathan Reis (Q524712, 25 languages): PSV Eindhoven, Vitesse
+- Anel Hadžić (Q528973, 25 languages): Eskişehirspor
+- Roman Bezus (Q667129, 25 languages): Gent, St. Truiden
+- Silviu Lung (Q980747, 25 languages): Kayserispor
+- Marwan Mohsen (Q729896, 25 languages): GIL Vicente
+- Henri Anier (Q782162, 25 languages): Dundee Utd, Inverness CT, Motherwell
+- Serhiy Rybalka (Q2485012, 25 languages): Sivasspor
+- Lee Hodson (Q10715, 25 languages): Hamilton Academical, Kilmarnock, Rangers, ST Mirren
+- Yoshiaki Takagi (Q795377, 25 languages): Utrecht
+- Yuji Ono (Q2011445, 25 languages): St. Truiden, Standard Liege
+- Tino-Sven Sušić (Q2913173, 25 languages): Genk, VVV Venlo
+- Martin Linnes (Q3431011, 25 languages): Galatasaray
+- Yevhen Makarenko (Q4275272, 25 languages): Anderlecht, Kortrijk
+- Abdoulaye Seck (Q17494543, 25 languages): Antwerp
+- Lucas Andersen (Q129025, 25 languages): Ajax, Willem II
+- Srđan Mijailović (Q2479639, 25 languages): Kayserispor
+- Albert Rusnák (Q15635801, 25 languages): Cambuur, Groningen
+- Abdiel Arroyo (Q20675902, 25 languages): Santa Clara
+- George Williams (Q5546374, 25 languages): ST Johnstone
+- Nikki Havenaar (Q10860948, 25 languages): Union St. Gilloise
+- Lasha Dvali (Q12866141, 25 languages): Kasımpaşa
+- Gervane Kastaneer (Q14517123, 25 languages): ADO Den Haag, NAC Breda, PEC Zwolle
+- Kō Matsubara (Q21282518, 25 languages): St. Truiden
+- Oleksandr Zubkov (Q24085024, 25 languages): Trabzonspor
+- Payam Niazmand (Q43374160, 25 languages): Portimonense
+- Gustaf Nilsson (Q18011169, 25 languages): Club Brugge KV, Union St. Gilloise
+- Laros Duarte (Q20676495, 25 languages): Groningen, Sparta Rotterdam
+- Ryotaro Meshino (Q27151313, 25 languages): Estoril, Heart Of Midlothian, Rio Ave
+- Fashion Sakala (Q28873084, 25 languages): Oostende, Rangers
+- Kye Rowles (Q28839990, 25 languages): Heart Of Midlothian
+- Cameron Devlin (Q57017726, 25 languages): Heart Of Midlothian, Rangers
+- Zaidu Sanusi (Q67616315, 25 languages): FC Porto, Santa Clara
+- Jesús Ferreira (Q30120712, 25 languages): Chaves
+- Armando Obispo (Q27514541, 25 languages): PSV Eindhoven, Vitesse
+- César Huerta (Q50820392, 25 languages): Anderlecht
+- Michael Woud (Q54862548, 25 languages): Willem II
+- Kevin Csoboth (Q64745050, 25 languages): Gençlerbirliği S.K.
+- Leo Brian Kokubo (Q61058085, 25 languages): St. Truiden
+- Ryōtarō Araki (Q86061850, 25 languages): St. Truiden
+- Strahinja Eraković (Q81187581, 25 languages): Samsunspor
+- Shunsuke Mito (Q105258272, 25 languages): Sparta Rotterdam
+- Marcos Leonardo (Q98534760, 25 languages): Ajax, Benfica
+- Alan Minda (Q116054089, 25 languages): Cercle Brugge
+- Jovan Mijatović (Q114162918, 25 languages): OH Leuven
+- Pär Zetterberg (Q503270, 24 languages): Anderlecht
+- Ronald Waterreus (Q374838, 24 languages): Rangers
+- Ergün Penbe (Q729999, 24 languages): Galatasaray, Gaziantepspor
+- Hamidou (Q381182, 24 languages): Denizlispor, Kayserispor
+- Tomislav Butina (Q468876, 24 languages): Club Brugge KV
+- Emre Aşık (Q463358, 24 languages): Ankaraspor, Galatasaray
+- Takis Fyssas (Q536160, 24 languages): Heart Of Midlothian
+- Rui Jorge (Q955237, 24 languages): Belenenses
+- Suad Fileković (Q553524, 24 languages): Excelsior
+- Fatih Akyel (Q614470, 24 languages): Gençlerbirliği S.K., Kasımpaşa, Kocaelispor, Trabzonspor
+- Geovanni Deiberson Maurício (Q250962, 24 languages): Benfica
+- Daré Nibombé (Q724632, 24 languages): Mons
+- François Sterchele (Q469593, 24 languages): Charleroi, Germinal Beerschot
+- Uğur Boral (Q2505360, 24 languages): Beşiktaş, Fenerbahçe, Gençlerbirliği S.K., Samsunspor
+- Dušan Perniš (Q456807, 24 languages): Dundee, Dundee Utd
+- Luís Alberto (Q465023, 24 languages): Chaves, Nacional, SC Braga, Tondela
+- Sherif Ekramy (Q721206, 24 languages): Feyenoord
+- Mateus Galiano da Costa (Q725439, 24 languages): Arouca, Boavista, Nacional
+- Saulius Mikoliūnas (Q982988, 24 languages): Heart Of Midlothian
+- Viktor Elm (Q170051, 24 languages): AZ Alkmaar, Heerenveen
+- Haminu Draman (Q463054, 24 languages): GIL Vicente
+- André Schembri (Q522722, 24 languages): Boavista
+- Rodrigo Tiuí (Q2975841, 24 languages): Sporting CP
+- Ruud Vormer (Q195985, 24 languages): AZ Alkmaar, Club Brugge KV, Feyenoord, Roda, Zulte Waregem
+- Rahim Ayew (Q439635, 24 languages): Lierse
+- Maicon Pereira Roque (Q560329, 24 languages): FC Porto, Galatasaray, Nacional
+- Jordy Buijs (Q645023, 24 languages): De Graafschap, Heerenveen, NAC Breda, Roda
+- Renato Carlos Martins Júnior (Q888032, 24 languages): Portimonense, Sporting CP
+- Ibrahim Šehić (Q1280175, 24 languages): Erzurumspor FK, Konyaspor, Mersin Talimyurdu SK
+- Junior Dutra (Q2153488, 24 languages): Lokeren
+- Erik Berg (Q3369754, 24 languages): Gent
+- Erwin Mulder (Q195971, 24 languages): Feyenoord, GO Ahead Eagles, Heerenveen
+- Derick Ogbu (Q387651, 24 languages): OH Leuven
+- Luiz Marcelo Morais dos Reis (Q518810, 24 languages): Olhanense
+- Dentinho (Q514577, 24 languages): Beşiktaş
+- Michael Uchebo (Q736457, 24 languages): Boavista, Cercle Brugge, VVV Venlo
+- Sammy Ndjock (Q1574987, 24 languages): Antalyaspor
+- Juwon Oshaniwa (Q3078601, 24 languages): Heart Of Midlothian
+- Cauê Cecilio da Silva (Q3663845, 24 languages): Belenenses, Leixões, Moreirense, Olhanense
+- Tornike Okriashvili (Q192198, 24 languages): Eskişehirspor, Genk
+- Zé Luís (Q387172, 24 languages): AVS, FC Porto, Farense, GIL Vicente, Hatayspor, SC Braga
+- Matej Delač (Q256604, 24 languages): Royal Excel Mouscron
+- Henrik Ojamaa (Q956338, 24 languages): Dundee, GO Ahead Eagles, Motherwell
+- Pylyp Budkivskiy (Q2598340, 24 languages): Kortrijk
+- Maurício Antônio (Q18358167, 24 languages): Maritimo, Portimonense
+- Miguel Araujo (Q3084025, 24 languages): Emmen
+- Frank Acheampong (Q2944662, 24 languages): Anderlecht
+- Ryan Thomas (Q3943100, 24 languages): PEC Zwolle, PSV Eindhoven
+- Jure Balkovec (Q3811381, 24 languages): Alanyaspor, Fatih Karagümrük
+- Ali Alipour (Q4724643, 24 languages): GIL Vicente, Maritimo
+- Simon Tibbling (Q5245090, 24 languages): Emmen, Groningen
+- Michael Krmenčík (Q10522692, 24 languages): Club Brugge KV
+- Ghailene Chaalali (Q21528688, 24 languages): Yeni Malatyaspor
+- Jorrit Hendrix (Q14454191, 24 languages): Feyenoord, PSV Eindhoven
+- Jason Cummings (Q16029852, 24 languages): Dundee, Hibernian, Rangers
+- Karim Hafez (Q18225149, 24 languages): Başakşehir, Kasımpaşa, Lierse, Yeni Malatyaspor
+- Zizo (Q17429290, 24 languages): Lierse, Moreirense, Nacional
+- Dion Cools (Q18426129, 24 languages): Club Brugge KV, Zulte Waregem
+- Umut Meraş (Q23063266, 24 languages): Amed, Beşiktaş, Bursaspor, Eyüpspor
+- Takahiro Kunimoto (Q21994761, 24 languages): Casa Pia
+- Boureima Hassane Bandé (Q26509266, 24 languages): KV Mechelen
+- Greg Taylor (Q24688832, 24 languages): Celtic, Kilmarnock
+- Keanu Baccus (Q28101923, 24 languages): ST Mirren
+- Shayne Pattynama (Q40854293, 24 languages): AS Eupen
+- Seiya Maikuma (Q85584053, 24 languages): AZ Alkmaar
+- Shion Honma (Q39126822, 24 languages): Club Brugge KV
+- Haruya Fujii (Q55177766, 24 languages): Kortrijk
+- Diego Palacios (Q56249856, 24 languages): Willem II
+- José Cifuentes (Q60842113, 24 languages): Rangers
+- İsmail Yüksek (Q97320541, 24 languages): Fenerbahçe
+- Abdul Manaf Nurudeen (Q107391474, 24 languages): AS Eupen
+- Omar Rekik (Q96678415, 24 languages): Sparta Rotterdam
+- Andri Guðjohnsen (Q96036411, 24 languages): Gent
+- Hussein Ali (Q85767808, 24 languages): Heerenveen
+- Lee Han-beom (Q106779330, 24 languages): Club Brugge KV
+- Besfort Zeneli (Q113952820, 24 languages): Union St. Gilloise
+- Kacper Kozłowski (Q65973532, 24 languages): Gaziantep FK, Union St. Gilloise, Vitesse
+- Joel Ordóñez (Q113390994, 24 languages): Club Brugge KV
+- Justin Hubner (Q116046046, 24 languages): Fortuna Sittard
+- Tayfur Havutçu (Q1394807, 23 languages): Beşiktaş
+- Arno van Zwam (Q2051929, 23 languages): NAC Breda
+- Ömer Çatkıç (Q297526, 23 languages): Antalyaspor, Bursaspor, Gaziantepspor, Gençlerbirliği S.K.
+- Jackie McNamara (Q461705, 23 languages): Falkirk
+- Riadh Bouazizi (Q725781, 23 languages): Erciyesspor
+- Gaëtan Englebert (Q200604, 23 languages): Club Brugge KV
+- Maksim Romaschenko (Q266461, 23 languages): Bursaspor
+- Stanislav Vlček (Q372867, 23 languages): Anderlecht
+- Hannu Tihinen (Q444171, 23 languages): Anderlecht
+- Derlei (Q703983, 23 languages): Benfica, Sporting CP
+- Ayhan Akman (Q448297, 23 languages): Galatasaray
+- Arkadiusz Radomski (Q472314, 23 languages): NEC Nijmegen
+- Kuami Agboh (Q675802, 23 languages): SK Beveren
+- Tomo Šokota (Q721546, 23 languages): FC Porto, Lokeren
+- Washington Luiz Mascarenhas Silva (Q1254334, 23 languages): Konyaspor
+- Harison da Silva Nery (Q887989, 23 languages): União de Leiria
+- Mantorras (Q464815, 23 languages): Benfica
+- Edu Dracena (Q559474, 23 languages): Fenerbahçe
+- Boy Waterman (Q11950, 23 languages): ADO Den Haag, AZ Alkmaar, De Graafschap, Heerenveen, Kardemir Karabukspor, PSV Eindhoven
+- Edno (Q43971, 23 languages): Moreirense
+- Scott McDonald (Q454205, 23 languages): Celtic, Motherwell
+- Lima (Q922118, 23 languages): Belenenses, Benfica, SC Braga
+- Matheus Leite Nascimento (Q923774, 23 languages): Beira-Mar, SC Braga
+- Luís Augusto (Q2093124, 23 languages): SK Beveren
+- Jorge Claros (Q43953, 23 languages): Hibernian
+- Michael Eneramo (Q553975, 23 languages): Başakşehir, Beşiktaş, Kardemir Karabukspor, Sivasspor
+- Alcides Araújo Alves (Q460029, 23 languages): Benfica, PSV Eindhoven
+- Shikabala (Q1850464, 23 languages): Sporting CP
+- Élton Rodrigues Brandão (Q2507087, 23 languages): SC Braga
+- Carlos Eduardo Marques (Q372643, 23 languages): Nacional
+- Veli Kavlak (Q472508, 23 languages): Beşiktaş
+- Emir Kujović (Q550939, 23 languages): Elazığspor, Gent, Kayserispor
+- Djalma Campos (Q552823, 23 languages): Alanyaspor, FC Porto, Farense, Gençlerbirliği S.K., Kasımpaşa, Konyaspor, Maritimo
+- Stopira (Q918049, 23 languages): Feirense
+- Harmeet Singh (Q210955, 23 languages): Feyenoord
+- Arvydas Novikovas (Q717583, 23 languages): Erzurumspor FK, Heart Of Midlothian, ST Johnstone
+- Sofiane Hanni (Q1718258, 23 languages): Anderlecht, KV Mechelen
+- Nathan Júnior (Q2016547, 23 languages): Tondela
+- Stéphane Badji (Q2395878, 23 languages): Anderlecht, Başakşehir, Bursaspor, Kayserispor
+- Junior Kabananga (Q2071967, 23 languages): Anderlecht, Beerschot, Cercle Brugge
+- Fabrício dos Santos Messias (Q5428255, 23 languages): Portimonense
+- Filip Novák (Q5448507, 23 languages): Fenerbahçe, Trabzonspor
+- Anice Badri (Q17442694, 23 languages): Royal Excel Mouscron
+- Mattias Johansson (Q152804, 23 languages): AZ Alkmaar, Gençlerbirliği S.K.
+- Jody Lukoki (Q83648, 23 languages): Ajax, Cambuur, PEC Zwolle, Yeni Malatyaspor
+- Juan Agudelo (Q655690, 23 languages): Utrecht
+- Uche Nwofor (Q862977, 23 languages): Boavista, Heerenveen, Lierse, VVV Venlo
+- Nikos Karelis (Q3341850, 23 languages): ADO Den Haag, Genk
+- Marwane Saâdane (Q21622757, 23 languages): Rizespor
+- Kelvin Mateus de Oliveira (Q1738411, 23 languages): FC Porto, Rio Ave
+- Aleksandar Čavrić (Q4714901, 23 languages): Genk
+- Ali Karimi (Q4724937, 23 languages): Kayserispor
+- Sam Larsson (Q5938668, 23 languages): Antalyaspor, Fatih Karagümrük, Feyenoord, Heerenveen
+- Matej Mitrović (Q7001945, 23 languages): Beşiktaş, Club Brugge KV
+- Juriën Gaari (Q32666318, 23 languages): Waalwijk
+- Ben Davies (Q4885508, 23 languages): Rangers
+- Danilo Pantić (Q15614948, 23 languages): Excelsior, Vitesse
+- Kylian Hazard (Q15877618, 23 languages): Cercle Brugge, Zulte Waregem
+- Tomáš Chorý (Q17037384, 23 languages): Zulte Waregem
+- Daniel Avramovski (Q17279827, 23 languages): Kayserispor
+- Lewis Morgan (Q18619421, 23 languages): Celtic, ST Mirren
+- Lucas Veríssimo (Q22703917, 23 languages): Benfica
+- Otabek Shukurov (Q26209536, 23 languages): Fatih Karagümrük, Kayserispor
+- Alex Gersbach (Q17505105, 23 languages): NAC Breda
+- Bohdan Mykhaylychenko (Q19977298, 23 languages): Anderlecht
+- Darius Olaru (Q28673482, 23 languages): Union St. Gilloise
+- Jordy Caicedo (Q30346214, 23 languages): Sivasspor
+- Samuel Oum Gouet (Q38199356, 23 languages): KV Mechelen
+- Alfie Jones (Q56222105, 23 languages): ST Mirren
+- Ramiz Zerrouki (Q73149048, 23 languages): Feyenoord, Twente
+- Daichi Hayashi (Q66828592, 23 languages): St. Truiden
+- Jerome Opoku (Q67905022, 23 languages): Arouca, Başakşehir
+- Carlos Cuesta (Q26838147, 23 languages): Galatasaray, Genk
+- Takuya Ogiwara (Q47581522, 23 languages): OH Leuven
+- Elias Achouri (Q64740426, 23 languages): Estoril
+- Mohamed Ihattaren (Q61033619, 23 languages): Ajax, Fortuna Sittard, PSV Eindhoven, Waalwijk
+- Liel Abada (Q106096041, 23 languages): Celtic
+- Yang Hyun-jun (Q113127167, 23 languages): Celtic
+- Samed Baždar (Q107284545, 23 languages): St. Truiden
+- Russell Latapy (Q185693, 22 languages): Falkirk
+- Tony Vidmar (Q201990, 22 languages): NAC Breda
+- Stefan Klos (Q704253, 22 languages): Rangers
+- Ermin Šiljak (Q928486, 22 languages): Excelsior
+- Tomasz Rząsa (Q1378853, 22 languages): ADO Den Haag
+- Mirosław Szymkowiak (Q543686, 22 languages): Trabzonspor
+- Daniel Zítka (Q463112, 22 languages): Anderlecht
+- Jonatan Johansson (Q523543, 22 languages): Hibernian
+- Alexandre Goulart (Q2238454, 22 languages): Nacional
+- Manuel Neira (Q1368816, 22 languages): Gaziantepspor
+- André Pinto (Q2256047, 22 languages): Maritimo, Nacional, Pacos Ferreira
+- Anđelko Đuričić (Q554820, 22 languages): União de Leiria
+- Elyaniv Barda (Q553972, 22 languages): Genk
+- Łukasz Szukała (Q384119, 22 languages): Ankaragücü, Ankaraspor
+- Iasmin Latovlevici (Q45038, 22 languages): Bursaspor, Galatasaray, Gençlerbirliği S.K., Kardemir Karabukspor
+- Oluwafemi Ajilore (Q249713, 22 languages): Groningen
+- Wout Brama (Q558476, 22 languages): PEC Zwolle, Twente, Utrecht
+- Lee Nguyen (Q677553, 22 languages): PSV Eindhoven
+- Denis Halilović (Q2214109, 22 languages): Willem II
+- Bruno Lopes (Q2927032, 22 languages): Estoril
+- Brayan Beckeles (Q4958539, 22 languages): Boavista
+- Fatos Bećiraj (Q167256, 22 languages): KV Mechelen
+- Dirk Marcellis (Q152823, 22 languages): AZ Alkmaar, NAC Breda, PEC Zwolle, PSV Eindhoven
+- Abdou Razack Traoré (Q308362, 22 languages): Gaziantepspor, Kardemir Karabukspor, Konyaspor, Sivasspor
+- Matías Ezequiel Suárez (Q514712, 22 languages): Anderlecht
+- Ivelin Popov (Q715541, 22 languages): Gaziantepspor
+- Liban Abdi (Q936054, 22 languages): Academica, Olhanense, Rizespor
+- Oleksandr Hladkyi (Q929006, 22 languages): Rizespor
+- Volkan Şen (Q787409, 22 languages): Bursaspor, Fenerbahçe, Konyaspor, Trabzonspor
+- Isaac Promise (Q932539, 22 languages): Antalyaspor, Balıkesirspor, Gençlerbirliği S.K., Kardemir Karabukspor, Manisaspor, Trabzonspor
+- Vagif Javadov (Q280329, 22 languages): Twente
+- Arnaud Sutchuin (Q795144, 22 languages): Akhisarspor, Brussels, Dundee Utd, Heart Of Midlothian, Roda
+- Astrit Ajdarević (Q751101, 22 languages): Standard Liege
+- David Wotherspoon (Q765622, 22 languages): Hibernian, ST Johnstone
+- Mario Martínez (Q1367612, 22 languages): Anderlecht
+- Josef de Souza (Q1524118, 22 languages): Başakşehir, Beşiktaş, FC Porto, Fenerbahçe
+- Harun Tekin (Q1587824, 22 languages): Bursaspor, Fenerbahçe, Kasımpaşa
+- André Martins (Q2777891, 22 languages): Sporting CP
+- Reuben Gabriel (Q3177131, 22 languages): Boavista, Kilmarnock, SK Beveren
+- André André (Q4759899, 22 languages): FC Porto, Vitória SC
+- Herolind Shala (Q139545, 22 languages): Kasımpaşa
+- Victor Pálsson (Q195403, 22 languages): AS Eupen, Hibernian, NEC Nijmegen
+- Emin Mahmudov (Q1156080, 22 languages): Boavista
+- Alexander Scholz (Q1146623, 22 languages): Club Brugge KV, Lokeren, Standard Liege
+- Ryan Jack (Q2161836, 22 languages): Aberdeen, Rangers
+- Nir Bitton (Q2896026, 22 languages): Celtic
+- Wellington Nem (Q2607107, 22 languages): Arouca
+- Fredrik Gulbrandsen (Q3431079, 22 languages): Adana Demirspor, Başakşehir
+- Manoel Afonso Júnior (Q5945315, 22 languages): Academica
+- Renê Santos (Q7312941, 22 languages): Maritimo
+- Stephen O'Donnell (Q7610116, 22 languages): Kilmarnock, Motherwell, Partick
+- Filip Starzyński (Q11698058, 22 languages): Lokeren
+- James Lawrence (Q10547424, 22 languages): Almere City FC, Anderlecht
+- Fredrik Midtsjø (Q3379641, 22 languages): AZ Alkmaar, Eyüpspor, Galatasaray, Pendikspor
+- Edmilson Junior (Q1957458, 22 languages): St. Truiden, Standard Liege
+- Dimitris Pelkas (Q5277658, 22 languages): Başakşehir, Fenerbahçe, Vitoria Setubal
+- Mikel Agu (Q10329962, 22 languages): Bursaspor, Club Brugge KV, FC Porto, Vitoria Setubal, Vitória SC
+- Tobias Figueiredo (Q7811626, 22 languages): Nacional, Sporting CP
+- Giorgos Giakoumakis (Q20090771, 22 languages): Celtic, VVV Venlo
+- Douglas Tanque (Q21282535, 22 languages): Pacos Ferreira, Samsunspor
+- Seny Dieng (Q56222134, 22 languages): Dundee
+- Aminu Umar (Q13577498, 22 languages): Ankaraspor, Rizespor
+- Ramil Sheydayev (Q15061161, 22 languages): Trabzonspor
+- Alfredo Morelos (Q16301176, 22 languages): Rangers
+- Smail Prevljak (Q17517329, 22 languages): AS Eupen
+- Diney (Q18637312, 22 languages): Maritimo
+- Aaron Tshibola (Q18128872, 22 languages): Aves, Kilmarnock, SK Beveren
+- Gelson Dala (Q20676721, 22 languages): Antalyaspor, Rio Ave, Sporting CP
+- Elosman Euller Silva Cavalcanti (Q20631022, 22 languages): Chaves
+- Frantzdy Pierrot (Q55820193, 22 languages): Rizespor, Royal Excel Mouscron
+- Diego Rossi (Q16301971, 22 languages): Fenerbahçe
+- Zhang Yuning (Q21057329, 22 languages): ADO Den Haag, Vitesse
+- Atsuki Ito (Q105258332, 22 languages): Gent
+- Sekou Koita (Q22278661, 22 languages): Gençlerbirliği S.K.
+- Marcos López (Q56169455, 22 languages): Feyenoord
+- Ayumu Ohata (Q85585129, 22 languages): OH Leuven
+- Fuki Yamada (Q89449098, 22 languages): Nacional
+- Hélio Varela (Q121907216, 22 languages): Gent, Portimonense
+- Anis Hadj Moussa (Q121946144, 22 languages): Feyenoord, Vitesse
+- Ahmetcan Kaplan (Q99524444, 22 languages): Ajax, NEC Nijmegen, Trabzonspor
+- Garang Kuol (Q110615336, 22 languages): FC Volendam, Heart Of Midlothian
+- Deniz Gül (Q123174990, 22 languages): FC Porto, Galatasaray
+- Victor Froholdt (Q123349034, 22 languages): FC Porto
+- Yves Vanderhaeghe (Q934797, 21 languages): Anderlecht, KSV Roeselare
+- Joonas Kolkka (Q522986, 21 languages): ADO Den Haag, Feyenoord, NAC Breda
+- Michael Petkovic (Q371243, 21 languages): Sivasspor
+- Fatih Tekke (Q559158, 21 languages): Ankaragücü, Trabzonspor
+- Deivid de Souza (Q508316, 21 languages): Fenerbahçe, Sporting CP
+- Stjepan Jukić (Q1064763, 21 languages): Lokeren
+- Edson Araújo (Q2255298, 21 languages): Sivasspor
+- Anis Boussaïdi (Q221789, 21 languages): KV Mechelen
+- Stephen McManus (Q370953, 21 languages): Celtic, Motherwell
+- Theo Janssen (Q705169, 21 languages): Ajax, Twente, Vitesse
+- Olivier Deschacht (Q786087, 21 languages): Anderlecht, Lokeren, Zulte Waregem
+- Abubakari Yakubu (Q2620543, 21 languages): Vitesse
+- Miljan Mrdaković (Q2565247, 21 languages): Vitória SC
+- Maarten Martens (Q170080, 21 languages): AZ Alkmaar, Cercle Brugge, Waalwijk
+- Gonzalo García García (Q259002, 21 languages): Groningen, Heerenveen, Heracles, VVV Venlo
+- Éder Ceccon (Q745370, 21 languages): Konyaspor
+- Kris Commons (Q745056, 21 languages): Celtic
+- Willian Xavier Barbosa (Q2256315, 21 languages): Kortrijk
+- Senharib Malki (Q4416397, 21 languages): Germinal Beerschot, KSV Roeselare, Kasımpaşa, Lokeren, Roda
+- Tarmo Kink (Q584576, 21 languages): Inverness CT
+- Bobô (Q723919, 21 languages): Alanyaspor, Kayserispor
+- Sekou Cissé (Q459070, 21 languages): Feyenoord, Genk, Roda
+- Wánderson (Q979503, 21 languages): Alanyaspor
+- Charlie Mulgrew (Q933643, 21 languages): Aberdeen, Celtic, Dundee Utd
+- Johan Dahlin (Q1372325, 21 languages): Gençlerbirliği S.K.
+- Jardel Nivaldo Vieira (Q1188407, 21 languages): Benfica, Olhanense
+- Juliano Mineiro (Q3189132, 21 languages): Nacional
+- Sébastien Siani (Q3427544, 21 languages): Antwerp, Oostende, St. Truiden
+- Marcelo Toscano (Q6756642, 21 languages): Vitória SC
+- Yu Hai (Q28801, 21 languages): Vitesse
+- Jeremy Bokila (Q211363, 21 languages): Akhisarspor, Eskişehirspor, Livingston, Willem II, Zulte Waregem
+- Edin Cocalić (Q261048, 21 languages): Akhisarspor, KV Mechelen
+- Ezechiel N'Douassel (Q510225, 21 languages): Konyaspor
+- Mitchell Donald (Q795450, 21 languages): Ajax, Erzurumspor FK, Roda, Willem II, Yeni Malatyaspor
+- Fredy Montero (Q970801, 21 languages): Sporting CP
+- Arnór Smárason (Q2423179, 21 languages): Heerenveen
+- Dean Furman (Q3655782, 21 languages): Rangers
+- Celso Ortiz (Q182308, 21 languages): AZ Alkmaar
+- Jelle Vossen (Q557965, 21 languages): Cercle Brugge, Club Brugge KV, Genk, Zulte Waregem
+- David Addy (Q617542, 21 languages): Academica, FC Porto, SK Beveren, Vitória SC
+- Hasan Ali Kaldırım (Q1588094, 21 languages): Ankaragücü, Başakşehir, Fenerbahçe, Kayserispor
+- Josué Pesqueira (Q2645254, 21 languages): Akhisarspor, Ankaraspor, Bursaspor, FC Porto, Galatasaray, Pacos Ferreira, SC Braga, VVV Venlo
+- Şener Özbayraklı (Q2810222, 21 languages): Başakşehir, Bursaspor, Fenerbahçe, Galatasaray
+- Adama Traoré (Q4680091, 21 languages): Göztepe, Vitória SC
+- Aymen Tahar (Q4831487, 21 languages): Boavista
+- Mathias Pogba (Q6787142, 21 languages): Partick, Sparta Rotterdam
+- Marko Šćepović (Q377692, 21 languages): Rizespor, Royal Excel Mouscron
+- Simon Thern (Q1342780, 21 languages): Heerenveen
+- Erik Sviatchenko (Q972265, 21 languages): Celtic
+- Serdar Dursun (Q1263511, 21 languages): Alanyaspor, Eskişehirspor, Fatih Karagümrük, Fenerbahçe, Gaziantep FK, Kocaelispor
+- Willian Arão (Q2035459, 21 languages): Fenerbahçe
+- Gregory Mertens (Q2018066, 21 languages): Cercle Brugge, Lokeren
+- Malick Evouna (Q15614928, 21 languages): Konyaspor, Santa Clara
+- Sardor Rashidov (Q16234158, 21 languages): Nacional
+- Sebastian Holmén (Q15742572, 21 languages): Rizespor, Willem II
+- Valeri Qazaishvili (Q889404, 21 languages): Vitesse
+- Jonas Svensson (Q530518, 21 languages): AZ Alkmaar, Adana Demirspor, Beşiktaş
+- Terry Antonis (Q3984798, 21 languages): VVV Venlo
+- Ryan McLaughlin (Q15984979, 21 languages): Aberdeen
+- Peter Žulj (Q16854449, 21 languages): Anderlecht, Başakşehir, Göztepe
+- Ángelo Sagal (Q16651873, 21 languages): Denizlispor, Gaziantep FK
+- Alexander Jeremejeff (Q16633101, 21 languages): Twente
+- Cristian Borja (Q21710667, 21 languages): Alanyaspor, SC Braga, Sporting CP
+- Vasilis Barkas (Q24572676, 21 languages): Celtic, Utrecht
+- Saba Lobzhanidze (Q29575639, 21 languages): Ankaragücü, Fatih Karagümrük, Hatayspor
+- Willy Semedo (Q44821118, 21 languages): Charleroi
+- Taylan Antalyalı (Q2397796, 21 languages): Ankaragücü, Bodrum FK, Erzurumspor FK, Galatasaray, Gençlerbirliği S.K., Rizespor, Samsunspor
+- Sergio Peña (Q6125576, 21 languages): Emmen, Tondela
+- Ryan Gauld (Q7384085, 21 languages): Aves, Dundee Utd, Farense, Hibernian, Sporting CP, Vitoria Setubal
+- Peter Olayinka (Q17484468, 21 languages): Zulte Waregem
+- Bart Ramselaar (Q19757937, 21 languages): PSV Eindhoven, Utrecht
+- Liam Kelly (Q27448075, 21 languages): Livingston, Motherwell, Rangers
+- Ryan Mmaee (Q19968602, 21 languages): SK Beveren, Standard Liege
+- Mattias Käit (Q22005719, 21 languages): Ross County
+- Mizuki Arai (Q24861150, 21 languages): GIL Vicente
+- Alfons Sampsted (Q30586199, 21 languages): GO Ahead Eagles, Twente
+- Pepê (Q54858384, 21 languages): FC Porto
+- Yusuke Matsuo (Q65271456, 21 languages): KVC Westerlo
+- Shuto Abe (Q64747270, 21 languages): RWDM
+- Masaki Watai (Q47582513, 21 languages): Boavista
+- Danilo Pereira da Silva (Q51159909, 21 languages): Ajax, Feyenoord, NEC Nijmegen, Rangers, Twente
+- Kasper Høgh (Q61864381, 21 languages): Celtic
+- Amir Hossein Hosseinzadeh (Q66735853, 21 languages): Charleroi
+- Allahyar Sayyadmanesh (Q47199479, 21 languages): Fenerbahçe, KVC Westerlo
+- Ernest Muçi (Q47510762, 21 languages): Beşiktaş, Trabzonspor
+- Yutaro Oda (Q64747735, 21 languages): Heart Of Midlothian
+- Moussa N'Diaye (Q64433049, 21 languages): Anderlecht
+- Rıdvan Yılmaz (Q63073360, 21 languages): Beşiktaş, Rangers
+- Gabriel Veron (Q75059692, 21 languages): FC Porto, Nacional
+- Gilson Benchimol (Q105939150, 21 languages): Estoril
+- Jesse Randall (Q118287620, 21 languages): Dundee Utd
+- Tyrese Noslin (Q134657698, 21 languages): Telstar
+- Anthony Valencia (Q101247266, 21 languages): Antwerp
+- Olwethu Makhanya (Q122207713, 21 languages): Rangers
+- Gianluca Prestianni (Q112128716, 21 languages): Benfica
+- Sverre Nypan (Q115106256, 21 languages): Lommel United
+- Findlay Curtis (Q131863254, 21 languages): Kilmarnock, Rangers
+- Rúnar Kristinsson (Q1330190, 20 languages): Lokeren
+- Paulo Santos (Q534687, 20 languages): Rio Ave, SC Braga
+- Franky Vandendriessche (Q1445379, 20 languages): Cercle Brugge
+- Simon Donnelly (Q537581, 20 languages): Dunfermline
+- Goran Bunjevčević (Q546825, 20 languages): ADO Den Haag
+- Sven Vermant (Q1339079, 20 languages): Club Brugge KV
+- Árni Gautur Arason (Q252278, 20 languages): Lierse
+- Dave van den Bergh (Q721872, 20 languages): Utrecht
+- Marvin Andrews (Q1284290, 20 languages): Rangers
+- Marcin Żewłakow (Q1335773, 20 languages): Excelsior
+- Abel Ferreira (Q318415, 20 languages): Sporting CP
+- Nuno Frechaut (Q949015, 20 languages): SC Braga
+- Ali Elkhattabi (Q2111299, 20 languages): RBC Roosendaal
+- Rodrigo Tabata (Q245852, 20 languages): Beşiktaş, Gaziantepspor
+- Bojan Isailović (Q552877, 20 languages): Gençlerbirliği S.K.
+- Ivan Bošnjak (Q708649, 20 languages): Genk
+- Matías Emilio Delgado (Q139156, 20 languages): Beşiktaş
+- Ruben Schaken (Q218786, 20 languages): ADO Den Haag, Feyenoord, VVV Venlo
+- Marius Žaliūkas (Q167225, 20 languages): Heart Of Midlothian
+- Leonardo Santiago (Q302704, 20 languages): Ajax, NAC Breda
+- Rasmus Lindgren (Q440904, 20 languages): Ajax, Groningen
+- Aco Stojkov (Q342011, 20 languages): La Louvière
+- Marco Airosa (Q682627, 20 languages): Nacional
+- Ronald Vargas (Q733040, 20 languages): Anderlecht, Balıkesirspor, Club Brugge KV, Oostende
+- Björn Vleminckx (Q715031, 20 languages): Club Brugge KV, Gençlerbirliği S.K., KV Mechelen, Kayseri Erciyesspor, NEC Nijmegen
+- Lior Refaelov (Q964300, 20 languages): Anderlecht, Antwerp, Club Brugge KV
+- Faris Haroun (Q2688242, 20 languages): Antwerp, Beerschot, Cercle Brugge, Genk, Germinal Beerschot
+- Hamdi Harbaoui (Q2704377, 20 languages): Anderlecht, Charleroi, Excelsior, Lokeren, Royal Excel Mouscron, Zulte Waregem
+- Anderson dos Santos (Q4754058, 20 languages): Vitória SC
+- Marco Pappa (Q327494, 20 languages): Heerenveen
+- Evander Sno (Q470725, 20 languages): Ajax, Celtic, KVC Westerlo, NAC Breda, NEC Nijmegen, Waalwijk
+- Sinan Bolat (Q569272, 20 languages): Antwerp, Arouca, Club Brugge KV, Galatasaray, Genk, Gent, KVC Westerlo, Kasımpaşa, Kayserispor, Nacional, Standard Liege
+- Momodou Ceesay (Q647783, 20 languages): KVC Westerlo
+- Ermin Zec (Q737591, 20 languages): Balıkesirspor, Gençlerbirliği S.K., Kardemir Karabukspor
+- Marko Simić (Q781464, 20 languages): Kayserispor
+- Diego Biseswar (Q919421, 20 languages): De Graafschap, Feyenoord, Heracles, Kayserispor
+- Saladin Said (Q1342579, 20 languages): Lierse
+- Erton Fejzullahu (Q1362503, 20 languages): NEC Nijmegen
+- Luis Ibáñez (Q930764, 20 languages): Kardemir Karabukspor, Trabzonspor
+- Fernando Varela (Q2699502, 20 languages): Casa Pia, Feirense, Trofense
+- Eliézio Santos Santana (Q3051320, 20 languages): União de Leiria
+- Fabiano Ribeiro de Freitas (Q5427726, 20 languages): FC Porto, Fenerbahçe, Olhanense
+- Evandro Paulista (Q5415608, 20 languages): Belenenses
+- Rafael Ramazotti (Q10527023, 20 languages): GIL Vicente
+- Jens Toornstra (Q182189, 20 languages): ADO Den Haag, Feyenoord, Sparta Rotterdam, Utrecht
+- Žarko Tomašević (Q393411, 20 languages): Kortrijk, Nacional, Oostende
+- Cillian Sheridan (Q521376, 20 languages): Celtic, Dundee, Kilmarnock, Motherwell, ST Johnstone
+- Serdar Aziz (Q942151, 20 languages): Bursaspor, Fenerbahçe, Galatasaray
+- Petteri Forsell (Q1894558, 20 languages): Bursaspor
+- Miha Mevlja (Q3857304, 20 languages): Alanyaspor
+- Adolphe Teikeu (Q4453740, 20 languages): Erzurumspor FK
+- Leandro Freire (Q6509662, 20 languages): Chaves, Nacional, Vitória SC
+- Juanma Delgado (Q16233272, 20 languages): Heart Of Midlothian
+- Mitchell te Vrede (Q218648, 20 languages): Excelsior, Feyenoord, Heerenveen, NAC Breda
+- Ulises Dávila (Q456417, 20 languages): Vitesse, Vitoria Setubal
+- Mushaga Bakenga (Q936858, 20 languages): Cercle Brugge, Club Brugge KV
+- Nicklas Bärkroth (Q940818, 20 languages): União de Leiria
+- Djaniny Tavares (Q2753734, 20 languages): Nacional, Olhanense, Trabzonspor, União de Leiria
+- Abdul Khalili (Q4665483, 20 languages): Gençlerbirliği S.K., Kasımpaşa, Mersin Talimyurdu SK
+- Roderick Miller (Q3939881, 20 languages): Feirense
+- João Paulo Dias Fernandes (Q6298297, 20 languages): GIL Vicente, SC Braga, Sporting CP
+- Brandley Kuwas (Q13546781, 20 languages): Excelsior, FC Volendam, Giresunspor, Heracles
+- Warner Hahn (Q13033770, 20 languages): Excelsior, GO Ahead Eagles, Heerenveen, PEC Zwolle
+- Scott Bain (Q16204445, 20 languages): Aberdeen, Celtic, Dundee, Falkirk
+- Crislan Henrique da Silva de Sousa (Q16234473, 20 languages): SC Braga, Tondela
+- Pablo Diogo (Q22809663, 20 languages): Santa Clara
+- Bruno Mendes (Q165576, 20 languages): Vitória SC
+- Ricardo Esgaio (Q794914, 20 languages): Academica, Fatih Karagümrük, GIL Vicente, SC Braga, Sporting CP
+- Fernando Andrade (Q335005, 20 languages): Casa Pia, Erzurumspor FK, FC Porto, Rizespor, Santa Clara, Sivasspor
+- Dimitris Kourbelis (Q3028176, 20 languages): Fatih Karagümrük, Trabzonspor
+- Bruno Varela (Q4979425, 20 languages): Ajax, Benfica, Vitoria Setubal, Vitória SC
+- Martín Rodríguez (Q6002866, 20 languages): Altay, Erzurumspor FK
+- Dhurgham Ismail (Q5269909, 20 languages): Rizespor
+- Martin Boyle (Q6775043, 20 languages): Dundee, Hibernian
+- Jozo Šimunović (Q10555721, 20 languages): Celtic
+- Wilker Ángel (Q9096005, 20 languages): Göztepe
+- Casper Nielsen (Q15020937, 20 languages): Club Brugge KV, Standard Liege, Union St. Gilloise
+- Sean Klaiber (Q16069223, 20 languages): Ajax, Dordrecht, Utrecht
+- Armin Hodžić (Q16528480, 20 languages): Kasımpaşa
+- Tarik Tissoudali (Q17747415, 20 languages): Beerschot VA, Gent, VVV Venlo
+- Visar Musliu (Q30901781, 20 languages): St. Truiden
+- Siebe Schrijvers (Q129692, 20 languages): Club Brugge KV, Genk, OH Leuven, SK Beveren
+- Victor Andrade (Q886577, 20 languages): Benfica, Estoril, Vitória SC
+- Emre Taşdemir (Q15857490, 20 languages): Bursaspor, Galatasaray, Gaziantep FK, Giresunspor, Kasımpaşa, Kayserispor, Pendikspor
+- Kingsley Madu (Q15888815, 20 languages): Zulte Waregem
+- Abner Felipe Souza de Almeida (Q17318558, 20 languages): Estoril, Farense, RWDM
+- Nader Ghandri (Q20089300, 20 languages): Antwerp
+- Dorukhan Toköz (Q23063191, 20 languages): Adana Demirspor, Beşiktaş, Eskişehirspor, Eyüpspor, Kayserispor, Trabzonspor
+- Cristian Manea (Q16937047, 20 languages): Royal Excel Mouscron
+- Farouk Miya (Q19957755, 20 languages): Konyaspor, Royal Excel Mouscron, Standard Liege
+- Sherel Floranus (Q20972384, 20 languages): Almere City FC, Antalyaspor, Heerenveen, PEC Zwolle, Sparta Rotterdam
+- Dante Vanzeir (Q26925352, 20 languages): Cercle Brugge, Genk, Gent, KV Mechelen, Union St. Gilloise
+- Ibrahim Drešević (Q26994738, 20 languages): Fatih Karagümrük, Heerenveen
+- Enea Mihaj (Q27553588, 20 languages): Famalicao
+- Mukhtar Ali (Q28805571, 20 languages): Vitesse
+- Galeno (Q30122100, 20 languages): FC Porto, Portimonense, Rio Ave, SC Braga
+- Matheus Jesus (Q29919582, 20 languages): Portimonense
+- Joseph Paintsil (Q38367203, 20 languages): Ankaragücü, Genk
+- Ryan Porteous (Q35564918, 20 languages): Hibernian
+- Kevin Felida (Q46709013, 20 languages): Waalwijk
+- David Turnbull (Q48817929, 20 languages): Celtic, Motherwell
+- Godfried Roemeratoe (Q60047739, 20 languages): Twente, Waalwijk, Willem II
+- Alhassan Yusuf (Q63301912, 20 languages): Antwerp
+- Song Min-kyu (Q62960681, 20 languages): Nacional
+- Kings Kangwa (Q65548517, 20 languages): Kortrijk
+- Ahmed Nadhir Benbouali (Q112654639, 20 languages): Charleroi
+- Suphanat Mueanta (Q54241583, 20 languages): OH Leuven
+- Oliver Antman (Q62596606, 20 languages): Anderlecht, GO Ahead Eagles, Groningen, Rangers
+- Marco Tilio (Q64010759, 20 languages): Celtic
+- Shurandy Sambo (Q62714742, 20 languages): PSV Eindhoven, Sparta Rotterdam
+- Parfait Guiagon (Q97577478, 20 languages): Charleroi
+- Abdoul Tapsoba (Q98581567, 20 languages): Standard Liege
+- Dorgeles Nene (Q105459235, 20 languages): Fenerbahçe, KVC Westerlo
+- Jeremy Antonisse (Q104531012, 20 languages): Emmen, Moreirense, PSV Eindhoven
+- Emre Demir (Q64010502, 20 languages): Kayserispor
+- Ar'jany Martha (Q98781677, 20 languages): Ajax, Beerschot VA, Telstar
+- Kodai Sano (Q110969381, 20 languages): NEC Nijmegen, PSV Eindhoven
+- Ruben van Bommel (Q113472436, 20 languages): AZ Alkmaar, PSV Eindhoven
+- Yaimar Medina (Q116235098, 20 languages): Genk
+- Christopher Bonsu Baah (Q117408985, 20 languages): Genk
+- Matthieu Epolo (Q113628776, 20 languages): Standard Liege
+- Hans Vonk (Q64130, 19 languages): Ajax, Heerenveen
+- Zdravko Zdravkov (Q2312981, 19 languages): Rizespor
+- Alfred Schreuder (Q348301, 19 languages): Feyenoord, Twente
+- Gábor Babos (Q552401, 19 languages): NEC Nijmegen
+- Philippe Léonard (Q568762, 19 languages): Feyenoord, Standard Liege
+- Kenneth Perez (Q525400, 19 languages): AZ Alkmaar, Ajax, Twente
+- Elvir Baljić (Q560001, 19 languages): Ankaragücü
+- Frédéric Herpoel (Q1380980, 19 languages): Gent, Mons
+- Nélson Pereira (Q201414, 19 languages): Belenenses, Estrela, Sporting CP
+- Dimitar Ivankov (Q723237, 19 languages): Bursaspor, Kayserispor
+- Mustafa Doğan (Q567406, 19 languages): Beşiktaş
+- Lee Eul-yong (Q484674, 19 languages): Trabzonspor
+- Roger García Junyent (Q943194, 19 languages): Ajax
+- Pedro Emanuel (Q933886, 19 languages): FC Porto
+- Mathieu Boots (Q2678899, 19 languages): FC Volendam
+- Sander van Gessel (Q3078235, 19 languages): NAC Breda, Sparta Rotterdam
+- Andrei Karyaka (Q577111, 19 languages): Benfica
+- Tarik Sektioui (Q710207, 19 languages): AZ Alkmaar, FC Porto, Waalwijk
+- Pius Ikedia (Q144509, 19 languages): AZ Alkmaar, Waalwijk
+- Simon Colosimo (Q665400, 19 languages): Sivasspor
+- Claudio Maldonado (Q718952, 19 languages): Fenerbahçe
+- Diederik Boer (Q889615, 19 languages): Ajax, PEC Zwolle
+- Necati Ateş (Q787437, 19 languages): Antalyaspor, Başakşehir, Eskişehirspor, Galatasaray, Kayseri Erciyesspor
+- Daniel Carlos Silva Anjos (Q1824679, 19 languages): Estrela
+- João Carlos Pinto Chaves (Q605525, 19 languages): Genk, Lokeren
+- António Mendonça (Q603173, 19 languages): Estrela
+- David Mendes da Silva (Q696440, 19 languages): AZ Alkmaar, NAC Breda, Sparta Rotterdam
+- George Mourad (Q722178, 19 languages): Portimonense, Willem II
+- Yalçın Ayhan (Q727569, 19 languages): Ankaragücü, Ankaraspor, Antalyaspor, Başakşehir, Galatasaray, Gaziantepspor, Kasımpaşa, Orduspor, Sakaryaspor, Yeni Malatyaspor
+- Josip Barišić (Q1028197, 19 languages): Tubize
+- Christian Grindheim (Q524244, 19 languages): Heerenveen
+- Kevin Oris (Q487651, 19 languages): KSV Roeselare, Mons
+- Žydrūnas Karčemarskas (Q394372, 19 languages): Ankaraspor, Gaziantepspor
+- Debatik Curri (Q717125, 19 languages): Gençlerbirliği S.K.
+- Tom Høgli (Q924591, 19 languages): Club Brugge KV
+- Cristian Baroni (Q1140273, 19 languages): Fenerbahçe
+- Marcelo Labarthe (Q3099081, 19 languages): Vitoria Setubal
+- Lex Immers (Q168870, 19 languages): ADO Den Haag, Club Brugge KV, Feyenoord
+- Jaycee John Okwunwanne (Q977122, 19 languages): Eskişehirspor, Excelsior
+- Mario Rondón (Q969983, 19 languages): Nacional, Pacos Ferreira
+- Réginal Goreux (Q175426, 19 languages): Standard Liege
+- Sander Puri (Q261021, 19 languages): ST Mirren
+- Claudemir de Souza (Q944277, 19 languages): Club Brugge KV, SC Braga, Sivasspor, Vitesse, Vizela
+- David Depetris (Q1174204, 19 languages): Rizespor
+- Khalil Chemmam (Q2697130, 19 languages): Vitória SC
+- Luís Leal (Q3720579, 19 languages): Belenenses, Estoril, Gaziantepspor, União de Leiria
+- Kelvin Leerdam (Q168869, 19 languages): Feyenoord, Heracles, Vitesse
+- Dion Malone (Q181987, 19 languages): ADO Den Haag, Telstar
+- Mamadou Bagayoko (Q198706, 19 languages): KV Mechelen, St. Truiden
+- Thomas Rogne (Q609801, 19 languages): Celtic
+- Ivan Tomečak (Q477319, 19 languages): Club Brugge KV, KV Mechelen
+- Alan Kardec (Q736325, 19 languages): Benfica
+- Lorenzo Melgarejo (Q963953, 19 languages): Benfica, Pacos Ferreira
+- Parfait Mandanda (Q1625463, 19 languages): Charleroi
+- Johnny Russell (Q2079972, 19 languages): Dundee, Dundee Utd
+- Riku Riski (Q2128731, 19 languages): Dundee Utd
+- Anthony Nwakaeme (Q3510583, 19 languages): Trabzonspor
+- Wilde-Donald Guerrier (Q9374379, 19 languages): Alanyaspor
+- Ofir Marciano (Q15517549, 19 languages): Feyenoord, Hibernian, Royal Excel Mouscron
+- Nemanja Milunović (Q16935131, 19 languages): Alanyaspor
+- Ahmed Yasin (Q165866, 19 languages): Denizlispor
+- Kamohelo Mokotjo (Q210850, 19 languages): Feyenoord, PEC Zwolle, Twente
+- Perry Kitchen (Q607288, 19 languages): Heart Of Midlothian
+- Yanic Wildschut (Q795328, 19 languages): ADO Den Haag, Heerenveen, VVV Venlo
+- Liam Boyce (Q472386, 19 languages): Heart Of Midlothian, Ross County
+- Jimmy Jeggo (Q1680631, 19 languages): AS Eupen, Hibernian
+- Osama Rashid (Q2271934, 19 languages): Gaziantep FK, Santa Clara, Vizela
+- Mikael Dyrestam (Q3136604, 19 languages): NEC Nijmegen, Seraing United
+- Mijo Caktaš (Q6845481, 19 languages): Sivasspor
+- Leandro Pereira (Q15831068, 19 languages): Club Brugge KV
+- Simon Deli (Q15695544, 19 languages): Adana Demirspor, Club Brugge KV, İstanbulspor
+- Hebert Silva Santos (Q16557169, 19 languages): SC Braga
+- Gojko Cimirot (Q17627781, 19 languages): Standard Liege
+- Bjorn Maars Johnsen (Q17627787, 19 languages): ADO Den Haag, AZ Alkmaar, Cambuur, Heart Of Midlothian
+- Francisco Soares (Q19985279, 19 languages): FC Porto, Nacional, Vitória SC
+- Anass Achahbar (Q38946, 19 languages): Feyenoord, PEC Zwolle
+- Andreas Bouchalakis (Q94329, 19 languages): Konyaspor
+- Nicolai Brock-Madsen (Q1347559, 19 languages): PEC Zwolle, ST Mirren
+- Giorgi Chanturia (Q889449, 19 languages): Vitesse
+- Hendrik Van Crombrugge (Q2015476, 19 languages): AS Eupen, Anderlecht, Genk, St. Truiden
+- Elvis Manu (Q2080115, 19 languages): Akhisarspor, Cambuur, Feyenoord, GO Ahead Eagles, Gençlerbirliği S.K., Groningen
+- Sven van Beek (Q3996801, 19 languages): Feyenoord, Heerenveen, Willem II
+- Kemar Roofe (Q6386855, 19 languages): Anderlecht, Rangers
+- John Mary (Q6540280, 19 languages): Rizespor
+- Toni Silva (Q7821342, 19 languages): U. Madeira
+- Wilfried Kanon (Q10540740, 19 languages): ADO Den Haag
+- Sebastián Pérez Cardona (Q13495921, 19 languages): Boavista, Casa Pia
+- Róbson Januário de Paula (Q15635049, 19 languages): Boavista
+- Bryan Acosta (Q15919231, 19 languages): Gaziantep FK
+- Guillermo Celis (Q16573289, 19 languages): Benfica, Vitória SC
+- Anderson Esiti (Q16727317, 19 languages): Estoril, Gent, Göztepe
+- Jacob Rinne (Q16945484, 19 languages): Gent
+- Fidan Aliti (Q16934893, 19 languages): Alanyaspor
+- Kenan Pirić (Q20601097, 19 languages): Antalyaspor, Göztepe
+- Christian Luyindama (Q24151007, 19 languages): Antalyaspor, Galatasaray, Standard Liege
+- Kosuke Kinoshita (Q29319614, 19 languages): St. Truiden
+- Giorgi Aburjania (Q3779845, 19 languages): AVS, GIL Vicente, Hatayspor, Twente
+- Mortadha Ben Ouanes (Q105082472, 19 languages): Kasımpaşa
+- Simon Gustafson (Q9135889, 19 languages): Feyenoord, Roda, Utrecht
+- Samy Mmaee (Q17419567, 19 languages): St. Truiden, Standard Liege
+- André Campos Moreira (Q18746588, 19 languages): Belenenses, Feirense, Moreirense, SC Braga, U. Madeira
+- Eros Grezda (Q18921811, 19 languages): Rangers
+- Martin Koscelník (Q20744935, 19 languages): NAC Breda
+- Frank Boya (Q28363114, 19 languages): Antwerp, Royal Excel Mouscron, St. Truiden, Zulte Waregem
+- Adama Traoré (Q56282469, 19 languages): Gençlerbirliği S.K.
+- Bright Osayi-Samuel (Q19972631, 19 languages): Fenerbahçe
+- Matheus Sávio (Q20048235, 19 languages): Estoril
+- Mateo Cassierra (Q20016383, 19 languages): Ajax, Belenenses, Groningen
+- Maryan Shved (Q19577858, 19 languages): Celtic, KV Mechelen
+- Niko Hämäläinen (Q21061765, 19 languages): Kilmarnock
+- Bryan Heynen (Q20730963, 19 languages): Genk
+- Azubuike Okechukwu (Q22342339, 19 languages): Başakşehir, Rizespor, Sivasspor, Yeni Malatyaspor
+- Benjamin Källman (Q23869556, 19 languages): Dundee
+- Mustapha Bundu (Q27671274, 19 languages): Anderlecht
+- Djordje Mihailovic (Q28800388, 19 languages): AZ Alkmaar
+- Roberts Uldriķis (Q30251126, 19 languages): Cambuur, Heerenveen
+- Ondřej Lingr (Q40342123, 19 languages): Feyenoord
+- Denis Makarov (Q39078964, 19 languages): Kayserispor
+- Majeed Ashimeru (Q37810302, 19 languages): Anderlecht, RAAL La Louvière
+- Baktiyor Zaynutdinov (Q50772739, 19 languages): Beşiktaş
+- Nihad Mujakić (Q50623645, 19 languages): Ankaragücü, Erzurumspor FK, Eyüpspor, Gaziantep FK, Kortrijk
+- Oleg Reabciuk (Q50350170, 19 languages): Anderlecht, Pacos Ferreira
+- Patrick Sequeira (Q24282656, 19 languages): Casa Pia
+- Leonardo Campana (Q30899761, 19 languages): Famalicao
+- Olimpiu Moruțan (Q28674246, 19 languages): Ankaragücü, Galatasaray
+- Renat Dadashov (Q31296416, 19 languages): Hatayspor, Pacos Ferreira, Tondela
+- Ole Romeny (Q47465664, 19 languages): Emmen, Fortuna Sittard, NEC Nijmegen, Utrecht, Willem II
+- Manuel Cafumana (Q53858110, 19 languages): Belenenses, Boavista, Kocaelispor
+- Kamal Sowah (Q51880162, 19 languages): AZ Alkmaar, Club Brugge KV, NAC Breda, OH Leuven, Standard Liege
+- Luka Gugeshashvili (Q68593365, 19 languages): Göztepe
+- Eren Elmalı (Q98262284, 19 languages): Galatasaray, Kasımpaşa, Trabzonspor
+- Zineddine Belaïd (Q100273072, 19 languages): St. Truiden
+- Oğuz Aydın (Q109282705, 19 languages): Alanyaspor, Fenerbahçe
+- Yari Verschaeren (Q59221004, 19 languages): Anderlecht
+- Danylo Sikan (Q60849755, 19 languages): Anderlecht, Trabzonspor
+- Sontje Hansen (Q64224437, 19 languages): Ajax, Gaziantep FK, NEC Nijmegen
+- Sebastian Tounekti (Q96337717, 19 languages): Celtic
+- Álvaro Zamora (Q114031549, 19 languages): Academico Viseu
+- Wagner Pina (Q126369438, 19 languages): Estoril, Trabzonspor
+- Deveron Fonville (Q116215237, 19 languages): NEC Nijmegen
+- Owen Goodman (Q119079226, 19 languages): Dundee
+- Barry Opdam (Q522756, 18 languages): AZ Alkmaar
+- Zdravko Lazarov (Q1192739, 18 languages): Erciyesspor, Gaziantepspor
+- Antonio de Nigris (Q519030, 18 languages): Ankaragücü, Ankaraspor, Gaziantepspor
+- Edson Nobre (Q274495, 18 languages): Pacos Ferreira
+- Pavel Londak (Q584753, 18 languages): Bucaspor
+- Ibrahim Yattara (Q725841, 18 languages): Mersin Talimyurdu SK, Trabzonspor
+- Bruno Zita Mbanangoyé (Q2072143, 18 languages): Sivasspor
+- İbrahim Toraman (Q343372, 18 languages): Beşiktaş, Sivasspor
+- Karel Geraerts (Q642325, 18 languages): Charleroi, Club Brugge KV, OH Leuven, Standard Liege
+- Sebastião Gilberto (Q721279, 18 languages): Lierse
+- José Luis Perlaza (Q1344001, 18 languages): Benfica
+- Alex Neil (Q1828808, 18 languages): Hamilton Academical
+- Makhtar N'Diaye (Q2527874, 18 languages): Rangers
+- Damir Kahriman (Q167581, 18 languages): Konyaspor
+- Adrian Cristea (Q372815, 18 languages): Standard Liege
+- Nicky Hofs (Q723400, 18 languages): Feyenoord, Vitesse, Willem II
+- Lamine Diarra (Q562325, 18 languages): Antalyaspor, Beira-Mar
+- Bruno Vale (Q726056, 18 languages): Belenenses, Estrela, União de Leiria, Vitoria Setubal
+- Derek Riordan (Q734273, 18 languages): Celtic, Hibernian
+- Vilmos Vanczák (Q741987, 18 languages): St. Truiden
+- Alanzinho (Q936142, 18 languages): Trabzonspor
+- Ibson (Q938963, 18 languages): FC Porto
+- Nemanja Rnić (Q980994, 18 languages): Anderlecht, Beerschot
+- Clayton Donaldson (Q5130214, 18 languages): Hibernian
+- Akaki Khubutia (Q235800, 18 languages): Samsunspor
+- Zdeněk Zlámal (Q169093, 18 languages): Alanyaspor, Heart Of Midlothian, ST Johnstone, ST Mirren
+- Boris Pandža (Q200762, 18 languages): KV Mechelen
+- André Hainault (Q280054, 18 languages): Ross County
+- Adam Legzdins (Q482232, 18 languages): Dundee
+- Ernestas Šetkus (Q496603, 18 languages): ADO Den Haag, Sivasspor
+- Mattias Bjärsmyr (Q518833, 18 languages): Gençlerbirliği S.K., Sivasspor
+- Dean Shiels (Q690313, 18 languages): Hibernian, Kilmarnock
+- Luis Manuel Seijas (Q644017, 18 languages): Standard Liege
+- Aurélien Joachim (Q627860, 18 languages): Waalwijk, Willem II
+- Kamran Agayev (Q940862, 18 languages): Boavista
+- Alexandru Bourceanu (Q973246, 18 languages): Trabzonspor
+- Labinot Harbuzi (Q1399660, 18 languages): Gençlerbirliği S.K., Manisaspor
+- Júnior Morais (Q3811817, 18 languages): Gaziantep FK
+- Tjaronn Chery (Q182036, 18 languages): ADO Den Haag, Antwerp, Groningen, Kayserispor, NEC Nijmegen, Twente
+- Eric Fernando Botteghin (Q194066, 18 languages): Feyenoord, Groningen, NAC Breda
+- Adam Sarota (Q350798, 18 languages): Utrecht
+- Guilherme Milhomem Gusmão (Q554402, 18 languages): Antalyaspor
+- Douglas Franco Teixeira (Q673450, 18 languages): Sporting CP, Trabzonspor, Twente
+- Tijani Belaïd (Q940263, 18 languages): Moreirense, PSV Eindhoven
+- Andrew Driver (Q768377, 18 languages): De Graafschap, Heart Of Midlothian
+- Waldemar Sobota (Q962278, 18 languages): Club Brugge KV
+- Mahmut Tekdemir (Q1277819, 18 languages): Başakşehir
+- Osvaldo Lourenço Filho (Q1753325, 18 languages): SC Braga
+- Maurício (Q2067020, 18 languages): Portimonense
+- José Carlos Gonçalves Rodrigues (Q3810416, 18 languages): Vitoria Setubal
+- Nyasha Mushekwi (Q3879966, 18 languages): Oostende
+- Jon McLaughlin (Q10469718, 18 languages): Heart Of Midlothian, Rangers
+- Lukáš Mareček (Q327619, 18 languages): Anderlecht, Heerenveen, Lokeren
+- Uroš Matić (Q591510, 18 languages): NAC Breda
+- Atdhe Nuhiu (Q699429, 18 languages): Eskişehirspor
+- Maicon Marques (Q969808, 18 languages): Antalyaspor
+- Miguel Vítor (Q927027, 18 languages): Benfica
+- Juhani Ojala (Q737760, 18 languages): Motherwell
+- Jón Guðni Fjóluson (Q950193, 18 languages): Beerschot
+- Magnus Eriksson (Q1334371, 18 languages): Gent
+- Nick Marsman (Q1855688, 18 languages): Feyenoord, Twente, Utrecht
+- Mohamed Abarhoun (Q1740364, 18 languages): Moreirense, Rizespor
+- Wilson Eduardo (Q2074431, 18 languages): ADO Den Haag, Academica, Alanyaspor, Beira-Mar, Olhanense, SC Braga, Sporting CP
+- Ihor Plastun (Q2064747, 18 languages): Gent
+- Giorgos Efrem (Q2608275, 18 languages): Rangers
+- Marin Aničić (Q3847988, 18 languages): Konyaspor
+- Anthony Moris (Q4773143, 18 languages): KV Mechelen, Standard Liege, Union St. Gilloise
+- Ömer Bayram (Q297461, 18 languages): Akhisarspor, Galatasaray, Kasımpaşa, Kayserispor, NAC Breda
+- Necip Uysal (Q667457, 18 languages): Beşiktaş
+- Alper Potuk (Q656838, 18 languages): Ankaragücü, Eskişehirspor, Fenerbahçe, Rizespor
+- Michael Simões Domingues (Q1137630, 18 languages): Belenenses, Boavista, Moreirense, União de Leiria
+- Florian Jozefzoon (Q1429754, 18 languages): Ajax, NAC Breda, PSV Eindhoven, Waalwijk
+- Ibrahima Conté (Q2481309, 18 languages): Anderlecht, Gent, Oostende, SK Beveren, Zulte Waregem
+- Hallur Hansson (Q3467441, 18 languages): Aberdeen
+- Rangelo Janga (Q3930067, 18 languages): Excelsior, Gent, Willem II
+- Declan Gallagher (Q5249343, 18 languages): Aberdeen, Dundee, Dundee Utd, Livingston, Motherwell, ST Mirren
+- Erik Sabo (Q5388814, 18 languages): Fatih Karagümrük, Rizespor
+- Kaveh Rezaei (Q6379176, 18 languages): Charleroi, Club Brugge KV, OH Leuven
+- Đorđe Despotović (Q8079856, 18 languages): Lokeren
+- Dankler Luis de Jesus Pedreira (Q18203761, 18 languages): Estoril, Vitoria Setubal
+- Aaron Appindangoyé (Q18822351, 18 languages): Boavista, Kocaelispor, Sivasspor
+- Diego Rubio (Q1440579, 18 languages): Sporting CP
+- Antonio Milić (Q3854291, 18 languages): Anderlecht, Oostende
+- Matty Kennedy (Q4202035, 18 languages): Aberdeen, Kilmarnock, ST Johnstone
+- Josip Mišić (Q6290914, 18 languages): Sporting CP
+- Jean Evrard Kouassi (Q6170638, 18 languages): Fatih Karagümrük, Trabzonspor
+- Todd Kane (Q6147874, 18 languages): Groningen, NEC Nijmegen
+- Ali Faez Atia (Q13660616, 18 languages): Rizespor
+- Paweł Cibicki (Q13657813, 18 languages): ADO Den Haag
+- Alexei Koșelev (Q15924139, 18 languages): Fortuna Sittard
+- Kristoffer Peterson (Q16236449, 18 languages): Fortuna Sittard, Heracles, Roda, Utrecht
+- Andreas Maxsø (Q16063230, 18 languages): Ankaraspor
+- Faycal Rherras (Q17428192, 18 languages): Heart Of Midlothian, Hibernian, KV Mechelen, St. Truiden
+- Jonathan Bolingi (Q19956283, 18 languages): AS Eupen, Ankaragücü, Antwerp, Royal Excel Mouscron, Standard Liege
+- Philip Zinckernagel (Q27663383, 18 languages): Club Brugge KV, Standard Liege
+- Erdal Rakip (Q13539238, 18 languages): Antalyaspor
+- Boli Bolingoli-Mbombo (Q14304469, 18 languages): Başakşehir, Celtic, Club Brugge KV, KV Mechelen, St. Truiden, Standard Liege
+- Bilal Başacıkoğlu (Q15613741, 18 languages): Feyenoord, Gaziantep FK, Heerenveen, Heracles, Kayserispor, Trabzonspor
+- Levan Shengelia (Q16371681, 18 languages): Konyaspor, OH Leuven
+- Noah Sonko Sundberg (Q17180964, 18 languages): Göztepe, Sivasspor
+- Wei Shihao (Q18123811, 18 languages): Boavista
+- Vykintas Slivka (Q20050554, 18 languages): Hibernian
+- Iury Castilho (Q32946396, 18 languages): Portimonense
+- Mikkel Duelund (Q19957629, 18 languages): NEC Nijmegen
+- Diogo Gonçalves (Q19282169, 18 languages): Benfica, Famalicao, Konyaspor
+- Levi Garcia (Q22004457, 18 languages): AZ Alkmaar, Excelsior
+- Deian Sorescu (Q24450472, 18 languages): Gaziantep FK
+- Léo Jabá (Q27909445, 18 languages): Estrela
+- Reggie Cannon (Q30302995, 18 languages): Boavista
+- Wendel (Q30935816, 18 languages): Sporting CP
+- Oday Dabbagh (Q58008560, 18 languages): Aberdeen, Arouca, Charleroi
+- Maarten Paes (Q56257847, 18 languages): Ajax, Utrecht
+- Roshon van Eijma (Q56787768, 18 languages): Waalwijk
+- Takuro Kaneko (Q64010772, 18 languages): Kortrijk
+- Liam Scales (Q102277109, 18 languages): Aberdeen, Celtic
+- Magomed-Shapi Suleymanov (Q30149925, 18 languages): Giresunspor
+- Güven Yalçın (Q56283552, 18 languages): Alanyaspor, Arouca, Beşiktaş, Fatih Karagümrük, Kasımpaşa
+- Kusini Yengi (Q85913314, 18 languages): Aberdeen
+- Ryotaro Tsunoda (Q100323866, 18 languages): Kortrijk
+- Jearl Margaritha (Q104780374, 18 languages): SK Beveren
+- Sem Steijn (Q56787914, 18 languages): Feyenoord, Twente, VVV Venlo
+- Geny Catamo (Q67671549, 18 languages): Maritimo, Sporting CP, Vitória SC
+- Patrik Wålemark (Q96012717, 18 languages): Feyenoord, Heerenveen
+- Taiga Hata (Q97657203, 18 languages): St. Truiden
+- Alex Paulsen (Q107558242, 18 languages): Motherwell
+- Roan Wilson (Q112740602, 18 languages): GIL Vicente
+- Ruben Providence (Q114355328, 18 languages): Almere City FC
+- Roko Šimić (Q99178821, 18 languages): Kortrijk
+- Isa Sakamoto (Q99527572, 18 languages): KVC Westerlo
+- Marko Farji (Q126373302, 18 languages): Heerenveen
+- Paul Hartley (Q723163, 17 languages): Aberdeen, Celtic, Heart Of Midlothian
+- Fábio Luciano (Q608980, 17 languages): Fenerbahçe
+- Ivaylo Petkov (Q2423196, 17 languages): Ankaragücü
+- Nordin Wooter (Q2146793, 17 languages): Sivasspor
+- Leonardo Lourenço Bastos (Q2452835, 17 languages): Benfica
+- Sofiane Melliti (Q473584, 17 languages): Gaziantepspor
+- Róbinson Zapata (Q594243, 17 languages): Galatasaray
+- Deniz Barış (Q671731, 17 languages): Antalyaspor, Fenerbahçe
+- Lee Naylor (Q174333, 17 languages): Celtic
+- Peter Wisgerhof (Q248368, 17 languages): NEC Nijmegen, Twente
+- Júlio César da Silva e Souza (Q279753, 17 languages): Gaziantepspor
+- Carlos Fernandes (Q556457, 17 languages): Boavista, Bucaspor, Rio Ave
+- Ernesto Farías Caicedo (Q1337341, 17 languages): FC Porto
+- Alan Osório da Costa Silva (Q968217, 17 languages): FC Porto, SC Braga, Vitória SC
+- André Silva (Q4759902, 17 languages): Ankaragücü
+- Paul Mulders (Q181957, 17 languages): ADO Den Haag, Cambuur
+- Edinho (Q166974, 17 languages): Pacos Ferreira
+- Leandro Romagnoli (Q372755, 17 languages): Sporting CP
+- Bassim Abbas (Q382620, 17 languages): Diyarbakırspor, Konyaspor
+- Ahmed Ammi (Q401147, 17 languages): ADO Den Haag, NAC Breda, VVV Venlo
+- Tarmo Neemelo (Q710707, 17 languages): Zulte Waregem
+- Densill Theobald (Q725310, 17 languages): Falkirk
+- Neco Martínez (Q710243, 17 languages): Manisaspor, Sakaryaspor
+- Francis Dickoh (Q928103, 17 languages): Cercle Brugge, Hibernian
+- Gunnar Heiðar Þorvaldsson (Q725957, 17 languages): Konyaspor
+- Collin Samuel (Q726629, 17 languages): Dundee, ST Johnstone
+- Diego Figueredo (Q940395, 17 languages): Boavista
+- Vjatšeslav Zahovaiko (Q1368889, 17 languages): União de Leiria
+- Mehdi Taouil (Q391490, 17 languages): Heart Of Midlothian, Kilmarnock, Sivasspor
+- Veli Lampi (Q522556, 17 languages): Willem II
+- Tomáš Jun (Q947264, 17 languages): Beşiktaş
+- Nathan Coe (Q1332665, 17 languages): PSV Eindhoven
+- Arturo Álvarez (Q715094, 17 languages): Pacos Ferreira
+- Landry Mulemo (Q977083, 17 languages): Bucaspor, Kortrijk, St. Truiden, Standard Liege
+- Nana Akwasi Asare (Q795312, 17 languages): Gent, KV Mechelen, Utrecht
+- Dustley Mulder (Q1267753, 17 languages): Waalwijk
+- Mouhcine Iajour (Q2398894, 17 languages): Charleroi
+- Tom De Sutter (Q2489464, 17 languages): Anderlecht, Bursaspor, Club Brugge KV, Lokeren, Oostende
+- Ersan Gülüm (Q283737, 17 languages): Antalyaspor, Beşiktaş, Manisaspor
+- André Monteiro (Q466394, 17 languages): FC Porto, Rio Ave, SC Braga, Santa Clara
+- Cristian Tănase (Q746080, 17 languages): Kardemir Karabukspor, Sivasspor
+- Bruno César (Q713719, 17 languages): Benfica, Estoril, Sporting CP
+- Kristof Van Hout (Q672995, 17 languages): Genk, KVC Westerlo, Kortrijk, Standard Liege
+- Pablo Mouche (Q716934, 17 languages): Kayserispor
+- Edgar Bruno da Silva (Q593943, 17 languages): Academica, Adanaspor, Beira-Mar, Nacional, Vitória SC
+- Xandão (Q670289, 17 languages): Sporting CP
+- Jacob Lensky (Q924322, 17 languages): Feyenoord, Utrecht
+- Aydın Yılmaz (Q792898, 17 languages): Başakşehir, Eskişehirspor, Galatasaray, Kasımpaşa, Manisaspor
+- Bruce Djité (Q991618, 17 languages): Diyarbakırspor, Gençlerbirliği S.K.
+- Lasse Nielsen (Q1033719, 17 languages): Gent, Göztepe, NEC Nijmegen
+- Joshua John (Q2190822, 17 languages): Bursaspor, Twente, VVV Venlo
+- Ľuboš Kamenár (Q2082681, 17 languages): Sivasspor
+- Mykola Morozyuk (Q2549136, 17 languages): Rizespor
+- Juan Rodrigo Rojas (Q2622625, 17 languages): Beerschot
+- Adam Rooney (Q2737534, 17 languages): Aberdeen, Inverness CT
+- Jefferson Nascimento (Q3807803, 17 languages): Estoril, SC Braga, Sporting CP
+- José Fernando Viana de Santana (Q6292180, 17 languages): Bursaspor, Fenerbahçe
+- Aragoney da Silva Santos (Q9627164, 17 languages): Portimonense
+- Dave Bulthuis (Q422158, 17 languages): Heerenveen, Utrecht
+- Filip Kiss (Q980016, 17 languages): Ross County
+- Bakary Saré (Q804252, 17 languages): Belenenses, Moreirense, Vitória SC
+- Liviu Antal (Q981409, 17 languages): Gençlerbirliği S.K.
+- Reynaldo dos Santos Silva (Q1335658, 17 languages): Adanaspor, Anderlecht, Cercle Brugge, KVC Westerlo
+- Gheorghe Grozav (Q1356543, 17 languages): Bursaspor, Kardemir Karabukspor, Standard Liege
+- Sergio Padt (Q1708703, 17 languages): Ajax, Gent, Groningen, Utrecht
+- Santiago García (Q2120806, 17 languages): Kasımpaşa
+- Enock Kofi Adu (Q3054508, 17 languages): Akhisarspor, Club Brugge KV
+- Stanislav Kritsyuk (Q2784199, 17 languages): Belenenses, GIL Vicente, Rio Ave, SC Braga
+- Nejc Skubic (Q2790169, 17 languages): Konyaspor
+- Maxime Chanot (Q3162124, 17 languages): Beerschot, Kortrijk
+- Ondřej Vaněk (Q3500458, 17 languages): Kayserispor
+- Andile Jali (Q3615391, 17 languages): Oostende
+- Dever Orgill (Q3706272, 17 languages): Ankaragücü, Antalyaspor
+- Manoel Messias Silva Carvalho (Q3844793, 17 languages): Trabzonspor
+- Douglas Silva Bacelar (Q3934983, 17 languages): Giresunspor
+- Kostas Lamprou (Q169351, 17 languages): Ajax, Feyenoord, NAC Breda, PEC Zwolle, Vitesse, Waalwijk, Willem II
+- Mark Birighitti (Q438652, 17 languages): Dundee Utd, NAC Breda
+- Elson Hooi (Q645069, 17 languages): ADO Den Haag, NAC Breda
+- Diego Maurício (Q674965, 17 languages): Vitoria Setubal
+- Marko Meerits (Q889670, 17 languages): Vitesse
+- Evans Kangwa (Q1334628, 17 languages): Gaziantepspor
+- Youness Mokhtar (Q1030545, 17 languages): ADO Den Haag, Ankaragücü, PEC Zwolle, PSV Eindhoven, Twente
+- Laurens De Bock (Q2053285, 17 languages): ADO Den Haag, Club Brugge KV, Lokeren, Oostende, Zulte Waregem
+- Lars Veldwijk (Q2454232, 17 languages): Groningen, Kortrijk, PEC Zwolle, Sparta Rotterdam, Utrecht
+- Amido Baldé (Q2843291, 17 languages): Celtic, Cercle Brugge, Maritimo, SK Beveren, Tondela, Vitória SC
+- Oriol Rosell (Q3774482, 17 languages): Belenenses, Portimonense, Sporting CP, Vitória SC
+- Pedro Franco (Q3898638, 17 languages): Beşiktaş
+- Dylan McGowan (Q3615527, 17 languages): Heart Of Midlothian, Kilmarnock, Pacos Ferreira
+- Daniel Johnson (Q5217698, 17 languages): Fatih Karagümrük
+- Leonard Zuta (Q6254108, 17 languages): Konyaspor
+- Ricardo Ferreira (Q7322637, 17 languages): Belenenses, Farense, Olhanense, Pacos Ferreira, SC Braga
+- Nikola Stojiljković (Q11792083, 17 languages): Boavista, Farense, Kayserispor, SC Braga
+- Kemar Lawrence (Q16935088, 17 languages): Anderlecht
+- Emre Akbaba (Q17540063, 17 languages): Adana Demirspor, Alanyaspor, Antalyaspor, Eyüpspor, Galatasaray
+- Nino Galović (Q18164859, 17 languages): Arouca
+- Dario Melnjak (Q18350265, 17 languages): Lokeren, Rizespor
+- Ewerton da Silva Pereira (Q29117304, 17 languages): Portimonense
+- Mats Rits (Q128941, 17 languages): Anderlecht, Beerschot, Club Brugge KV, Germinal Beerschot, KV Mechelen
+- Tomislav Kiš (Q28966, 17 languages): Kortrijk
+- Amin Affane (Q795483, 17 languages): Roda
+- Abdul Jeleel Ajagun (Q731618, 17 languages): Kortrijk, Roda
+- Etzaz Hussain (Q3425732, 17 languages): Sivasspor
+- Yassin Ayoub (Q3571944, 17 languages): Excelsior, Feyenoord, Utrecht
+- Saleh Gomaa (Q3945409, 17 languages): Nacional
+- Gustavo Henrique (Q5621422, 17 languages): Fenerbahçe
+- Jordan Archer (Q6276359, 17 languages): Motherwell
+- Jordan Botaka (Q14851962, 17 languages): Charleroi, Excelsior, Fortuna Sittard, Gent, St. Truiden
+- Diego Gonçalves (Q18719435, 17 languages): Olhanense
+- Alfredo Stephens (Q20755346, 17 languages): Santa Clara
+- Shahriar Moghanlou (Q20641191, 17 languages): Santa Clara
+- Bubacarr Sanneh (Q21587886, 17 languages): Anderlecht, Göztepe, Oostende
+- Sigurd Rosted (Q21448215, 17 languages): Gent
+- Cristian Alex (Q29838593, 17 languages): Maritimo
+- Thom Haye (Q3524811, 17 languages): ADO Den Haag, AZ Alkmaar, Almere City FC, Heerenveen, Willem II
+- Gustav Engvall (Q15114032, 17 languages): KV Mechelen
+- Carlos Strandberg (Q15534391, 17 languages): Hatayspor, KVC Westerlo
+- Nemanja Mihajlović (Q16239675, 17 languages): Heerenveen
+- Aleksandar Boljević (Q15264840, 17 languages): AS Eupen, PSV Eindhoven, SK Beveren, Standard Liege
+- Taulant Seferi (Q17154624, 17 languages): Bodrum FK
+- André Horta (Q18637472, 17 languages): Benfica, SC Braga, Vitoria Setubal
+- Gyrano Kerk (Q18199174, 17 languages): Antwerp, Erzurumspor FK, Utrecht
+- Joel Drommel (Q19882813, 17 languages): PSV Eindhoven, Sparta Rotterdam, Twente
+- Abat Aymbetov (Q19834001, 17 languages): Adana Demirspor
+- Luis Manuel Orejuela (Q20015578, 17 languages): Ajax
+- Bruno Viana (Q23771346, 17 languages): Alanyaspor, Gaziantep FK, SC Braga
+- Lucas Mineiro (Q27929671, 17 languages): GIL Vicente, KVC Westerlo, SC Braga
+- Kristal Abazaj (Q27804625, 17 languages): Anderlecht, İstanbulspor
+- Daniel De Silva (Q10553869, 17 languages): Roda
+- Sander Svendsen (Q14161163, 17 languages): Konyaspor
+- Lincoln Henrique (Q19822751, 17 languages): Alverca, Fenerbahçe, Santa Clara
+- Ross McCrorie (Q20436700, 17 languages): Aberdeen, Rangers
+- Kevin Nisbet (Q21003935, 17 languages): Aberdeen, Hibernian, Partick
+- Giorgi Arabidze (Q21152803, 17 languages): Nacional
+- Ion Nicolaescu (Q24450818, 17 languages): Heerenveen
+- Carel Eiting (Q26271407, 17 languages): Ajax, FC Volendam, Genk, Sparta Rotterdam, Twente
+- Hugo Cuypers (Q23817864, 17 languages): Gent, KV Mechelen, Standard Liege
+- Enes Mahmutovic (Q28058586, 17 languages): NAC Breda
+- Pedrinho (Q28971555, 17 languages): Benfica
+- Mikael Anderson (Q28835104, 17 languages): Excelsior
+- Daleho Irandust (Q29057305, 17 languages): Groningen
+- Aboubakary Koita (Q39336454, 17 languages): Gent, Kortrijk, SK Beveren, St. Truiden
+- Ragnar Oratmangoen (Q47339469, 17 languages): Dender, Fortuna Sittard, GO Ahead Eagles, Groningen
+- Tomoki Takamine (Q64747494, 17 languages): Kortrijk
+- Maximiliano Romero (Q19847183, 17 languages): PSV Eindhoven
+- Hugo Vetlesen (Q29347712, 17 languages): Club Brugge KV
+- Đoàn Văn Hậu (Q29311086, 17 languages): Heerenveen
+- Mauro Júnior (Q30185287, 17 languages): Heracles, PSV Eindhoven
+- Francis Amuzu (Q46696898, 17 languages): Anderlecht
+- Luis Palma (Q62268160, 17 languages): Celtic
+- Souffian El Karouani (Q66360728, 17 languages): Benfica, NEC Nijmegen, Utrecht
+- Oleksandr Syrota (Q96974481, 17 languages): Kocaelispor
+- Ersin Destanoğlu (Q60050402, 17 languages): Beşiktaş
+- Filip Stevanović (Q59656521, 17 languages): Heerenveen, Santa Clara, Waalwijk
+- Marcos Paulo (Q64713220, 17 languages): Famalicao
+- Neraysho Kasanwirjo (Q66712877, 17 languages): Feyenoord, Fortuna Sittard, Groningen, Rangers
+- Manfred Ugalde (Q76762152, 17 languages): Twente
+- Telmo Arcanjo (Q97580948, 17 languages): Tondela, Vitória SC
+- Mees Hilgers (Q103874995, 17 languages): Heerenveen, Twente
+- Novatus Dismas (Q108513776, 17 languages): Göztepe, Zulte Waregem
+- Adrian Bajrami (Q111734096, 17 languages): Benfica, SC Braga
+- Wilguens Paugain (Q128210274, 17 languages): Zulte Waregem
+- Kuryu Matsuki (Q109288432, 17 languages): Göztepe
+- Ivar Jenner (Q111896413, 17 languages): Utrecht
+- Mehdi Boukamir (Q115902876, 17 languages): Charleroi, RAAL La Louvière
+- Yang Min-hyuk (Q126684328, 17 languages): KVC Westerlo
+- William Andem (Q2435339, 16 languages): Boavista
+- Michael Mols (Q658278, 16 languages): ADO Den Haag, Feyenoord
+- Derek McInnes (Q2700604, 16 languages): Dundee
+- Abdel-Zaher El-Saqua (Q307831, 16 languages): Eskişehirspor
+- İbrahim Üzülmez (Q343415, 16 languages): Beşiktaş
+- Kwame Ayew (Q950088, 16 languages): Vitoria Setubal
+- Tony Vairelles (Q1367655, 16 languages): Lierse
+- Steven Pressley (Q2118161, 16 languages): Celtic, Falkirk, Heart Of Midlothian
+- Giannis Anastasiou (Q2081290, 16 languages): Ajax, Sparta Rotterdam
+- Ümit Karan (Q334843, 16 languages): Eskişehirspor, Galatasaray
+- Adam Petrouš (Q350622, 16 languages): Ankaraspor
+- Barry Robson (Q717062, 16 languages): Aberdeen, Celtic, Dundee
+- Nuno Assis (Q724757, 16 languages): Benfica, Vitória SC
+- Fernando Prass (Q2063693, 16 languages): União de Leiria
+- Lukáš Zelenka (Q138843, 16 languages): KVC Westerlo, Manisaspor
+- Laryea Kingston (Q937703, 16 languages): Heart Of Midlothian, Vitesse
+- Simon Cziommer (Q698944, 16 languages): AZ Alkmaar, Heracles, Roda, Utrecht, Vitesse
+- Florin Cernat (Q718830, 16 languages): Kardemir Karabukspor, Rizespor
+- César Peixoto (Q981657, 16 languages): Benfica, GIL Vicente
+- Cory Gibbs (Q1135783, 16 languages): ADO Den Haag
+- Baba Adamu (Q1971592, 16 languages): Sakaryaspor
+- Brian Vandenbussche (Q201384, 16 languages): Gent, Heerenveen
+- Deividas Česnauskis (Q557942, 16 languages): Heart Of Midlothian
+- Uğur Yıldırım (Q523871, 16 languages): Heerenveen, Sivasspor
+- Serhat Akın (Q659367, 16 languages): Anderlecht, Konyaspor
+- Sanel Jahić (Q516361, 16 languages): Kardemir Karabukspor, ST Johnstone
+- Aykut Erçetin (Q729830, 16 languages): Galatasaray, Rizespor
+- Bojan Jorgačević (Q785449, 16 languages): Club Brugge KV, Gent, Kayseri Erciyesspor
+- Arnold Kruiswijk (Q285565, 16 languages): Anderlecht, Groningen, Heerenveen, Roda, Vitesse
+- Hernán Rengifo (Q593263, 16 languages): Sivasspor
+- Francisco Javier Peral (Q715528, 16 languages): Orduspor
+- Xavier Chen (Q703368, 16 languages): KV Mechelen
+- Paddy McCourt (Q964314, 16 languages): Celtic
+- Alexandre Silva Cleyton (Q939095, 16 languages): Kayserispor
+- Hernán Barcos (Q934259, 16 languages): Sporting CP
+- Saïdou Panandétiguiri (Q935097, 16 languages): União de Leiria
+- Wissem Ben Yahia (Q1354973, 16 languages): Mersin Talimyurdu SK
+- Darvydas Šernas (Q981664, 16 languages): Gaziantepspor, Ross County
+- Dejan Kelhar (Q1183480, 16 languages): Cercle Brugge, Samsunspor
+- Marcos António Elias Santos (Q1526600, 16 languages): Belenenses, GIL Vicente, União de Leiria
+- Leandro Salino (Q123576, 16 languages): Nacional, SC Braga
+- André Moritz (Q126447, 16 languages): Kasımpaşa, Kayserispor, Mersin Talimyurdu SK
+- Walid Atta (Q180493, 16 languages): Gençlerbirliği S.K.
+- Guyon Fernandez (Q198059, 16 languages): ADO Den Haag, Excelsior, Feyenoord, NAC Breda, PEC Zwolle
+- Stijn De Smet (Q288498, 16 languages): Cercle Brugge, Gent, KVC Westerlo, Kortrijk, SK Beveren
+- Derk Boerrigter (Q128727, 16 languages): Ajax, Celtic, Waalwijk
+- Giorgos Galitsios (Q246488, 16 languages): Lokeren, Royal Excel Mouscron
+- Ross McCormack (Q570098, 16 languages): Motherwell, Rangers
+- Wágner Ferreira dos Santos (Q652849, 16 languages): Gaziantepspor
+- Gustavo Colman (Q1333456, 16 languages): Germinal Beerschot, Trabzonspor
+- Kees Luyckx (Q1374583, 16 languages): ADO Den Haag, AZ Alkmaar, Excelsior, NAC Breda, Roda
+- Babanco (Q2068357, 16 languages): Estoril, Feirense, Olhanense
+- David Solomon Abwo (Q3017359, 16 languages): Gençlerbirliği S.K.
+- Rydell Poepon (Q182181, 16 languages): ADO Den Haag, De Graafschap, NAC Breda, Roda, Sparta Rotterdam, Willem II
+- Isael da Silva Barbosa (Q53666, 16 languages): Nacional
+- Rui Pedro Couto Ramalho (Q71943, 16 languages): Academica, Estrela
+- Christopher Oualembo (Q127576, 16 languages): Academica
+- Martin Pusic (Q441752, 16 languages): Sparta Rotterdam
+- Gerard Bi Goua Gohou (Q510355, 16 languages): Kasımpaşa
+- Jerry Akaminko (Q550747, 16 languages): Eskişehirspor, Manisaspor
+- Søren Rieks (Q645237, 16 languages): NEC Nijmegen
+- Serdar Özkan (Q577265, 16 languages): Ankaragücü, Antalyaspor, Beşiktaş, Elazığspor, Eskişehirspor, Gençlerbirliği S.K., Samsunspor
+- Lee Wallace (Q591328, 16 languages): Heart Of Midlothian, Rangers
+- Oladapo Olufemi (Q942057, 16 languages): Anderlecht, Boavista
+- Semir Štilić (Q984051, 16 languages): Gaziantepspor
+- Rodrigo Mora (Q965316, 16 languages): Benfica
+- Shaleum Logan (Q981861, 16 languages): Aberdeen
+- David Braz (Q939542, 16 languages): Sivasspor
+- Kim Ojo (Q1345019, 16 languages): Genk, OH Leuven
+- Cenk Gönen (Q1053402, 16 languages): Alanyaspor, Beşiktaş, Denizlispor, Galatasaray, Kayserispor
+- Will Johnson (Q1122798, 16 languages): De Graafschap, Heerenveen
+- Juha Hakola (Q1101848, 16 languages): Heracles, Willem II
+- Nemanja Tomić (Q1376325, 16 languages): Gençlerbirliği S.K.
+- Qays Shayesteh (Q2515614, 16 languages): Heracles, Twente
+- John Owoeri (Q2678783, 16 languages): KVC Westerlo
+- Frédéric Mendy (Q3090035, 16 languages): Estoril, Vitoria Setubal
+- Zoran Kvržić (Q4024799, 16 languages): Kayserispor
+- Adis Jahović (Q4683002, 16 languages): Antalyaspor, Göztepe, Konyaspor, Yeni Malatyaspor
+- Miquel Nelom (Q219025, 16 languages): Excelsior, Feyenoord, Hibernian, Sparta Rotterdam, Willem II
+- Lerin Duarte (Q349126, 16 languages): Ajax, Heerenveen, Heracles, Sparta Rotterdam
+- Marko Vejinović (Q349331, 16 languages): ADO Den Haag, AZ Alkmaar, Feyenoord, Heracles, Vitesse
+- Yasin Pehlivan (Q697343, 16 languages): Bursaspor, Gaziantepspor, Gençlerbirliği S.K., Kayseri Erciyesspor, Rizespor
+- Marcus Haber (Q699062, 16 languages): Dundee, Groningen, ST Johnstone
+- Bryan Linssen (Q862909, 16 languages): Feyenoord, Groningen, Heracles, NEC Nijmegen, VVV Venlo, Vitesse
+- Andraž Struna (Q784781, 16 languages): Heart Of Midlothian
+- Erdin Demir (Q968128, 16 languages): SK Beveren, Zulte Waregem
+- May Mahlangu (Q1355219, 16 languages): Konyaspor, St. Truiden
+- Maciej Makuszewski (Q2005314, 16 languages): Vitoria Setubal
+- Spas Delev (Q1858882, 16 languages): Mersin Talimyurdu SK
+- José Manuel Velázquez (Q1709411, 16 languages): Arouca
+- Danilo Sousa Campos (Q2193752, 16 languages): Ajax, Antalyaspor, Standard Liege
+- Gary Mackay-Steven (Q5525513, 16 languages): Aberdeen, Celtic, Dundee Utd, Heart Of Midlothian, Kilmarnock
+- Jaílton Paraíba (Q6168526, 16 languages): Gençlerbirliği S.K.
+- Miloš Kosanović (Q6860610, 16 languages): Göztepe, KV Mechelen, Standard Liege
+- Lyle Taylor (Q6707962, 16 languages): Partick
+- Nelson Bonilla (Q6990386, 16 languages): Nacional
+- Arturo Mina (Q17621712, 16 languages): Erzurumspor FK, Yeni Malatyaspor
+- Marvin Baudry (Q18684644, 16 languages): Zulte Waregem
+- Blair Adams (Q150140, 16 languages): Hamilton Academical
+- Alex Schalk (Q193964, 16 languages): GO Ahead Eagles, NAC Breda, Ross County
+- Chisamba Lungu (Q671306, 16 languages): Alanyaspor
+- Dario Dumić (Q1165931, 16 languages): NEC Nijmegen, Twente, Utrecht
+- Flamur Kastrati (Q972768, 16 languages): Twente
+- Rabiu Ibrahim (Q2522277, 16 languages): Celtic, Gent, Kilmarnock, PSV Eindhoven, Sporting CP
+- Ayub Masika (Q2130457, 16 languages): Genk, Lierse
+- Marko Petković (Q3849639, 16 languages): Tondela
+- César Pinares (Q5202613, 16 languages): Altay
+- Giorgos Koutroubis (Q5563546, 16 languages): Standard Liege
+- Cristian Ceballos (Q15110678, 16 languages): Arouca, St. Truiden
+- Ali Ghazal (Q15104219, 16 languages): Feirense, Nacional
+- Marcelo Meli (Q16301021, 16 languages): Sporting CP
+- Zander Clark (Q16769732, 16 languages): Heart Of Midlothian, ST Johnstone
+- Souleymane Coulibaly (Q1065351, 16 languages): Kilmarnock
+- Piotr Parzyszek (Q59747, 16 languages): De Graafschap, PEC Zwolle
+- Mattheus Oliveira (Q3299667, 16 languages): Estoril, Farense, Sporting CP, Vitória SC
+- Gonzalo Bueno (Q3192700, 16 languages): U. Madeira
+- Emil Bergström (Q5371178, 16 languages): Utrecht, Willem II
+- Radosław Murawski (Q7281648, 16 languages): Denizlispor
+- Kasper Larsen (Q6374661, 16 languages): Groningen
+- Vukan Savićević (Q7943392, 16 languages): Giresunspor
+- Michael Pinto (Q10544348, 16 languages): Belenenses, Fortuna Sittard, Sparta Rotterdam, Vitesse
+- Deniz Türüç (Q13572006, 16 languages): Başakşehir, Fenerbahçe, GO Ahead Eagles, Kayserispor, Konyaspor
+- Mimoun Mahi (Q13857631, 16 languages): Cambuur, Groningen, Utrecht
+- Wang Shangyuan (Q13872332, 16 languages): Club Brugge KV
+- Zinho Gano (Q15884221, 16 languages): Antwerp, Genk, Kortrijk, Oostende, Royal Excel Mouscron, SK Beveren, Zulte Waregem
+- Kenny Saief (Q16235815, 16 languages): Anderlecht, Gent
+- Joseph Larweh Attamah (Q17045813, 16 languages): Başakşehir, Kayserispor, Rizespor
+- Kerim Mrabti (Q17265738, 16 languages): KV Mechelen
+- Milan Jevtović (Q17505148, 16 languages): Antalyaspor
+- Mohammed Osman (Q20821375, 16 languages): Heracles, Sparta Rotterdam, Vitesse
+- Sai van Wermeskerken (Q19898957, 16 languages): Cambuur, Dordrecht, NEC Nijmegen, PEC Zwolle
+- Nazım Sangaré (Q27063857, 16 languages): Antalyaspor, Fatih Karagümrük, Fenerbahçe, Gaziantep FK, Göztepe
+- Axel Meye (Q3631324, 16 languages): Eskişehirspor
+- Zymer Bytyqi (Q2757703, 16 languages): Antalyaspor, Konyaspor
+- Cristian Cuevas (Q3023450, 16 languages): St. Truiden, Twente
+- Stefan Mauk (Q7606196, 16 languages): NEC Nijmegen
+- Francisco Geraldes (Q10557449, 16 languages): Estoril, Moreirense, Rio Ave, Sporting CP
+- Tomás Podstawski (Q14655600, 16 languages): Vitoria Setubal
+- Dorin Rotariu (Q10555294, 16 languages): AZ Alkmaar, Club Brugge KV, Eyüpspor, Royal Excel Mouscron
+- Pieter Gerkens (Q15285008, 16 languages): Anderlecht, Antwerp, Cercle Brugge, Genk, Gent, St. Truiden
+- Luka Zahović (Q16237091, 16 languages): Heerenveen
+- Rubio Rubin (Q17566092, 16 languages): Utrecht
+- Jhon Murillo (Q19317612, 16 languages): Kasımpaşa, Tondela
+- Rivaldo Vítor Mosca Ferreira Júnior (Q20669370, 16 languages): Boavista
+- David Bates (Q20876984, 16 languages): Aberdeen, Amed, Cercle Brugge, KV Mechelen, Rangers, Standard Liege
+- Allano Brendon de Souza Lima (Q21207778, 16 languages): Bursaspor, Estoril, Santa Clara
+- Blessing Eleke (Q21584324, 16 languages): Beerschot VA
+- Bart Nieuwkoop (Q21084019, 16 languages): Feyenoord, Union St. Gilloise, Willem II
+- Jonas Bager (Q23772459, 16 languages): Charleroi, Union St. Gilloise
+- Abdullahi Ibrahim Alhassan (Q30055478, 16 languages): Nacional
+- Kevin Varga (Q47091011, 16 languages): Hatayspor, Kasımpaşa
+- Václav Jemelka (Q54624070, 16 languages): OH Leuven
+- Joarlem Batista Santos (Q56349908, 16 languages): Chaves
+- Bilal Ould-Chikh (Q16069521, 16 languages): ADO Den Haag, FC Volendam, Twente, Utrecht
+- João Carvalho (Q18763924, 16 languages): Benfica, Estoril, Vitoria Setubal
+- Marcus Godinho (Q19878304, 16 languages): Heart Of Midlothian
+- Jay-Roy Grot (Q20972390, 16 languages): NEC Nijmegen, VVV Venlo, Vitesse
+- Jeando Fuchs (Q23540979, 16 languages): Dundee Utd
+- Jean Thierry Lazare (Q26271406, 16 languages): AS Eupen, Cercle Brugge, Standard Liege, Union St. Gilloise
+- Luther Singh (Q23917393, 16 languages): Chaves, Moreirense, Pacos Ferreira
+- Elias Cobbaut (Q26271411, 16 languages): Anderlecht, KV Mechelen
+- Kevin Mac Allister (Q26838763, 16 languages): Union St. Gilloise
+- Léo Santos (Q27909437, 16 languages): Nacional, União de Leiria
+- Simon Olsson (Q28800878, 16 languages): Heerenveen
+- Kristopher Da Graca (Q37012827, 16 languages): VVV Venlo
+- Fran Navarro (Q70743408, 16 languages): FC Porto, GIL Vicente, SC Braga
+- José Gomes (Q6292355, 16 languages): Benfica, Portimonense
+- Mikey Johnston (Q30122674, 16 languages): Celtic, Vitória SC
+- Alex Mendez (Q39079282, 16 languages): Vizela
+- Carlo Holse (Q41776825, 16 languages): Samsunspor
+- Sam Vines (Q50803339, 16 languages): Antwerp
+- Håkon Evjen (Q53079519, 16 languages): AZ Alkmaar
+- Lennart Moser (Q57581267, 16 languages): AS Eupen, Cercle Brugge
+- Ibrahim Sadiq (Q57409030, 16 languages): AZ Alkmaar
+- Riku Danzaki (Q56886260, 16 languages): Motherwell
+- Juan Familia Castillo (Q63079801, 16 languages): ADO Den Haag, AZ Alkmaar, Waalwijk
+- Jackson Muleka (Q75132656, 16 languages): Beşiktaş, Kasımpaşa, Konyaspor, Standard Liege
+- Felício Milson (Q96201181, 16 languages): Ankaragücü, Maritimo
+- Amadou Dante (Q96033056, 16 languages): Arouca
+- Shin Yamada (Q113565998, 16 languages): Celtic, OH Leuven
+- Yuto Tsunashima (Q118696545, 16 languages): Antwerp
+- Marco Kana (Q66124949, 16 languages): Anderlecht, Kortrijk
+- Faisal Al-Ghamdi (Q79351217, 16 languages): Beerschot VA
+- Ishaq Abdulrazak (Q96361469, 16 languages): Anderlecht
+- Alan Varela (Q104375627, 16 languages): FC Porto
+- Archie Brown (Q107542019, 16 languages): Fenerbahçe, Gent
+- Adamo Nagalo (Q109096490, 16 languages): Konyaspor, PSV Eindhoven
+- Andreas Jungdal (Q113572629, 16 languages): KVC Westerlo
+- Nicolò Tresoldi (Q113111974, 16 languages): Club Brugge KV
+- Kees Smit (Q117317225, 16 languages): AZ Alkmaar
+- Aleksey Batrakov (Q125247410, 16 languages): Galatasaray
+- Patrick Lodewijks (Q1367244, 15 languages): Feyenoord
+- Edwin Zoetebier (Q516974, 15 languages): NAC Breda, PSV Eindhoven
+- Petter Rudi (Q377784, 15 languages): Gent
+- Joos Valgaeren (Q1371125, 15 languages): Club Brugge KV
+- Theo Lucius (Q942179, 15 languages): Feyenoord, Groningen, PSV Eindhoven
+- Serkan Aykut (Q942041, 15 languages): Samsunspor
+- Mo Camara (Q898609, 15 languages): Celtic, ST Mirren
+- Brahim Hemdani (Q663784, 15 languages): Rangers
+- Adil Ramzi (Q795467, 15 languages): Roda, Utrecht
+- Victor Sikora (Q924602, 15 languages): NAC Breda
+- Okan Yılmaz (Q942014, 15 languages): Konyaspor
+- Almami Moreira (Q1359658, 15 languages): Aves, Standard Liege
+- Yevhen Levchenko (Q1869446, 15 languages): Groningen, Willem II
+- Hugo Leal (Q172149, 15 languages): Estoril, Trofense, Vitoria Setubal
+- Anderson Cléber Beraldo (Q491506, 15 languages): Benfica
+- Mike Zonneveld (Q719399, 15 languages): Groningen, NAC Breda, PSV Eindhoven
+- Saša Papac (Q700567, 15 languages): Rangers
+- Tonel (Q704725, 15 languages): Beira-Mar, Belenenses, Sporting CP
+- Gustavo Manduca (Q2024566, 15 languages): Benfica
+- Peter Kopteff (Q1470836, 15 languages): Utrecht
+- Abdelkarim Kissi (Q2576484, 15 languages): Heerenveen
+- Renny Vega (Q2568239, 15 languages): Bursaspor, U. Madeira
+- Kim Jaggy (Q115662, 15 languages): Sparta Rotterdam
+- Álvaro Domínguez (Q250915, 15 languages): Samsunspor
+- Manú (Q254823, 15 languages): Benfica, Estrela, Maritimo, Vitoria Setubal
+- Rafael Scapini de Almeida (Q346193, 15 languages): Gent
+- Adnan Mravac (Q359753, 15 languages): KVC Westerlo
+- Youssef El Akchaoui (Q384504, 15 languages): ADO Den Haag, Heerenveen, NAC Breda, NEC Nijmegen, VVV Venlo
+- Cadú (Q661316, 15 languages): Boavista, GIL Vicente
+- Selçuk Şahin (Q739376, 15 languages): Fenerbahçe, Gençlerbirliği S.K., Göztepe
+- Goran Lovre (Q922398, 15 languages): Anderlecht, Groningen
+- Gökhan Ünal (Q767468, 15 languages): Balıkesirspor, Başakşehir, Fenerbahçe, Kardemir Karabukspor, Kayserispor, Trabzonspor
+- Patrik Ingelsten (Q718787, 15 languages): Heerenveen
+- Michael Klukowski (Q700352, 15 languages): Ankaragücü, Club Brugge KV, Manisaspor
+- Youssouf Hersi (Q977441, 15 languages): De Graafschap, Twente, Vitesse
+- David González (Q972418, 15 languages): Aberdeen, Rizespor
+- Mahamoudou Kéré (Q979840, 15 languages): Charleroi, Konyaspor
+- Alecsandro (Q2002761, 15 languages): Sporting CP
+- Sebastián Pardo (Q2334621, 15 languages): Excelsior, Feyenoord
+- António Eduardo Pereira dos Santos (Q610843, 15 languages): Beira-Mar, OH Leuven, Standard Liege, Vitória SC
+- Bekir İrtegün (Q815037, 15 languages): Başakşehir, Fenerbahçe, Gaziantepspor
+- Mehmet Topuz (Q951211, 15 languages): Fenerbahçe, Kayserispor
+- Juho Mäkelä (Q926549, 15 languages): Heart Of Midlothian
+- Fred Benson (Q1029204, 15 languages): PEC Zwolle, Vitesse
+- Chris Burke (Q1077068, 15 languages): Kilmarnock, Rangers, Ross County
+- Jonathan Blondel (Q1394429, 15 languages): Club Brugge KV
+- Roni Porokara (Q1852137, 15 languages): Beerschot
+- Javi Martos (Q2126550, 15 languages): Charleroi
+- Flávio Paixão (Q3296244, 15 languages): Hamilton Academical
+- Václav Procházka (Q3495768, 15 languages): Ankaraspor
+- Ilgar Gurbanov (Q167219, 15 languages): Sivasspor
+- Michael de Leeuw (Q249876, 15 languages): De Graafschap, Emmen, Groningen
+- Mehmet Batdal (Q262935, 15 languages): Ankaraspor, Başakşehir, Galatasaray, Kardemir Karabukspor, Konyaspor
+- László Sepsi (Q280130, 15 languages): Benfica
+- Ezequiel Scarione (Q585838, 15 languages): Ankaragücü, Göztepe, Kasımpaşa
+- Leandro Lima (Q483813, 15 languages): União de Leiria, Vitoria Setubal
+- Nicolae Mitea (Q525215, 15 languages): Ajax
+- Alexander Gerndt (Q610747, 15 languages): Utrecht
+- Milan Purović (Q741286, 15 languages): Cercle Brugge, Kayserispor, Sporting CP
+- Olcan Adın (Q651954, 15 languages): Akhisarspor, Antalyaspor, Fenerbahçe, Galatasaray, Gaziantepspor, Trabzonspor
+- Jean Sony (Q654337, 15 languages): Feirense, Leixões, Rio Ave
+- Michael Liendl (Q874071, 15 languages): Twente
+- Robbert Schilder (Q795603, 15 languages): Ajax, Heracles, NAC Breda, Twente
+- Tomás Costa (Q973942, 15 languages): FC Porto
+- Steven Old (Q1369775, 15 languages): Kilmarnock
+- Vladimir Volkov (Q1738797, 15 languages): KV Mechelen
+- Júnior Negrão (Q2220235, 15 languages): Beerschot
+- Luis Aguiar (Q2560073, 15 languages): SC Braga
+- Dosa Júnior (Q3714431, 15 languages): Eskişehirspor, Konyaspor
+- Teddy Chevalier (Q154258, 15 languages): Kortrijk, Rizespor, Waalwijk, Zulte Waregem
+- Joël Tshibamba (Q253447, 15 languages): NEC Nijmegen
+- Abiola Dauda (Q321405, 15 languages): Heart Of Midlothian, Vitesse
+- İlhan Parlak (Q343629, 15 languages): Ankaragücü, Fenerbahçe, Gaziantepspor, Kardemir Karabukspor, Kayseri Erciyesspor, Kayserispor
+- Adem Büyük (Q355638, 15 languages): Galatasaray, Kasımpaşa, Manisaspor, Yeni Malatyaspor
+- Joe Garner (Q449629, 15 languages): Rangers
+- John Chibuike (Q619169, 15 languages): Gaziantepspor
+- Ariel Harush (Q600600, 15 languages): Sparta Rotterdam
+- Jonathan Legear (Q718385, 15 languages): Anderlecht, KV Mechelen, St. Truiden, Standard Liege
+- Michael Almebäck (Q601628, 15 languages): Club Brugge KV
+- Mustafa Pektemek (Q977098, 15 languages): Alanyaspor, Başakşehir, Beşiktaş, Gençlerbirliği S.K., Kasımpaşa, Kayserispor
+- Ricardo Pedriel (Q922420, 15 languages): Mersin Talimyurdu SK, Sivasspor
+- Michiel Kramer (Q777363, 15 languages): ADO Den Haag, Feyenoord, NAC Breda, Sparta Rotterdam, Utrecht, Waalwijk
+- Marko Milinković (Q975103, 15 languages): Gençlerbirliği S.K.
+- Boubacar Dialiba (Q1394329, 15 languages): KV Mechelen
+- Nikolay Dimitrov (Q1991924, 15 languages): Kasımpaşa
+- Joaquín Boghossian (Q1690884, 15 languages): Cercle Brugge
+- Daniel Chávez (Q2408547, 15 languages): Club Brugge KV, KVC Westerlo
+- Miral Samardžić (Q2017721, 15 languages): Akhisarspor
+- Marko Mirić (Q2072695, 15 languages): Lokeren
+- Abdallah Deeb (Q2501517, 15 languages): KV Mechelen
+- Oleksandr Rybka (Q2711514, 15 languages): Kardemir Karabukspor
+- Viktor Genev (Q2604995, 15 languages): ST Mirren
+- Ramon Motta (Q3929914, 15 languages): Antalyaspor, Beşiktaş
+- Dragan Ćeran (Q5304912, 15 languages): KVC Westerlo
+- Vasil Bozhikov (Q7916551, 15 languages): Kasımpaşa
+- Vanderley Dias Marinho (Q15831203, 15 languages): Aves, Benfica, Kayserispor, Maritimo
+- Jonathan Álvez (Q16147023, 15 languages): Vitória SC
+- Brian Hamalainen (Q167103, 15 languages): Genk, Zulte Waregem
+- Darko Bodul (Q84724, 15 languages): Ajax, Dundee Utd, Nacional, Sparta Rotterdam
+- Raheem Lawal (Q348769, 15 languages): Ankaraspor, Eskişehirspor, Kayserispor, Mersin Talimyurdu SK
+- Andreas Landgren (Q499225, 15 languages): Willem II
+- Nigel Hasselbaink (Q504610, 15 languages): Excelsior, Hamilton Academical, ST Johnstone, ST Mirren
+- Walter (Q545249, 15 languages): FC Porto
+- Kehinde Fatai (Q607014, 15 languages): Club Brugge KV
+- Darryl Lachman (Q968499, 15 languages): Cambuur, Groningen, PEC Zwolle, Twente, Willem II
+- Ransford Osei (Q970601, 15 languages): Twente
+- Mohamed Bangura (Q716103, 15 languages): Celtic
+- David Simão (Q1188298, 15 languages): Academica, Antwerp, Arouca, Benfica, Boavista, Maritimo, Moreirense, Pacos Ferreira
+- Stijn Wuytens (Q1334192, 15 languages): AZ Alkmaar, Beerschot, De Graafschap, PSV Eindhoven, Willem II
+- Jugurtha Hamroun (Q1343250, 15 languages): Erzurumspor FK, Kardemir Karabukspor
+- Jan Lecjaks (Q1326838, 15 languages): Anderlecht
+- Marcus Pedersen (Q1894303, 15 languages): Vitesse
+- Jonas Mendes (Q3183279, 15 languages): Beira-Mar
+- Gilberto Oliveira Souza Junior (Q2945530, 15 languages): Yeni Malatyaspor
+- Syarhey Palitsevich (Q2705660, 15 languages): Gençlerbirliği S.K.
+- Jarchinio Antonia (Q2755034, 15 languages): ADO Den Haag, GO Ahead Eagles, Groningen
+- Emiliano Albín (Q2626459, 15 languages): Arouca
+- Ciro Henrique Alves Ferreira e Silva (Q2604452, 15 languages): Feirense, Tondela
+- Emmanuel Mas (Q3723830, 15 languages): Trabzonspor
+- André Almeida Pinto (Q4068627, 15 languages): FC Porto, Farense, Olhanense, Portimonense, SC Braga, Sporting CP, Vitoria Setubal
+- Vitali Dyakov (Q4171804, 15 languages): Sivasspor
+- Ante Erceg (Q4771076, 15 languages): Fortuna Sittard
+- Tom Pettersson (Q6046543, 15 languages): OH Leuven
+- Félix Micolta (Q5872352, 15 languages): Maritimo
+- Richard Almeida (Q7323703, 15 languages): GIL Vicente, Hibernian
+- Rajko Rotman (Q16901212, 15 languages): Akhisarspor, Başakşehir, Göztepe, Kayserispor
+- Issam Chebake (Q20089304, 15 languages): Yeni Malatyaspor
+- Danny Hoesen (Q129089, 15 languages): Ajax, Emmen, Groningen
+- Thomas Bruns (Q198166, 15 languages): Groningen, Heracles, PEC Zwolle, VVV Venlo, Vitesse
+- Geoffrey Castillion (Q391485, 15 languages): Ajax, Heracles, NEC Nijmegen, Waalwijk
+- David Texeira (Q249250, 15 languages): Groningen, Moreirense, Sivasspor, Vitória SC
+- Franko Andrijašević (Q646547, 15 languages): Gent, SK Beveren
+- Norair Aslanyan (Q518501, 15 languages): Groningen
+- Gregor Breinburg (Q520660, 15 languages): De Graafschap, NEC Nijmegen
+- Filip Bednarek (Q602659, 15 languages): Heerenveen, Sparta Rotterdam, Twente, Utrecht
+- Ivan Lendrić (Q773334, 15 languages): Zulte Waregem
+- Stefano Magnasco (Q645509, 15 languages): Groningen
+- Rodney Sneijder (Q1100431, 15 languages): Dundee Utd, Utrecht, Waalwijk
+- Renato Neto (Q918155, 15 languages): Cercle Brugge, Gent, Oostende, Sporting CP
+- Kerem Bulut (Q1374883, 15 languages): Akhisarspor
+- Ramón Arias (Q2053835, 15 languages): Giresunspor
+- Igor Vetokele (Q3076546, 15 languages): Cercle Brugge, KVC Westerlo, St. Truiden, Zulte Waregem
+- Graeme Shinnie (Q2163465, 15 languages): Aberdeen, Inverness CT
+- Lum Rexhepi (Q4128499, 15 languages): GO Ahead Eagles
+- Daniel Høegh (Q5217565, 15 languages): Heerenveen
+- Abdullah Al-Hafith (Q5654825, 15 languages): União de Leiria
+- Jonathan Ring (Q6072898, 15 languages): Gençlerbirliği S.K.
+- William Amorim (Q10513877, 15 languages): Kayserispor
+- Eli Dasa (Q13416518, 15 languages): NEC Nijmegen, Vitesse
+- Dia Saba (Q15229440, 15 languages): Amed, Sivasspor
+- Matheus Lima Magalhães (Q16337914, 15 languages): Ajax, SC Braga
+- William Jebor (Q16211577, 15 languages): Rio Ave
+- Lesley de Sa (Q129071, 15 languages): Ajax, GO Ahead Eagles, Willem II
+- Atınç Nukan (Q758356, 15 languages): Beşiktaş, Göztepe
+- Joris van Overeem (Q3183928, 15 languages): AZ Alkmaar, Dordrecht, Heerenveen, Utrecht
+- Fejsal Mulić (Q5441606, 15 languages): Royal Excel Mouscron
+- Marc Klok (Q15729575, 15 languages): Dundee, Ross County
+- Farshad Noor (Q14454175, 15 languages): Roda
+- Germán Conti (Q16298483, 15 languages): Benfica
+- Nanú (Q16236383, 15 languages): Estrela, FC Porto, Maritimo, Samsunspor, Santa Clara
+- Constantinos Laifis (Q16235558, 15 languages): Standard Liege
+- Ghayas Zahid (Q16236675, 15 languages): Ankaragücü
+- Lucas João (Q16235586, 15 languages): Nacional
+- Tim Chow (Q17305785, 15 languages): Ross County
+- Dino Islamovic (Q17437190, 15 languages): Groningen
+- Zé Rafael (Q19519846, 15 languages): Alverca
+- Robert Piris Da Motta (Q20950163, 15 languages): Gençlerbirliği S.K.
+- Omar Bogle (Q24150904, 15 languages): ADO Den Haag
+- Eyüp Türkaslan (Q30195347, 15 languages): Ankaraspor, Yeni Malatyaspor
+- José Francisco Cevallos (Q532719, 15 languages): Lokeren, Portimonense
+- Taxiarchis Fountas (Q5307758, 15 languages): Trabzonspor
+- Martin Chrien (Q6775143, 15 languages): Benfica, Santa Clara
+- Valentin Cojocaru (Q12743003, 15 languages): OH Leuven
+- Deni Milošević (Q15303034, 15 languages): Antalyaspor, Konyaspor, SK Beveren, Standard Liege
+- Sam Nicholson (Q15975540, 15 languages): Heart Of Midlothian, Motherwell
+- Dino Hotić (Q16236781, 15 languages): Cercle Brugge
+- Carlos Alberto Carvalho da Silva Júnior (Q15830947, 15 languages): Rio Ave, Santa Clara
+- Fred Friday (Q16236753, 15 languages): AZ Alkmaar, Sparta Rotterdam
+- Ahmed El Messaoudi (Q15638206, 15 languages): Emmen, Fortuna Sittard, Gaziantep FK, Groningen, KV Mechelen, Lierse, Standard Liege
+- Nemanja Antonov (Q16745167, 15 languages): Royal Excel Mouscron
+- Marvin da Graça (Q17146882, 15 languages): Almere City FC
+- Veljko Simić (Q18358589, 15 languages): Sivasspor
+- Nuno Santos (Q18127780, 15 languages): Benfica, Rio Ave, Sporting CP, Vitoria Setubal
+- Elías Már Ómarsson (Q18978880, 15 languages): Excelsior, NAC Breda
+- Dominic Ball (Q18977729, 15 languages): Aberdeen
+- Ryan Hedges (Q18921873, 15 languages): Aberdeen
+- Valmir Berisha (Q19883128, 15 languages): Cambuur
+- Matheus Reis (Q20716254, 15 languages): Moreirense, Rio Ave, Sporting CP
+- Merveille Bokadi (Q22277109, 15 languages): Standard Liege
+- Kieran O'Hara (Q23586244, 15 languages): Dundee, Kilmarnock
+- Teenage Hadebe (Q24451811, 15 languages): Konyaspor, Yeni Malatyaspor
+- Bevis Mugabi (Q26251805, 15 languages): Motherwell
+- Blaž Kramer (Q65766558, 15 languages): Konyaspor
+- Kenneth Paal (Q17490429, 15 languages): Antalyaspor, PEC Zwolle, PSV Eindhoven
+- Randall Leal (Q20016310, 15 languages): KV Mechelen
+- Ramon-Pascal Lundqvist (Q20890517, 15 languages): Groningen, NAC Breda, PSV Eindhoven
+- Bright Enobakhare (Q21005744, 15 languages): Kilmarnock
+- Kouassi Eboue (Q22046480, 15 languages): Arouca, Celtic, Genk
+- Seth Muenfuh Sincere (Q26260138, 15 languages): Yeni Malatyaspor
+- Idriz Voca (Q29169132, 15 languages): Ankaragücü
+- Giorgi Beridze (Q28504417, 15 languages): Ankaragücü, Gent
+- Shaquille Pinas (Q28803867, 15 languages): ADO Den Haag
+- Marius Mouandilmadji (Q55956377, 15 languages): Aves, FC Porto, Samsunspor, Seraing United
+- Willum Þór Willumsson (Q57243164, 15 languages): GO Ahead Eagles, NEC Nijmegen
+- Lazaros Rota (Q56043421, 15 languages): Fortuna Sittard
+- Charles-Andreas Brym (Q66948587, 15 languages): Almere City FC, Belenenses, NAC Breda, Royal Excel Mouscron, Sparta Rotterdam
+- Igor Vekić (Q105975690, 15 languages): Pacos Ferreira
+- Đorđe Jovanović (Q27995855, 15 languages): Lokeren
+- Kik Pierie (Q29982455, 15 languages): Excelsior, Heerenveen, Twente
+- Ramiro Vaca (Q30278998, 15 languages): Beerschot VA
+- Fotis Ioannidis (Q47492840, 15 languages): Sporting CP
+- Nikolai Baden Frederiksen (Q43801944, 15 languages): Fortuna Sittard, Vitesse
+- Lindon Selahi (Q53025215, 15 languages): Standard Liege, Twente, Willem II
+- Nico Mantl (Q52731310, 15 languages): Arouca, Kilmarnock
+- Adem Zorgane (Q57546343, 15 languages): Charleroi, Union St. Gilloise
+- Oliver Edvardsen (Q68362571, 15 languages): Ajax, GO Ahead Eagles
+- Gabriel Sara (Q86493810, 15 languages): Galatasaray
+- Jay Gorter (Q74363809, 15 languages): Aberdeen, Ajax
+- Husniddin Aliqulov (Q88969536, 15 languages): Rizespor
+- Sopuruchukwu Onyemaechi (Q108218019, 15 languages): Boavista
+- Filip Krastev (Q59728235, 15 languages): Cambuur, Göztepe, PEC Zwolle
+- Xavier Mbuyamba (Q58767557, 15 languages): FC Volendam
+- Sivert Heggheim Mannsverk (Q65236095, 15 languages): Ajax
+- Anouar Ait El Hadj (Q65965429, 15 languages): Anderlecht, Genk, Union St. Gilloise
+- Killian Sardella (Q66360961, 15 languages): Anderlecht
+- Ivan Mesík (Q65658901, 15 languages): Heracles
+- Luqman Hakim Shamsudin (Q68224510, 15 languages): Kortrijk
+- Aral Şimşir (Q95984209, 15 languages): Trabzonspor
+- Million Manhoef (Q99677254, 15 languages): Vitesse
+- Nathan Tjoe-A-On (Q101628259, 15 languages): Excelsior, Heerenveen, Willem II
+- Yusuf Barası (Q83791604, 15 languages): AZ Alkmaar, Adana Demirspor, Eyüpspor, Kasımpaşa
+- Loizos Loizou (Q65963174, 15 languages): Heerenveen
+- Kristian Hlynsson (Q83788689, 15 languages): Ajax, Sparta Rotterdam, Twente
+- Ayumu Yokoyama (Q105722914, 15 languages): Genk
+- Bjorn Meijer (Q108413744, 15 languages): Club Brugge KV, Groningen
+- Rocco Shein (Q110022328, 15 languages): Utrecht
+- Marwan Al-Sahafi (Q116501954, 15 languages): Antwerp, Beerschot VA
+- Franculino Djú (Q121549217, 15 languages): Trabzonspor
+- Nelson Ishiwatari (Q114705993, 15 languages): St. Truiden
+- Rion Ichihara (Q123405326, 15 languages): AZ Alkmaar
+- Oskar Pietuszewski (Q131520969, 15 languages): FC Porto
+- Alan Thompson (Q1179806, 14 languages): Celtic
+- Fary Faye (Q1397248, 14 languages): Boavista
+- Oktay Derelioğlu (Q782070, 14 languages): Diyarbakırspor
+- Kémoko Camara (Q3107318, 14 languages): Dundee
+- Ahmet Dursun (Q401817, 14 languages): Ankaragücü, Antalyaspor, Beşiktaş
+- Ömer Erdoğan (Q297471, 14 languages): Bursaspor, Malatyaspor
+- John de Jong (Q955394, 14 languages): PSV Eindhoven
+- Thomas Sowunmi (Q819422, 14 languages): Hibernian
+- Christian Gyan (Q1080076, 14 languages): Excelsior, Feyenoord
+- Tim Cornelisse (Q795610, 14 languages): Twente, Utrecht, Willem II
+- Lino (Q1768260, 14 languages): Academica, FC Porto
+- Geraldo Alves (Q180879, 14 languages): Pacos Ferreira
+- Laurent Delorge (Q638080, 14 languages): Roda
+- Lars Fredrik Risp (Q676014, 14 languages): Ankaraspor, Gençlerbirliği S.K., Trabzonspor
+- Stefán Gíslason (Q919465, 14 languages): OH Leuven
+- Nasreddine Kraouche (Q728950, 14 languages): Charleroi
+- Ebrima Ebou Sillah (Q1280042, 14 languages): RBC Roosendaal
+- Jelle ten Rouwelaar (Q954193, 14 languages): NAC Breda
+- Samir Beloufa (Q957689, 14 languages): KVC Westerlo
+- Tomáš Oravec (Q983549, 14 languages): Boavista
+- Ali Boussaboun (Q1365111, 14 languages): ADO Den Haag, NAC Breda
+- Robbie Neilson (Q2301651, 14 languages): Dundee Utd, Heart Of Midlothian
+- Éder Bonfim (Q273763, 14 languages): União de Leiria
+- Mads Junker (Q669363, 14 languages): KV Mechelen, Roda, Vitesse
+- Hakan Arıkan (Q632382, 14 languages): Ankaraspor, Antalyaspor, Beşiktaş, Kayserispor, Mersin Talimyurdu SK, Trabzonspor
+- Wílton Figueiredo (Q722255, 14 languages): Gaziantepspor
+- Helgi Daníelsson (Q973725, 14 languages): Belenenses
+- Cristiano dos Santos Rodrigues (Q1140372, 14 languages): Roda, Willem II
+- Paíto (Q1343369, 14 languages): SC Braga, Vitória SC
+- Serginho Greene (Q929263, 14 languages): Feyenoord, Vitesse
+- Stijn Stijnen (Q1598973, 14 languages): Club Brugge KV
+- Ivan Saraiva de Souza (Q1360153, 14 languages): Gaziantepspor, Mersin Talimyurdu SK
+- Gediminas Paulauskas (Q1395233, 14 languages): Ankaragücü
+- Omer Golan (Q2271768, 14 languages): Lokeren
+- Veliče Šumulikoski (Q2474969, 14 languages): Bursaspor
+- Mário Sérgio (Q2551599, 14 languages): Naval 1893, Vitória SC
+- Fatih Sonkaya (Q2708820, 14 languages): Academica, FC Porto, Roda
+- Kees Kwakman (Q218048, 14 languages): Groningen, NAC Breda
+- Everton Ramos da Silva (Q194851, 14 languages): Heracles
+- Édouard Duplan (Q274304, 14 languages): ADO Den Haag, Sparta Rotterdam, Utrecht
+- Julian Jenner (Q386928, 14 languages): AZ Alkmaar, NAC Breda, Vitesse
+- Štěpán Kučera (Q392580, 14 languages): Club Brugge KV, KSV Roeselare
+- Merouane Zemmama (Q774265, 14 languages): Hibernian
+- Paweł Kieszek (Q967760, 14 languages): Estoril, FC Porto, Rio Ave, Roda, SC Braga, Vitoria Setubal
+- Bruno Moraes (Q850284, 14 languages): FC Porto, GIL Vicente, Naval 1893, Rio Ave, União de Leiria, Vitoria Setubal
+- Pablo Batalla (Q1333016, 14 languages): Bursaspor
+- Josh Simpson (Q1388551, 14 languages): Manisaspor
+- Mark Wilson (Q1388440, 14 languages): Celtic, Dundee Utd
+- Márcio Mossoró (Q1709523, 14 languages): Başakşehir, Göztepe, Maritimo, SC Braga
+- Kevin Thomson (Q1556714, 14 languages): Dundee, Hibernian, Rangers
+- Michael Higdon (Q2303507, 14 languages): Falkirk, Motherwell, NEC Nijmegen, ST Mirren
+- Emmanuel Okoduwa (Q2735056, 14 languages): Germinal Beerschot
+- Guy Stephane Essame (Q2984681, 14 languages): Boavista
+- Leandro Barrios Rita dos Martires (Q82461, 14 languages): Kardemir Karabukspor, Sivasspor
+- Emil Johansson (Q249221, 14 languages): Groningen
+- Özer Hurmacı (Q307802, 14 languages): Ankaraspor, Fenerbahçe, Trabzonspor
+- Rick Kruys (Q550511, 14 languages): Excelsior, Utrecht
+- Willem Janssen (Q639803, 14 languages): Roda, Twente, Utrecht
+- Josh Wagenaar (Q642070, 14 languages): ADO Den Haag, Falkirk
+- Guilherme Afonso (Q672367, 14 languages): Twente
+- Michael Timisela (Q979650, 14 languages): Ajax, VVV Venlo
+- Edcarlos (Q929482, 14 languages): Benfica
+- Camora (Q1340533, 14 languages): Naval 1893
+- Sebastián Pinto (Q970194, 14 languages): Bursaspor, Eskişehirspor
+- Aboubakar Oumarou (Q1015307, 14 languages): SK Beveren
+- Darren Barr (Q975830, 14 languages): Falkirk, Heart Of Midlothian, Kilmarnock, Ross County
+- Charles Fernando Basílio da Silva (Q2655572, 14 languages): Antalyaspor
+- Gérson Magrão (Q2435624, 14 languages): Sporting CP
+- Rodrigo Galo (Q7357337, 14 languages): Academica, GIL Vicente, Pacos Ferreira
+- Vicente Arze (Q9093231, 14 languages): Charleroi
+- Mark Duffy (Q10482313, 14 languages): ADO Den Haag
+- Danny Holla (Q182216, 14 languages): ADO Den Haag, Groningen, PEC Zwolle, Twente, VVV Venlo
+- Petar Grbić (Q258132, 14 languages): Akhisarspor
+- Vito Wormgoor (Q182211, 14 languages): ADO Den Haag, Ajax, De Graafschap, Utrecht
+- Serdar Kurtuluş (Q114487, 14 languages): Beşiktaş, Bursaspor, Gaziantepspor
+- Rens van Eijden (Q377123, 14 languages): AZ Alkmaar, NEC Nijmegen, PSV Eindhoven, Willem II
+- Akeem Agbetu (Q417161, 14 languages): Kocaelispor, Sivasspor
+- Andrew Considine (Q374947, 14 languages): Aberdeen, ST Johnstone
+- Rubenilson dos Santos da Rocha (Q516607, 14 languages): Anderlecht, Kortrijk
+- Muriel Gustavo Becker (Q481370, 14 languages): Belenenses
+- Shin Young-rok (Q495673, 14 languages): Bursaspor
+- Leroy George (Q645127, 14 languages): Fortuna Sittard, NEC Nijmegen, Utrecht
+- Michael Zullo (Q795463, 14 languages): Charleroi, Utrecht
+- Ferhat Öztorun (Q950336, 14 languages): Başakşehir, Galatasaray, Konyaspor, Manisaspor, Orduspor, Trabzonspor
+- Uğur Uçar (Q971740, 14 languages): Ankaragücü, Başakşehir, Galatasaray, Kardemir Karabukspor, Kayserispor
+- Rene Mihelič (Q1399798, 14 languages): Nacional
+- Stef Nijland (Q936038, 14 languages): Groningen, PSV Eindhoven, Willem II
+- Robert Åhman Persson (Q1357430, 14 languages): Belenenses
+- Etien Velikonja (Q1371533, 14 languages): Gençlerbirliği S.K., Lierse, Rio Ave, Willem II
+- Güray Vural (Q1562026, 14 languages): Akhisarspor, Antalyaspor, Gaziantep FK, Kayserispor, Trabzonspor
+- Rami Gershon (Q1651291, 14 languages): Celtic, Gent, Kortrijk, SK Beveren, Standard Liege
+- Stanley Aborah (Q2363644, 14 languages): Vitesse
+- Ruben Yttergård Jenssen (Q2621480, 14 languages): Groningen
+- Paulo Victor Vidotti (Q7155323, 14 languages): Alanyaspor, Gaziantepspor, Maritimo
+- Željko Filipović (Q8083643, 14 languages): KV Mechelen
+- Maikel Kieftenbeld (Q249335, 14 languages): Emmen, Groningen
+- Chris Maguire (Q591103, 14 languages): Aberdeen, Kilmarnock
+- Reimond Manco (Q718568, 14 languages): Willem II
+- Faty Papy (Q1394573, 14 languages): Trabzonspor
+- Diogo Silvestre Bittencourt (Q1226858, 14 languages): Anderlecht
+- Paulo Henrique Carneiro Filho (Q1886865, 14 languages): Akhisarspor, Estoril, KVC Westerlo, Trabzonspor
+- Darren Keet (Q2036074, 14 languages): Kortrijk, OH Leuven
+- Victor (Q1853302, 14 languages): Standard Liege
+- Roland Alberg (Q2180890, 14 languages): ADO Den Haag, AZ Alkmaar, Elazığspor, Excelsior
+- Johanna Omolo (Q2411792, 14 languages): Beerschot, Cercle Brugge, Erzurumspor FK
+- Guillaume François (Q2078904, 14 languages): Beerschot, Charleroi, Excelsior, Germinal Beerschot, Union St. Gilloise
+- Vytautas Andriuškevičius (Q2757231, 14 languages): Cambuur
+- Diogo Viana (Q2572039, 14 languages): Belenenses, FC Porto, GIL Vicente, SC Braga, VVV Venlo
+- Goran Milović (Q3773455, 14 languages): Oostende
+- Zaur Sadayev (Q4248162, 14 languages): Ankaragücü
+- Shaun Hutchinson (Q7490887, 14 languages): Motherwell
+- Helton Leite (Q10294597, 14 languages): Antalyaspor, Benfica, Boavista
+- Christian Osaguona (Q18098711, 14 languages): KV Mechelen
+- Samuel Santos (Q26251580, 14 languages): Maritimo
+- Valmir Aparecido Franci (Q28748038, 14 languages): Vitória SC
+- Aidan White (Q404098, 14 languages): Heart Of Midlothian
+- Navarone Foor (Q403607, 14 languages): Cambuur, NEC Nijmegen, Vitesse
+- Emir Dilaver (Q701528, 14 languages): Rizespor
+- Imad Najah (Q556482, 14 languages): PSV Eindhoven, Waalwijk
+- Denis Prychynenko (Q719267, 14 languages): Beerschot VA, Heart Of Midlothian
+- Márton Eppel (Q756481, 14 languages): Cercle Brugge, NEC Nijmegen
+- Edwin Gyasi (Q795308, 14 languages): De Graafschap, Heracles, Roda, Twente
+- Eli Babalj (Q1276144, 14 languages): PEC Zwolle
+- Luka Milunović (Q798193, 14 languages): Zulte Waregem
+- Batuhan Karadeniz (Q811050, 14 languages): Beşiktaş, Elazığspor, Eskişehirspor, Sivasspor, Trabzonspor
+- Muhammet Demir (Q946426, 14 languages): Başakşehir, Bursaspor, Gaziantep FK, Gaziantepspor, Konyaspor, Sivasspor, Trabzonspor
+- Funso Ojo (Q2408560, 14 languages): Aberdeen, Beerschot, Dordrecht, PSV Eindhoven, VVV Venlo, Willem II
+- Marlon de Jesús (Q2453243, 14 languages): Arouca
+- Fernando Canesin Matos (Q3069447, 14 languages): Anderlecht, Oostende
+- Andreas Gianniotis (Q4755429, 14 languages): Kasımpaşa
+- Dejan Trajkovski (Q5252701, 14 languages): Twente
+- Gustavo Blanco Leschuk (Q5621354, 14 languages): Antalyaspor
+- Josué Sá (Q6291201, 14 languages): Anderlecht, GIL Vicente, Kasımpaşa, Rio Ave, Vitória SC
+- Martin Milec (Q6776190, 14 languages): Roda, Standard Liege
+- Rasmus Thelander (Q7295129, 14 languages): Vitesse
+- Sebá (Q7442842, 14 languages): Estoril, FC Porto
+- Sheldon Bateau (Q7493460, 14 languages): KV Mechelen
+- David Jensen (Q10519371, 14 languages): Utrecht, İstanbulspor
+- Abdellah Zoubir (Q16029854, 14 languages): Hibernian
+- Nemanja Miletić (Q17517222, 14 languages): KVC Westerlo
+- Dieumerci Ndongala (Q18640185, 14 languages): Charleroi, Genk, Gent, Kasımpaşa, Standard Liege
+- Patrick Friday Eze (Q20438175, 14 languages): Konyaspor
+- Aleksandar Šćekić (Q26266355, 14 languages): Gençlerbirliği S.K.
+- Menno Koch (Q11946, 14 languages): AS Eupen, NAC Breda, PSV Eindhoven, Utrecht
+- Steve Leo Beleck (Q10727, 14 languages): Mons
+- Emre Kılınç (Q1339574, 14 languages): Ankaragücü, Galatasaray, Samsunspor, Sivasspor
+- Tony Watt (Q913615, 14 languages): Celtic, Dundee Utd, Heart Of Midlothian, Lierse, Motherwell, ST Johnstone, ST Mirren, Standard Liege
+- Alan Ruiz (Q3329570, 14 languages): Arouca, Sporting CP
+- Dejan Meleg (Q3615340, 14 languages): Cambuur, Kayserispor
+- Gustav Wikheim (Q3779906, 14 languages): Gent
+- Georgy Zhukov (Q5282494, 14 languages): Beerschot, Roda
+- George Long (Q5541820, 14 languages): Motherwell
+- Simeon Slavchev (Q7517656, 14 languages): Sporting CP
+- Tiago Rafael Maia Silva (Q7800080, 14 languages): Belenenses, Feirense, Vitória SC
+- Branislav Niňaj (Q10553883, 14 languages): Ankaraspor, Fortuna Sittard, Lokeren
+- Bojan Nastić (Q10550691, 14 languages): Genk, Oostende
+- Haris Hajradinović (Q14757793, 14 languages): Gent, Kasımpaşa
+- Diawandou Diagne (Q13572399, 14 languages): AS Eupen
+- Sinan Bakış (Q15058975, 14 languages): Bursaspor, Heracles, Kayserispor
+- Petar Golubović (Q15690951, 14 languages): Kortrijk
+- Leonardo Bertone (Q16212957, 14 languages): SK Beveren
+- Gilbert Koomson (Q16236265, 14 languages): Kasımpaşa
+- Felipe Gedoz (Q15939909, 14 languages): Club Brugge KV
+- Andriy Blyznychenko (Q16236682, 14 languages): Kardemir Karabukspor
+- Mert Hakan Yandaş (Q16937968, 14 languages): Fenerbahçe, Sivasspor
+- Kristiyan Malinov (Q17402177, 14 languages): Kortrijk, OH Leuven
+- Mario Engels (Q18025130, 14 languages): Heracles, Roda, Sparta Rotterdam
+- Nermin Zolotić (Q17422146, 14 languages): Casa Pia, Gent
+- Yohan Boli (Q20019267, 14 languages): Antalyaspor, St. Truiden
+- Oussama Darfalou (Q20109561, 14 languages): Emmen, PEC Zwolle, VVV Venlo, Vitesse
+- Adrián Dalmau (Q22981000, 14 languages): Heracles, Sparta Rotterdam, Utrecht
+- Mateo Barać (Q25501902, 14 languages): Oostende
+- Myenty Abena (Q27825050, 14 languages): De Graafschap, Gaziantep FK
+- Azizbek Turgunboev (Q60298193, 14 languages): Sivasspor
+- Anders Trondsen (Q4753938, 14 languages): Trabzonspor
+- Nick Olij (Q3339778, 14 languages): AZ Alkmaar, PSV Eindhoven, Sparta Rotterdam
+- Enis Gavazaj (Q15701309, 14 languages): Gent
+- Amadou Bakayoko (Q16153407, 14 languages): Dundee
+- Núrio Fortuna (Q16236746, 14 languages): Charleroi, Gent, SC Braga
+- Per Kristian Bråtveit (Q18062095, 14 languages): Aberdeen
+- Wanderson de Jesus Martins (Q18124412, 14 languages): SC Braga
+- João Pedro dos Santos (Q18285217, 14 languages): FC Porto
+- Miladin Stevanović (Q18344839, 14 languages): Kayserispor
+- Mohamed Ofkir (Q19973671, 14 languages): Lokeren
+- Felipe Pires (Q19279527, 14 languages): Moreirense
+- Marko Kvasina (Q19663015, 14 languages): Oostende, Twente
+- Yan Vorogovskiy (Q22342849, 14 languages): Beerschot VA
+- Charlie Colkett (Q26923898, 14 languages): Vitesse
+- Marc Gual (Q27916801, 14 languages): Rio Ave
+- Sam Cosgrove (Q31822398, 14 languages): Aberdeen
+- Djihad Bizimana (Q55596662, 14 languages): SK Beveren
+- Olávio Vieira dos Santos Júnior (Q50841898, 14 languages): Chaves
+- Bruno Duarte da Silva (Q56367995, 14 languages): Farense, Vitória SC
+- Victor Edvardsen (Q97386372, 14 languages): GO Ahead Eagles
+- Bozhidar Kraev (Q17403368, 14 languages): Famalicao, GIL Vicente
+- Tesfaldet Tekie (Q19819192, 14 languages): Fortuna Sittard, GO Ahead Eagles
+- Đorđe Nikolić (Q20437985, 14 languages): Sivasspor
+- Adam Jakubech (Q18978132, 14 languages): Kortrijk
+- Dries Wouters (Q19888442, 14 languages): Genk, KV Mechelen, Lommel United
+- Yuri Ribeiro (Q20641388, 14 languages): Benfica, Rio Ave, SC Braga
+- Osman Kakay (Q23007895, 14 languages): Boavista
+- Xadas (Q24450437, 14 languages): Maritimo, Royal Excel Mouscron, SC Braga
+- Fernando Fonseca (Q26267585, 14 languages): AVS, Estoril, FC Porto, GIL Vicente, Pacos Ferreira
+- Rami Kaib (Q26710608, 14 languages): Heerenveen
+- Stefan Gartenmann (Q26002349, 14 languages): Aberdeen
+- Keaton Parks (Q28092384, 14 languages): Benfica
+- Arthur Gomes Lourenço (Q27804547, 14 languages): Estoril, Sporting CP
+- Hilary Gong (Q32147620, 14 languages): Vitesse
+- Dimitar Mitov (Q36398784, 14 languages): Aberdeen, ST Johnstone
+- Yacine Bourhane (Q52160349, 14 languages): GO Ahead Eagles
+- Alasana Manneh (Q47486516, 14 languages): Hibernian
+- Muhammed Badamosi (Q47031538, 14 languages): Kortrijk, Standard Liege
+- Dauda Mohammed (Q50042926, 14 languages): Anderlecht, Vitesse
+- Vladan Kovačević (Q58009185, 14 languages): Sporting CP
+- Peter Vindahl Jensen (Q61062384, 14 languages): AZ Alkmaar
+- Saad Agouzoul (Q65679774, 14 languages): Royal Excel Mouscron
+- Takahiro Akimoto (Q87867499, 14 languages): OH Leuven
+- Ismaël Kandouss (Q94948231, 14 languages): Gent, Union St. Gilloise
+- Chris Durkin (Q21181070, 14 languages): St. Truiden
+- Victor Jensen (Q47510517, 14 languages): Ajax, Utrecht
+- Richard Ledezma (Q51841199, 14 languages): PSV Eindhoven
+- Jani Atanasov (Q55436489, 14 languages): Bursaspor
+- Kolbeinn Birgir Finnsson (Q60561946, 14 languages): Utrecht
+- Afonso Sousa (Q66818458, 14 languages): Belenenses, Samsunspor
+- Jesper Daland (Q96483798, 14 languages): Cercle Brugge
+- Dean James (Q101458735, 14 languages): FC Volendam, GO Ahead Eagles
+- Dario Špikić (Q100319774, 14 languages): Rio Ave
+- Cole Bassett (Q56544062, 14 languages): Feyenoord, Fortuna Sittard
+- Mathias Ross (Q58303447, 14 languages): Galatasaray, NEC Nijmegen
+- Gastón Ávila (Q61866581, 14 languages): Ajax, Antwerp
+- Luis Miguel Nlavo (Q65969677, 14 languages): Moreirense
+- Mathias Kjølø (Q83788730, 14 languages): PSV Eindhoven, Twente
+- Ibrahima Cissé (Q67854931, 14 languages): Gent
+- Mohammed Diomande (Q88069926, 14 languages): Rangers, Çorum FK
+- Georgios Vagiannidis (Q85317544, 14 languages): Sporting CP, St. Truiden
+- Viljami Sinisalo (Q100533279, 14 languages): Celtic
+- Jayden Oosterwolde (Q99243784, 14 languages): Fenerbahçe, Twente
+- Michel-Ange Balikwisha (Q99669640, 14 languages): Antwerp, Celtic, Gent, Standard Liege
+- Joe Mendes (Q107618956, 14 languages): SC Braga, Samsunspor
+- Ryan Flamingo (Q113173947, 14 languages): PSV Eindhoven, Utrecht, Vitesse
+- Anton Gaaei (Q113254264, 14 languages): Ajax
+- Nayel Mehssatou (Q111142285, 14 languages): Kortrijk, Standard Liege
+- Odin Thiago Holm (Q78347960, 14 languages): Celtic
+- Youri Baas (Q104153643, 14 languages): Ajax, NEC Nijmegen
+- Mario Stroeykens (Q104840987, 14 languages): Anderlecht
+- Rogers Mato (Q110622354, 14 languages): Heart Of Midlothian
+- Viktor Đukanović (Q113455768, 14 languages): Standard Liege
+- Luciano Valente (Q113548346, 14 languages): Feyenoord, Groningen
+- Adem Arous (Q136092007, 14 languages): Kasımpaşa
+- Momodou Sonko (Q114397513, 14 languages): Gent
+- Gaku Nawata (Q120243936, 14 languages): Charleroi
+- Shunsuke Saito (Q125020687, 14 languages): KVC Westerlo
+- Mihajlo Cvetković (Q122227388, 14 languages): Anderlecht
+- Jorthy Mokio (Q125130980, 14 languages): Ajax, Gent
+- Alex Rae (Q632920, 13 languages): Rangers
+- Barry van Galen (Q809119, 13 languages): AZ Alkmaar
+- Marc Hendrikx (Q2548725, 13 languages): AS Eupen, Germinal Beerschot, St. Truiden
+- Igor Gluščević (Q2523973, 13 languages): Heracles
+- Maamar Mamouni (Q376496, 13 languages): Gent, Lierse
+- Zafer Biryol (Q140157, 13 languages): Fenerbahçe, Rizespor
+- Csaba Fehér (Q997143, 13 languages): NAC Breda, PSV Eindhoven, Willem II
+- Maikel Aerts (Q930118, 13 languages): Feyenoord, Willem II
+- Aleksandar Aleksandrov (Q2094599, 13 languages): Ankaragücü, Kayserispor
+- Robin Nelisse (Q367740, 13 languages): Utrecht
+- Max von Schlebrügge (Q1345041, 13 languages): Anderlecht
+- Jody Morris (Q741092, 13 languages): ST Johnstone
+- Richard Knopper (Q1833660, 13 languages): ADO Den Haag, Vitesse
+- Tolga Seyhan (Q1384117, 13 languages): Galatasaray, Gaziantepspor, Hacettepe, Trabzonspor
+- Georgi Chilikov (Q1365604, 13 languages): Nacional
+- Ali Tandoğan (Q1378286, 13 languages): Antalyaspor, Beşiktaş, Bursaspor
+- Glen Salmon (Q2112650, 13 languages): Groningen, NAC Breda
+- Dario Smoje (Q2368484, 13 languages): Gent
+- Nicolás Peric (Q2603443, 13 languages): Gençlerbirliği S.K.
+- Arnar Viðarsson (Q2616700, 13 languages): Cercle Brugge, De Graafschap, Twente
+- Armand Deumi (Q384443, 13 languages): Gaziantepspor, Kardemir Karabukspor
+- Adriano Vieira Louzada (Q376063, 13 languages): FC Porto, SC Braga
+- Andrius Velička (Q512135, 13 languages): Heart Of Midlothian, Rangers
+- Andrzej Niedzielan (Q515355, 13 languages): NEC Nijmegen
+- Fábio Bilica (Q630607, 13 languages): Elazığspor, Fenerbahçe, Sivasspor
+- Ousmane Bangoura (Q727382, 13 languages): Charleroi
+- Branimir Bajić (Q898538, 13 languages): Denizlispor
+- George Ogăraru (Q704913, 13 languages): Ajax
+- Joost Broerse (Q1029474, 13 languages): Excelsior, PEC Zwolle, Utrecht
+- Moisés Moura Pinheiro (Q1112835, 13 languages): Boavista, SC Braga
+- Hüseyin Çimşir (Q1388923, 13 languages): Bursaspor, Trabzonspor
+- Luciano José Pereira da Silva (Q2393411, 13 languages): Germinal Beerschot, Groningen
+- Ibrahim Said (Q2688065, 13 languages): Ankaragücü, Rizespor
+- Gino Coutinho (Q182160, 13 languages): ADO Den Haag, AZ Alkmaar, Excelsior, Vitesse
+- Önder Turacı (Q297604, 13 languages): Fenerbahçe, Kayserispor
+- Andy Dorman (Q525660, 13 languages): ST Mirren
+- Antti Okkonen (Q609789, 13 languages): Mons
+- Ali Bilgin (Q573135, 13 languages): Antalyaspor, Fenerbahçe, Kasımpaşa, Kayserispor
+- Andwélé Slory (Q525171, 13 languages): Dordrecht, Excelsior, Feyenoord
+- Kristian Bak Nielsen (Q580656, 13 languages): Heerenveen
+- Gökçek Vederson (Q607752, 13 languages): Bursaspor, Fenerbahçe
+- Danny Buijs (Q779338, 13 languages): ADO Den Haag, Feyenoord, Groningen, Kilmarnock
+- Arthuro Henrique Bernhardt (Q709767, 13 languages): Estoril
+- Egemen Korkmaz (Q1114411, 13 languages): Başakşehir, Beşiktaş, Bursaspor, Erzurumspor FK, Fenerbahçe, Trabzonspor
+- Jimmy Dixon (Q1338898, 13 languages): Manisaspor
+- Ibrahim Kargbo (Q1655998, 13 languages): Brussels, Willem II
+- Marcin Robak (Q1570741, 13 languages): Konyaspor, Mersin Talimyurdu SK
+- Mbaye Leye (Q1386587, 13 languages): AS Eupen, Gent, Lokeren, Royal Excel Mouscron, Standard Liege, Zulte Waregem
+- Džemal Berberović (Q1272792, 13 languages): Denizlispor
+- Loïc Loval (Q1751585, 13 languages): Utrecht
+- Ģirts Karlsons (Q2268891, 13 languages): De Graafschap
+- Boban Grnčarov (Q1893145, 13 languages): Gent, Lierse
+- Maurice Ross (Q1911438, 13 languages): Kocaelispor, Motherwell
+- Daniel Cruz (Q2988201, 13 languages): Beerschot, Germinal Beerschot, SK Beveren
+- Yoav Ziv (Q2915330, 13 languages): Lokeren
+- Steven MacLean (Q3499004, 13 languages): Aberdeen, Heart Of Midlothian, ST Johnstone
+- Robert Zwinkels (Q195977, 13 languages): ADO Den Haag
+- Kim Dong-hyun (Q211571, 13 languages): SC Braga
+- Rubén Marcelo Gómez (Q426946, 13 languages): KV Mechelen
+- İbrahim Akın (Q343234, 13 languages): Başakşehir, Beşiktaş, Gaziantepspor, Sivasspor
+- Mihai Neșu (Q373729, 13 languages): Utrecht
+- Serkan Balcı (Q547797, 13 languages): Antalyaspor, Fenerbahçe, Mersin Talimyurdu SK, Trabzonspor
+- Gilles Binya (Q645554, 13 languages): Benfica, Gaziantepspor
+- Marcelo Boeck (Q737296, 13 languages): Maritimo, Sporting CP
+- Dulee Johnson (Q972133, 13 languages): De Graafschap
+- Cássio Vargas (Q772710, 13 languages): Beira-Mar, Nacional, União de Leiria
+- Niklas Tarvajärvi (Q773216, 13 languages): De Graafschap, Heerenveen
+- Djamal Mahamat (Q1278298, 13 languages): Beira-Mar, SC Braga
+- David Obua (Q1175948, 13 languages): Heart Of Midlothian
+- Morten Nordstrand (Q1335078, 13 languages): Groningen
+- Kirk Broadfoot (Q1369859, 13 languages): Kilmarnock, Rangers, ST Mirren
+- Dyego Coelho (Q1268637, 13 languages): Kardemir Karabukspor
+- Felipe Ventura dos Santos (Q1424354, 13 languages): SC Braga
+- Marcos Camozzato (Q1894049, 13 languages): Club Brugge KV, Standard Liege
+- Deniss Ivanovs (Q1446949, 13 languages): Sivasspor
+- Radosław Cierzniak (Q1969717, 13 languages): Dundee Utd
+- Sepp De Roover (Q2096237, 13 languages): Lokeren, NAC Breda
+- Alexandre Afonso da Silva (Q2605913, 13 languages): Brussels, Genk
+- Nemanja Tubić (Q2660695, 13 languages): Genk
+- Vanderlei Farias da Silva (Q4008532, 13 languages): Feirense
+- Kim Byung-suk (Q181176, 13 languages): Vitoria Setubal
+- Wesley Verhoek (Q198063, 13 languages): ADO Den Haag, Feyenoord, GO Ahead Eagles, Twente
+- Christian Kum (Q72241, 13 languages): ADO Den Haag, Heerenveen, Roda, Utrecht, VVV Venlo
+- Serkan Kırıntılı (Q358765, 13 languages): Alanyaspor, Ankaragücü, Fenerbahçe, Konyaspor, Rizespor, Ümraniyespor
+- Thomas Prager (Q701322, 13 languages): Heerenveen
+- Ryan Koolwijk (Q531231, 13 languages): Dordrecht, Excelsior, NEC Nijmegen, PEC Zwolle
+- Stefano Napoleoni (Q712792, 13 languages): Başakşehir, Göztepe
+- Barış Özbek (Q690476, 13 languages): Galatasaray, Kayserispor, Trabzonspor
+- Ufuk Ceylan (Q946559, 13 languages): Alanyaspor, Başakşehir, Galatasaray, Manisaspor, Yeni Malatyaspor
+- Frank van der Struijk (Q889232, 13 languages): Vitesse, Willem II
+- Neto (Q892981, 13 languages): Arouca
+- Niels Fleuren (Q862759, 13 languages): VVV Venlo
+- Samuel Yeboah (Q1366185, 13 languages): Genk
+- Petter Andersson (Q2031851, 13 languages): Groningen
+- Mehmet Akyüz (Q1589958, 13 languages): Akhisarspor, Beşiktaş, Denizlispor, Gençlerbirliği S.K., Rizespor
+- Wallace Fernando Pereira (Q2022035, 13 languages): Gent
+- Shlomi Arbeitman (Q2455959, 13 languages): Gent, KVC Westerlo, Mons
+- Johan Lædre Bjørdal (Q2456388, 13 languages): Zulte Waregem
+- Abdelfettah Boukhriss (Q2821017, 13 languages): Standard Liege
+- Rhodolfo (Q3934132, 13 languages): Beşiktaş
+- Prince Buaben (Q10733, 13 languages): Dundee, Dundee Utd, Heart Of Midlothian, Partick
+- Aaron Meijers (Q182187, 13 languages): ADO Den Haag, FC Volendam, Sparta Rotterdam, Waalwijk
+- Donny Gorter (Q152799, 13 languages): ADO Den Haag, AZ Alkmaar, NAC Breda
+- Murat Duruer (Q454410, 13 languages): Ankaragücü, Antalyaspor, Gençlerbirliği S.K., Kayserispor, Rizespor
+- Timothy Derijck (Q721576, 13 languages): ADO Den Haag, Dender, Feyenoord, Gent, Kortrijk, NAC Breda, PSV Eindhoven, Utrecht, Zulte Waregem
+- Pál Lázár (Q663027, 13 languages): Samsunspor
+- Michal Švec (Q979657, 13 languages): Heerenveen
+- Stergos Marinos (Q1362952, 13 languages): Charleroi
+- Rochdi Achenteh (Q1030517, 13 languages): GO Ahead Eagles, PEC Zwolle, PSV Eindhoven, Vitesse, Willem II
+- Bart van Hintum (Q1030627, 13 languages): Gaziantepspor, Groningen, Heracles, PEC Zwolle
+- Milan Černý (Q1934359, 13 languages): Sivasspor
+- Glynor Plet (Q1532540, 13 languages): Alanyaspor, GO Ahead Eagles, Genk, Heracles, Twente, Zulte Waregem
+- Eduardo Herrera Aguirre (Q2058629, 13 languages): Rangers
+- Ramon Leeuwin (Q2053209, 13 languages): ADO Den Haag, AZ Alkmaar, Cambuur, Utrecht
+- José Luis Fernández (Q2461836, 13 languages): Benfica, Olhanense
+- Yuval Spungin (Q2657481, 13 languages): Mons
+- Matías Cahais (Q2479350, 13 languages): Groningen
+- Yoro Lamine Ly (Q4022897, 13 languages): Boavista
+- Daniel Mojsov (Q5218170, 13 languages): Lierse
+- José Marafona (Q6291821, 13 languages): Alanyaspor, Maritimo, Moreirense, Pacos Ferreira, SC Braga
+- Kaj Ramsteijn (Q210848, 13 languages): Excelsior, Feyenoord, Maritimo, VVV Venlo
+- Luís Pedro (Q193971, 13 languages): Feyenoord, Heracles
+- Johan Kappelhof (Q133996, 13 languages): Ajax, Groningen
+- Abel Tamata (Q196179, 13 languages): Groningen, PSV Eindhoven, Roda
+- Andrej Rendla (Q503020, 13 languages): Heracles, Twente
+- İshak Doğan (Q344035, 13 languages): Ankaragücü, Eskişehirspor, Kardemir Karabukspor, Trabzonspor
+- Andrew Little (Q505965, 13 languages): Rangers
+- Airton Ribeiro Santos (Q409256, 13 languages): Benfica
+- Sefa Yılmaz (Q443881, 13 languages): Alanyaspor, Gaziantepspor, Gençlerbirliği S.K., Kayserispor, Sivasspor, Trabzonspor
+- András Simon (Q932949, 13 languages): Excelsior
+- Teteh Bangura (Q970814, 13 languages): Bursaspor
+- Paul Hanlon (Q928665, 13 languages): Hibernian
+- Erik Israelsson (Q1353982, 13 languages): PEC Zwolle
+- Gary Martin (Q1008379, 13 languages): Lokeren
+- Gohi Bi Zoro Cyriac (Q1534372, 13 languages): Anderlecht, Oostende, Sivasspor, Standard Liege
+- Mark van der Maarel (Q1888167, 13 languages): Utrecht
+- Hervé Kage (Q2146034, 13 languages): Charleroi, Genk, Gent, Kardemir Karabukspor, Kortrijk, Waalwijk
+- Yonathan Del Valle (Q2053195, 13 languages): Bursaspor, Kasımpaşa, Pacos Ferreira, Rio Ave, Ümraniyespor
+- František Kubík (Q2358835, 13 languages): ADO Den Haag
+- Jeffrey Fortes (Q2362902, 13 languages): Dordrecht, Excelsior, Sparta Rotterdam
+- Erixon Danso (Q2151386, 13 languages): Dordrecht, Utrecht
+- Mamoutou N'Diaye (Q3844190, 13 languages): Antwerp, Gent, Zulte Waregem
+- Abel Camará (Q3603433, 13 languages): Beira-Mar, Belenenses
+- Mohamed Ali Yacoubi (Q3318354, 13 languages): Rizespor
+- André Simões (Q4760066, 13 languages): Famalicao, Leixões, Moreirense
+- Emilijus Zubas (Q4979250, 13 languages): Arouca
+- Fredy (Q5499586, 13 languages): Antalyaspor, Belenenses, Bodrum FK, Excelsior, Çorum FK
+- Liliu (Q6547862, 13 languages): KVC Westerlo
+- Wilmar Jordán Gil (Q8022688, 13 languages): Chaves
+- Abdenasser El Khayati (Q13427922, 13 languages): ADO Den Haag, Willem II
+- Kevin Jansen (Q181979, 13 languages): ADO Den Haag, Excelsior
+- Mike van Duinen (Q182157, 13 languages): ADO Den Haag, Excelsior, PEC Zwolle, Roda
+- Viktor Lundberg (Q93744, 13 languages): Maritimo
+- Anouar Kali (Q422093, 13 languages): NAC Breda, Roda, Utrecht, Willem II
+- Casper Sloth (Q653760, 13 languages): Motherwell
+- George Țucudean (Q538875, 13 languages): Standard Liege
+- Cihan Özkara (Q479646, 13 languages): Sivasspor
+- Soner Aydoğdu (Q973219, 13 languages): Akhisarspor, Antalyaspor, Başakşehir, Gençlerbirliği S.K., Göztepe, Samsunspor, Trabzonspor
+- Tarık Çamdal (Q832137, 13 languages): Adana Demirspor, Antalyaspor, Eskişehirspor, Galatasaray
+- Krisztián Simon (Q843893, 13 languages): Feyenoord
+- Roland Bergkamp (Q862983, 13 languages): Excelsior, Sparta Rotterdam, VVV Venlo
+- Yusuf Erdoğan (Q1390540, 13 languages): Adana Demirspor, Bursaspor, Kasımpaşa, Konyaspor, Trabzonspor
+- Ziguy Badibanga (Q2073094, 13 languages): Anderlecht, Charleroi, De Graafschap
+- Iliass Bel Hassani (Q2079444, 13 languages): AZ Alkmaar, Groningen, Heracles, PEC Zwolle, Waalwijk
+- Anton Maglica (Q2017634, 13 languages): Kayserispor
+- Callum Booth (Q2070864, 13 languages): Hibernian, Partick, ST Johnstone
+- Robin Söder (Q1683569, 13 languages): Lokeren
+- Scott Allan (Q2481829, 13 languages): Celtic, Dundee, Dundee Utd, Hibernian
+- Mick van Buren (Q2519512, 13 languages): ADO Den Haag, Excelsior
+- Ali Fathy (Q2836218, 13 languages): Nacional
+- Kasper Kusk (Q3813234, 13 languages): Twente
+- Mario Šitum (Q3849271, 13 languages): Kayserispor
+- Luis Gustavo Ledes (Q3301259, 13 languages): Rio Ave
+- Leandro González Pirez (Q3829241, 13 languages): Gent
+- David Cornell (Q3403967, 13 languages): ST Mirren
+- Torgeir Børven (Q3436280, 13 languages): Ankaragücü, Gaziantep FK, Twente
+- Fabián Castillo (Q3737896, 13 languages): Trabzonspor
+- Nestoras Mitidis (Q3874936, 13 languages): Roda
+- William Alves de Oliveira (Q4501756, 13 languages): Chaves, Kayserispor
+- Harry Bunn (Q5667604, 13 languages): Kilmarnock
+- Darwin Andrade (Q5799455, 13 languages): Standard Liege
+- Loret Sadiku (Q6087902, 13 languages): Kasımpaşa, Mersin Talimyurdu SK
+- Oliver Lee (Q7087663, 13 languages): Heart Of Midlothian
+- Benjamin van Leer (Q15873030, 13 languages): Ajax, NAC Breda, PSV Eindhoven, Roda, Sparta Rotterdam
+- Renato Augusto (Q15831149, 13 languages): Moreirense
+- Christian Burgess (Q16205973, 13 languages): Gent, Union St. Gilloise
+- Umut Nayir (Q198254, 13 languages): Ankaraspor, Beşiktaş, Bursaspor, Fenerbahçe, Giresunspor, Konyaspor, Pendikspor, Trabzonspor, Ümraniyespor
+- Edisson Jordanov (Q822693, 13 languages): KVC Westerlo
+- Mustafa Saymak (Q1030570, 13 languages): PEC Zwolle, Rizespor
+- Hannes van der Bruggen (Q2180380, 13 languages): Cercle Brugge, Gent, Kortrijk
+- Kyle Ebecilio (Q3200915, 13 languages): ADO Den Haag, Twente
+- Clésio Bauque (Q2980790, 13 languages): Benfica, Maritimo
+- Luiz Phellype (Q2230625, 13 languages): Estoril, Pacos Ferreira, Santa Clara, Sporting CP, Standard Liege
+- Srđan Spiridonović (Q2315126, 13 languages): Gençlerbirliği S.K.
+- Alexandre Guedes (Q4720849, 13 languages): Aves, Famalicao, Pacos Ferreira, Vitória SC
+- Bright Edomwonyi (Q4967401, 13 languages): Rizespor
+- Laurențiu Brănescu (Q5971832, 13 languages): Kilmarnock
+- Dimitrios Kolovos (Q5277644, 13 languages): KV Mechelen, Willem II
+- Lucas Ontivero (Q5981923, 13 languages): Galatasaray, Gaziantepspor
+- Gwion Edwards (Q5623678, 13 languages): Ross County, ST Johnstone
+- Manuel David Afonso (Q6752529, 13 languages): Moreirense
+- Marko Poletanović (Q6771231, 13 languages): Gent, Zulte Waregem
+- Tyler Boyd (Q7859955, 13 languages): Ankaragücü, Beşiktaş, Rizespor, Sivasspor, Tondela, Vitória SC
+- Shane O'Neill (Q7488211, 13 languages): Excelsior
+- Serhiy Bolbat (Q14823409, 13 languages): Lokeren
+- Jucie Lupeta (Q13217345, 13 languages): Vitoria Setubal
+- Krisztián Adorján (Q14182684, 13 languages): Groningen
+- Douglas Coutinho (Q15830978, 13 languages): SC Braga
+- Bas Kuipers (Q15147916, 13 languages): ADO Den Haag, Arouca, Excelsior, GO Ahead Eagles, Sparta Rotterdam, Twente
+- Joost van Aken (Q15943430, 13 languages): Heerenveen, Zulte Waregem
+- Ryan Edwards (Q16207162, 13 languages): Heart Of Midlothian, Partick, ST Mirren
+- Vladimir Rodić (Q16235779, 13 languages): Kardemir Karabukspor
+- Nicolás Freire (Q16236140, 13 languages): PEC Zwolle
+- Josh Windass (Q16236656, 13 languages): Rangers
+- Michal Trávník (Q16886181, 13 languages): Kasımpaşa
+- Romain Habran (Q17484166, 13 languages): Antwerp
+- Kenneth Dougall (Q18043760, 13 languages): Sparta Rotterdam
+- Diederrick Joel (Q17490178, 13 languages): Maritimo, Nacional
+- Darko Lemajić (Q17198292, 13 languages): Gent
+- Greg Leigh (Q17626800, 13 languages): Aberdeen, NAC Breda
+- Philipe Sampaio (Q18127731, 13 languages): Boavista, Feirense, RWDM, Tondela
+- Musa Araz (Q19984532, 13 languages): Konyaspor
+- Patrick Andrade (Q20065314, 13 languages): Moreirense
+- Jay Chapman (Q19667463, 13 languages): Dundee
+- Ricardo (Q20379238, 13 languages): Ankaragücü
+- Gustavo Henrique da Silva Sousa (Q23874378, 13 languages): Nacional
+- Marcos Vinicius Amaral Alves (Q28944121, 13 languages): Fatih Karagümrük
+- Saïd Bakari (Q41090800, 13 languages): Sparta Rotterdam, Waalwijk
+- Murilo Costa (Q50385386, 13 languages): GIL Vicente, SC Braga
+- Jan Van den Bergh (Q42211332, 13 languages): Beerschot VA, NAC Breda
+- Mory Konaté (Q93165182, 13 languages): KV Mechelen, St. Truiden
+- Islam Feruz (Q326451, 13 languages): Royal Excel Mouscron
+- Danny Bakker (Q13546791, 13 languages): ADO Den Haag, Telstar
+- Joan Campins (Q14922302, 13 languages): Royal Excel Mouscron
+- Clint Leemans (Q14943664, 13 languages): NAC Breda, PEC Zwolle, VVV Venlo, Waalwijk
+- David Henen (Q12481043, 13 languages): Charleroi, Kortrijk
+- Greg Docherty (Q15378650, 13 languages): Hamilton Academical, Hibernian, Rangers
+- Marko Kolar (Q16113065, 13 languages): Emmen
+- Cristian Arango (Q16147082, 13 languages): Aves, Tondela
+- Okan Kocuk (Q17046219, 13 languages): Bursaspor, Galatasaray, Giresunspor, Samsunspor
+- Chidiebere Nwakali (Q16679997, 13 languages): Aberdeen
+- Hamidou Traoré (Q16239823, 13 languages): Giresunspor, Kardemir Karabukspor
+- Omar Govea (Q18224481, 13 languages): Antwerp, Royal Excel Mouscron, Zulte Waregem
+- Arshak Koryan (Q18086290, 13 languages): Vitesse
+- Dálcio (Q18921789, 13 languages): Belenenses, Rangers
+- Pelle van Amersfoort (Q18147268, 13 languages): Heerenveen
+- Pelle Clement (Q19882811, 13 languages): Ajax, Groningen, PEC Zwolle, Sparta Rotterdam, Waalwijk
+- Ivan Fiolić (Q20090705, 13 languages): Genk
+- David Atanga (Q20743041, 13 languages): Oostende
+- Yannis Masouras (Q20745027, 13 languages): Sparta Rotterdam
+- Aschraf El Mahdioui (Q21043383, 13 languages): ADO Den Haag
+- Thomas Agyepong (Q21142452, 13 languages): Hibernian, NAC Breda, SK Beveren, Twente
+- Aleksandr Filin (Q21493759, 13 languages): AS Eupen
+- Cryzan (Q21005471, 13 languages): Santa Clara
+- Musa Muhammed (Q22007071, 13 languages): Başakşehir
+- Witi (Q27154897, 13 languages): Nacional
+- Ronald Koeman Jr. (Q26924774, 13 languages): Telstar
+- Zé Turbo (Q26704553, 13 languages): Tondela
+- Daouda Bamba (Q27980710, 13 languages): Altay
+- Tibor Halilović (Q30543451, 13 languages): Heerenveen
+- Mohamed Buya Turay (Q29312515, 13 languages): St. Truiden
+- Rasmus Karjalainen (Q30075049, 13 languages): Fortuna Sittard
+- Andreas Karo (Q50425024, 13 languages): Maritimo
+- Mohammad Naderi (Q41199521, 13 languages): Altay
+- Aslak Fonn Witry (Q50768555, 13 languages): AZ Alkmaar
+- Omid Noorafkan (Q17399810, 13 languages): Charleroi
+- Jordan Thompson (Q21540474, 13 languages): Rangers
+- Brian Mansilla (Q20890271, 13 languages): Farense, Vitoria Setubal
+- Julian Lelieveld (Q20743746, 13 languages): Vitesse, Waalwijk
+- Nikola Gjorgjev (Q21066262, 13 languages): Twente
+- Visar Bekaj (Q22958530, 13 languages): Hatayspor
+- Mohamed El Hankouri (Q26709767, 13 languages): Feyenoord, Groningen, Standard Liege, Willem II
+- Rigoberto Rivas (Q26706999, 13 languages): Hatayspor, Kocaelispor
+- Maxence Prévot (Q23883818, 13 languages): OH Leuven
+- Stephen Odey (Q28606455, 13 languages): Genk
+- Patryk Klimala (Q28674259, 13 languages): Celtic
+- Emmanuel Banda (Q30234190, 13 languages): Oostende
+- Bruno Tabata (Q29117869, 13 languages): Portimonense, Sporting CP
+- Aliou Badji (Q29167336, 13 languages): Ankaragücü, Gaziantep FK
+- Nahuel Ferraresi (Q30301948, 13 languages): Estoril, Moreirense
+- Emil Hansson (Q29046792, 13 languages): Excelsior, Feyenoord, Fortuna Sittard, Heracles, Waalwijk
+- Paolo Fernandes (Q36206629, 13 languages): Alanyaspor, NAC Breda
+- Frank Sturing (Q29082880, 13 languages): NEC Nijmegen
+- Tim Hall (Q29054161, 13 languages): GIL Vicente
+- Muhammed Şengezer (Q43816715, 13 languages): Başakşehir, Bursaspor
+- Yannis Papanikolaou (Q47492815, 13 languages): Rizespor
+- Harry Paton (Q56248717, 13 languages): Motherwell, Ross County
+- Felippe Cardoso (Q56486637, 13 languages): Casa Pia
+- Jón Dagur Þorsteinsson (Q56433854, 13 languages): OH Leuven
+- Mats Knoester (Q61678027, 13 languages): Aberdeen, Heracles
+- Fábio Gomes (Q66697751, 13 languages): Pacos Ferreira
+- Doğukan Sinik (Q22342782, 13 languages): Antalyaspor, Hatayspor
+- Roko Baturina (Q30005029, 13 languages): GIL Vicente
+- Josef Bursik (Q44745885, 13 languages): Hibernian
+- Romário Baró (Q50069716, 13 languages): Casa Pia, Estoril, FC Porto
+- Anderson Niangbo (Q50320260, 13 languages): Gent, Konyaspor
+- Peer Koopmeiners (Q47510521, 13 languages): AZ Alkmaar, Almere City FC, Excelsior
+- Alejandro Marqués (Q50710079, 13 languages): Estoril
+- Evert Linthorst (Q52160293, 13 languages): GO Ahead Eagles, VVV Venlo
+- Wu Shaocong (Q52319875, 13 languages): Başakşehir
+- Lazar Carević (Q57315510, 13 languages): Famalicao
+- Patrik Gunnarsson (Q62015768, 13 languages): Kortrijk
+- Ewoud Pletinckx (Q61417094, 13 languages): OH Leuven, Zulte Waregem
+- Yira Sor (Q64364360, 13 languages): Amed, Genk
+- Alexandro Bernabei (Q71620133, 13 languages): Celtic
+- Stephen Welsh (Q67200400, 13 languages): Celtic, KV Mechelen, Motherwell
+- Eliano Reijnders (Q99512417, 13 languages): PEC Zwolle
+- Islam Chesnokov (Q110590136, 13 languages): Heart Of Midlothian
+- Martin Minchev (Q29568778, 13 languages): Rizespor
+- Ulysses Llanez (Q38813072, 13 languages): Heerenveen
+- Kenzo Goudmijn (Q50821925, 13 languages): AZ Alkmaar, Excelsior, GO Ahead Eagles, Sparta Rotterdam
+- Griffin Yow (Q62027916, 13 languages): KVC Westerlo
+- Sotiris Alexandropoulos (Q68101253, 13 languages): Sporting CP, Standard Liege
+- Lucão (Q84346821, 13 languages): GIL Vicente
+- Kristijan Belić (Q94581487, 13 languages): AZ Alkmaar
+- Oleksii Sych (Q88466926, 13 languages): Kortrijk
+- Paulos Abraham (Q87818743, 13 languages): Groningen
+- Marko Bulat (Q99178786, 13 languages): Standard Liege
+- Isak Dybvik Määttä (Q97919252, 13 languages): Groningen
+- Matisse Samoise (Q102215143, 13 languages): Gent
+- Mohammed Fuseini (Q113202068, 13 languages): Union St. Gilloise
+- Ravil Tagir (Q68845886, 13 languages): Başakşehir, KVC Westerlo
+- Emin Bayram (Q77204311, 13 languages): Başakşehir, Galatasaray, KVC Westerlo
+- Metinho (Q102260164, 13 languages): Sparta Rotterdam
+- Romeo Vermant (Q105067197, 13 languages): Club Brugge KV, KVC Westerlo
+- Noah Ohio (Q105093854, 13 languages): Standard Liege, Utrecht, Vitesse
+- Christian Rasmussen (Q98970230, 13 languages): Ajax
+- Zalán Vancsa (Q109133477, 13 languages): Gent, Lommel United
+- Casper Terho (Q106730310, 13 languages): OH Leuven, Sparta Rotterdam, Union St. Gilloise
+- Alexander Robertson (Q107572014, 13 languages): Ross County
+- Felipe Augusto (Q107598822, 13 languages): Cercle Brugge, Trabzonspor
+- Kevin Kelsy (Q114562469, 13 languages): Rangers
+- Josimar Alcócer (Q113455566, 13 languages): KVC Westerlo
+- Roger Fernandes (Q107987258, 13 languages): SC Braga
+- Jorne Spileers (Q105808781, 13 languages): Club Brugge KV
+- Yasin Özcan (Q115688303, 13 languages): Beşiktaş, Kasımpaşa
+- Yusuf Akçiçek (Q123182228, 13 languages): Fenerbahçe
+- João Simões (Q131340429, 13 languages): Sporting CP
+- Mikkel Bro Hansen (Q134087737, 13 languages): PSV Eindhoven
+- Rob van Dijk (Q576792, 12 languages): Feyenoord, Heerenveen, Utrecht, Waalwijk
+- Éric Rabésandratana (Q288329, 12 languages): Mons
+- Zvonko Milojević (Q544621, 12 languages): Lokeren
+- Mika Nurmela (Q649776, 12 languages): Heracles
+- Mitchell van der Gaag (Q9293193, 12 languages): Maritimo
+- Stijn Vreven (Q448670, 12 languages): ADO Den Haag
+- Wagneau Eloi (Q2218135, 12 languages): KSV Roeselare
+- Cléber (Q2494069, 12 languages): Vitória SC
+- Brian van Loo (Q392645, 12 languages): Groningen, Heracles
+- Murat Şahin (Q646042, 12 languages): Beşiktaş, Gaziantepspor, Kasımpaşa
+- Charlie Miller (Q1066958, 12 languages): Lierse
+- Erwin Lemmens (Q1363217, 12 languages): Waalwijk
+- Stefan Postma (Q1366395, 12 languages): ADO Den Haag
+- João Tomás (Q1375418, 12 languages): Rio Ave, SC Braga
+- Mathias Florén (Q1335070, 12 languages): Groningen
+- Serhiy Serebrennikov (Q1941584, 12 languages): Cercle Brugge, Charleroi
+- Yusuf Şimşek (Q2035734, 12 languages): Beşiktaş, Denizlispor
+- Mertol Karatay (Q2598007, 12 languages): Konyaspor
+- Bertin Tomou (Q703382, 12 languages): Excelsior, KSV Roeselare, KVC Westerlo
+- Ousmane N'Doye (Q983797, 12 languages): Academica
+- Cees Paauwe (Q1052648, 12 languages): ADO Den Haag, Excelsior, Twente
+- Nuno Claro (Q1089660, 12 languages): Pacos Ferreira
+- Paulo Lopes (Q1401111, 12 languages): Benfica, Estrela, Trofense
+- Akram Roumani (Q2200014, 12 languages): RBC Roosendaal
+- Jamie McAllister (Q2394808, 12 languages): Heart Of Midlothian
+- Abdelmajid Oulmers (Q2692731, 12 languages): Charleroi
+- Ayman Abdelaziz (Q2874913, 12 languages): Diyarbakırspor, Gençlerbirliği S.K., Konyaspor, Trabzonspor
+- Marcelo Moretto (Q2931622, 12 languages): Benfica, Olhanense
+- Jari Niemi (Q3162729, 12 languages): St. Truiden
+- Zanzan Atte-Oudeyi (Q147069, 12 languages): Brussels, Lokeren
+- João Alves (Q185823, 12 languages): Sporting CP, Vitória SC
+- Stephan Keller (Q165214, 12 languages): De Graafschap, Waalwijk
+- Ömer Rıza (Q297499, 12 languages): Trabzonspor
+- Mustafa Sarp (Q426881, 12 languages): Ankaraspor, Bursaspor, Elazığspor, Erciyesspor, Galatasaray, Kardemir Karabukspor, Mersin Talimyurdu SK, Samsunspor
+- Birger Maertens (Q641229, 12 languages): Club Brugge KV, Heracles, KVC Westerlo
+- Pa-Modou Kah (Q921196, 12 languages): Roda
+- Orhan Ak (Q937898, 12 languages): Ankaraspor, Antalyaspor, Bucaspor, Elazığspor, Galatasaray
+- Christophe Grégoire (Q1086339, 12 languages): Charleroi, Gent, Willem II
+- Carlos Alberto de Almeida (Q1042674, 12 languages): Standard Liege
+- Kenan Hasagić (Q965786, 12 languages): Başakşehir, Gaziantepspor
+- Emil Angelov (Q1335833, 12 languages): Denizlispor, Kardemir Karabukspor
+- Wesley Lopes da Silva (Q1340056, 12 languages): Pacos Ferreira, Vitória SC
+- Pini Balili (Q1389115, 12 languages): Antalyaspor, Sivasspor
+- Kevin Bobson (Q1368699, 12 languages): NEC Nijmegen, Willem II
+- Veselin Minev (Q1399646, 12 languages): Antalyaspor
+- Maynor Suazo (Q1623781, 12 languages): Antalyaspor
+- Sven Vandenbroeck (Q2367533, 12 languages): Lierse
+- Tosin Dosunmu (Q2388878, 12 languages): Beerschot, Germinal Beerschot, Zulte Waregem
+- Gustavo Victoria (Q2482691, 12 languages): Rizespor
+- Nei (Q2978527, 12 languages): Naval 1893
+- Uğur İnceman (Q71403, 12 languages): Antalyaspor, Beşiktaş, Konyaspor, Manisaspor, Roda
+- Sašo Fornezzi (Q282217, 12 languages): Antalyaspor, Orduspor
+- Kwame Quansah (Q392431, 12 languages): Heracles
+- Beto (Q522558, 12 languages): Bucaspor, Gaziantepspor, Mersin Talimyurdu SK
+- Volkan Yaman (Q662673, 12 languages): Antalyaspor, Eskişehirspor, Galatasaray, Kasımpaşa
+- Boldizsár Bodor (Q833062, 12 languages): Beerschot, NAC Breda, Roda
+- Erlend Hanstveit (Q582653, 12 languages): Gent
+- Cláudio Pitbull (Q1103844, 12 languages): Academica, GIL Vicente, Manisaspor, Maritimo, Vitoria Setubal
+- Bobsam Elejiko (Q888894, 12 languages): KVC Westerlo
+- Koen Daerden (Q941519, 12 languages): Club Brugge KV, Genk, St. Truiden, Standard Liege
+- Przemysław Kaźmierczak (Q1376583, 12 languages): Boavista, FC Porto, Vitoria Setubal
+- Gill Swerts (Q1368606, 12 languages): AZ Alkmaar, Feyenoord, NAC Breda, Vitesse
+- Hüseyin Kartal (Q1530663, 12 languages): Denizlispor
+- Lee Johnson (Q1773767, 12 languages): Heart Of Midlothian, Kilmarnock
+- Kevin Begois (Q1740085, 12 languages): PEC Zwolle, Roda, VVV Venlo
+- Davy De Fauw (Q2094639, 12 languages): Club Brugge KV, Roda, Sparta Rotterdam, Zulte Waregem
+- Zola Matumona (Q2055665, 12 languages): Brussels
+- Tomislav Pačovski (Q2533751, 12 languages): Beerschot, Germinal Beerschot, KV Mechelen
+- Nikola Milojević (Q2657090, 12 languages): Vitoria Setubal
+- Bruno China (Q2926715, 12 languages): Academica, Belenenses, Leixões, Rio Ave
+- Cacá (Q2735099, 12 languages): União de Leiria
+- Sambégou Bangoura (Q2742937, 12 languages): Brussels
+- Mark De Man (Q301858, 12 languages): Anderlecht, Beerschot, Germinal Beerschot
+- Barak Yitzhaki (Q429606, 12 languages): Genk
+- Şenol Can (Q388863, 12 languages): Antalyaspor, Gaziantepspor
+- Engin Baytar (Q555091, 12 languages): Galatasaray, Rizespor
+- László Köteles (Q733264, 12 languages): Genk, SK Beveren
+- Daniel Fernández Artola (Q796402, 12 languages): Feyenoord, Genk, NEC Nijmegen
+- Bilal Kısa (Q860285, 12 languages): Akhisarspor, Ankaragücü, Ankaraspor, Bursaspor, Galatasaray, Kardemir Karabukspor, Malatyaspor
+- Can Arat (Q1031843, 12 languages): Antalyaspor, Başakşehir, Fenerbahçe
+- José Nadson Ferreira (Q923478, 12 languages): Genk
+- Ali Turan (Q941983, 12 languages): Antalyaspor, Erciyesspor, Kayserispor, Konyaspor
+- Mitja Mörec (Q1398765, 12 languages): ADO Den Haag
+- Ismaël Bouzid (Q1286572, 12 languages): Ankaragücü, Galatasaray, Heart Of Midlothian, Kilmarnock
+- Rubén Palazuelos (Q2171732, 12 languages): Heart Of Midlothian, Ross County
+- Luka Vučko (Q1436342, 12 languages): Eskişehirspor
+- Ramon Zomer (Q1960503, 12 languages): Heerenveen, Heracles, NEC Nijmegen, Twente
+- Johnnier Montaño (Q2543635, 12 languages): Konyaspor
+- Ahmed Said (Q2550733, 12 languages): Lierse
+- James McPake (Q2621311, 12 languages): Dundee, Hibernian, Livingston
+- Khalifa Sankaré (Q2621836, 12 languages): Zulte Waregem
+- Luis Pedro Figueroa (Q2635047, 12 languages): Olhanense
+- Marco Paixão (Q3294578, 12 languages): Altay, Hamilton Academical
+- Craig Samson (Q5181415, 12 languages): Dundee, Kilmarnock, Motherwell, ST Mirren
+- Çağlar Birinci (Q272734, 12 languages): Akhisarspor, Denizlispor, Elazığspor, Galatasaray
+- Georgi Sarmov (Q162585, 12 languages): Kasımpaşa
+- Willie Overtoom (Q193960, 12 languages): AZ Alkmaar, Heracles, Zulte Waregem
+- Adil Auassar (Q357135, 12 languages): Excelsior, Feyenoord, Roda, Sparta Rotterdam, VVV Venlo, Waalwijk
+- Kadir Bekmezci (Q446506, 12 languages): Antalyaspor, Hacettepe, Sivasspor
+- Hakan Özmert (Q550735, 12 languages): Antalyaspor, Başakşehir, Kardemir Karabukspor, Kasımpaşa, Orduspor, Sivasspor
+- Dragan Jelić (Q513708, 12 languages): Willem II
+- Arkadiusz Piech (Q546689, 12 languages): Sivasspor
+- Linas Pilibaitis (Q682419, 12 languages): Heart Of Midlothian
+- Bobby Olejnik (Q684512, 12 languages): Falkirk
+- Ebrahim Savaneh (Q542762, 12 languages): KV Mechelen, Kortrijk, Mons, OH Leuven, SK Beveren
+- Bédi Buval (Q813899, 12 languages): Academica, Feirense, Pacos Ferreira
+- Gerard Aafjes (Q1030243, 12 languages): Falkirk, PEC Zwolle
+- Kees van Buuren (Q889432, 12 languages): Utrecht, Willem II
+- Ian Black (Q951820, 12 languages): Heart Of Midlothian, Inverness CT
+- Souleymane Keïta (Q1190175, 12 languages): Sivasspor
+- Tiago Filipe Figueiras Gomes (Q973230, 12 languages): Estrela
+- José Shaffer (Q1363236, 12 languages): União de Leiria
+- Killian Overmeire (Q1759967, 12 languages): Lokeren
+- Hermanni Vuorinen (Q1613384, 12 languages): Charleroi
+- Nuno André Coelho (Q1539545, 12 languages): Balıkesirspor, Chaves, Estrela, FC Porto, SC Braga, Sporting CP, Standard Liege, União de Leiria
+- Kelvin Wilson (Q1738415, 12 languages): Celtic
+- Yekta Kurtuluş (Q1858457, 12 languages): Antalyaspor, Galatasaray, Kasımpaşa, Sivasspor
+- Mauricio Saucedo (Q2665226, 12 languages): Vitória SC
+- Mulota Kabangu (Q2459079, 12 languages): Anderlecht
+- Tim Vincken (Q2481467, 12 languages): Excelsior, Feyenoord
+- Ivan Bandalovski (Q2444224, 12 languages): Feyenoord, OH Leuven
+- Stéphane Zubar (Q2674780, 12 languages): Brussels
+- Jens Janse (Q2655199, 12 languages): NAC Breda, VVV Venlo, Willem II
+- Sheran Yeini (Q2877381, 12 languages): Vitesse
+- Toni Varela (Q3079410, 12 languages): Excelsior, Waalwijk
+- Vasco Fernandes (Q3107044, 12 languages): Casa Pia, Chaves, Olhanense, Vitoria Setubal
+- Greg Nwokolo (Q5243303, 12 languages): Olhanense
+- Stephen McGinn (Q10729, 12 languages): Dundee, Hibernian, ST Mirren
+- John Goossens (Q218758, 12 languages): ADO Den Haag, Ajax, Feyenoord, NEC Nijmegen
+- Kevin Conboy (Q172294, 12 languages): NEC Nijmegen, Utrecht
+- Yves De Winter (Q136368, 12 languages): AZ Alkmaar, De Graafschap, KVC Westerlo, Roda, St. Truiden
+- Petr Janda (Q383536, 12 languages): Antalyaspor
+- Bogdan Milić (Q498026, 12 languages): ADO Den Haag
+- Alparslan Erdem (Q475725, 12 languages): Başakşehir, Fatih Karagümrük, Galatasaray, Gençlerbirliği S.K.
+- Ioan Hora (Q472848, 12 languages): Akhisarspor, Konyaspor
+- Patryk Małecki (Q749286, 12 languages): Eskişehirspor
+- Dominique Kivuvu (Q681713, 12 languages): NEC Nijmegen
+- Jan-Arie van der Heijden (Q649334, 12 languages): Ajax, Feyenoord, Vitesse, Willem II
+- Mulopo Kudimbana (Q674681, 12 languages): Cercle Brugge, Oostende
+- Billy McKay (Q721391, 12 languages): Dundee Utd, Inverness CT, Ross County
+- Mehmet Güven (Q922443, 12 languages): Ankaraspor, Eskişehirspor, Galatasaray, Konyaspor, Manisaspor
+- Rostyn Griffiths (Q836662, 12 languages): Gretna, Roda
+- Jefferson Andrade Siqueira (Q979420, 12 languages): AS Eupen
+- Aykut Demir (Q792977, 12 languages): Ankaraspor, Excelsior, Gençlerbirliği S.K., NAC Breda, Trabzonspor
+- Dan Mori (Q862940, 12 languages): Vitesse
+- Mark Reynolds (Q928463, 12 languages): Aberdeen, Dundee Utd, Motherwell
+- Victor Ismael Sosa (Q1360302, 12 languages): Gaziantepspor
+- Issouf Ouattara (Q1365502, 12 languages): União de Leiria
+- Maor Buzaglo (Q1372420, 12 languages): Standard Liege
+- Veysel Sarı (Q1380273, 12 languages): Antalyaspor, Eskişehirspor, Galatasaray, Kasımpaşa
+- Emmanuel Sarki (Q2743104, 12 languages): KVC Westerlo
+- Viktor Prodell (Q2606888, 12 languages): KV Mechelen
+- Rory McArdle (Q2612309, 12 languages): Aberdeen
+- Milan Mitrović (Q2913190, 12 languages): Mersin Talimyurdu SK
+- Naïm Aarab (Q2849056, 12 languages): Charleroi
+- Benoît Poulain (Q2896629, 12 languages): AS Eupen, Club Brugge KV, Kayserispor, Kortrijk
+- Nivaldo Alves Freitas Santos (Q3702720, 12 languages): Academica
+- Wanderson Souza Carneiro (Q4018100, 12 languages): Alanyaspor, Pacos Ferreira, SC Braga
+- Cristian Chagas Tarouco (Q5186167, 12 languages): Bursaspor, Göztepe, Kasımpaşa
+- Pa Dibba (Q5621469, 12 languages): Adana Demirspor
+- Alfonso Artabe (Q5666690, 12 languages): St. Truiden
+- Paul Paton (Q7152888, 12 languages): Dundee Utd, ST Johnstone
+- Ufuk Budak (Q24325, 12 languages): Kayserispor
+- Tom Beugelsdijk (Q181656, 12 languages): ADO Den Haag, Sparta Rotterdam
+- Ruud Boymans (Q170031, 12 languages): AZ Alkmaar, NEC Nijmegen, Utrecht, VVV Venlo
+- Género Zeefuik (Q428593, 12 languages): Groningen, NEC Nijmegen, PSV Eindhoven
+- Murat Akça (Q508033, 12 languages): Altay, Galatasaray, Kardemir Karabukspor, Pendikspor, Sivasspor, Yeni Malatyaspor
+- Pavel Čmovš (Q403292, 12 languages): NEC Nijmegen
+- Emre Güral (Q445507, 12 languages): Alanyaspor, Ankaragücü, Antalyaspor, Eskişehirspor, Trabzonspor
+- Hossam Hassan (Q555985, 12 languages): GIL Vicente
+- Soufian El Hassnaoui (Q475567, 12 languages): De Graafschap
+- Serdar Kesimal (Q555889, 12 languages): Akhisarspor, Fenerbahçe, Kayserispor
+- Rodgers Kola (Q589903, 12 languages): Gent
+- Nicky Kuiper (Q544574, 12 languages): Twente, Vitesse
+- Nzuzi Toko (Q667348, 12 languages): Eskişehirspor
+- Johan Mårtensson (Q795605, 12 languages): Utrecht
+- Cristiano Pereira Figueiredo (Q756936, 12 languages): Academica, Belenenses, SC Braga, Vitoria Setubal
+- Ismail Isa (Q970212, 12 languages): Kardemir Karabukspor
+- Matías Defederico (Q734734, 12 languages): Eskişehirspor
+- Sercan Yıldırım (Q747003, 12 languages): Balıkesirspor, Bursaspor, Galatasaray, Sivasspor
+- Amin Nouri (Q924738, 12 languages): Oostende
+- Welinton (Q970674, 12 languages): Alanyaspor, Beşiktaş, Pendikspor
+- Efecan Karaca (Q1226018, 12 languages): Alanyaspor
+- Alper Uludağ (Q1546943, 12 languages): Adana Demirspor, Akhisarspor, Ankaragücü, Gençlerbirliği S.K., Giresunspor, Kayserispor, Konyaspor, Trabzonspor
+- Ralf Seuntjens (Q1954306, 12 languages): Lommel United, VVV Venlo
+- Kaan Kanak (Q1719496, 12 languages): Adana Demirspor, Alanyaspor, Erzurumspor FK, Eskişehirspor, Hatayspor
+- Tomislav Barbarić (Q1892005, 12 languages): Kortrijk
+- Khaleem Hyland (Q2334855, 12 languages): Genk, KVC Westerlo, Zulte Waregem
+- Daylon Claasen (Q2056978, 12 languages): Ajax, Lierse
+- Maikel van der Werff (Q2871236, 12 languages): FC Volendam, PEC Zwolle, Vitesse
+- Tom van Weert (Q2975239, 12 languages): Excelsior, Groningen
+- John Delarge (Q3042238, 12 languages): Ankaraspor, Bursaspor
+- Giorgos Katsikas (Q2598334, 12 languages): Twente
+- Amara Baby (Q2841178, 12 languages): AS Eupen, Antwerp, Charleroi
+- Abdul Aziz Tetteh (Q3331052, 12 languages): Gaziantep FK
+- Andy Rose (Q3616560, 12 languages): Motherwell
+- Fredrik Brustad (Q3373962, 12 languages): Hamilton Academical
+- Josh Parker (Q3810348, 12 languages): Aberdeen
+- Arsen Khubulov (Q4502046, 12 languages): Erzurumspor FK
+- Douglas Grolli (Q5301538, 12 languages): Maritimo
+- Gonzalo Espinoza (Q5582193, 12 languages): Kayserispor
+- Jakob Ankersen (Q6125232, 12 languages): Zulte Waregem
+- Omri Ben Harush (Q6944738, 12 languages): Lokeren
+- Stephane Acka (Q16149184, 12 languages): Erzurumspor FK
+- Dušan Jovančić (Q17505153, 12 languages): Rizespor
+- Darko Bjedov (Q16913733, 12 languages): Gent
+- Hicham Belkaroui (Q17154161, 12 languages): Moreirense, Nacional
+- Zeki Yavru (Q187280, 12 languages): Akhisarspor, Denizlispor, Gençlerbirliği S.K., Giresunspor, Kayserispor, Samsunspor, Trabzonspor, Yeni Malatyaspor
+- Bart Schenkeveld (Q349447, 12 languages): Excelsior, Feyenoord, Heracles, PEC Zwolle
+- Roly Bonevacia (Q129105, 12 languages): Ajax, NAC Breda, Roda
+- Nika Dzalamidze (Q235803, 12 languages): Rizespor
+- Ömer Ali Şahiner (Q297441, 12 languages): Başakşehir, Konyaspor
+- Mohamed Ibrahim (Q375623, 12 languages): Maritimo
+- Samir Fazli (Q327525, 12 languages): Heerenveen
+- Lorenzo Burnet (Q133558, 12 languages): Emmen, Excelsior, Groningen, NEC Nijmegen
+- Giliano Wijnaldum (Q135784, 12 languages): AZ Alkmaar, GO Ahead Eagles, Groningen, Willem II
+- Ricardo Clarke (Q283091, 12 languages): Boavista
+- Arsenio Valpoort (Q327548, 12 languages): Heerenveen, PEC Zwolle
+- Charlton Vicento (Q195988, 12 languages): ADO Den Haag, Willem II
+- Ricky van Haaren (Q692565, 12 languages): ADO Den Haag, Dordrecht, Feyenoord, VVV Venlo
+- Cosmin Matei (Q1136139, 12 languages): Gençlerbirliği S.K.
+- Kenny Otigba (Q1226952, 12 languages): Heerenveen, Kasımpaşa
+- Salih Dursun (Q1521540, 12 languages): Antalyaspor, Fatih Karagümrük, Galatasaray, Kayserispor, Trabzonspor
+- Mario Tičinović (Q1899082, 12 languages): Lokeren
+- Ali Crawford (Q2481040, 12 languages): Hamilton Academical, ST Johnstone
+- Mats Seuntjens (Q2317402, 12 languages): AZ Alkmaar, Fortuna Sittard, Gençlerbirliği S.K., Groningen, NAC Breda, Utrecht, Waalwijk
+- Ayanda Patosi (Q3077447, 12 languages): Lokeren
+- Stian Ringstad (Q3436587, 12 languages): SC Braga
+- Zlatko Tripic (Q3379704, 12 languages): Göztepe
+- Lucas Villafáñez (Q3838370, 12 languages): Alanyaspor
+- Valtteri Moren (Q4008377, 12 languages): SK Beveren
+- Avtandil Ebralidze (Q4829534, 12 languages): Chaves, GIL Vicente, Nacional
+- Cláudio Ramos (Q5137255, 12 languages): FC Porto, Tondela, Vitória SC
+- Anton Kravchenko (Q4775861, 12 languages): Kardemir Karabukspor
+- Diogo Barbosa (Q5279185, 12 languages): Pacos Ferreira
+- Joe Shaughnessy (Q6212305, 12 languages): Aberdeen, Dundee, ST Johnstone, ST Mirren
+- Oleksandr Filippov (Q7086236, 12 languages): St. Truiden
+- Ofir Davidzada (Q6588963, 12 languages): Gent
+- Tiago Rodrigues (Q7800084, 12 languages): Maritimo, Nacional, Vitória SC
+- Stevie May (Q7615596, 12 languages): Aberdeen, Livingston, ST Johnstone
+- Vasil Shkurti (Q7916569, 12 languages): Roda
+- Dillon Powers (Q10554001, 12 languages): Dundee Utd
+- Ricardo Jorge Pires Gomes (Q16233817, 12 languages): Erzurumspor FK, Nacional, Vitória SC
+- Andriy Batsula (Q16212278, 12 languages): Kortrijk
+- Charlie Trafford (Q16235088, 12 languages): Hamilton Academical
+- Adi Mehremić (Q16234808, 12 languages): Aves, İstanbulspor
+- Nemanja Petrović (Q16234909, 12 languages): Chaves
+- Fabiano Leismann (Q16731378, 12 languages): Boavista, Denizlispor
+- Reagy Ofosu (Q17591343, 12 languages): NEC Nijmegen
+- Christian Ramirez (Q30090030, 12 languages): Aberdeen
+- Rayane Aabid (Q41505717, 12 languages): Hatayspor, Kasımpaşa, Yeni Malatyaspor
+- Jakov Filipović (Q30074444, 12 languages): Lokeren
+- Pablo Renan dos Santos (Q30584992, 12 languages): Hatayspor, Maritimo, Moreirense, SC Braga
+- Halil Akbunar (Q1571109, 12 languages): Eyüpspor, Göztepe, KVC Westerlo, Pendikspor
+- Joey Pelupessy (Q2117578, 12 languages): Giresunspor, Groningen, Heracles, Lommel United, Twente
+- Sokratis Dioudis (Q2567448, 12 languages): Gaziantep FK
+- Antonio Briseño (Q2857222, 12 languages): Feirense
+- Clark Robertson (Q3034190, 12 languages): Aberdeen, Dundee
+- Jordy Croux (Q2310279, 12 languages): Genk, OH Leuven, Willem II
+- Amar Rahmanović (Q3613635, 12 languages): Konyaspor
+- Alison Lopes Ferreira (Q4727127, 12 languages): Arouca
+- Frederik Holst (Q5499284, 12 languages): Sparta Rotterdam
+- Connor Ripley (Q5162043, 12 languages): Motherwell
+- Dino Arslanagic (Q5260622, 12 languages): Antwerp, Gent, Göztepe, Royal Excel Mouscron, Standard Liege
+- Khaly Thiam (Q6399879, 12 languages): Altay, Gaziantepspor
+- Michael Olaitan (Q6833229, 12 languages): Kortrijk, Twente
+- Euloge Placca Fessou (Q6950033, 12 languages): Beerschot VA
+- İlkay Durmuş (Q6086996, 12 languages): Antalyaspor, Gençlerbirliği S.K., ST Mirren
+- Zach Muscat (Q7463323, 12 languages): Chaves, Farense
+- Sander van de Streek (Q13382734, 12 languages): Antalyaspor, Cambuur, Utrecht
+- Janne Saksela (Q11865998, 12 languages): Sparta Rotterdam
+- Fernando Quesada (Q15711162, 12 languages): Utrecht
+- Dimitris Goutas (Q15642548, 12 languages): Gençlerbirliği S.K., Kortrijk, Sivasspor, St. Truiden
+- Lucas Woudenberg (Q15694467, 12 languages): Feyenoord, Heerenveen, NEC Nijmegen
+- Luwagga Kizito (Q16235521, 12 languages): Rio Ave
+- Michael Vinícius Silva de Morais (Q16235659, 12 languages): Estoril
+- Marko Jevtović (Q16730286, 12 languages): Gaziantep FK, Konyaspor
+- Lee Erwin (Q17411153, 12 languages): Kilmarnock, Motherwell, Ross County, ST Mirren
+- Yony González (Q19968627, 12 languages): Portimonense
+- Thiago Santana (Q20048408, 12 languages): Santa Clara, Vitoria Setubal
+- Matt Polster (Q19665964, 12 languages): Rangers
+- Park Ji-soo (Q19939935, 12 languages): Portimonense
+- Hamdou Elhouni (Q21207938, 12 languages): Aves, Chaves
+- Deni Hočko (Q56254509, 12 languages): Royal Excel Mouscron
+- Jeroen Lumu (Q704135, 12 languages): Heerenveen, Willem II
+- Vitali Lystsov (Q211064, 12 languages): Boavista, Tondela
+- Tuur Dierckx (Q14304795, 12 languages): Club Brugge KV, KVC Westerlo, Kortrijk, SK Beveren
+- Kubilay Aktaş (Q15224689, 12 languages): Denizlispor, Gaziantep FK, Kasımpaşa
+- Uche Ikpeazu (Q16202368, 12 languages): Heart Of Midlothian, Konyaspor, ST Johnstone
+- Stefan Velkov (Q15264309, 12 languages): Waalwijk
+- Chris Cadden (Q16229969, 12 languages): Aberdeen, Hibernian, Motherwell
+- Dimitar Velkovski (Q17082416, 12 languages): Cercle Brugge
+- Iván Calero (Q17385702, 12 languages): Sparta Rotterdam
+- Alef Dos Santos Saldanha (Q17621117, 12 languages): SC Braga
+- Django Warmerdam (Q18573458, 12 languages): Groningen, PEC Zwolle, Sparta Rotterdam, Utrecht
+- Clayton (Q18707906, 12 languages): Dundee
+- Chiquinho (Q17486571, 12 languages): Benfica, Giresunspor, Moreirense, SC Braga
+- Carljohan Eriksson (Q18632433, 12 languages): Dundee Utd
+- Endri Çekiçi (Q18637238, 12 languages): Ankaragücü, Konyaspor, Pendikspor
+- Shay Facey (Q19666130, 12 languages): Heerenveen
+- Franck-Yves Bambock (Q20977893, 12 languages): Maritimo, Sparta Rotterdam
+- Florian Kamberi (Q21066114, 12 languages): Aberdeen, Hibernian, Rangers
+- Richard Jensen (Q21282791, 12 languages): Aberdeen, Twente
+- Leonardo Acevedo (Q23542547, 12 languages): Boavista, Estoril, Rio Ave
+- Dinis Almeida (Q26838418, 12 languages): Antwerp, Belenenses
+- Florin Ștefan (Q33323099, 12 languages): Gaziantep FK
+- Stjepan Lončar (Q38804584, 12 languages): Kortrijk
+- Jorman Campuzano (Q44196376, 12 languages): Giresunspor
+- Braian Samudio (Q42911186, 12 languages): Antalyaspor, Rizespor
+- Jon Gallagher (Q50933349, 12 languages): Aberdeen
+- Kemal Ademi (Q61643707, 12 languages): Fatih Karagümrük, Fenerbahçe
+- Rodrigo de Souza Prado (Q62131202, 12 languages): GIL Vicente
+- João Figueiredo (Q65260797, 12 languages): Başakşehir, Gaziantep FK
+- Milan Tučić (Q67146946, 12 languages): OH Leuven
+- Alassane Ndao (Q98830640, 12 languages): Antalyaspor, Fatih Karagümrük, Konyaspor, İstanbulspor
+- Eduardo Mancha (Q64899154, 12 languages): Farense
+- Leonardo da Silva Lopes (Q19872475, 12 languages): Cercle Brugge, Gent
+- Philippe Rommens (Q18085323, 12 languages): GO Ahead Eagles
+- Pablo Sabbag (Q20016459, 12 languages): Tondela
+- Ryan Hardie (Q18126003, 12 languages): Livingston, Rangers
+- Ertuğrul Ersoy (Q18571991, 12 languages): Bursaspor, Gaziantep FK, Rizespor, İstanbulspor
+- Pedro Filipe Figueiredo Rodrigues (Q21622574, 12 languages): Ankaragücü, Estoril, Famalicao, Vitória SC
+- Aliko Bala (Q21004938, 12 languages): Zulte Waregem
+- Aboubakar Keita (Q23541024, 12 languages): Charleroi, OH Leuven
+- İrfan Can Eğribayat (Q22342440, 12 languages): Adanaspor, Fenerbahçe, Gençlerbirliği S.K., Göztepe, Samsunspor
+- Scott Wright (Q21623345, 12 languages): Aberdeen, Dundee, Rangers
+- Besard Šabović (Q23918904, 12 languages): Kayserispor
+- Dante Rigo (Q26270277, 12 languages): ADO Den Haag, Beerschot VA, PSV Eindhoven, SK Beveren, Sparta Rotterdam
+- Asumah Abubakar (Q23946415, 12 languages): Willem II
+- Frederic Ananou (Q26251648, 12 languages): Roda, St. Truiden
+- Bruno Xavier Almeida Costa (Q26405415, 12 languages): FC Porto, Nacional, Pacos Ferreira, Portimonense, Vizela
+- Branimir Kalaica (Q24943900, 12 languages): Benfica
+- Luka Adžić (Q27919821, 12 languages): Anderlecht, Ankaragücü, Emmen, PEC Zwolle
+- Nordin Jackers (Q27991547, 12 languages): Club Brugge KV, Genk, SK Beveren
+- Konrad Michalak (Q29002812, 12 languages): Ankaragücü, Eyüpspor, Konyaspor, Rizespor
+- Ortwin De Wolf (Q35497504, 12 languages): AS Eupen, Antwerp, KV Mechelen, Lokeren
+- Rodney Kongolo (Q34991953, 12 languages): Heerenveen
+- Alan Cariús (Q37495416, 12 languages): Kasımpaşa
+- Orest Lebedenko (Q33870335, 12 languages): Arouca, Vitória SC, Vizela
+- Özer Özdemir (Q37359677, 12 languages): Denizlispor, Yeni Malatyaspor
+- Mats Köhlert (Q41701855, 12 languages): Heerenveen, Willem II
+- Conor Hazard (Q47996666, 12 languages): Celtic
+- Mustafa Eskihellaç (Q48569991, 12 languages): Gaziantep FK, Kasımpaşa, Trabzonspor, Yeni Malatyaspor
+- Ryan Strain (Q43792453, 12 languages): Dundee Utd, Falkirk, ST Mirren
+- Emil Riis Jakobsen (Q50822053, 12 languages): VVV Venlo
+- Vato Arveladze (Q55392715, 12 languages): Fatih Karagümrük
+- Nathan Baxter (Q56248366, 12 languages): Ross County
+- Paulinho Bóia (Q55363866, 12 languages): Nacional, Portimonense
+- Hernán de la Fuente (Q51685532, 12 languages): Famalicao
+- Berat Özdemir (Q61076906, 12 languages): Başakşehir, Gençlerbirliği S.K., Trabzonspor, Çorum FK
+- Dimitri Lavalée (Q56275520, 12 languages): KV Mechelen, St. Truiden, Standard Liege
+- Abdul-Aziz Yakubu (Q64932021, 12 languages): Rio Ave, Vitória SC
+- Arbnor Muja (Q107457323, 12 languages): Antwerp, Samsunspor, St. Truiden
+- Miguel Luís (Q26255523, 12 languages): Sporting CP, Vitória SC
+- Jack Aitchison (Q24074205, 12 languages): Celtic, Motherwell
+- Tamás Kiss (Q29876778, 12 languages): Cambuur
+- Juan Manuel Boselli (Q29419639, 12 languages): GIL Vicente, Tondela
+- Justin Lonwijk (Q28925148, 12 languages): Anderlecht, Fortuna Sittard, Utrecht
+- Johan Hove (Q29348016, 12 languages): Groningen
+- Anthony Fontana (Q27995676, 12 languages): PEC Zwolle
+- Ché Nunnely (Q28831154, 12 languages): Heerenveen, Willem II
+- Ross Sykes (Q28842114, 12 languages): Union St. Gilloise
+- Dylan Vente (Q40090502, 12 languages): Feyenoord, Heerenveen, Hibernian, PEC Zwolle, Waalwijk
+- Julián Carranza (Q45183360, 12 languages): Feyenoord
+- Boy Kemper (Q40353735, 12 languages): ADO Den Haag, NAC Breda
+- Tayyip Talha Sanuç (Q30193978, 12 languages): Adana Demirspor, Beşiktaş, Gaziantep FK, Kardemir Karabukspor, Rizespor
+- Kristers Tobers (Q47353277, 12 languages): Aberdeen
+- Yonas Malede (Q50321689, 12 languages): Gent, KV Mechelen
+- Gonçalo Cardoso (Q57250778, 12 languages): Boavista, Maritimo
+- Andrei Chindriș (Q55760961, 12 languages): Santa Clara
+- Jelle Bataille (Q55357064, 12 languages): Antwerp, Oostende
+- Glenn Middleton (Q55500500, 12 languages): Dundee Utd, Hibernian, Rangers, ST Johnstone
+- Amadou Ciss (Q56435017, 12 languages): Fortuna Sittard
+- Youssef El Kachati (Q57389807, 12 languages): NEC Nijmegen, Sparta Rotterdam
+- Jean Marcelin (Q58494945, 12 languages): Cercle Brugge
+- Francisco Moura (Q56308263, 12 languages): FC Porto, Famalicao, SC Braga
+- Lefteris Lyratzis (Q60691983, 12 languages): NEC Nijmegen
+- Lewis Miller (Q62268032, 12 languages): Hibernian
+- Valentine Ozornwafor (Q64031845, 12 languages): Charleroi, Galatasaray
+- Abdoulie Sanyang (Q72163710, 12 languages): Beerschot VA
+- Faiz Mattoir (Q76361120, 12 languages): Almere City FC
+- Sayfallah Ltaief (Q113133277, 12 languages): Sparta Rotterdam, Twente
+- Alex Timossi Andersson (Q29627904, 12 languages): Heerenveen
+- Ianis Stoica (Q42325958, 12 languages): Estrela
+- Joshua Kitolano (Q52161606, 12 languages): Sparta Rotterdam
+- Pablo Moreno (Q60736707, 12 languages): Maritimo
+- Liam van Gelderen (Q53869567, 12 languages): Ajax, Groningen, Waalwijk
+- Ali Akman (Q60050415, 12 languages): Dender, NEC Nijmegen
+- Enric Llansana (Q62518004, 12 languages): Anderlecht, GO Ahead Eagles
+- Victor Loturi (Q63991883, 12 languages): Ross County
+- Matías Lacava (Q66309987, 12 languages): Tondela, Vizela
+- Naoufal Bannis (Q65061690, 12 languages): Feyenoord
+- Bart van Rooij (Q62075473, 12 languages): NEC Nijmegen, Twente
+- Arseniy Batahov (Q74681891, 12 languages): Trabzonspor
+- Rami Al Hajj (Q83753855, 12 languages): Heerenveen
+- Marouan Azarkan (Q67603934, 12 languages): Excelsior, Feyenoord, Utrecht
+- Ajdin Hasic (Q97236836, 12 languages): Beşiktaş
+- Thomas van den Belt (Q99677252, 12 languages): Feyenoord, PEC Zwolle, Twente
+- Rémy Vita (Q101113112, 12 languages): Fortuna Sittard, Tondela
+- Henrique Araújo (Q102355655, 12 languages): Arouca, Benfica, Casa Pia, Famalicao
+- Enis Destan (Q105473101, 12 languages): KVC Westerlo, Konyaspor, Trabzonspor
+- Nemanja Jović (Q106163047, 12 languages): Estoril
+- Louis Patris (Q105725355, 12 languages): Anderlecht, OH Leuven, St. Truiden, Union St. Gilloise
+- Raul Florucz (Q107566190, 12 languages): Union St. Gilloise
+- Luke Plange (Q109923924, 12 languages): Motherwell
+- Junior Olaitan (Q111475349, 12 languages): Beşiktaş, Göztepe
+- Ryan Alebiosu (Q110802388, 12 languages): Kilmarnock, Kortrijk, ST Mirren
+- Alex Tamm (Q113414646, 12 languages): Livingston
+- Younes Taha (Q113463914, 12 languages): Groningen, Twente
+- Matchoi Djaló (Q66685057, 12 languages): Başakşehir, Nacional, Pacos Ferreira
+- Kilian Nikiema (Q69826655, 12 languages): ADO Den Haag
+- Kelvin John (Q100233320, 12 languages): Genk
+- Myron van Brederode (Q104521867, 12 languages): AZ Alkmaar, KV Mechelen
+- Mateo Tanlongo (Q104764627, 12 languages): Rio Ave, Sporting CP
+- Lawrence Agyekum (Q107449898, 12 languages): Cercle Brugge, Erzurumspor FK
+- Plamen Andreev (Q107863749, 12 languages): Feyenoord
+- Matteo Dams (Q110916439, 12 languages): Club Brugge KV, PSV Eindhoven
+- Brodie Spencer (Q112246400, 12 languages): Motherwell
+- Mexx Meerdink (Q111845115, 12 languages): AZ Alkmaar, Vitesse
+- Stav Lemkin (Q112862568, 12 languages): Twente
+- Andrés Ferrari (Q116840725, 12 languages): St. Truiden
+- Mihajlo Ilić (Q118779405, 12 languages): Anderlecht
+- Thiemoko Diarra (Q127789145, 12 languages): Kasımpaşa
+- Kyriani Sabbe (Q105222269, 12 languages): Club Brugge KV
+- Rayane Bounida (Q111087062, 12 languages): Ajax
+- Allen Obando (Q117441033, 12 languages): Nacional
+- Hakim Sahabo (Q114314882, 12 languages): Beerschot VA, Standard Liege
+- Ali Maamar (Q115610899, 12 languages): Anderlecht
+- Tomas Galvez (Q116161685, 12 languages): GO Ahead Eagles
+- Givairo Read (Q119949323, 12 languages): FC Volendam, Feyenoord
+- Maher Carrizo (Q123470286, 12 languages): Ajax
+- Keny Arroyo (Q123488359, 12 languages): Beşiktaş
+- William Gomes (Q124055329, 12 languages): FC Porto
+- Clement Bischoff (Q125092501, 12 languages): NEC Nijmegen
+- Ronny Gaspercic (Q2348855, 11 languages): KVC Westerlo
+- Cihat Arslan (Q2645475, 11 languages): Kasımpaşa
+- Ibrahim Tankary (Q2309094, 11 languages): St. Truiden
+- Zsombor Kerekes (Q836351, 11 languages): Willem II
+- Samuel Johnson (Q1251433, 11 languages): Kayserispor
+- Olaf Lindenbergh (Q2001438, 11 languages): Ajax, Sparta Rotterdam
+- Bob Peeters (Q2218706, 11 languages): Genk, Lierse
+- Toni Brogno (Q2266133, 11 languages): Charleroi
+- Dill (Q2351637, 11 languages): Aves, Penafiel
+- Mark de Vries (Q142907, 11 languages): ADO Den Haag, Dundee, Heerenveen
+- Petr Johana (Q716288, 11 languages): Manisaspor
+- Khaled Fadhel (Q779838, 11 languages): Erciyesspor
+- Martijn Reuser (Q2478028, 11 languages): NAC Breda, Waalwijk, Willem II
+- Claudio Graf (Q2629529, 11 languages): Sakaryaspor
+- Djima Oyawolé (Q5285348, 11 languages): Gent
+- Ivan Vukomanović (Q710227, 11 languages): Lokeren
+- Jorge Luiz Sousa (Q984373, 11 languages): Rio Ave
+- Fevzi Tuncay (Q1343408, 11 languages): Malatyaspor, Manisaspor
+- Péter Kovács (Q775806, 11 languages): Lierse
+- Rob Wielaert (Q766143, 11 languages): Ajax, NEC Nijmegen, Roda, Twente
+- Volkan Arslan (Q1726558, 11 languages): Ankaraspor, Antalyaspor, Galatasaray, Gaziantepspor
+- Ibrahima Gueye (Q1277142, 11 languages): Lokeren, Samsunspor
+- Ivan Đurđević (Q1675533, 11 languages): Belenenses
+- Tom Caluwé (Q2064897, 11 languages): St. Truiden, Utrecht
+- Marcel Kimemba Mbayo (Q2095572, 11 languages): Lokeren
+- Azubuike Oliseh (Q2196089, 11 languages): KSV Roeselare
+- Ivan Gvozdenović (Q2314960, 11 languages): Club Brugge KV
+- Jorge Acuña (Q2419338, 11 languages): RBC Roosendaal
+- Sandro Mendes (Q2524478, 11 languages): Vitoria Setubal
+- Oleg Yashchuk (Q1976184, 11 languages): Anderlecht, Cercle Brugge
+- Rune Lange (Q2455248, 11 languages): Club Brugge KV
+- Aleksandar Ranković (Q1962035, 11 languages): ADO Den Haag
+- Daniel McBreen (Q3701673, 11 languages): Falkirk
+- Ronald Graafland (Q198060, 11 languages): Excelsior, Feyenoord, Vitesse
+- Wouter Vrancken (Q630916, 11 languages): Genk, Gent, KV Mechelen, Kortrijk
+- Neca (Q672770, 11 languages): Ankaraspor, Konyaspor, Vitoria Setubal, Vitória SC
+- Mehmet Yozgatlı (Q544714, 11 languages): Beşiktaş, Fenerbahçe, Gaziantepspor
+- Diego Ruiz (Q553811, 11 languages): Kasımpaşa
+- Michel Breuer (Q645037, 11 languages): Heerenveen, NEC Nijmegen, Sparta Rotterdam
+- Ekrem Dağ (Q697338, 11 languages): Beşiktaş, Gaziantepspor
+- Anthony da Silva (Q574199, 11 languages): Pacos Ferreira, Penafiel
+- Paulus Roiha (Q764543, 11 languages): ADO Den Haag
+- Cléber Monteiro (Q1103892, 11 languages): Nacional, Vitória SC
+- Edrissa Sonko (Q1269369, 11 languages): Roda
+- Felipe Conceição (Q1086686, 11 languages): Vitória SC
+- Pascal Bosschaart (Q1389860, 11 languages): ADO Den Haag, Feyenoord
+- Jeroen Verhoeven (Q1851983, 11 languages): Ajax, FC Volendam, Utrecht
+- Berry Powel (Q2004361, 11 languages): ADO Den Haag, Groningen, Heracles, Roda
+- Alin Stoica (Q2553506, 11 languages): Excelsior, Gent
+- Keith Lasley (Q2052609, 11 languages): Motherwell
+- Ahmad Belal (Q2421471, 11 languages): Ankaragücü, Konyaspor
+- Pieter Collen (Q2187732, 11 languages): Feyenoord, St. Truiden
+- Paulo César Rocha Rosa (Q2064016, 11 languages): SC Braga, União de Leiria
+- Safet Nadarević (Q2097060, 11 languages): Eskişehirspor
+- Tom Soetaers (Q2673643, 11 languages): Genk, KV Mechelen
+- Aleksandar Rodić (Q2604682, 11 languages): Kayserispor
+- Steve Lovell (Q2742450, 11 languages): Aberdeen, Falkirk
+- Darl Douglas (Q2661379, 11 languages): Heracles, Maritimo, Utrecht, Willem II
+- Kanfory Sylla (Q3178614, 11 languages): Başakşehir, Konyaspor, Sivasspor
+- Carlos Marinelli (Q282100, 11 languages): SC Braga
+- Mehmet Yıldız (Q371492, 11 languages): Eskişehirspor, Kardemir Karabukspor, Mersin Talimyurdu SK, Sivasspor
+- Ivan Sproule (Q373555, 11 languages): Hibernian, Ross County
+- Stein Huysegems (Q607995, 11 languages): AZ Alkmaar, Feyenoord, Genk, Lierse, Roda, Twente
+- Jabá (Q577979, 11 languages): Ankaragücü, Ankaraspor
+- Chemcedine El Araichi (Q662504, 11 languages): Excelsior, KSV Roeselare, Kortrijk
+- Nick van der Velden (Q645221, 11 languages): AZ Alkmaar, Groningen, NEC Nijmegen, Willem II
+- Mark-Jan Fledderus (Q721699, 11 languages): Groningen, Heracles, Roda
+- Karim Bridji (Q721789, 11 languages): Heracles, Waalwijk
+- Douglas (Q726982, 11 languages): Rizespor
+- János Balogh (Q789626, 11 languages): Heart Of Midlothian
+- Thierry Fidjeu (Q634268, 11 languages): Diyarbakırspor, Konyaspor
+- Daniel da Silva Soares (Q1163276, 11 languages): Vitoria Setubal
+- Lamine Traoré (Q1312824, 11 languages): Anderlecht, Gençlerbirliği S.K.
+- Miloš Mihajlov (Q947328, 11 languages): Konyaspor
+- Gabriel Fernando Atz (Q955395, 11 languages): União de Leiria
+- Mariusz Pawełek (Q1372717, 11 languages): Konyaspor, Rizespor
+- Michael Dingsdag (Q1355178, 11 languages): Heerenveen, Vitesse
+- Mamadou Tall (Q1395811, 11 languages): União de Leiria
+- Nathan Tyson (Q1396239, 11 languages): Kilmarnock
+- Kiran Bechan (Q1742418, 11 languages): Groningen
+- Hernán Losada (Q2260711, 11 languages): Anderlecht, Beerschot, Charleroi, Germinal Beerschot, Heerenveen, Lierse
+- Anthony Obodai (Q2620335, 11 languages): Sparta Rotterdam, Waalwijk
+- José Luis Garcés (Q2561540, 11 languages): Academica, Belenenses
+- Marcelo José Oliveira (Q2473055, 11 languages): Moreirense
+- Mohammed Aliyu Datti (Q2707822, 11 languages): Gent, Mons
+- Abdelmalek Cherrad (Q2821190, 11 languages): Maritimo
+- Andreas Lasnik (Q499245, 11 languages): NAC Breda, Willem II
+- Kevin Vandenbergh (Q640904, 11 languages): Genk, Germinal Beerschot, KV Mechelen, Utrecht
+- Arjan Swinkels (Q671189, 11 languages): KV Mechelen, Lierse, Roda, VVV Venlo, Willem II
+- Martin Kolář (Q729650, 11 languages): KVC Westerlo
+- Sherjill Mac-Donald (Q936843, 11 languages): Germinal Beerschot, KSV Roeselare
+- Sjoerd Ars (Q1115157, 11 languages): NEC Nijmegen
+- Pedro Pacheco (Q978508, 11 languages): Nacional, Santa Clara
+- Franco Cángele (Q1378722, 11 languages): Elazığspor, Kayserispor, Sakaryaspor
+- Mbenza Bedi (Q1857100, 11 languages): Anderlecht
+- Ronny Carlos da Silva (Q1893520, 11 languages): Beira-Mar, Rio Ave
+- Petr Bolek (Q2079964, 11 languages): Kasımpaşa
+- Mamadou Alimou Diallo (Q2035160, 11 languages): Diyarbakırspor, Lokeren, Sivasspor
+- Sezgin Coşkun (Q2276014, 11 languages): Eskişehirspor
+- Cristiano Moraes de Oliveira (Q2537100, 11 languages): Beira-Mar, Pacos Ferreira, Sporting CP, Vitoria Setubal
+- Michael Guevara (Q2696590, 11 languages): De Graafschap, Vitesse
+- Miloš Pavlović (Q3318873, 11 languages): Academica
+- Romain Élie (Q33107, 11 languages): Charleroi
+- Éder Luís (Q273772, 11 languages): Benfica
+- Gábor Horváth (Q195991, 11 languages): ADO Den Haag, NAC Breda
+- Craig Bryson (Q404268, 11 languages): Aberdeen, Kilmarnock, ST Johnstone
+- Tomáš Černý (Q433398, 11 languages): Aberdeen, Hamilton Academical, Partick
+- André Leão (Q520893, 11 languages): Beira-Mar, Pacos Ferreira
+- David Clarkson (Q477762, 11 languages): Motherwell
+- Jeroen Simaeys (Q605067, 11 languages): Club Brugge KV, Genk, St. Truiden
+- Kerim Zengin (Q713581, 11 languages): Akhisarspor, Antalyaspor, Başakşehir, Fenerbahçe, Gaziantepspor, Gençlerbirliği S.K., Kardemir Karabukspor, Sivasspor
+- Guy Ramos (Q721610, 11 languages): Roda, Waalwijk
+- Markus Berger (Q694162, 11 languages): Academica, GIL Vicente, Tondela
+- Roguy Méyé (Q1049012, 11 languages): Ankaraspor
+- Christian Pouga (Q1081462, 11 languages): Boavista, Leixões, Lierse, Maritimo, OH Leuven
+- Bram van Polen (Q889617, 11 languages): PEC Zwolle, Vitesse
+- Mário Felgueiras (Q969793, 11 languages): Konyaspor, Pacos Ferreira, Rio Ave, SC Braga, Vitoria Setubal
+- Tim Janssen (Q1384504, 11 languages): NEC Nijmegen, Waalwijk
+- Yasin Çakmak (Q1378299, 11 languages): Fenerbahçe, Rizespor, Sivasspor
+- Wellington Brito da Silva (Q1606762, 11 languages): Başakşehir
+- Samuel Firmino de Jesus (Q1857948, 11 languages): Anderlecht
+- Aurélien Collin (Q1403166, 11 languages): Vitoria Setubal
+- Giuseppe Rossini (Q1976503, 11 languages): Charleroi, KV Mechelen, Kortrijk, St. Truiden, Utrecht, Zulte Waregem
+- Jim Larsen (Q1926172, 11 languages): Club Brugge KV
+- Oleksandr Volovyk (Q2042392, 11 languages): OH Leuven
+- Ahmed Samir Farag (Q2055735, 11 languages): Lierse
+- Andrew Ornoch (Q2079426, 11 languages): Heracles
+- Cammy Bell (Q2089742, 11 languages): Hibernian, Kilmarnock, ST Johnstone
+- Liam Fontaine (Q2449289, 11 languages): Dundee, Hibernian, Ross County
+- Douglas Ferreira (Q2477920, 11 languages): Akhisarspor, Kayserispor, SC Braga
+- David Silva (Q2513023, 11 languages): Kilmarnock, Olhanense
+- Morgaro Gomis (Q3324031, 11 languages): Dundee, Dundee Utd, Heart Of Midlothian, Motherwell
+- Tidiane Sane (Q3449589, 11 languages): Elazığspor
+- Milan Lukač (Q6850612, 11 languages): Akhisarspor
+- Maurício Ramos (Q6794008, 11 languages): Adanaspor
+- Fatih Öztürk (Q13256507, 11 languages): Akhisarspor, Galatasaray, Kasımpaşa, Trabzonspor
+- Erik Falkenburg (Q170034, 11 languages): ADO Den Haag, AZ Alkmaar, GO Ahead Eagles, NAC Breda, NEC Nijmegen, Sparta Rotterdam, Willem II
+- Etiënne Reijnen (Q152808, 11 languages): AZ Alkmaar, Cambuur, Groningen, PEC Zwolle
+- Abdullah Durak (Q317605, 11 languages): Ankaragücü, Kasımpaşa, Kayserispor, Rizespor
+- Denis César de Matos (Q383812, 11 languages): GIL Vicente
+- Aykut Akgün (Q543710, 11 languages): Kardemir Karabukspor, Rizespor, Trabzonspor
+- David Hubert (Q765038, 11 languages): Genk, Gent, OH Leuven, Royal Excel Mouscron, SK Beveren, Zulte Waregem
+- Toni Kolehmainen (Q603355, 11 languages): AZ Alkmaar
+- Henrico Drost (Q721584, 11 languages): Excelsior, NAC Breda, Waalwijk
+- Ilombe Mboyo (Q581738, 11 languages): Genk, Gent, Kortrijk, St. Truiden
+- Jerónimo Barrales (Q611888, 11 languages): Sivasspor
+- Stephen Gleeson (Q946334, 11 languages): Aberdeen
+- Bruno Vieira Gallo de Oliveira (Q797642, 11 languages): Chaves, Leixões, Maritimo, Vitoria Setubal
+- Dawid Janczyk (Q946956, 11 languages): Beerschot, Germinal Beerschot, Lokeren
+- Javier Martina (Q971669, 11 languages): Ajax
+- Marcus Nilsson (Q795382, 11 languages): Utrecht
+- Tim Breukers (Q795438, 11 languages): Heracles, Twente
+- Léo Veloso (Q980792, 11 languages): Willem II
+- Wallace Reis Silva (Q1190633, 11 languages): Gaziantepspor, Göztepe
+- Ergin Keleş (Q1350603, 11 languages): Ankaragücü, Kardemir Karabukspor, Manisaspor, Mersin Talimyurdu SK, Sakaryaspor, Sivasspor, Trabzonspor
+- Lewis Stevenson (Q1385303, 11 languages): Hibernian
+- Kenan Özer (Q1738690, 11 languages): Akhisarspor, Ankaragücü, Antalyaspor, Beşiktaş, Bodrum FK, Gaziantep FK, Konyaspor, Yeni Malatyaspor
+- Hakan Arslan (Q1422367, 11 languages): Kasımpaşa, Samsunspor, Sivasspor
+- Gökhan Süzen (Q1559269, 11 languages): Başakşehir, Beşiktaş, Gaziantepspor, Sivasspor
+- Ivan Kecojević (Q1675556, 11 languages): Gaziantepspor
+- Davy Claude Angan (Q1992552, 11 languages): Gaziantepspor
+- Billy Clarke (Q1441577, 11 languages): Falkirk
+- Muarem Muarem (Q2340121, 11 languages): Eskişehirspor
+- King Gyan (Q2528907, 11 languages): Germinal Beerschot
+- Hugo Ventura (Q2602602, 11 languages): Belenenses, FC Porto, Olhanense, Portimonense, Rio Ave
+- Tom Hiariej (Q2642141, 11 languages): Cambuur, Emmen, Groningen
+- James Wesolowski (Q3161482, 11 languages): Dundee, Hamilton Academical
+- Thanasis Papazoglou (Q3290945, 11 languages): Kortrijk, Roda
+- Arafat Djako (Q3545036, 11 languages): Gaziantepspor
+- Eoin Doyle (Q3726695, 11 languages): Hibernian
+- Ante Puljić (Q3618392, 11 languages): Gent
+- Ytalo (Q4023127, 11 languages): Maritimo
+- Arghus (Q4789546, 11 languages): Excelsior, SC Braga
+- Johannes Hopf (Q5813324, 11 languages): Ankaragücü, Gençlerbirliği S.K.
+- Wilfred Moke (Q26210736, 11 languages): Ankaragücü, Konyaspor
+- Yannis Skondras (Q123073, 11 languages): Hamilton Academical
+- Dario Vujičević (Q349106, 11 languages): Heracles, Twente, VVV Venlo
+- Ben Rienstra (Q349775, 11 languages): AZ Alkmaar, Cambuur, Fortuna Sittard, Heerenveen, Heracles, Kayserispor, PEC Zwolle, Willem II
+- Peterson Joseph (Q287714, 11 languages): SC Braga
+- Ömer Şişmanoğlu (Q297533, 11 languages): Antalyaspor, Beşiktaş, Erzurumspor FK, Eskişehirspor, Göztepe, Kayserispor, Konyaspor, Yeni Malatyaspor
+- Josimar Lima (Q387722, 11 languages): Dordrecht, VVV Venlo, Willem II
+- Gal Shish (Q457263, 11 languages): SK Beveren
+- Andrew Shinnie (Q723184, 11 languages): Inverness CT, Livingston, Rangers
+- Walter Fernández (Q739431, 11 languages): Lokeren
+- Liam Kelly (Q772315, 11 languages): Kilmarnock
+- Boubacar Fofana (Q894954, 11 languages): Moreirense, Nacional
+- Orhan Mustafi (Q666151, 11 languages): Ross County
+- Ismo Vorstermans (Q862782, 11 languages): Utrecht, VVV Venlo
+- Barry Maguire (Q795528, 11 languages): Utrecht, VVV Venlo
+- Fellipe Bastos (Q1404095, 11 languages): Benfica
+- Tony Taylor (Q953398, 11 languages): Estoril, Pacos Ferreira
+- Elia Soriano (Q1328903, 11 languages): VVV Venlo
+- Hiraç Yagan (Q1518971, 11 languages): Standard Liege
+- Petteri Pennanen (Q2451939, 11 languages): Twente
+- Bruno Andrade (Q2424682, 11 languages): Willem II
+- Stélvio Rosa da Cruz (Q2553301, 11 languages): SC Braga
+- Victor Golas (Q2536133, 11 languages): SC Braga
+- Chris Maxwell (Q3675531, 11 languages): Hibernian
+- Strahil Popov (Q3975764, 11 languages): Hatayspor, Kasımpaşa, Ümraniyespor
+- Jonathan Mejía (Q5934025, 11 languages): Vitória SC
+- Germán Mera (Q5364409, 11 languages): Club Brugge KV, KV Mechelen
+- Marley Watkins (Q6771806, 11 languages): Aberdeen, Inverness CT, Kilmarnock
+- Nuno Sequeira (Q7069894, 11 languages): Nacional, Pendikspor, SC Braga
+- Lucas Akins (Q6696071, 11 languages): Hamilton Academical
+- Robert Mühren (Q7347914, 11 languages): AZ Alkmaar, FC Volendam, NAC Breda, Sparta Rotterdam, Zulte Waregem
+- Sajjad Shahbazzadeh (Q7402683, 11 languages): Alanyaspor
+- Jean Barrientos (Q10530085, 11 languages): Vitória SC
+- José Henrique da Silva Dourado (Q14244926, 11 languages): Vitória SC
+- Djibril Tamsir Paye (Q15934221, 11 languages): Zulte Waregem
+- Miguel Vieira (Q16233647, 11 languages): Başakşehir, Pacos Ferreira, SK Beveren
+- Gelmin Rivas (Q18217917, 11 languages): Ankaragücü
+- Aderlan Silva (Q18128072, 11 languages): Academica
+- Lonsana Doumbouya (Q20739297, 11 languages): Inverness CT
+- Mathias Gehrt (Q153146, 11 languages): ADO Den Haag
+- Rob Kiernan (Q367879, 11 languages): Kilmarnock, Rangers
+- Matías Jones (Q249455, 11 languages): Groningen
+- Mike te Wierik (Q194069, 11 languages): Emmen, Groningen, Heracles
+- Musa Çağıran (Q612870, 11 languages): Alanyaspor, Ankaraspor, Bursaspor, Hatayspor, Kardemir Karabukspor, Konyaspor, Rizespor
+- Colin Coosemans (Q645957, 11 languages): Anderlecht, Club Brugge KV, Gent, KV Mechelen, SK Beveren
+- Valentín Viola (Q630956, 11 languages): Kardemir Karabukspor, Royal Excel Mouscron, Sporting CP
+- Hatem Abd Elhamed (Q762999, 11 languages): Celtic, Charleroi, Gent
+- Milan Lalkovič (Q1356853, 11 languages): ADO Den Haag, Ross County, Vitória SC
+- Guus Hupperts (Q795485, 11 languages): AZ Alkmaar, Lokeren, Roda, VVV Venlo, Willem II
+- Bülent Cevahir (Q1020675, 11 languages): Balıkesirspor, Hatayspor, Manisaspor, Yeni Malatyaspor
+- Edson Montaño (Q1925348, 11 languages): Gent
+- Günay Güvenç (Q1560186, 11 languages): Beşiktaş, Galatasaray, Gaziantep FK, Göztepe, Kasımpaşa
+- Nuno Reis (Q1880524, 11 languages): Cercle Brugge, Olhanense, Sporting CP, Vitoria Setubal
+- Gevaro Nepomuceno (Q1955826, 11 languages): Maritimo
+- Eray İşcan (Q2641463, 11 languages): Galatasaray
+- Koray Altınay (Q2751977, 11 languages): Ankaraspor, Fatih Karagümrük, Rizespor, Sivasspor
+- Lucas Mugni (Q3838361, 11 languages): Gençlerbirliği S.K.
+- Aldair Adulai Djaló Baldé (Q4713419, 11 languages): Penafiel
+- Boban Jović (Q4934560, 11 languages): Bursaspor
+- Michael Rangel (Q6012876, 11 languages): Kasımpaşa
+- Rúben Pinto (Q10366295, 11 languages): Belenenses, Pacos Ferreira
+- Sulley Muniru (Q7636362, 11 languages): Tondela, Yeni Malatyaspor
+- Rubilio Castillo (Q7363412, 11 languages): Tondela
+- Ryan Bowman (Q7383894, 11 languages): Motherwell
+- Wojciech Golla (Q8029117, 11 languages): NEC Nijmegen
+- Mehdi Terki (Q13829103, 11 languages): Lokeren
+- Joeri de Kamps (Q14497334, 11 languages): Heerenveen, NAC Breda, Sparta Rotterdam
+- Sivert Heltne Nilsen (Q12000683, 11 languages): Aberdeen, SK Beveren
+- Felitciano Zschusschen (Q13546783, 11 languages): NAC Breda, Twente
+- Henk Veerman (Q15876210, 11 languages): FC Volendam, Heerenveen, Utrecht
+- Aleksandar Damčevski (Q15827279, 11 languages): NAC Breda
+- Fabrício Baiano (Q15831001, 11 languages): Gençlerbirliği S.K., Maritimo, Rizespor
+- Anton Saroka (Q16234989, 11 languages): Lokeren
+- Vaná (Q16941001, 11 languages): FC Porto, Famalicao, Feirense
+- Rodrigo Pinho (Q20047629, 11 languages): Benfica, Estrela, Maritimo, Nacional, SC Braga
+- Roni (Q20741325, 11 languages): Adanaspor, Belenenses
+- Pol Llonch (Q20978087, 11 languages): Willem II
+- João Amaral (Q26838413, 11 languages): Pacos Ferreira, Vitoria Setubal
+- Rudy Camacho (Q26271402, 11 languages): SK Beveren
+- Daryl Horgan (Q26251471, 11 languages): Hibernian
+- Fabian Sporkslede (Q129080, 11 languages): Ajax, NAC Breda, Waalwijk, Willem II
+- Fernando Lewis (Q136742, 11 languages): AZ Alkmaar, Dordrecht, GO Ahead Eagles, Willem II
+- Jesper Drost (Q1030598, 11 languages): Groningen, Heracles, PEC Zwolle
+- Enver Cenk Şahin (Q800068, 11 languages): Başakşehir, Gaziantep FK, Kayserispor
+- Nikola Aksentijević (Q889281, 11 languages): Royal Excel Mouscron
+- Khalifa Jabbie (Q1997020, 11 languages): Balıkesirspor
+- Jorman Aguilar (Q2811319, 11 languages): Estoril
+- Alpaslan Öztürk (Q2141552, 11 languages): Beerschot, Eskişehirspor, Galatasaray, Göztepe, Kasımpaşa, Pendikspor, Standard Liege
+- Alexander Corryn (Q2340778, 11 languages): Antwerp, Cercle Brugge, KV Mechelen, Lokeren
+- Jonathan Buatu Mananga (Q2715932, 11 languages): Aves, GIL Vicente, Rio Ave, Royal Excel Mouscron, SK Beveren, St. Truiden, Standard Liege
+- Diego Lopes (Q3720574, 11 languages): Kayserispor, Rio Ave
+- Robin Pröpper (Q5187800, 11 languages): De Graafschap, Heracles, Rangers, Twente
+- Stelios Kitsiou (Q5911525, 11 languages): Ankaragücü, Gaziantep FK, St. Truiden
+- Jordan Obita (Q6276860, 11 languages): Hibernian
+- Sindrit Guri (Q7522346, 11 languages): Oostende, İstanbulspor
+- Václav Jurečka (Q8531445, 11 languages): Rizespor
+- Luciano Slagveer (Q10557033, 11 languages): Emmen, Heerenveen, Lokeren, Twente
+- Tiago Emanuel Ferreira (Q7800059, 11 languages): U. Madeira, Zulte Waregem
+- Fredrik Oldrup Jensen (Q11970093, 11 languages): NAC Breda, Zulte Waregem
+- Michaël Heylen (Q14920560, 11 languages): Anderlecht, Emmen, KVC Westerlo, Kortrijk, Sparta Rotterdam, Zulte Waregem
+- Isaac Sackey (Q14315853, 11 languages): Alanyaspor, Denizlispor, Hatayspor, Ümraniyespor
+- Mohamed Rayhi (Q14505351, 11 languages): NEC Nijmegen, Sparta Rotterdam
+- Nikola Storm (Q15284989, 11 languages): Antalyaspor, Club Brugge KV, KV Mechelen, KVC Westerlo, Zulte Waregem
+- Krystian Nowak (Q14497373, 11 languages): Heart Of Midlothian
+- Darnell Fisher (Q15700299, 11 languages): Celtic, ST Johnstone
+- Tortol Lumanza (Q16069844, 11 languages): Ankaraspor, SK Beveren, Standard Liege
+- Domagoj Pavičić (Q16236436, 11 languages): Konyaspor
+- Pité (Q16236453, 11 languages): Arouca, Tondela
+- Aias Aosman (Q14566703, 11 languages): Pendikspor
+- Marco Bürki (Q16229917, 11 languages): Zulte Waregem
+- Sam Lundholm (Q16236311, 11 languages): NEC Nijmegen
+- Andriy Totovytskyi (Q16235904, 11 languages): Kortrijk
+- Chidi Osuchukwu (Q16539681, 11 languages): SC Braga
+- Vladyslav Kulach (Q16235551, 11 languages): Eskişehirspor
+- Slobodan Urošević (Q16236620, 11 languages): OH Leuven
+- Juan Delgado (Q16235318, 11 languages): Pacos Ferreira, Tondela
+- Fernando Henrique da Conceição (Q16337465, 11 languages): Estoril
+- Lazar Rosić (Q16801059, 11 languages): Moreirense, Nacional, SC Braga
+- Marquinhos Pedroso (Q16337872, 11 languages): Gaziantepspor
+- Alex Rodriguez (Q17620655, 11 languages): Motherwell
+- Samuel Portugal (Q17490171, 11 languages): Portimonense
+- Ivan Konovalov (Q18171652, 11 languages): Livingston
+- Lanry Kahinda (Q18207075, 11 languages): Ankaragücü
+- Stephen Sama (Q18049322, 11 languages): Heracles
+- Cheikhou Dieng (Q21005627, 11 languages): Başakşehir
+- Manolis Siopis (Q23771614, 11 languages): Alanyaspor, Trabzonspor
+- Oscar Benítez (Q21600218, 11 languages): SC Braga
+- Mihai Popescu (Q27830783, 11 languages): Heart Of Midlothian, ST Mirren
+- Ayman Ben Mohamed (Q56878248, 11 languages): Denizlispor
+- Recep Niyaz (Q2135169, 11 languages): Denizlispor, Eyüpspor, Fenerbahçe, Gaziantep FK, Rizespor
+- Queensy Menig (Q3414049, 11 languages): Ajax, PEC Zwolle, Sivasspor, Twente
+- Beykan Şimşek (Q4999443, 11 languages): Fenerbahçe, Göztepe, Kardemir Karabukspor, Sivasspor
+- Tomás Martínez (Q6148569, 11 languages): SC Braga
+- Vajebah Sakor (Q12008808, 11 languages): Willem II
+- Sondre Tronstad (Q13418070, 11 languages): Vitesse
+- Jordan McGhee (Q13738942, 11 languages): Dundee, Heart Of Midlothian, Motherwell
+- Anas Tahiri (Q15991865, 11 languages): Almere City FC, Heerenveen, Lierse, Waalwijk
+- Damon Mirani (Q15874203, 11 languages): FC Volendam, Heracles
+- Lucas Cavalcante Silva Afonso (Q16237766, 11 languages): Estoril
+- Soufyan Ahannach (Q16069417, 11 languages): Sparta Rotterdam
+- Elton Acolatse (Q15785927, 11 languages): KVC Westerlo, St. Truiden
+- Oğulcan Çağlayan (Q15838887, 11 languages): Galatasaray, Gaziantep FK, Gaziantepspor, Giresunspor, Kasımpaşa, Kayseri Erciyesspor, Kayserispor, Kocaelispor, Rizespor
+- Tiago Sá (Q16236996, 11 languages): SC Braga
+- Raúl Gudiño (Q17628218, 11 languages): U. Madeira
+- Eamonn Brophy (Q16229822, 11 languages): Hamilton Academical, Kilmarnock, Ross County, ST Mirren
+- Nélson Monte (Q16732791, 11 languages): Chaves, Rio Ave
+- Isak Ssewankambo (Q17535560, 11 languages): NAC Breda
+- Pol García (Q18098200, 11 languages): St. Truiden
+- Carlos Ponck (Q18637916, 11 languages): AVS, Aves, Başakşehir, Chaves, Moreirense, Pacos Ferreira, Rizespor
+- Janio Bikel (Q19576917, 11 languages): Gaziantep FK, Heerenveen, NEC Nijmegen
+- Andrija Novakovich (Q19613910, 11 languages): Fortuna Sittard
+- Michaël Maria (Q19968801, 11 languages): Twente
+- Desevio Payne (Q19663209, 11 languages): Emmen, Excelsior, Groningen
+- Gustavo Dulanto (Q19900559, 11 languages): Boavista
+- Zakaria El Azzouzi (Q20856752, 11 languages): Excelsior, Sparta Rotterdam, Twente
+- Jack Byrne (Q21130217, 11 languages): Cambuur, Kilmarnock
+- Liam Grimshaw (Q20991405, 11 languages): Dundee Utd, Motherwell
+- Ivanildo Fernandes (Q21621285, 11 languages): Moreirense, Nacional, Rizespor, Trabzonspor, Vizela
+- Réda Halaïmia (Q22833342, 11 languages): Beerschot VA
+- Oskar Zawada (Q22980442, 11 languages): Groningen, Twente, Waalwijk
+- Andriy Boryachuk (Q23007638, 11 languages): Rizespor
+- Max Clark (Q24005423, 11 languages): Vitesse
+- Jonathan Okita (Q23851185, 11 languages): Bodrum FK, NEC Nijmegen, Standard Liege
+- Obinna Nwobodo (Q26251610, 11 languages): Göztepe
+- Luquinhas (Q26924429, 11 languages): Aves, Santa Clara
+- Etienne Vaessen (Q26400983, 11 languages): Groningen, Waalwijk
+- Mohamed Bouldini (Q26271404, 11 languages): Academico Viseu, Santa Clara
+- Kennedy Boateng (Q26220886, 11 languages): Santa Clara
+- Glenn Bijl (Q26828250, 11 languages): Antwerp, Emmen, Excelsior, Groningen
+- Babacar Niasse (Q28027917, 11 languages): AS Eupen, Tondela
+- Liam Kelly (Q27830852, 11 languages): Feyenoord
+- Joris Kramer (Q27893964, 11 languages): AZ Alkmaar, GO Ahead Eagles, NEC Nijmegen
+- Fankaty Dabo (Q28325017, 11 languages): Vitesse
+- Anfernee Dijksteel (Q40322584, 11 languages): Kocaelispor
+- Ousseynou Ba (Q41915755, 11 languages): Başakşehir
+- Chris Mueller (Q48853615, 11 languages): Hibernian
+- Karlo Muhar (Q64745020, 11 languages): Kayserispor
+- Adam Bareiro (Q60286902, 11 languages): Alanyaspor
+- Zvonimir Šarlija (Q62019136, 11 languages): Ankaragücü, Kasımpaşa
+- Ercan Kara (Q65949540, 11 languages): Samsunspor
+- George Thomas (Q15713143, 11 languages): ADO Den Haag
+- Ronaldo Peña (Q11568127, 11 languages): Moreirense
+- Giovanni Troupée (Q19943017, 11 languages): ADO Den Haag, Twente, Utrecht
+- Regan Charles-Cook (Q20876062, 11 languages): AS Eupen, Motherwell, Ross County
+- Yanick van Osch (Q21129889, 11 languages): Fortuna Sittard, Waalwijk
+- Görkem Sağlam (Q24084227, 11 languages): Giresunspor, Hatayspor, Kayserispor, Willem II
+- Mikael Soisalo (Q23731491, 11 languages): Zulte Waregem
+- George Dobson (Q26258226, 11 languages): Sparta Rotterdam
+- Bruno Paz (Q26251762, 11 languages): Konyaspor, Sporting CP
+- Utku Yuvakuran (Q26837875, 11 languages): Beşiktaş, Fatih Karagümrük
+- Valentin Gheorghe (Q26838468, 11 languages): Ümraniyespor
+- Easah Suliman (Q25915926, 11 languages): Emmen, Vitória SC
+- Max Svensson (Q28466408, 11 languages): Willem II
+- Anastasios Chatzigiovanis (Q28474392, 11 languages): Ankaragücü, Eyüpspor
+- Marc Bola (Q28674026, 11 languages): Samsunspor
+- Gaïus Makouta (Q30303400, 11 languages): Alanyaspor, Boavista
+- Kundai Benyu (Q31186641, 11 languages): Celtic
+- Ferdy Druijf (Q40165804, 11 languages): AZ Alkmaar, KV Mechelen, PEC Zwolle
+- Silas Gnaka (Q30003687, 11 languages): AS Eupen
+- Raoul Petretta (Q33044479, 11 languages): Kasımpaşa
+- Ricardo Velho (Q38182359, 11 languages): Farense, Gençlerbirliği S.K.
+- Ozan Kökcü (Q47015494, 11 languages): Bursaspor, FC Volendam
+- Yusuf Lawal (Q52144882, 11 languages): Arouca, Lokeren
+- Adi Nalić (Q56072730, 11 languages): Almere City FC
+- Gaëtan Coucke (Q56194601, 11 languages): Cercle Brugge, Genk, KV Mechelen
+- Hüseyin Türkmen (Q53387877, 11 languages): Antalyaspor, Trabzonspor
+- Jizz Hornkamp (Q53252728, 11 languages): AZ Alkmaar, Heerenveen, Heracles, Willem II
+- Leonardo Rocha (Q56043697, 11 languages): AS Eupen
+- Pedro Augusto (Q66858564, 11 languages): Tondela
+- Souleymane Anne (Q62636871, 11 languages): Tondela
+- Marius Ștefănescu (Q65558014, 11 languages): Konyaspor
+- Renan de Oliveira (Q66037952, 11 languages): GIL Vicente
+- Ciaron Brown (Q61832507, 11 languages): Livingston
+- Jasin-Amin Assehnoun (Q72825828, 11 languages): Emmen
+- André Franco (Q67904997, 11 languages): Estoril, FC Porto
+- Patrick William (Q66685150, 11 languages): Estoril, Famalicao, Rio Ave
+- Benaissa Benamar (Q66124836, 11 languages): FC Volendam, Utrecht
+- Ermal Krasniqi (Q113626508, 11 languages): Amed
+- Jeppe Okkels (Q27049424, 11 languages): Aberdeen, Utrecht
+- Nick Venema (Q26231861, 11 languages): Utrecht
+- Othman Boussaid (Q30006765, 11 languages): Utrecht
+- Paulo Vitor Fernandes Pereira (Q30087944, 11 languages): Rio Ave
+- Mahamadou Dembélé (Q33133149, 11 languages): Fortuna Sittard, Seraing United
+- Diogo Queirós (Q38217836, 11 languages): Famalicao, Royal Excel Mouscron
+- Amine Khammas (Q34085897, 11 languages): Genk, SK Beveren
+- Cristian Ferreira (Q42685760, 11 languages): Academico Viseu
+- Rocky Bushiri (Q46312338, 11 languages): AS Eupen, Hibernian, KV Mechelen, Oostende, St. Truiden
+- Slobodan Tedić (Q55357709, 11 languages): PEC Zwolle
+- Tobias Lawal (Q55841485, 11 languages): Genk
+- Alex Petkov (Q53673482, 11 languages): Heart Of Midlothian
+- Christian Borchgrevink (Q48850639, 11 languages): Heart Of Midlothian
+- Indy Boonen (Q55824662, 11 languages): Oostende
+- Emirhan Topçu (Q55200567, 11 languages): Beşiktaş, Rizespor
+- Jasper Schendelaar (Q56275371, 11 languages): PEC Zwolle
+- Ezequiel Bullaude (Q58100448, 11 languages): Feyenoord, Fortuna Sittard
+- William Balikwisha (Q56250220, 11 languages): Cercle Brugge, OH Leuven, Standard Liege
+- Luke Le Roux (Q58800113, 11 languages): Cercle Brugge, FC Volendam
+- Magnus Mattsson (Q61060042, 11 languages): NEC Nijmegen
+- Gustavo Assunção (Q66685107, 11 languages): AVS, Famalicao, Galatasaray
+- Umut Güneş (Q66735977, 11 languages): Alanyaspor, Başakşehir, Trabzonspor
+- Bünyamin Balcı (Q66764676, 11 languages): Antalyaspor
+- Patrick de Paula (Q84346394, 11 languages): Estoril
+- Edgaras Utkus (Q71575692, 11 languages): Cercle Brugge
+- Sven Mijnans (Q99600149, 11 languages): AZ Alkmaar, PSV Eindhoven, Sparta Rotterdam
+- Eden Kartsev (Q99839408, 11 languages): Başakşehir
+- Kader Keïta (Q107478844, 11 languages): Sivasspor
+- Celton Biai (Q115721625, 11 languages): Excelsior, Vitória SC
+- Logi Tómasson (Q113487892, 11 languages): Samsunspor
+- Slobodan Rubežić (Q121076501, 11 languages): Aberdeen
+- Renaldo Cephas (Q121378572, 11 languages): Ankaragücü
+- Mohamed Taabouni (Q60047713, 11 languages): AZ Alkmaar, Feyenoord
+- Mustafa Kapı (Q60063848, 11 languages): Adana Demirspor, Galatasaray
+- Jan Žambůrek (Q61849572, 11 languages): ADO Den Haag, Heracles
+- Ryan Edmondson (Q52724529, 11 languages): Aberdeen
+- Nordin Musampa (Q55104868, 11 languages): Groningen
+- Mirko Topić (Q64009780, 11 languages): Famalicao
+- Gonçalo Borges (Q66818142, 11 languages): FC Porto, Feyenoord
+- Yassin Oukili (Q78559940, 11 languages): Casa Pia, Fortuna Sittard, Vitesse, Waalwijk
+- Hristiyan Petrov (Q97209711, 11 languages): Heerenveen
+- Yahya Kalley (Q99955319, 11 languages): Estrela, Groningen
+- Paulo Bernardo (Q104833462, 11 languages): Benfica, Celtic, Pacos Ferreira
+- Daan Rots (Q104762691, 11 languages): Twente
+- Thibo Baeten (Q100546785, 11 languages): GO Ahead Eagles
+- Jamie Roche (Q100741735, 11 languages): Kortrijk
+- Tiago Çukur (Q107985532, 11 languages): Fatih Karagümrük
+- Yannick Leliendal (Q108000377, 11 languages): FC Volendam, Utrecht
+- Samuel Soares (Q108114745, 11 languages): Benfica
+- Adrian Leon Barišić (Q110583520, 11 languages): SC Braga
+- Tawanda Maswanhise (Q113525861, 11 languages): Motherwell
+- Kenneth Gerardo Vargas (Q115165029, 11 languages): Heart Of Midlothian
+- Tochi Chukwuani (Q72692691, 11 languages): Rangers
+- Matías Segovia (Q78651341, 11 languages): RWDM
+- Gaoussou Diarra (Q130244995, 11 languages): Feyenoord
+- Cisse Sandra (Q100547389, 11 languages): Club Brugge KV, Excelsior, KVC Westerlo, Willem II
+- Pierre Dwomoh (Q104374624, 11 languages): Antwerp, Genk, Oostende, RWDM
+- Alejandro Alvarado Jr. (Q97569518, 11 languages): Vizela
+- Szymon Włodarczyk (Q105824445, 11 languages): Excelsior
+- Georgios Koutsias (Q99461452, 11 languages): Famalicao
+- Kristian Arnstad (Q99955466, 11 languages): Anderlecht
+- Amourricho van Axel Dongen (Q106764896, 11 languages): Ajax, Heerenveen
+- Gonçalo Esteves (Q109116523, 11 languages): AZ Alkmaar, Alverca, Estoril, Sporting CP
+- Lequincio Zeefuik (Q106695226, 11 languages): AZ Alkmaar, FC Volendam, Fortuna Sittard, Heracles, OH Leuven
+- Mohamed Nassoh (Q106840417, 11 languages): NAC Breda, Sparta Rotterdam
+- Víctor Barberà (Q113976796, 11 languages): Club Brugge KV
+- Victor Hugo Gomes Silva (Q111983266, 11 languages): Göztepe
+- Ross McCausland (Q111994930, 11 languages): Rangers
+- Weslley Patati (Q113130088, 11 languages): AZ Alkmaar
+- Ilay Camara (Q113577268, 11 languages): Anderlecht, RWDM, Standard Liege
+- Gustavo Sá (Q115733324, 11 languages): Famalicao
+- Demir Ege Tıknaz (Q115961466, 11 languages): Beşiktaş, Rio Ave, SC Braga
+- Kaio César Andrade Lima (Q116783462, 11 languages): Vitória SC
+- Jamie Knight-Lebel (Q123224454, 11 languages): Motherwell
+- Topi Keskinen (Q120874127, 11 languages): Aberdeen
+- Lucas Hey (Q118836143, 11 languages): Anderlecht
+- Gjivai Zechiël (Q121898097, 11 languages): Feyenoord, Sparta Rotterdam, Utrecht
+- Mahamadou Doumbia (Q124399399, 11 languages): Antwerp
+- Alan Núñez (Q124844796, 11 languages): Nacional
+- Chibuike Nwaiwu (Q130235116, 11 languages): Trabzonspor
+- Isaac Babadi (Q110577071, 11 languages): Antwerp, PSV Eindhoven, Sparta Rotterdam
+- Silvano Vos (Q110928523, 11 languages): Ajax
+- Cihan Çanak (Q110278175, 11 languages): Gençlerbirliği S.K., Standard Liege, Trabzonspor
+- Adrian Mazilu (Q115618762, 11 languages): Vitesse
+- Ismaël Baouf (Q117838864, 11 languages): Cambuur
+- Tygo Land (Q121380926, 11 languages): Groningen, PSV Eindhoven
+- Mustafa Erhan Hekimoğlu (Q123851951, 11 languages): Beşiktaş
+- Nico-Jan Hoogma (Q719648, 10 languages): Heracles
+- Rob Maas (Q329635, 10 languages): Heracles
+- Raymond Victoria (Q330689, 10 languages): Willem II
+- Ger Senden (Q351154, 10 languages): Roda
+- Paul Telfer (Q1365850, 10 languages): Celtic
+- Arnar Grétarsson (Q2325452, 10 languages): Lokeren
+- Oscar Moens (Q1379836, 10 languages): PSV Eindhoven, Willem II
+- Paulo Costinha (Q1607231, 10 languages): Belenenses, União de Leiria
+- Roman Kratochvíl (Q1596340, 10 languages): Denizlispor, Konyaspor
+- Charles-Édouard Coridon (Q2607271, 10 languages): Ankaragücü
+- Grzegorz Szamotulski (Q1354742, 10 languages): Hibernian
+- Nilson Corrêa Júnior (Q837502, 10 languages): Vitória SC
+- Antoine van der Linden (Q949942, 10 languages): Groningen, Heracles, Maritimo
+- Olivier De Cock (Q1372677, 10 languages): Club Brugge KV
+- Tiago Ferreira (Q2001511, 10 languages): Sporting CP
+- David Fernández Miramontes (Q2357458, 10 languages): Dundee, Kilmarnock
+- Sjaak Polak (Q1984669, 10 languages): Sparta Rotterdam
+- Ysrael Zúñiga (Q2323885, 10 languages): Bursaspor
+- Lito (Q2702284, 10 languages): Academica, Naval 1893, Portimonense
+- Steve Jones (Q5890965, 10 languages): Motherwell
+- Toñito (Q328466, 10 languages): União de Leiria
+- Dénes Rósa (Q538073, 10 languages): Hibernian
+- Jean-Philippe Caillet (Q612966, 10 languages): Genk
+- Hans Somers (Q972707, 10 languages): Utrecht
+- Vanja Iveša (Q960866, 10 languages): Elazığspor, Eskişehirspor
+- Jurgen Cavens (Q946401, 10 languages): Germinal Beerschot, Lierse, SK Beveren
+- Scott Dobie (Q1796844, 10 languages): ST Johnstone
+- Mohammed Sylla (Q2036232, 10 languages): Kilmarnock
+- Leon Kantelberg (Q2192077, 10 languages): VVV Venlo
+- Franck Grandel (Q2393537, 10 languages): Utrecht
+- Radoslav Batak (Q2158434, 10 languages): Ankaraspor, Antalyaspor
+- Bülent Akın (Q2705560, 10 languages): Malatyaspor
+- Sébastien Sansoni (Q2553165, 10 languages): Vitesse
+- Christian Bouckenooghe (Q3294607, 10 languages): KSV Roeselare
+- Mehmet Nas (Q277944, 10 languages): Elazığspor, Gençlerbirliği S.K., Manisaspor, Sivasspor
+- Césinha (Q182368, 10 languages): SC Braga
+- Michal Pospíšil (Q328280, 10 languages): Heart Of Midlothian, St. Truiden
+- Mehmet Yılmaz (Q344206, 10 languages): Ankaragücü, Ankaraspor, Antalyaspor, Denizlispor, Eskişehirspor
+- Angelo Cijntje (Q535722, 10 languages): Groningen
+- Nicky Hayen (Q605304, 10 languages): OH Leuven, St. Truiden
+- Dušan Đokić (Q591652, 10 languages): Club Brugge KV
+- António Semedo (Q611398, 10 languages): Estrela
+- Orkun Uşak (Q931253, 10 languages): Ankaragücü, Antalyaspor, Erciyesspor, Galatasaray, Kardemir Karabukspor, Konyaspor, Manisaspor, Mersin Talimyurdu SK
+- Ibrahima Sidibe (Q835253, 10 languages): Beerschot, KVC Westerlo, St. Truiden
+- Christian Rodrigo Zurita (Q1140328, 10 languages): Gaziantepspor, Mersin Talimyurdu SK
+- Edwin de Graaf (Q1295093, 10 languages): ADO Den Haag, Excelsior, Hibernian, NAC Breda
+- Marcelo de Faria (Q956195, 10 languages): Belenenses
+- Rui Duarte (Q1109603, 10 languages): Boavista, Estrela
+- Tim Smolders (Q1644018, 10 languages): Cercle Brugge, Charleroi, Gent, RBC Roosendaal
+- Jaroslav Černý (Q1378275, 10 languages): Ankaragücü
+- David Grondin (Q2303087, 10 languages): Excelsior, KV Mechelen
+- Tsholola Tshinyama (Q2319353, 10 languages): Lokeren
+- Štefan Senecký (Q2531773, 10 languages): Ankaragücü, Ankaraspor, Sivasspor
+- Zvonimir Deranja (Q2562057, 10 languages): Excelsior
+- Gordon Greer (Q2474372, 10 languages): Kilmarnock
+- Jamie Langfield (Q3107314, 10 languages): Aberdeen
+- Mirsad Bešlija (Q3043933, 10 languages): Heart Of Midlothian, St. Truiden
+- Abdurrahman Dereli (Q180924, 10 languages): Ankaragücü, Kasımpaşa, Orduspor, Sivasspor
+- Steffen Ernemann (Q218940, 10 languages): Zulte Waregem
+- Grégory Christ (Q377088, 10 languages): Charleroi, St. Truiden
+- Hans-Peter Berger (Q330052, 10 languages): Leixões
+- Simon Mensing (Q473528, 10 languages): Hamilton Academical
+- İbrahim Öztürk (Q343404, 10 languages): Altay, Bursaspor, Sivasspor
+- Gustave Bebbe (Q373402, 10 languages): Ankaragücü, Başakşehir, Diyarbakırspor, Kasımpaşa, Konyaspor
+- Victor Simões (Q488451, 10 languages): Germinal Beerschot
+- Romano Denneboom (Q659492, 10 languages): NEC Nijmegen, Sparta Rotterdam, Twente
+- Tita (Q548234, 10 languages): Ankaragücü, Ankaraspor, Antalyaspor, Mersin Talimyurdu SK
+- Miklós Gaál (Q534245, 10 languages): Maritimo
+- Kemal Aslan (Q716673, 10 languages): Bursaspor, Fenerbahçe
+- Bas Sibum (Q791159, 10 languages): Heracles, NEC Nijmegen, Roda, SK Beveren, Twente
+- Gregoor van Dijk (Q942527, 10 languages): Roda, Utrecht
+- Moussa Koita (Q1328583, 10 languages): Charleroi, Genk
+- Vicente Monje (Q1145509, 10 languages): Germinal Beerschot, Orduspor
+- Maciej Iwański (Q1372817, 10 languages): Manisaspor
+- Grégory Dufer (Q1551563, 10 languages): Club Brugge KV, Lokeren, St. Truiden, Standard Liege, Tubize
+- Tomislav Mikulić (Q1378515, 10 languages): Beerschot, Germinal Beerschot, Standard Liege
+- Sancak Kaplan (Q1610479, 10 languages): Başakşehir, Kasımpaşa
+- Javier Umbides (Q1427235, 10 languages): Orduspor
+- Rafał Grzelak (Q2035979, 10 languages): Boavista
+- Mustapha Oussalah (Q2183352, 10 languages): Excelsior, Gent, Kortrijk, Royal Excel Mouscron, Standard Liege
+- Ondřej Švejdík (Q2005095, 10 languages): Groningen
+- Csaba Horváth (Q1862779, 10 languages): ADO Den Haag
+- Michael Stewart (Q2552654, 10 languages): Heart Of Midlothian, Hibernian
+- Warren Feeney (Q2358684, 10 languages): Dundee
+- Steve Olfers (Q2342107, 10 languages): PSV Eindhoven, Sparta Rotterdam
+- Omar Daley (Q2484982, 10 languages): Motherwell
+- Marián Kello (Q3116446, 10 languages): Heart Of Midlothian, ST Mirren
+- Wim De Decker (Q2734130, 10 languages): Beerschot, Genk, Germinal Beerschot
+- Tim Gilissen (Q2735460, 10 languages): NAC Breda
+- Damien Chrysostome (Q2717376, 10 languages): Denizlispor
+- Juan Pablo Avendaño (Q3187751, 10 languages): Kayserispor
+- David Bičík (Q3703110, 10 languages): Mersin Talimyurdu SK
+- Leandro Ângelo Martins (Q3829261, 10 languages): Beira-Mar, Pacos Ferreira
+- Jens Berthel Askou (Q3807922, 10 languages): Kasımpaşa
+- Tim Clancy (Q43893, 10 languages): Kilmarnock
+- Adem Koçak (Q354522, 10 languages): Ankaragücü, Ankaraspor, Bursaspor, Sivasspor, Trabzonspor
+- Erdal Kılıçaslan (Q322865, 10 languages): Ankaraspor, Gaziantepspor, Gençlerbirliği S.K., Konyaspor, Mersin Talimyurdu SK
+- İlhan Eker (Q343593, 10 languages): Fenerbahçe, Gençlerbirliği S.K., Hacettepe, Kasımpaşa, Kayserispor
+- Erdem Özgenç (Q281384, 10 languages): Ankaragücü, Bursaspor, Gençlerbirliği S.K., Kardemir Karabukspor, Pendikspor
+- John Rankin (Q374620, 10 languages): Dundee Utd, Hibernian, Inverness CT
+- Ahmet Cebe (Q401788, 10 languages): Akhisarspor, Kardemir Karabukspor
+- Serhiy Kovalenko (Q597595, 10 languages): KSV Roeselare, Lokeren, Standard Liege
+- Patiyo Tambwe (Q963320, 10 languages): Gençlerbirliği S.K., Hacettepe, Lokeren
+- Gualberto Mojica “El Cuernudo” (Q960139, 10 languages): Pacos Ferreira
+- Paulo Vinícius de Souza Nascimento (Q1118798, 10 languages): Boavista, SC Braga, União de Leiria
+- Gijs Luirink (Q953328, 10 languages): AZ Alkmaar, Groningen, Waalwijk
+- Federico Nieto (Q1093420, 10 languages): Estrela
+- Igor Gal (Q849461, 10 languages): Rizespor
+- Lukáš Bajer (Q978672, 10 languages): Heracles
+- Darryl Roberts (Q1166723, 10 languages): Denizlispor, Sparta Rotterdam
+- Sandro da Silva Mendonça (Q1338810, 10 languages): Gençlerbirliği S.K., Hacettepe, Sivasspor
+- Jaime Alfonso Ruiz (Q1389401, 10 languages): KV Mechelen, KVC Westerlo
+- Gabriel de Paulo Limeira (Q984395, 10 languages): Manisaspor
+- Marko Andić (Q1165500, 10 languages): Brussels, Lierse
+- Marciano Bruma (Q1367766, 10 languages): Sparta Rotterdam, Willem II
+- Sammy Clingan (Q1679571, 10 languages): Kilmarnock
+- Ken Leemans (Q1738637, 10 languages): Roda, VVV Venlo
+- Aloys Nong (Q2433969, 10 languages): KV Mechelen
+- Diogo Valente (Q2055278, 10 languages): Academica, Boavista, GIL Vicente, Leixões, Maritimo, SC Braga
+- Thomas Kristensen (Q2558049, 10 languages): ADO Den Haag
+- David Fleurival (Q2735246, 10 languages): Beira-Mar, Boavista, Mons
+- Marco Soares (Q2761434, 10 languages): Arouca, Feirense, União de Leiria
+- John Sutton (Q2702211, 10 languages): Heart Of Midlothian, Motherwell, ST Johnstone, ST Mirren
+- Antoni Łukasiewicz (Q2667328, 10 languages): União de Leiria
+- Anouar Diba (Q2805026, 10 languages): NAC Breda, Twente
+- Mijat Marić (Q2745371, 10 languages): Lokeren
+- José Emilio Furtado (Q3033494, 10 languages): Pacos Ferreira
+- Dyron Daal (Q3042097, 10 languages): Aberdeen
+- Jon Daly (Q3433083, 10 languages): Dundee, Dundee Utd
+- Omar Jarun (Q3351872, 10 languages): Charleroi
+- Bruno Cazarine (Q3645687, 10 languages): Naval 1893
+- Stephen Bradley (Q3973167, 10 languages): Falkirk
+- Scott Vernon (Q4451615, 10 languages): Aberdeen
+- Ediz Bahtiyaroğlu (Q129588, 10 languages): Ankaragücü, Ankaraspor, Bucaspor, Eskişehirspor
+- Richard Foster (Q375086, 10 languages): Aberdeen, Rangers, Ross County, ST Johnstone
+- Marcus Vinícius Cesário (Q371423, 10 languages): Başakşehir
+- Adem Sarı (Q355687, 10 languages): Eskişehirspor
+- Milano Koenders (Q349150, 10 languages): AZ Alkmaar, Heracles, NAC Breda, NEC Nijmegen, Sparta Rotterdam, Waalwijk
+- Sebastián Balsas (Q456915, 10 languages): Nacional
+- Serkan Çalık (Q573111, 10 languages): Galatasaray, Gençlerbirliği S.K.
+- Panajotis Dimitriadis (Q766189, 10 languages): Gençlerbirliği S.K.
+- José Gonçalves (Q677949, 10 languages): Heart Of Midlothian
+- Giray Kaçar (Q924604, 10 languages): Antalyaspor, Hacettepe, Rizespor, Trabzonspor
+- Jan Wuytens (Q795305, 10 languages): AZ Alkmaar, Heracles, Utrecht
+- Mark Otten (Q846137, 10 languages): NEC Nijmegen
+- Murat Akın (Q1359223, 10 languages): Antalyaspor, Başakşehir, Kardemir Karabukspor, Kasımpaşa, Kayseri Erciyesspor
+- Cícero Semedo (Q1150826, 10 languages): Pacos Ferreira, Rio Ave, Vitória SC
+- José Vítor Moreira Semedo (Q1363190, 10 languages): Vitoria Setubal
+- Mustapha Jarju (Q1955615, 10 languages): Lierse, Mons
+- Frank Boeckx (Q1644887, 10 languages): Anderlecht, Gent, St. Truiden
+- Michael Tørnes (Q1929628, 10 languages): Vitesse
+- Pan Pierre Koulibaly (Q1922628, 10 languages): KV Mechelen
+- Ozan İpek (Q2043031, 10 languages): Antalyaspor, Bursaspor, Mersin Talimyurdu SK
+- Ernest Webnje Nfor (Q2351573, 10 languages): Gent, Kortrijk, Zulte Waregem
+- Julien Gorius (Q2001161, 10 languages): Brussels, Genk, KV Mechelen
+- Bruno Teles (Q2351350, 10 languages): Pacos Ferreira, Rio Ave, Vitória SC
+- Jamie MacDonald (Q2080841, 10 languages): Heart Of Midlothian, Kilmarnock
+- Xavier Tomas (Q2080658, 10 languages): Hamilton Academical
+- Grégory Tadé (Q2182629, 10 languages): Inverness CT, ST Johnstone
+- Abdessalam Benjelloun (Q2273810, 10 languages): Hibernian, KSV Roeselare
+- Nuno Pinto (Q2005148, 10 languages): Boavista, Nacional, Vitoria Setubal
+- Roberto Giacomi (Q2480002, 10 languages): Rangers, SK Beveren
+- Ohad Levita (Q2694112, 10 languages): Waalwijk
+- Jeffrey Ntuka (Q2667198, 10 languages): KVC Westerlo
+- Victor Correia (Q2724768, 10 languages): Lokeren
+- Liam Craig (Q2975479, 10 languages): Falkirk, Hibernian, ST Johnstone
+- Ibrahima Diallo (Q3099709, 10 languages): Charleroi
+- Pape Habib Sow (Q3362791, 10 languages): Academica, Elazığspor, Rio Ave
+- Manuel Curto (Q3286791, 10 languages): Naval 1893, União de Leiria
+- Mohammed Abubakari (Q3290997, 10 languages): Feyenoord
+- João Guilherme (Q4181183, 10 languages): Maritimo
+- Enzo Gutiérrez (Q5381508, 10 languages): Maritimo
+- Leandro Carrijó (Q5972207, 10 languages): Vitoria Setubal
+- Jonathan Ñíguez (Q9012605, 10 languages): Rio Ave
+- Vagner da Silva (Q7908533, 10 languages): Boavista, Estoril, Royal Excel Mouscron
+- Diego de Lima Barcelos (Q8946364, 10 languages): Nacional
+- Nildo Petrolina (Q15093886, 10 languages): Arouca, Aves, Beira-Mar, Moreirense
+- Luíz Carlos (Q15831095, 10 languages): Ankaraspor, Pacos Ferreira, SC Braga
+- Reiner Ferreira (Q15980625, 10 languages): Academica
+- Mitchell Schet (Q168813, 10 languages): ADO Den Haag, Feyenoord, Groningen, Waalwijk
+- Marcel Appiah (Q178448, 10 languages): NEC Nijmegen
+- Ziya Erdal (Q207005, 10 languages): Sivasspor
+- Abdülhamit Yıldız (Q317509, 10 languages): Balıkesirspor
+- David Caiado (Q390784, 10 languages): Sporting CP, Trofense, Vitória SC
+- Gary Deegan (Q402973, 10 languages): Hibernian
+- Sascha Kotysch (Q323975, 10 languages): OH Leuven, St. Truiden
+- Murat Yıldırım (Q550752, 10 languages): Bursaspor, Gençlerbirliği S.K., Kayseri Erciyesspor, Samsunspor, Yeni Malatyaspor
+- Melvin Platje (Q531248, 10 languages): FC Volendam, NEC Nijmegen
+- Fabiano Oliveira (Q457768, 10 languages): Nacional
+- Tevfik Köse (Q552569, 10 languages): Ankaraspor, Başakşehir, Kayserispor, Rizespor
+- Bart Biemans (Q766772, 10 languages): Roda, Willem II
+- Mateus Paraná (Q970029, 10 languages): Bursaspor
+- Robbin Ruiter (Q795495, 10 languages): Cambuur, FC Volendam, PSV Eindhoven, Utrecht, Willem II
+- Matt Done (Q978009, 10 languages): Hibernian
+- Erik Čikoš (Q958203, 10 languages): Ross County
+- Gürhan Gürsoy (Q1383232, 10 languages): Antalyaspor, Fenerbahçe, Sivasspor
+- Felipe Menezes (Q1392545, 10 languages): Benfica
+- Pedro Celestino Silva Soares (Q1117784, 10 languages): Belenenses, Estrela, Olhanense
+- Calum Elliot (Q1027502, 10 languages): Heart Of Midlothian
+- Uğur Demirok (Q1275189, 10 languages): Akhisarspor, Ankaraspor, Galatasaray, Gaziantepspor, Kayserispor, Konyaspor, Trabzonspor
+- Gregory Nelson (Q1386818, 10 languages): AZ Alkmaar
+- John Mosquera (Q1426211, 10 languages): GIL Vicente
+- Edson Henrique da Silva (Q1989294, 10 languages): Belenenses, Rio Ave, União de Leiria
+- Jim O'Brien (Q1778378, 10 languages): Celtic, Dundee, Dunfermline, Motherwell, Ross County
+- Martin Christensen (Q2272460, 10 languages): Heracles
+- Davino Verhulst (Q2286488, 10 languages): Genk, Lokeren, SK Beveren, St. Truiden, Willem II
+- Aleksei Kangaskolkka (Q2356248, 10 languages): Heracles
+- Yohan Tavares (Q2022445, 10 languages): Beira-Mar, Belenenses, Estoril, Standard Liege, Tondela, Vitoria Setubal
+- Dudu Biton (Q2005343, 10 languages): Charleroi, Standard Liege
+- Garry Kenneth (Q2081701, 10 languages): Dundee, Dundee Utd
+- Eytan Tibi (Q2138198, 10 languages): Charleroi
+- Anthony Straker (Q2852978, 10 languages): Motherwell
+- Rihairo Meulens (Q3064538, 10 languages): Dordrecht, Roda, Vitesse
+- Joël Thomas (Q3187469, 10 languages): Hamilton Academical
+- Jordy Brouwer (Q3354748, 10 languages): ADO Den Haag
+- Scott Cuthbert (Q3777714, 10 languages): Celtic, ST Mirren
+- Zainadine Júnior (Q3574625, 10 languages): Maritimo, Nacional
+- Javier Cohene (Q3601271, 10 languages): Pacos Ferreira, Vitoria Setubal
+- Leocísio Sami (Q3830286, 10 languages): Akhisarspor, Arouca, Aves, Maritimo, SC Braga, Vitória SC
+- Fábio Paím (Q5511376, 10 languages): Pacos Ferreira
+- José San Román (Q5945376, 10 languages): ADO Den Haag
+- Lee Oliveira (Q6515544, 10 languages): Academica
+- Mohamed El Makrini (Q6891154, 10 languages): Cambuur, Kilmarnock, Roda
+- Michael Smith (Q6834468, 10 languages): Heart Of Midlothian
+- Pedro Santos (Q7159785, 10 languages): Rio Ave, SC Braga, Vitoria Setubal
+- Lionel Ainsworth (Q6555503, 10 languages): Motherwell
+- Yoann Arquin (Q8054193, 10 languages): Ross County, ST Mirren
+- William Augusto Alves Conserva (Q8004687, 10 languages): Feirense, Vitoria Setubal
+- Dirceu Wiggers de Oliveira Filho (Q10266737, 10 languages): Maritimo
+- Bruno Moreira (Q16231823, 10 languages): Nacional, Pacos Ferreira, Portimonense, Rio Ave
+- Wágner de Andrade Borges (Q17403167, 10 languages): Moreirense, Nacional, Tondela
+- Marcelo Augusto Ferreira Teixeira (Q17198640, 10 languages): Academica, SC Braga, Sivasspor
+- Erivelto Emiliano da Silva (Q26251763, 10 languages): Boavista
+- Mehmet Sak (Q167729, 10 languages): Ankaragücü, Bursaspor
+- Breitner Da Silva (Q202592, 10 languages): U. Madeira
+- Tasos Avlonitis (Q257295, 10 languages): Heart Of Midlothian
+- Christian Supusepa (Q211298, 10 languages): ADO Den Haag
+- Léo Schwechlen (Q276971, 10 languages): Erzurumspor FK, Göztepe
+- Ruben Lima (Q374154, 10 languages): Beira-Mar, Belenenses, Estrela, Famalicao, Moreirense, U. Madeira, Vitoria Setubal
+- Daryl van Mieghem (Q393038, 10 languages): ADO Den Haag, De Graafschap, Excelsior, FC Volendam, Heracles
+- Wang Gang (Q704325, 10 languages): Beira-Mar
+- Ekigho Ehiosun (Q640593, 10 languages): Gençlerbirliği S.K., Samsunspor
+- Tanju Kayhan (Q634235, 10 languages): Beşiktaş, Elazığspor, Eskişehirspor, Göztepe, Kardemir Karabukspor, Mersin Talimyurdu SK
+- Ihor Berezovskyi (Q969897, 10 languages): Lierse
+- Ferhat Kaplan (Q981326, 10 languages): Adana Demirspor, Antalyaspor, Gençlerbirliği S.K., Giresunspor
+- Darley Ramon Torres (Q781382, 10 languages): Feyenoord
+- Graham Carey (Q663767, 10 languages): Livingston, Ross County, ST Johnstone, ST Mirren
+- Tom Taiwo (Q1152674, 10 languages): Hamilton Academical, Hibernian
+- Wiljan Pluim (Q1029236, 10 languages): PEC Zwolle, Roda, Vitesse, Willem II
+- Renan Ribeiro (Q1442274, 10 languages): Estoril, Estrela, Sporting CP
+- Fábio Faria (Q961514, 10 languages): Pacos Ferreira, Rio Ave
+- Héctor Canteiros (Q941296, 10 languages): Ankaragücü
+- Gianluca Nijholt (Q1522501, 10 languages): NAC Breda, Utrecht
+- Mohamed Chalali (Q1747188, 10 languages): Aberdeen
+- Michał Janota (Q1930566, 10 languages): Feyenoord
+- Andrea Mei (Q2014617, 10 languages): VVV Venlo
+- Deivydas Matulevičius (Q2080894, 10 languages): Hibernian, Royal Excel Mouscron
+- Yevhen Opanasenko (Q2065682, 10 languages): Konyaspor
+- Thomas Piermayr (Q2426532, 10 languages): Inverness CT
+- Mitch Apau (Q2060127, 10 languages): KVC Westerlo, Waalwijk
+- Patito Rodríguez (Q2610142, 10 languages): Moreirense
+- Shanon Carmelia (Q3055326, 10 languages): NEC Nijmegen
+- Renan Soares Reuter (Q3055103, 10 languages): Estoril
+- Anco Jansen (Q2943775, 10 languages): De Graafschap, Emmen, Groningen, Roda
+- Bernardo Tengarrinha (Q2898965, 10 languages): Boavista, Estrela, Olhanense, Vitoria Setubal
+- Ivan Sesar (Q3528758, 10 languages): Akhisarspor, Elazığspor
+- Merlin Tandjigora (Q3306560, 10 languages): Belenenses
+- Mamadu Candé (Q3844076, 10 languages): Santa Clara, Tondela
+- Antons Kurakins (Q3620421, 10 languages): Hamilton Academical
+- Matic Fink (Q3851850, 10 languages): Rizespor
+- Eduards Višņakovs (Q4112794, 10 languages): KVC Westerlo
+- Ivan Yagan (Q4355152, 10 languages): AS Eupen, Lokeren
+- Cristian Lema (Q5186215, 10 languages): Benfica
+- Franck Etoundi (Q5484411, 10 languages): Kasımpaşa
+- Ali Şaşal Vural (Q6092821, 10 languages): Eskişehirspor, Sivasspor
+- Muris Mešanović (Q6938741, 10 languages): Denizlispor, Kayserispor
+- Michalis Manias (Q6835921, 10 languages): KVC Westerlo
+- Václav Hladký (Q7944114, 10 languages): ST Mirren
+- Igor Rossi Branco (Q15831033, 10 languages): Farense, Heart Of Midlothian, Maritimo
+- Cassiano Dias Moreira (Q16337102, 10 languages): Boavista, Casa Pia, Estoril, Vizela
+- Reginaldo Faife (Q16735092, 10 languages): Nacional
+- Fernando Boldrin (Q20740845, 10 languages): Kayserispor, Rizespor
+- Payam Sadeghian (Q115732, 10 languages): Ankaraspor
+- Michael Schimpelsberger (Q167068, 10 languages): Twente
+- Stanley Elbers (Q181668, 10 languages): ADO Den Haag, Excelsior, PEC Zwolle, Waalwijk
+- Ruben Ligeon (Q129099, 10 languages): Ajax, De Graafschap, NAC Breda, PEC Zwolle, Utrecht, Willem II
+- Niclas Heimann (Q441696, 10 languages): VVV Venlo
+- Ümit Kurt (Q334849, 10 languages): Ankaragücü, Rizespor, Sivasspor
+- Thomas Meißner (Q106584, 10 languages): ADO Den Haag, Willem II
+- Gregg Wylde (Q542485, 10 languages): Aberdeen, Livingston, Rangers, ST Mirren
+- Viktor Noring (Q515599, 10 languages): Heart Of Midlothian
+- Filip Kurto (Q721552, 10 languages): Dordrecht, Excelsior, Roda
+- Peter Suswam (Q551028, 10 languages): Vitoria Setubal
+- Emrah Başsan (Q1339518, 10 languages): Antalyaspor, Erzurumspor FK, Galatasaray, Kayserispor, Rizespor, Sivasspor, Vitoria Setubal
+- Engin Bekdemir (Q1342342, 10 languages): Ankaraspor, Eskişehirspor, Kayserispor, Rizespor
+- Marvin Pourie (Q830429, 10 languages): Zulte Waregem
+- Edson Rodrigues Farias (Q987693, 10 languages): Feirense, Pacos Ferreira
+- Héctor Quiñones (Q923636, 10 languages): FC Porto, Pacos Ferreira, Penafiel
+- Ali Messaoud (Q2231370, 10 languages): AZ Alkmaar, Excelsior, NEC Nijmegen, Willem II
+- José Luís Pinto (Q2858179, 10 languages): Nacional
+- Caner Cavlan (Q2683848, 10 languages): De Graafschap, Emmen, Heerenveen
+- Hermenegildo da Costa Paulo Bartolomeu (Q2944008, 10 languages): Ankaragücü, Ümraniyespor
+- Dries Wuytens (Q2514589, 10 languages): Beerschot, Heracles, PSV Eindhoven, SK Beveren, Willem II
+- Yohan Croizet (Q2600544, 10 languages): KV Mechelen, OH Leuven
+- Ali Gökdemir (Q2619059, 10 languages): Elazığspor
+- Ferhat Görgülü (Q2699223, 10 languages): Emmen, Gençlerbirliği S.K., Kardemir Karabukspor
+- Jake Taylor (Q3806292, 10 languages): Motherwell
+- Peter Pawlett (Q3895178, 10 languages): Aberdeen, Dundee Utd, ST Johnstone
+- Samuel Štefánik (Q3946664, 10 languages): NEC Nijmegen
+- Salim Cissé (Q3945519, 10 languages): Academica, Arouca, Vitoria Setubal
+- Rafael Galhardo (Q3928947, 10 languages): Anderlecht
+- Gbenga Arokoyo (Q5529327, 10 languages): Gaziantepspor
+- Kamal Issah (Q6355448, 10 languages): Gençlerbirliği S.K.
+- Santiago Montoya Muñoz (Q6381636, 10 languages): Vitória SC
+- Uğur Çiftçi (Q6093113, 10 languages): Gençlerbirliği S.K., Sivasspor
+- Rafał Pietrzak (Q7282457, 10 languages): Royal Excel Mouscron
+- Nicky Clark (Q7028574, 10 languages): Aberdeen, Dundee Utd, ST Johnstone
+- Renato Santos (Q7312681, 10 languages): Boavista, Rio Ave
+- Nikola Boranijašević (Q7035494, 10 languages): Konyaspor
+- Sonny Stevens (Q7562105, 10 languages): Cambuur, Excelsior, Twente
+- Calum Butcher (Q10494081, 10 languages): Dundee Utd, Motherwell
+- Bart Vriends (Q13435487, 10 languages): GO Ahead Eagles, Sparta Rotterdam, Utrecht
+- Ulysse Diallo (Q14243630, 10 languages): Academica, Arouca, Maritimo
+- Kenny Anderson (Q13742799, 10 languages): Waalwijk
+- Bruno Nascimento (Q10554084, 10 languages): Estoril, Feirense, Tondela
+- Gerso Fernandes (Q15303418, 10 languages): Belenenses, Estoril, Moreirense
+- Alex Kakuba (Q16736668, 10 languages): Estoril, Feirense
+- Fernando Zuqui (Q16555736, 10 languages): Yeni Malatyaspor
+- Nuno Rocha (Q16234962, 10 languages): Maritimo
+- Mihai Roman (Q16234965, 10 languages): NEC Nijmegen
+- César Bernardo Dutra (Q16337143, 10 languages): Boavista
+- Lucas Alves de Araujo (Q18237461, 10 languages): Portimonense
+- Éber Henrique Ferreira de Bessa (Q20090288, 10 languages): Maritimo, Nacional, Vitoria Setubal
+- Andy Boyle (Q26251516, 10 languages): Dundee
+- Davidson da Luz Pereira (Q29051305, 10 languages): Alanyaspor, Başakşehir, Chaves, Vitória SC
+- Zaine Francis-Angol (Q144402, 10 languages): Motherwell
+- Joey Belterman (Q400870, 10 languages): Heracles
+- Emre Nefiz (Q1339573, 10 languages): Alanyaspor, Gaziantepspor, Ümraniyespor
+- İbrahim Yılmaz (Q343383, 10 languages): Başakşehir, İstanbulspor
+- Nathan Kabasele (Q538878, 10 languages): Anderlecht, De Graafschap, KVC Westerlo, Royal Excel Mouscron
+- Barrie McKay (Q790751, 10 languages): Heart Of Midlothian, Livingston, Rangers
+- Erhan Kartal (Q1350734, 10 languages): Alanyaspor, Denizlispor, Kasımpaşa
+- Mauro Andrés Caballero (Q3852763, 10 languages): Arouca
+- Kadú (Q4060754, 10 languages): FC Porto
+- Jorge Rojas (Q4263278, 10 languages): Belenenses
+- Danny Amankwaa (Q5220096, 10 languages): Heart Of Midlothian
+- Jhon Cley (Q6191118, 10 languages): Maritimo
+- João Pedro Almeida Machado (Q6298327, 10 languages): Chaves, Tondela, Vitória SC
+- João Tiago Serrão Garcês (Q6298404, 10 languages): Nacional
+- Leandro Cordeiro de Lima Silva (Q6509623, 10 languages): Rio Ave, Vitoria Setubal
+- Serge Leuko (Q6125260, 10 languages): SK Beveren
+- Piqueti Djassi Brito Silva (Q7197539, 10 languages): GIL Vicente, Maritimo, SC Braga
+- Harry Panayiotou (Q10535896, 10 languages): Livingston
+- Josip Ćalušić (Q10554927, 10 languages): Konyaspor
+- Omri Altman (Q13416022, 10 languages): Arouca
+- Mohamed Daf (Q14666022, 10 languages): Charleroi
+- Nicolai Næss (Q11991327, 10 languages): Heerenveen
+- Andrija Luković (Q14425571, 10 languages): Belenenses, Famalicao
+- Yannis Mbombo (Q15303035, 10 languages): Royal Excel Mouscron, St. Truiden, Standard Liege
+- Toni Gorupec (Q15851174, 10 languages): Vitoria Setubal
+- Alexander Jakobsen (Q14624150, 10 languages): Waalwijk
+- Mickey van der Hart (Q14541294, 10 languages): Ajax, Emmen, GO Ahead Eagles, Heerenveen, PEC Zwolle
+- Miguel Van Damme (Q16064288, 10 languages): Cercle Brugge
+- Ferhat Ayaz (Q16159429, 10 languages): Gaziantepspor
+- Christos Donis (Q16236100, 10 languages): VVV Venlo
+- Kevin Tapoko (Q16236586, 10 languages): OH Leuven, Royal Excel Mouscron
+- Brayan Riascos (Q16727639, 10 languages): Gaziantep FK, Maritimo, Nacional
+- Randal Oto’o (Q16733916, 10 languages): Tondela
+- Jorge Grant (Q17517093, 10 languages): Heart Of Midlothian
+- Ljuban Crepulja (Q18350027, 10 languages): KV Mechelen
+- Karim Rossi (Q19587747, 10 languages): Zulte Waregem
+- Axel Borgmann (Q20080331, 10 languages): VVV Venlo
+- Mehrdad Mohammadi (Q20740332, 10 languages): Aves
+- Zotsara Randriambololona (Q20723850, 10 languages): Antwerp
+- Simen Juklerød (Q23772460, 10 languages): Antwerp, Genk, St. Truiden
+- Adil Nabi (Q21087718, 10 languages): Dundee
+- Martin Fraisl (Q21541679, 10 languages): ADO Den Haag
+- Daniel Graovac (Q23772341, 10 languages): Kasımpaşa, Royal Excel Mouscron
+- Samir Memišević (Q24452293, 10 languages): Groningen
+- Yusupha Njie (Q29980386, 10 languages): Boavista, Farense
+- Alex Gogić (Q28935419, 10 languages): Hamilton Academical, Hibernian, ST Mirren
+- Chima Akas (Q29654008, 10 languages): Belenenses
+- Valeriy Bondarenko (Q28534232, 10 languages): Vitória SC
+- Jordan Jones (Q27830873, 10 languages): Kilmarnock, Rangers, ST Mirren
+- Adam Ståhl (Q37007691, 10 languages): Kardemir Karabukspor
+- Aboubakary Kanté (Q55956114, 10 languages): Cercle Brugge
+- Luiyi de Lucas (Q58756992, 10 languages): Livingston
+- Rashad Muhammed (Q55315014, 10 languages): Erzurumspor FK
+- Furkan Soyalp (Q15057751, 10 languages): Adana Demirspor, Amed, Başakşehir, Bursaspor, Gaziantep FK, Kayserispor
+- Deimantas Petravičius (Q15975839, 10 languages): Motherwell
+- Plamen Galabov (Q15732035, 10 languages): Dundee
+- Sinan Bytyqi (Q16885201, 10 languages): Cambuur, GO Ahead Eagles
+- Bryan Róchez (Q16300353, 10 languages): Nacional, Portimonense
+- Devante Cole (Q16519021, 10 languages): Motherwell
+- Runar Espejord (Q16599136, 10 languages): Heerenveen
+- Rui Filipe Cunha Correia (Q17859765, 10 languages): Santa Clara
+- Ricardo Guimarães (Q17489847, 10 languages): Chaves
+- Charis Charisis (Q17305774, 10 languages): Kortrijk, Sivasspor, St. Truiden
+- Issa Kallon (Q17712850, 10 languages): Cambuur, Utrecht
+- Leeroy Owusu (Q17501844, 10 languages): De Graafschap, Excelsior, Willem II
+- Rafael Ramos (Q17612777, 10 languages): Santa Clara
+- Liam Donnelly (Q17144215, 10 languages): Kilmarnock, Motherwell, ST Mirren
+- Orkan Çınar (Q17612189, 10 languages): Ankaragücü, Beşiktaş, Gaziantepspor, Konyaspor
+- Sander Coopman (Q18620815, 10 languages): Antwerp, Club Brugge KV, Oostende, Zulte Waregem
+- Hector Hevel (Q18686727, 10 languages): ADO Den Haag
+- Divine Naah (Q18127001, 10 languages): NAC Breda
+- Madis Vihmann (Q18086297, 10 languages): ST Johnstone
+- Leandro Joaquim Ribeiro (Q18719508, 10 languages): Arouca
+- Dabney dos Santos (Q18638850, 10 languages): AZ Alkmaar, Heracles, Sparta Rotterdam
+- Hildeberto Pereira (Q19973677, 10 languages): Portimonense, Vitoria Setubal
+- Serge Tabekou (Q19817344, 10 languages): Gent, Royal Excel Mouscron
+- Achilleas Poungouras (Q19463169, 10 languages): Sivasspor
+- Victor Wernersson (Q19977328, 10 languages): KV Mechelen
+- Reda Jaadi (Q20746575, 10 languages): Antwerp, KV Mechelen, Standard Liege
+- Samuel Owusu (Q20855163, 10 languages): Gençlerbirliği S.K.
+- João Miguel Macedo Silva (Q20641490, 10 languages): Maritimo, Vitória SC
+- Beni Badibanga (Q20730967, 10 languages): Roda, Royal Excel Mouscron, SK Beveren, Standard Liege
+- Andrija Vukčević (Q20985964, 10 languages): SK Beveren
+- Joel Soñora (Q22342787, 10 languages): Maritimo
+- Roy Gelmi (Q22342459, 10 languages): VVV Venlo
+- Sori Mané (Q23008125, 10 languages): Moreirense
+- André Bukia (Q24451670, 10 languages): Arouca, Boavista
+- Souleymane Diarra (Q23908297, 10 languages): Gaziantep FK
+- Thomas Robinet (Q23883828, 10 languages): Almere City FC
+- Iyayi Atiemwen (Q25476542, 10 languages): Rizespor
+- Maximilian Rossmann (Q26211543, 10 languages): Heracles
+- Florian Loshaj (Q27649605, 10 languages): İstanbulspor
+- Lisandro Semedo (Q28113231, 10 languages): Fortuna Sittard
+- Matty Willock (Q30075256, 10 languages): ST Johnstone, ST Mirren, Utrecht
+- Christian Ilić (Q31448275, 10 languages): Motherwell
+- Marius Noubissi (Q29049120, 10 languages): Beerschot VA
+- Aleksandar Vukotić (Q31186281, 10 languages): SK Beveren
+- Marko Mihojević (Q45281497, 10 languages): Göztepe
+- German Onugkha (Q38701625, 10 languages): Kayserispor
+- Modestas Vorobjovas (Q51120172, 10 languages): İstanbulspor
+- Loïc Lapoussin (Q56043370, 10 languages): St. Truiden, Union St. Gilloise
+- Kaio Pantaleão (Q53649203, 10 languages): Santa Clara
+- David Sambissa (Q56192990, 10 languages): Cambuur, İstanbulspor
+- William Togui (Q56276644, 10 languages): KV Mechelen
+- Jorge Benguché (Q96741405, 10 languages): Boavista
+- Jojo Wollacott (Q66499437, 10 languages): Hibernian
+- Matheus Aiás (Q66626363, 10 languages): Moreirense
+- Henrik Bjørdal (Q16213248, 10 languages): Zulte Waregem
+- Tafari Moore (Q17580295, 10 languages): Utrecht
+- Luuk Brouwers (Q19882808, 10 languages): GO Ahead Eagles, Heerenveen, Utrecht
+- Nikolai Laursen (Q19665947, 10 languages): Emmen, Heracles
+- James McGarry (Q20963030, 10 languages): Aberdeen, Willem II
+- Jorge Filipe Oliveira Fernandes (Q20967840, 10 languages): FC Porto, Kasımpaşa, Tondela, Vitória SC
+- Jurich Carolina (Q20972371, 10 languages): NAC Breda
+- Marlon Rodrigues Xavier (Q23639381, 10 languages): Ankaragücü, Boavista, Trabzonspor
+- Joaquín Pereyra (Q24006157, 10 languages): Famalicao
+- Gökhan Gül (Q26211959, 10 languages): Amed, Kasımpaşa
+- Siebe Horemans (Q26220081, 10 languages): Excelsior, Gent, Utrecht
+- Tristan Dekker (Q26266372, 10 languages): VVV Venlo
+- Jonah Ayunga (Q26251698, 10 languages): ST Mirren
+- Eric Veiga (Q26772906, 10 languages): AVS, Aves
+- Yan Sasse (Q27915066, 10 languages): Rizespor
+- Jorn Vancamp (Q27031039, 10 languages): Anderlecht, Roda
+- Carlos Fernando Valenzuela (Q25367645, 10 languages): Famalicao
+- Thibault Vlietinck (Q27281906, 10 languages): Club Brugge KV, OH Leuven
+- Matěj Chaluš (Q28037504, 10 languages): Groningen
+- Bob Straetman (Q27479736, 10 languages): Lokeren
+- Simón Ramírez (Q28137507, 10 languages): Belenenses
+- Sam Kersten (Q28170729, 10 languages): Heerenveen, PEC Zwolle
+- Mats Deijl (Q28170734, 10 languages): Feyenoord, GO Ahead Eagles
+- Tobias Heintz (Q29415639, 10 languages): Kasımpaşa
+- Allan Campbell (Q28531041, 10 languages): Dundee Utd, Motherwell, ST Mirren
+- Jorge Morel (Q29016229, 10 languages): Adana Demirspor
+- Bart Meijers (Q28920845, 10 languages): NAC Breda
+- Naoufel Khacef (Q28977966, 10 languages): Gaziantep FK, Tondela
+- Yehor Nazaryna (Q30000253, 10 languages): Antwerp
+- Makana Baku (Q36219400, 10 languages): Göztepe, Kocaelispor
+- Dylan Ouédraogo (Q29025465, 10 languages): OH Leuven
+- Ismaila Soro (Q38664927, 10 languages): Arouca, Celtic
+- Teun Bijleveld (Q37249776, 10 languages): Heracles
+- Dani Morer (Q37362537, 10 languages): Famalicao, Moreirense
+- Elton Kabangu (Q40673500, 10 languages): Heart Of Midlothian, Union St. Gilloise, Willem II
+- Gijs Smal (Q40854708, 10 languages): Feyenoord, Twente
+- David Tijanić (Q45274631, 10 languages): Göztepe
+- Tobias Lauritsen (Q52084010, 10 languages): Sparta Rotterdam
+- Kyle Duncan (Q47486875, 10 languages): Oostende
+- Henrique Trevisan (Q48884356, 10 languages): Famalicao
+- Morlaye Sylla (Q56085772, 10 languages): Arouca
+- Celil Yüksel (Q56175146, 10 languages): Galatasaray, Samsunspor
+- Jacob Maddox (Q56248574, 10 languages): Vitória SC
+- Toni Domgjoni (Q52766070, 10 languages): Vitesse
+- Toni Borevković (Q56233291, 10 languages): Rio Ave, Samsunspor, Vitória SC
+- Chico Banza (Q52423198, 10 languages): Maritimo
+- Marios Vrousai (Q56752569, 10 languages): Rio Ave, Willem II
+- Benji Michel (Q60677605, 10 languages): Arouca
+- Mickaël Biron (Q57986422, 10 languages): OH Leuven, RWDM
+- Yan Matheus (Q59207144, 10 languages): Moreirense
+- Lars Olden Larsen (Q64454333, 10 languages): NEC Nijmegen
+- Diogo Calila (Q61645369, 10 languages): Belenenses, Santa Clara
+- Alec Van Hoorenbeeck (Q66735647, 10 languages): Heracles, KV Mechelen, Twente
+- Doğucan Haspolat (Q26719534, 10 languages): Excelsior, KVC Westerlo, Kasımpaşa, Trabzonspor
+- Connor McLennan (Q24059314, 10 languages): Aberdeen, Livingston, ST Johnstone
+- Kelvin Arase (Q26924953, 10 languages): Oostende
+- Hasan Adıgüzel (Q30005417, 10 languages): Akhisarspor
+- Younes Delfi (Q28529884, 10 languages): Charleroi
+- Nuno Santos (Q41225921, 10 languages): Boavista, Moreirense, Pacos Ferreira, Vitória SC
+- Jorge Hernandez (Q30234922, 10 languages): KV Mechelen
+- Souleymane Aw (Q34513932, 10 languages): AS Eupen
+- Juan Pablo Torres (Q38202452, 10 languages): Lokeren
+- Jonatan Braut Brunes (Q44219357, 10 languages): OH Leuven
+- Guy Mbenza (Q32860273, 10 languages): Antwerp, Cercle Brugge
+- Wesly Decas (Q38429053, 10 languages): Nacional
+- Luan Martins Pereira (Q46351419, 10 languages): Casa Pia
+- Bastien Toma (Q47088705, 10 languages): Genk, Pacos Ferreira
+- Tom van de Looi (Q47487018, 10 languages): Famalicao, Groningen
+- Benjamín Rollheiser (Q47436345, 10 languages): Benfica
+- Thomas Buitink (Q48560974, 10 languages): Fortuna Sittard, PEC Zwolle, Vitesse
+- Eetu Vertainen (Q54861009, 10 languages): ST Johnstone
+- Alexis Gamboa (Q52581648, 10 languages): SK Beveren
+- Attila Mocsi (Q55357694, 10 languages): Rizespor
+- Yalçın Kayan (Q56635681, 10 languages): Eyüpspor, Göztepe, Samsunspor
+- Jordan van der Gaag (Q56249879, 10 languages): Belenenses, NAC Breda
+- Denzel Jubitana (Q56249899, 10 languages): SK Beveren
+- Iván Angulo (Q60737114, 10 languages): Portimonense
+- Fatih Kaya (Q60183725, 10 languages): Samsunspor, St. Truiden
+- Jhon Espinoza (Q60842109, 10 languages): Kasımpaşa
+- Daniël van Kaam (Q57199810, 10 languages): Cambuur, Groningen, Heracles
+- Leroy Abanda Mfomo (Q61993646, 10 languages): Seraing United
+- Victor Olatunji (Q61744706, 10 languages): SK Beveren
+- Derry Murkin (Q61741137, 10 languages): FC Volendam, Utrecht
+- Nicolas Madsen (Q70007795, 10 languages): Heerenveen, KVC Westerlo
+- Jordan Attah Kadiri (Q68448506, 10 languages): Dender
+- Serkan Asan (Q73863208, 10 languages): Pendikspor, Trabzonspor
+- Hamdi Akujobi (Q66124858, 10 languages): Almere City FC, Heerenveen
+- Odin Bailey (Q66255235, 10 languages): Livingston
+- Nicolás Castro (Q87402020, 10 languages): Genk
+- Paul Mukairu (Q66726300, 10 languages): Anderlecht, Antalyaspor
+- Brynjólfur Darri Willumsson (Q70754630, 10 languages): Groningen
+- Adriano Bertaccini (Q98100668, 10 languages): Anderlecht, St. Truiden
+- Bojan Radulović (Q99527297, 10 languages): Fortuna Sittard
+- Žan Rogelj (Q98608781, 10 languages): Charleroi
+- Will Dennis (Q97059231, 10 languages): Kilmarnock
+- Jannes Wieckhoff (Q99521382, 10 languages): Heracles
+- Alexis Antunes (Q101002805, 10 languages): Göztepe
+- João Victor Lima Ferreira (Q100785783, 10 languages): Nacional
+- Serge-Philippe Raux Yao (Q101086202, 10 languages): Cercle Brugge
+- Loide Augusto (Q106261374, 10 languages): Alanyaspor, Rizespor
+- Daisuke Yokota (Q106899258, 10 languages): Gent, Rangers
+- Tomás Händel (Q108336193, 10 languages): Vitória SC
+- Sekou Sylla (Q110543507, 10 languages): ADO Den Haag, Cambuur
+- Gustavo Klismahn (Q113633454, 10 languages): Portimonense, Santa Clara
+- Fernando David Cardozo (Q30061435, 10 languages): Boavista
+- Stanislav Shopov (Q56651309, 10 languages): Heerenveen
+- Arvin Appiah (Q58010321, 10 languages): Nacional
+- Christopher Mamengi (Q56306176, 10 languages): Almere City FC, Utrecht
+- Dirk Proper (Q63992714, 10 languages): Heerenveen, NEC Nijmegen
+- Calvin Raatsie (Q63992513, 10 languages): Excelsior
+- Julian von Moos (Q63943813, 10 languages): Vitesse
+- Diego Rosa (Q76376134, 10 languages): Vizela
+- Daniel Pérez (Q83977823, 10 languages): Club Brugge KV
+- Leonardo Realpe (Q81405188, 10 languages): Famalicao
+- Matthew Sorinola (Q78369197, 10 languages): Union St. Gilloise
+- Sylvester Jasper (Q96473211, 10 languages): Hibernian, Portimonense, Standard Liege
+- David Toshevski (Q97171734, 10 languages): Dender
+- Gökdeniz Bayrakdar (Q98829644, 10 languages): Antalyaspor, Bodrum FK
+- Lasse Selvåg Nordås (Q99293508, 10 languages): Heerenveen
+- Capita (Q99955340, 10 languages): Royal Excel Mouscron
+- Maxime Delanghe (Q99348926, 10 languages): Cercle Brugge, Willem II
+- Cameron Harper (Q104784029, 10 languages): Celtic
+- Enrico Hernández (Q104715812, 10 languages): Vitesse
+- Stelios Andreou (Q105124268, 10 languages): Charleroi, Estoril
+- Fodé Fofana (Q104794317, 10 languages): PSV Eindhoven, Vitesse
+- André Amaro (Q104421673, 10 languages): Vitória SC
+- Max Bruns (Q105339563, 10 languages): Twente
+- Ibrahima Breze Fofana (Q105892434, 10 languages): KVC Westerlo
+- Luka Stankovski (Q107139580, 10 languages): Gaziantep FK
+- Osher Davida (Q108781900, 10 languages): Standard Liege
+- Alexandre Penetra (Q108647399, 10 languages): AZ Alkmaar, Famalicao, Çorum FK
+- Oscar Uddenäs (Q108703515, 10 languages): Excelsior
+- Bill Antonio (Q110272698, 10 languages): KV Mechelen
+- Simone Giordano (Q110289769, 10 languages): Eyüpspor
+- Ilias Sebaoui (Q110288848, 10 languages): Beerschot VA, Heerenveen, St. Truiden
+- Ibrahima Bamba (Q111563268, 10 languages): Vitória SC
+- Emmanuel Addai (Q118867746, 10 languages): OH Leuven
+- Sacha Banse (Q113510255, 10 languages): Standard Liege
+- Nika Gagnidze (Q113546675, 10 languages): Ümraniyespor
+- Hayato Inamura (Q124097308, 10 languages): Celtic
+- Nail Omerović (Q124475069, 10 languages): Estoril
+- Tawfik Bentayeb (Q124844950, 10 languages): Anderlecht
+- Tobias Fjeld Gulliksen (Q96774907, 10 languages): Kocaelispor
+- Jesper Tolinsson (Q74223509, 10 languages): Lommel United
+- Joelson Fernandes (Q96401757, 10 languages): GIL Vicente, Hatayspor, Sporting CP
+- Joshua Rawlins (Q102070070, 10 languages): Dundee Utd
+- Serdar Saatçı (Q105646165, 10 languages): Beşiktaş, SC Braga, Trabzonspor, Çorum FK
+- Jakob Breum (Q96361481, 10 languages): GO Ahead Eagles
+- Luka Reischl (Q99627695, 10 languages): ADO Den Haag
+- Max Johnston (Q100151903, 10 languages): Motherwell
+- Lynnt Audoor (Q100327617, 10 languages): Club Brugge KV, Kortrijk
+- Elias Olsson (Q106485307, 10 languages): Groningen
+- Maxim Dekker (Q106708018, 10 languages): AZ Alkmaar, Willem II
+- Or Israelov (Q110495993, 10 languages): Estoril
+- Ilyes Ziani (Q110146544, 10 languages): Union St. Gilloise
+- Olivier Aertssen (Q110536573, 10 languages): Ajax, PEC Zwolle
+- Johnny Kenny (Q110537256, 10 languages): Celtic
+- Luís Semedo (Q110755842, 10 languages): Moreirense
+- Aske Adelgaard (Q113710068, 10 languages): GO Ahead Eagles, Twente
+- Artur Serobyan (Q111362734, 10 languages): Casa Pia
+- Miguel Chaiwa (Q113132938, 10 languages): Hibernian
+- Anselmo García MacNulty (Q113333663, 10 languages): PEC Zwolle
+- Miliano Jonathans (Q115740238, 10 languages): Excelsior, Utrecht, Vitesse
+- Matte Smets (Q115902866, 10 languages): Genk, St. Truiden
+- Andrés Salazar (Q118984270, 10 languages): Heart Of Midlothian
+- Tobias Storm (Q117279719, 10 languages): NEC Nijmegen
+- Manuel Keliano (Q122491596, 10 languages): Estrela
+- Jefté (Q123463461, 10 languages): Rangers
+- Jason van Duiven (Q112192997, 10 languages): Almere City FC, Lommel United
+- Joshua Wynder (Q108610355, 10 languages): Benfica
+- Julian Rijkhoff (Q105724646, 10 languages): Ajax
+- Martim Fernandes (Q118858754, 10 languages): FC Porto
+- Efe Akman (Q123182232, 10 languages): Galatasaray
+- Shandre Campbell (Q125167664, 10 languages): Club Brugge KV, Kortrijk
+- Samy Merheg (Q126089769, 10 languages): Alverca
+- Vanja Dragojević (Q133864160, 10 languages): Rangers
+- Shion Shinkawa (Q132432615, 10 languages): St. Truiden
+- James Wilson (Q130572772, 10 languages): Heart Of Midlothian
+- Andrej Kostić (Q135269651, 10 languages): Sparta Rotterdam
+- Ruud Nijstad (Q136294994, 10 languages): Twente
+- John Hughes (Q2395873, 9 languages): Falkirk
+- Craig Brewster (Q353321, 9 languages): Aberdeen, Dundee, Inverness CT
+- Harald Wapenaar (Q939455, 9 languages): Sparta Rotterdam, Vitesse
+- Jean-Paul de Jong (Q1685152, 9 languages): Utrecht
+- René Ponk (Q444359, 9 languages): Sparta Rotterdam
+- Mert Korkmaz (Q360668, 9 languages): Başakşehir, Malatyaspor
+- Darko Anić (Q1068606, 9 languages): Rio Ave
+- Jeroen Heubach (Q952159, 9 languages): NEC Nijmegen, Twente
+- Geoffray Toyes (Q1652256, 9 languages): Excelsior
+- Stevie Crawford (Q3498532, 9 languages): Aberdeen, Dunfermline
+- Hakan Bayraktar (Q326598, 9 languages): Gaziantepspor, Mersin Talimyurdu SK, Sivasspor
+- Veysel Cihan (Q453996, 9 languages): Antalyaspor, Gaziantepspor, Konyaspor
+- Silas (Q950133, 9 languages): Belenenses, União de Leiria
+- Tamer Tuna (Q1515689, 9 languages): Gaziantepspor, Samsunspor
+- Murat Erdoğan (Q1953539, 9 languages): Ankaragücü, Ankaraspor, Kasımpaşa, Manisaspor, Mersin Talimyurdu SK, Sakaryaspor, Sivasspor
+- Martijn Meerdink (Q1956527, 9 languages): AZ Alkmaar, Groningen
+- Giorgi Gakhokidze (Q2663561, 9 languages): Twente
+- Igor Gjuzelov (Q2718250, 9 languages): Cercle Brugge
+- Purrel Fränkel (Q2706258, 9 languages): De Graafschap, Vitesse
+- Derek Adams (Q4291295, 9 languages): Livingston
+- Besheer El-Tabei (Q4119574, 9 languages): Rizespor
+- José Carlos Santos da Silva (Q6291858, 9 languages): Maritimo, SC Braga
+- Erhan Albayrak (Q99321, 9 languages): Ankaraspor, Konyaspor, Rizespor
+- Koray Avcı (Q326854, 9 languages): Beşiktaş, Gençlerbirliği S.K., Kasımpaşa, Manisaspor
+- Ahmet Şahin (Q402016, 9 languages): Ankaraspor, Elazığspor, Kardemir Karabukspor, Samsunspor, Trabzonspor
+- Adnan Čustović (Q359848, 9 languages): Beerschot, Excelsior, Gent
+- Ceyhun Eriş (Q495426, 9 languages): Ankaragücü, Konyaspor, Samsunspor, Trabzonspor
+- Janne Hietanen (Q634973, 9 languages): KSV Roeselare
+- Luděk Stracený (Q903774, 9 languages): Heart Of Midlothian
+- Bruno Fernandes (Q767698, 9 languages): Aves
+- Alan Maybury (Q1099944, 9 languages): Aberdeen, Hibernian, ST Johnstone
+- Metin Aktaş (Q1323847, 9 languages): Diyarbakırspor
+- Maximiliano Estévez (Q1774715, 9 languages): Estrela
+- Frazer Wright (Q1636261, 9 languages): Kilmarnock, ST Johnstone
+- Vanderson Válter de Almeida (Q2094772, 9 languages): SC Braga
+- Fadel Brahami (Q2233259, 9 languages): La Louvière, Mons
+- Serge Dié (Q2524103, 9 languages): Erciyesspor
+- Éder Gaúcho (Q2399074, 9 languages): União de Leiria
+- Miikka Multaharju (Q2635553, 9 languages): Denizlispor
+- Ali El-Omari (Q2836207, 9 languages): Maritimo
+- Dário Monteiro (Q2784090, 9 languages): Estrela, Vitória SC
+- Nerijus Barasa (Q2976570, 9 languages): Heart Of Midlothian
+- Giani Kiriță (Q2712051, 9 languages): Ankaragücü, Bursaspor, Gaziantepspor
+- Roberto Brum (Q3436853, 9 languages): Academica, SC Braga
+- Raúl Enrique Estévez (Q3421430, 9 languages): Academica
+- Zdeněk Šenkeřík (Q169095, 9 languages): Malatyaspor
+- Alejandro Capurro (Q374685, 9 languages): Sakaryaspor
+- Seyfo Soley (Q326936, 9 languages): Genk
+- Tomáš Abrahám (Q344240, 9 languages): Denizlispor
+- Rob Jones (Q374688, 9 languages): Hibernian
+- Sander Keller (Q443522, 9 languages): Utrecht
+- Murat Hacıoğlu (Q358987, 9 languages): Ankaraspor, Kocaelispor, Konyaspor
+- Mahamadou Dissa (Q652611, 9 languages): KSV Roeselare, SK Beveren
+- Mitchell Piqué (Q630754, 9 languages): ADO Den Haag, Excelsior, Willem II
+- Mourtala Diakité (Q947938, 9 languages): Beira-Mar, Belenenses, Boavista, Maritimo
+- Benjamin Nicaise (Q817639, 9 languages): Lierse, Mons, Standard Liege
+- Musa Aydın (Q936079, 9 languages): Antalyaspor, Bucaspor, Sakaryaspor, Samsunspor, Sivasspor
+- Rahim Ouédraogo (Q950554, 9 languages): Heracles, Twente
+- George Blay (Q778130, 9 languages): La Louvière
+- Olivier Renard (Q1113874, 9 languages): Charleroi, KV Mechelen, Standard Liege
+- Freddy (Q978689, 9 languages): Aves
+- Akpo Sodje (Q1110257, 9 languages): Hibernian
+- Leonardo Andrés Iglesias (Q1391943, 9 languages): Ankaragücü, Bursaspor, Kayserispor
+- Serdar Kulbilge (Q2000793, 9 languages): Fenerbahçe, Gaziantepspor, Gençlerbirliği S.K., Kocaelispor
+- Karl Dodd (Q1730751, 9 languages): Falkirk
+- André Leone (Q1986109, 9 languages): SC Braga
+- Ivan Tsvetkov (Q2427577, 9 languages): Sivasspor, Sparta Rotterdam
+- Salim Tuama (Q2093591, 9 languages): Standard Liege
+- Cecilio Lopes (Q2462876, 9 languages): Heerenveen, Sparta Rotterdam
+- Joeano (Q2466594, 9 languages): Academica, Rio Ave, Vitoria Setubal
+- Milan Martinović (Q2399250, 9 languages): Diyarbakırspor
+- Salou Ibrahim (Q2062351, 9 languages): Club Brugge KV, OH Leuven, Zulte Waregem
+- André Barreto (Q2847218, 9 languages): Estrela, Vitoria Setubal
+- Paul Gallacher (Q3064210, 9 languages): Dunfermline, Partick, Ross County, ST Mirren
+- Tiago Silva (Q2707729, 9 languages): Genk
+- Cássio Albuquerque dos Anjos (Q3699995, 9 languages): Arouca, Pacos Ferreira, Rio Ave
+- Maroš Klimpl (Q3495805, 9 languages): Motherwell
+- José Anilton Júnior (Q3186154, 9 languages): Aves, Moreirense
+- Adriano Padilha Nascimento (Q4342078, 9 languages): Başakşehir, Denizlispor
+- Danny Cadamarteri (Q5220202, 9 languages): Dundee, Dundee Utd
+- Marcin Kuś (Q167468, 9 languages): Başakşehir
+- Mehmet Eren Boyraz (Q113985, 9 languages): Antalyaspor, Erciyesspor, Kayserispor
+- Thierry Gathuessi (Q255940, 9 languages): Hibernian, Inverness CT
+- Ben Williams (Q276743, 9 languages): Hibernian
+- Madiou Konate (Q387987, 9 languages): Ankaraspor
+- Marcelo Méndez (Q337988, 9 languages): Kayserispor
+- Erhan Güven (Q442764, 9 languages): Ankaraspor, Antalyaspor, Beşiktaş, Gençlerbirliği S.K., Kayseri Erciyesspor, Mersin Talimyurdu SK, Sivasspor
+- Manuel José Vieira (Q374961, 9 languages): Boavista, Pacos Ferreira
+- Balázs Tóth (Q585516, 9 languages): Erciyesspor, Genk, Malatyaspor, VVV Venlo
+- Hürriyet Gücer (Q548270, 9 languages): Ankaragücü, Ankaraspor, Eskişehirspor, Gaziantepspor
+- Anouar Hadouir (Q524456, 9 languages): Excelsior, NAC Breda, Roda, Willem II
+- Mark Brown (Q691227, 9 languages): Celtic, Hibernian, Inverness CT, Ross County
+- Joe Keenan (Q928478, 9 languages): Hibernian, Willem II
+- Ian Murray (Q644360, 9 languages): Hibernian, Rangers
+- Angelo Martha (Q614688, 9 languages): ADO Den Haag, Willem II
+- Koen van de Laak (Q965549, 9 languages): Groningen
+- Santi Kolk (Q964547, 9 languages): ADO Den Haag, NAC Breda, Vitesse
+- Hjalte Nørregaard (Q1621338, 9 languages): Heerenveen
+- Martin Lejsal (Q1238982, 9 languages): Heerenveen
+- Graham Barrett (Q1408509, 9 languages): Falkirk, Livingston
+- Goran Maznov (Q1537855, 9 languages): Diyarbakırspor, Lokeren
+- Nuno Diogo (Q1351632, 9 languages): Leixões, Penafiel
+- José Valencia Murillo (Q1815991, 9 languages): Willem II
+- Rorys Aragón (Q2169716, 9 languages): Standard Liege
+- Norman Sylla (Q2082052, 9 languages): Dender
+- Alberto Saavedra Muñoz (Q2262076, 9 languages): ADO Den Haag
+- Roy Myrie (Q2309902, 9 languages): Gent
+- Orestes Junior Alves (Q2006955, 9 languages): Naval 1893
+- Pedro Alves da Silva (Q2037738, 9 languages): Academica, Portimonense, Sporting CP
+- Tyrone Loran (Q2065863, 9 languages): De Graafschap, NAC Breda, RBC Roosendaal
+- Suat Usta (Q1812901, 9 languages): Rizespor, Sakaryaspor
+- Mark Looms (Q1900256, 9 languages): Heracles, NAC Breda
+- Steven Hammell (Q1932163, 9 languages): Motherwell
+- Stefano Seedorf (Q1952019, 9 languages): Groningen
+- Andrés Madrid (Q2411040, 9 languages): FC Porto, SC Braga
+- Jason Oost (Q2454824, 9 languages): De Graafschap, Excelsior, Sparta Rotterdam, VVV Venlo
+- Christos Karipidis (Q2397459, 9 languages): Heart Of Midlothian
+- Elias Alves da Silva (Q3032332, 9 languages): GIL Vicente, Pacos Ferreira, Portimonense, União de Leiria, Vitoria Setubal
+- Salah Bakour (Q2718152, 9 languages): Kortrijk
+- Kris De Wree (Q3081844, 9 languages): Germinal Beerschot, Lierse, Roda
+- Diego Gaúcho (Q3027401, 9 languages): União de Leiria
+- Victor Mendy (Q3105899, 9 languages): Bucaspor
+- Bruno Miguel Moreira de Sousa (Q2926899, 9 languages): Estoril, União de Leiria
+- Anders Due (Q2846108, 9 languages): Vitesse
+- Danielson Ferreira Trindade (Q4463114, 9 languages): GIL Vicente, Moreirense, Nacional, Pacos Ferreira, Rio Ave
+- Leonel Olímpio (Q6526248, 9 languages): Pacos Ferreira, Vitória SC
+- Saulo Rodrigues dos Santos (Q7427381, 9 languages): Academica, Belenenses, Naval 1893, Rio Ave
+- Ryan Stevenson (Q135461, 9 languages): Heart Of Midlothian, Partick
+- Jonas Ivens (Q249351, 9 languages): Groningen, KV Mechelen, SK Beveren, Waalwijk
+- Volkan Ünlü (Q322643, 9 languages): Beşiktaş, Rizespor, Sivasspor
+- Murat Tosun (Q327428, 9 languages): Ankaraspor, Konyaspor, Trabzonspor
+- Tim Matthys (Q353158, 9 languages): KV Mechelen, Mons, Zulte Waregem
+- Lee Miller (Q361446, 9 languages): Aberdeen, Dundee, Kilmarnock, Livingston
+- Tayfun Cora (Q352891, 9 languages): Kayserispor, Trabzonspor
+- Anderson Alves da Silva (Q447271, 9 languages): União de Leiria
+- Junio César Arcanjo (Q495082, 9 languages): Nacional
+- Danilo Petrolli Bueno (Q550739, 9 languages): Mersin Talimyurdu SK
+- Erman Kılıç (Q617680, 9 languages): Antalyaspor, Başakşehir, Eskişehirspor, Galatasaray, Sivasspor
+- Sezer Badur (Q479643, 9 languages): Antalyaspor, Elazığspor, Gaziantepspor, Sivasspor, Trabzonspor
+- Anderson Ricardo dos Santos (Q495692, 9 languages): Eskişehirspor, Rizespor, Sivasspor
+- John Kennedy (Q548829, 9 languages): Celtic
+- Piotr Brożek (Q606277, 9 languages): Trabzonspor
+- Morais (Q718186, 9 languages): Bursaspor
+- Cédric Collet (Q962802, 9 languages): Beira-Mar, Mons, Standard Liege
+- Turgay Bahadır (Q601163, 9 languages): Başakşehir, Bursaspor, Kardemir Karabukspor, Kayseri Erciyesspor, Kayserispor
+- Mehmet Çakır (Q725766, 9 languages): Ankaragücü, Ankaraspor, Elazığspor, Gençlerbirliği S.K., Kardemir Karabukspor, Trabzonspor
+- Valery Nahayo (Q665375, 9 languages): Gent
+- Péter Czvitkovics (Q836223, 9 languages): Kortrijk
+- Danny Wintjens (Q1030343, 9 languages): Heerenveen, PEC Zwolle, Twente, VVV Venlo
+- Serge Djiéhoua (Q931906, 9 languages): Antalyaspor
+- Chris Porter (Q954844, 9 languages): Motherwell
+- Sandro Calabro (Q1030799, 9 languages): VVV Venlo
+- Abdullah Elyasa Süme (Q832129, 9 languages): Ankaragücü, Diyarbakırspor, Gaziantepspor, Kasımpaşa
+- Lovre Vulin (Q898409, 9 languages): Standard Liege
+- Seán Dillon (Q970979, 9 languages): Dundee, Dundee Utd
+- Gökhan Emreciksin (Q1253508, 9 languages): Ankaragücü, Elazığspor, Fenerbahçe, Kayserispor, Konyaspor
+- David Střihavka (Q1176774, 9 languages): Willem II
+- Goran Ljubojević (Q1823837, 9 languages): Genk
+- Haydar Yılmaz (Q1591836, 9 languages): Alanyaspor, Gaziantep FK
+- Jusuf Dajić (Q1714564, 9 languages): Tubize
+- Benjamin De Ceulaer (Q2207280, 9 languages): Genk, KVC Westerlo, Lokeren, Waalwijk
+- Leandro Bonfim (Q2337321, 9 languages): Nacional
+- Ramal Huseynov (Q2347484, 9 languages): Kocaelispor
+- Christophe Lepoint (Q2392095, 9 languages): Excelsior, Gent, Gençlerbirliği S.K., Kortrijk, Royal Excel Mouscron, SK Beveren, Seraing United, Zulte Waregem
+- François Zoko (Q1932682, 9 languages): Hacettepe, Mons
+- Éric Matoukou (Q2138808, 9 languages): Genk, Lierse
+- Civard Sprockel (Q2147958, 9 languages): Vitesse
+- Davíð Viðarsson (Q2482197, 9 languages): Lokeren
+- Jussi Kujala (Q2628769, 9 languages): De Graafschap
+- Adriano Facchini (Q2812311, 9 languages): Aves, GIL Vicente, Kardemir Karabukspor, Nacional
+- Johan Voskamp (Q2625344, 9 languages): Excelsior
+- Júlio César Mendes Moreira (Q2664710, 9 languages): Kocaelispor
+- Edder Pérez (Q2698471, 9 languages): Maritimo
+- Hélder Cabral (Q2481686, 9 languages): Academica, Estrela, Vitoria Setubal
+- Robson Severino da Silva (Q2908388, 9 languages): Maritimo, OH Leuven, SK Beveren, Vitoria Setubal
+- Thomas Dalgaard (Q3525025, 9 languages): Heerenveen, Manisaspor
+- Daniel Monllor (Q5798551, 9 languages): Boavista
+- Douglas Renato de Jesus (Q5301924, 9 languages): Vitória SC
+- Carlos Saleiro (Q164994, 9 languages): Academica, Sporting CP
+- Hakan Aslantaş (Q445496, 9 languages): Ankaraspor, Bursaspor, Gençlerbirliği S.K., Kardemir Karabukspor, Kayserispor, Konyaspor, Malatyaspor
+- Steven De Petter (Q446539, 9 languages): Dender, KV Mechelen, KVC Westerlo, St. Truiden
+- Pa Saikou Kujabi (Q325641, 9 languages): Hibernian
+- Orhan Şam (Q442755, 9 languages): Fenerbahçe, Gençlerbirliği S.K., Hacettepe, Kasımpaşa
+- Yiğit İncedemir (Q522718, 9 languages): Kardemir Karabukspor, Manisaspor, Sivasspor
+- Florian Taulemesse (Q577636, 9 languages): AS Eupen
+- Olivier Werner (Q515170, 9 languages): AS Eupen, Brussels, Cercle Brugge, Mons, Royal Excel Mouscron
+- Anduele Pryor (Q525074, 9 languages): KSV Roeselare, Vitesse
+- Adriano Alves dos Santos (Q505986, 9 languages): GIL Vicente
+- Sinan Özkan (Q550789, 9 languages): Elazığspor, Manisaspor
+- Emídio Rafael (Q579617, 9 languages): Academica, Estoril, FC Porto, SC Braga
+- Maximilian Haas (Q638382, 9 languages): SC Braga, União de Leiria
+- Trent McClenahan (Q633197, 9 languages): Hamilton Academical
+- Eetu Muinonen (Q892437, 9 languages): Zulte Waregem
+- Jonathan Bru (Q937776, 9 languages): Academica
+- Yavuz Özkan (Q946415, 9 languages): Bursaspor
+- Joey van den Berg (Q968510, 9 languages): Heerenveen, PEC Zwolle
+- Milan Kopic (Q957838, 9 languages): Heerenveen
+- Igor Đurić (Q1386286, 9 languages): Heerenveen
+- Diego Ângelo de Oliveira (Q1220623, 9 languages): Antalyaspor, Eskişehirspor, Gençlerbirliği S.K., Kayserispor, Naval 1893
+- Scott Robertson (Q1769134, 9 languages): Dundee, Dundee Utd, Hibernian
+- Adem Güven (Q1796908, 9 languages): Mersin Talimyurdu SK
+- Gökhan Güleç (Q1499558, 9 languages): Beşiktaş, Bursaspor, Denizlispor, Kasımpaşa
+- Nassir Maachi (Q1948661, 9 languages): Utrecht
+- Steve Colpaert (Q1885725, 9 languages): Brussels, Zulte Waregem
+- Leandro dos Santos de Jesus (Q2352788, 9 languages): Academica, Beira-Mar
+- Ederson Tormena (Q2195219, 9 languages): Charleroi
+- Şamil Çinaz (Q2217136, 9 languages): Bursaspor, Kayserispor, Orduspor
+- Ramón Cardozo (Q2054779, 9 languages): Moreirense, Vitoria Setubal
+- Kęstutis Ivaškevičius (Q2656866, 9 languages): Heart Of Midlothian
+- Admir Aganović (Q2824652, 9 languages): Dender
+- Danny Grainger (Q2490020, 9 languages): Dundee, Heart Of Midlothian, ST Johnstone, ST Mirren
+- Mohamed Chakouri (Q2552381, 9 languages): Charleroi
+- Zander Diamond (Q2677582, 9 languages): Aberdeen
+- Faouzi Abdelghani (Q2679224, 9 languages): Vitória SC
+- Filip Lukšík (Q2642497, 9 languages): ADO Den Haag
+- Mamadou Ba (Q3284797, 9 languages): Boavista
+- Michel Souza da Silva (Q3072407, 9 languages): Pacos Ferreira, Penafiel, SC Braga
+- Frédéric Brillant (Q2715023, 9 languages): Beerschot, Oostende
+- Serge N'Gal (Q3176593, 9 languages): Academica, União de Leiria
+- Clément Tainmont (Q2980694, 9 languages): Charleroi, KV Mechelen
+- Ghislain Gimbert (Q3104877, 9 languages): Zulte Waregem
+- Mark Howard (Q3294106, 9 languages): Aberdeen, Falkirk, ST Mirren
+- Eduardo Gottardi (Q5340631, 9 languages): Maritimo, Nacional, União de Leiria
+- Darren McGregor (Q5225052, 9 languages): Hibernian, ST Mirren
+- José María Cases (Q5942750, 9 languages): AS Eupen
+- Giles Coke (Q5561622, 9 languages): Motherwell
+- Hugo Marques (Q5934195, 9 languages): Farense
+- Jasmin Trtovac (Q5990082, 9 languages): Erzurumspor FK
+- Marvin Bartley (Q6778289, 9 languages): Hibernian, Livingston
+- Kris Doolan (Q6437160, 9 languages): Partick
+- Scott Brown (Q7436049, 9 languages): Aberdeen
+- Ricardo Martins de Araújo (Q7322717, 9 languages): Göztepe, SC Braga
+- Xavi Molina (Q8043185, 9 languages): AS Eupen
+- Bart Buysse (Q12811279, 9 languages): Cercle Brugge, Club Brugge KV, NEC Nijmegen, Twente, Zulte Waregem
+- Kevin Visser (Q182319, 9 languages): ADO Den Haag
+- Hans Mulder (Q25702, 9 languages): NEC Nijmegen, Waalwijk, Willem II
+- Abdülaziz Solmaz (Q317483, 9 languages): Ankaragücü, Eskişehirspor
+- Kenny Steppe (Q327498, 9 languages): Germinal Beerschot, Heerenveen, SK Beveren, St. Truiden, Zulte Waregem
+- Cengiz Biçer (Q368364, 9 languages): Mersin Talimyurdu SK
+- Arjan van Dijk (Q377698, 9 languages): Excelsior, Waalwijk
+- Alper Akçam (Q438822, 9 languages): Gaziantepspor
+- Donovan Slijngard (Q437101, 9 languages): Ajax, Cambuur, Groningen, Sparta Rotterdam
+- Aydın Karabulut (Q327454, 9 languages): Ankaragücü, Antalyaspor, Beşiktaş, Bursaspor, Elazığspor, Gençlerbirliği S.K., Kardemir Karabukspor, Sivasspor
+- Joachim Mununga (Q533650, 9 languages): Beerschot, Gençlerbirliği S.K., KV Mechelen
+- Korcan Çelikay (Q453951, 9 languages): Ankaragücü, Beşiktaş, Sivasspor
+- André Krul (Q520300, 9 languages): Utrecht
+- Mustafa Yumlu (Q509828, 9 languages): Akhisarspor, Denizlispor, Erzurumspor FK, Eskişehirspor, Trabzonspor
+- Nikola Žižić (Q552827, 9 languages): Antalyaspor
+- Ryan Conroy (Q454155, 9 languages): Dundee
+- Umut Koçin (Q716680, 9 languages): Kayserispor
+- Katuku Tshimanga (Q666496, 9 languages): Beerschot VA, Genk, Lokeren, OH Leuven, Willem II
+- Kevin Brands (Q889305, 9 languages): Cambuur, GO Ahead Eagles, Waalwijk, Willem II
+- Boy Deul (Q895822, 9 languages): Willem II
+- Fouad Idabdelhay (Q979373, 9 languages): NAC Breda, Waalwijk
+- Miloš Lačný (Q979909, 9 languages): Dundee Utd
+- Paul McGowan (Q950729, 9 languages): Celtic, Dundee, Hamilton Academical, ST Mirren
+- Furdjel Narsingh (Q889265, 9 languages): Cambuur, De Graafschap, FC Volendam, PEC Zwolle
+- Chris Humphrey (Q797835, 9 languages): Motherwell
+- Cenk Ahmet Alkılıç (Q1053395, 9 languages): Alanyaspor, Başakşehir, Erzurumspor FK, Kayseri Erciyesspor, Rizespor
+- Leon ter Wielen (Q1030554, 9 languages): Groningen, PEC Zwolle
+- Muhamed Subašić (Q1242777, 9 languages): OH Leuven
+- Eren Güngör (Q1350010, 9 languages): Kayserispor
+- Yaser Yıldız (Q1383556, 9 languages): Galatasaray, Manisaspor
+- Mehmet Sedef (Q1361314, 9 languages): Antalyaspor, Beşiktaş, Gaziantepspor, Gençlerbirliği S.K., Konyaspor
+- Julian Schauerte (Q1582030, 9 languages): AS Eupen
+- Steve Davies (Q1802569, 9 languages): Hamilton Academical
+- Dany N'Guessan (Q2081418, 9 languages): Rangers
+- Yoni Buyens (Q2096265, 9 languages): Genk, KV Mechelen, KVC Westerlo, Lierse, Standard Liege
+- Jackson (Q2012450, 9 languages): ST Johnstone
+- Mozes Adams (Q2567335, 9 languages): KVC Westerlo
+- Mohamed El-Gabbas (Q2359849, 9 languages): Lierse
+- Eduardo Pacheco (Q2396111, 9 languages): Gaziantepspor
+- Quentin Jakoba (Q2409783, 9 languages): Willem II
+- Samuel Scheimann (Q2056671, 9 languages): Excelsior, VVV Venlo
+- Uroš Delić (Q2663587, 9 languages): Beerschot
+- Nuno Miguel Prata Coelho (Q3346424, 9 languages): Academica, Arouca, Beira-Mar, Belenenses
+- Mijuško Bojović (Q2964021, 9 languages): Charleroi, SK Beveren
+- Mustapha Dumbuya (Q3328930, 9 languages): Partick
+- Vítor Gomes (Q3564484, 9 languages): Aves, Balıkesirspor, Belenenses, Moreirense, Rio Ave
+- Caleb Patterson-Sewell (Q3650594, 9 languages): GIL Vicente, Vitoria Setubal
+- Dalibor Volaš (Q3701055, 9 languages): Sparta Rotterdam
+- Jason Thomson (Q3807440, 9 languages): Dunfermline, Heart Of Midlothian
+- Bruno Grassi (Q4979238, 9 languages): Maritimo
+- Cristián Suárez (Q5186428, 9 languages): Olhanense
+- Edder Farías (Q5817548, 9 languages): U. Madeira
+- Jander Ribeiro Santana (Q6150945, 9 languages): GIL Vicente, Moreirense, Olhanense
+- Kyle Letheren (Q6451266, 9 languages): Dundee, Kilmarnock
+- Jovan Kostovski (Q6296661, 9 languages): OH Leuven
+- Mahmut Özen (Q6258358, 9 languages): Kayseri Erciyesspor
+- Mustafa Durak (Q6943432, 9 languages): Gaziantepspor
+- Yazalde Gomes Pinto (Q8050569, 9 languages): Beira-Mar, Belenenses, GIL Vicente, Rio Ave, SC Braga
+- Carlos Silveira da Graça (Q10555185, 9 languages): Belenenses
+- Pedro Tiba (Q16232468, 9 languages): Chaves, GIL Vicente, SC Braga, Vitoria Setubal
+- Berkan Emir (Q15787808, 9 languages): Alanyaspor, Balıkesirspor, Göztepe, Kayserispor
+- Christophe Diedhiou (Q18043745, 9 languages): Royal Excel Mouscron
+- Jasmin Šćuk (Q39323, 9 languages): Erzurumspor FK
+- Mikhail Rosheuvel (Q151323, 9 languages): AZ Alkmaar, Cambuur, Heracles, NAC Breda, Roda
+- Furkan Özçal (Q327889, 9 languages): Ankaraspor, Galatasaray, Kardemir Karabukspor, Kayserispor
+- Danny Galbraith (Q286947, 9 languages): Hibernian
+- Ömer Kulga (Q297487, 9 languages): Orduspor
+- David Abdul (Q465112, 9 languages): Sparta Rotterdam
+- Carlos Wilson Cachicote Rocha (Q735992, 9 languages): Belenenses, Cercle Brugge
+- Barış Başdaş (Q809709, 9 languages): Alanyaspor, Kardemir Karabukspor, Kasımpaşa, Yeni Malatyaspor
+- Gaby Jallo (Q889174, 9 languages): Heracles, Twente, Willem II
+- Barış Memiş (Q736511, 9 languages): Adanaspor, Kayseri Erciyesspor, Trabzonspor
+- Ertuğrul Taşkıran (Q947940, 9 languages): Alanyaspor, Erzurumspor FK, Fenerbahçe, Kasımpaşa, Kayserispor, Konyaspor, Samsunspor, Sivasspor
+- Eren Tozlu (Q1349998, 9 languages): Erzurumspor FK, Mersin Talimyurdu SK, Yeni Malatyaspor
+- Christophe Diandy (Q963545, 9 languages): Anderlecht, Charleroi, Mons, OH Leuven
+- Serkan Kurtuluş (Q1388875, 9 languages): Bursaspor, Erzurumspor FK, Galatasaray, Gençlerbirliği S.K.
+- Musa Nizam (Q1953977, 9 languages): Akhisarspor, Antalyaspor, Gaziantepspor, Trabzonspor
+- Nihat Şahin (Q1671606, 9 languages): Gençlerbirliği S.K., Mersin Talimyurdu SK, Sivasspor
+- Amadaiya Rennie (Q1988880, 9 languages): Antalyaspor
+- Kristof D'haene (Q1930437, 9 languages): Cercle Brugge, Club Brugge KV, Kortrijk
+- Mustafa Akbaş (Q1955508, 9 languages): Gençlerbirliği S.K., Kayserispor, Trabzonspor, Yeni Malatyaspor
+- Louis Angelo Peña (Q2459257, 9 languages): Portimonense, SC Braga
+- Dugary Ndabashinze (Q2193395, 9 languages): Genk, SK Beveren
+- Aleksandar Miljković (Q2474475, 9 languages): SC Braga
+- Federico Falcone (Q2887431, 9 languages): Aves, Boavista
+- Masis Voskanyan (Q2817360, 9 languages): Club Brugge KV
+- Hilaire Momi (Q3135533, 9 languages): St. Truiden
+- Ilias Haddad (Q3480009, 9 languages): Dordrecht, ST Mirren
+- Hansell Arauz (Q3783240, 9 languages): Kayseri Erciyesspor
+- João Carlos Reis Graça (Q3539050, 9 languages): Beira-Mar, Estoril, Kortrijk, SC Braga, Sporting CP, Tondela, U. Madeira
+- Ibrahima Seck (Q3791598, 9 languages): Genk, SK Beveren, Zulte Waregem
+- Renan Oliveira (Q3932556, 9 languages): Vitória SC
+- Rodrigo Dantas (Q3940031, 9 languages): Belenenses
+- Lionn (Q3833193, 9 languages): Chaves, Famalicao, Olhanense, Rio Ave, Vitória SC
+- Alex dos Santos Gonçalves (Q4718057, 9 languages): Moreirense
+- Jordy Deckers (Q5096975, 9 languages): AZ Alkmaar, Excelsior
+- Ash Taylor (Q4804475, 9 languages): Aberdeen, Kilmarnock
+- Danny Post (Q5713261, 9 languages): Almere City FC, Groningen, VVV Venlo
+- Elliot Parish (Q5365544, 9 languages): Dundee, ST Johnstone
+- Eliandro (Q5360411, 9 languages): Nacional
+- Arturo Juan Pérez-Reverte (Q5707297, 9 languages): Dundee
+- Guilherme Sitya (Q5615981, 9 languages): Konyaspor
+- Oğuz Ceylan (Q6074199, 9 languages): Ankaragücü, Beşiktaş, Gaziantep FK
+- Lebogang Manyama (Q6511380, 9 languages): Konyaspor
+- Marco André Matias (Q6757409, 9 languages): Belenenses, Farense, Nacional, Vitória SC
+- Mateusz Zachara (Q6786701, 9 languages): Tondela
+- Pierre Kanstrup (Q7192293, 9 languages): Erzurumspor FK
+- James Collins (Q10490126, 9 languages): Hibernian
+- Kerim Avcı (Q15712800, 9 languages): Kayseri Erciyesspor, Sivasspor
+- Francis Koné (Q15917626, 9 languages): Olhanense
+- Greg Stewart (Q16233597, 9 languages): Aberdeen, Dundee, Kilmarnock, Rangers
+- Birol Parlak (Q15788761, 9 languages): Alanyaspor, Eskişehirspor, Kayserispor
+- Mauro Sousa (Q16233589, 9 languages): GIL Vicente, SC Braga
+- Müfide Çelik (Q15867372, 9 languages): Akhisarspor, Balıkesirspor, Galatasaray, Gaziantep FK, Kayserispor
+- Marcelo dos Santos Ferreira (Q16934974, 9 languages): Moreirense, Pacos Ferreira, Rio Ave, Sporting CP
+- Kuca Miranda (Q17466350, 9 languages): Arouca, Belenenses, Boavista, Estoril, Feirense, Kardemir Karabukspor, Rio Ave
+- Xavier Mercier (Q21285375, 9 languages): Cercle Brugge, Kortrijk, OH Leuven, RWDM
+- Vaso Vasic (Q20605938, 9 languages): Royal Excel Mouscron
+- Raul Michel Melo da Silva (Q18708095, 9 languages): Estoril, Farense, Maritimo, SC Braga
+- Allyson Aires dos Santos (Q20726290, 9 languages): Ümraniyespor
+- Edgar Jesus Pereira Oliveira Teixeira (Q24632698, 9 languages): Benfica
+- Zeki Yıldırım (Q187285, 9 languages): Altay, Antalyaspor, Fatih Karagümrük
+- Sandro Lima (Q29045281, 9 languages): Alverca, GIL Vicente, Gençlerbirliği S.K., Rio Ave
+- Abdulkadir Özdemir (Q317511, 9 languages): Akhisarspor, Trabzonspor
+- Bob Schepers (Q454622, 9 languages): Cambuur, Utrecht
+- Ninos Gouriye (Q93805, 9 languages): ADO Den Haag, Excelsior, Heracles, Twente
+- Doke Schmidt (Q327489, 9 languages): Cambuur, GO Ahead Eagles, Heerenveen
+- Erkan Kaş (Q645473, 9 languages): Beşiktaş, Kardemir Karabukspor, Kayserispor, Sivasspor, Yeni Malatyaspor
+- Jens Naessens (Q500519, 9 languages): KV Mechelen, Zulte Waregem
+- Alessandro Riedle (Q562531, 9 languages): Akhisarspor
+- André Geraldes (Q518780, 9 languages): Başakşehir, Belenenses, Casa Pia, Sporting CP, Vitoria Setubal
+- Cenk Güvenç (Q764149, 9 languages): Gaziantepspor, Rizespor
+- Kamil Ahmet Çörekçi (Q550712, 9 languages): Bucaspor, Eskişehirspor, Hatayspor, Kasımpaşa, Kayserispor, Trabzonspor
+- Michael Doughty (Q1122474, 9 languages): ST Johnstone
+- Niek Vossebelt (Q889321, 9 languages): Willem II
+- Nils Röseler (Q820795, 9 languages): Twente, VVV Venlo
+- Geoffry Hairemans (Q2056302, 9 languages): Antwerp, De Graafschap, KV Mechelen, Lierse
+- Peter van Ooijen (Q2064337, 9 languages): GO Ahead Eagles, Heracles, PSV Eindhoven, VVV Venlo
+- Andrej Mrkela (Q2359336, 9 languages): Eskişehirspor
+- Bruno Godeau (Q2084385, 9 languages): Gent, KVC Westerlo, Oostende, Royal Excel Mouscron, SK Beveren, St. Truiden, Zulte Waregem
+- Édson Rivera (Q2062711, 9 languages): SC Braga
+- Robert McHugh (Q2078856, 9 languages): Motherwell
+- Gale Agbossoumonde (Q1491788, 9 languages): SC Braga
+- Selim Ay (Q1518824, 9 languages): Konyaspor, Rizespor
+- Alim Öztürk (Q2682403, 9 languages): Heart Of Midlothian, Samsunspor
+- Tonia Tisdell (Q2441976, 9 languages): Ankaragücü, Ankaraspor, Mersin Talimyurdu SK
+- Aldin Čajić (Q2640483, 9 languages): İstanbulspor
+- Scott Robinson (Q2563944, 9 languages): Heart Of Midlothian, Kilmarnock, Livingston
+- Steven Saunders (Q2563521, 9 languages): Livingston, Motherwell, Ross County
+- Mawouna Amevor (Q2621713, 9 languages): FC Volendam, GO Ahead Eagles
+- Michael Ngoo (Q3809303, 9 languages): Heart Of Midlothian, Kilmarnock
+- Agustín Vuletich (Q3606944, 9 languages): Arouca
+- Dimitrios Kolovetsios (Q3707762, 9 languages): Kayserispor
+- Luccas Claro (Q3178438, 9 languages): Eyüpspor, Gençlerbirliği S.K.
+- Ted van de Pavert (Q3982521, 9 languages): De Graafschap, PEC Zwolle
+- Daniel Łukasik (Q5219193, 9 languages): Ankaragücü
+- Andy Halliday (Q4760757, 9 languages): Heart Of Midlothian, Motherwell, Rangers
+- Alhassane Keita (Q4724469, 9 languages): Belenenses, Lierse, Maritimo
+- Angus MacDonald (Q4764159, 9 languages): Aberdeen
+- Anthony O'Connor (Q4773208, 9 languages): Aberdeen
+- Henri Eninful (Q5715452, 9 languages): Standard Liege
+- Leandro Barrera (Q5972194, 9 languages): Maritimo
+- Jordan Faucher (Q6276517, 9 languages): SK Beveren
+- Leke James (Q6520579, 9 languages): Sivasspor
+- Jake Carroll (Q6124603, 9 languages): Motherwell, Partick
+- Paul Keita (Q7151724, 9 languages): SK Beveren
+- Rafael Lopes (Q7282192, 9 languages): Academica, Boavista, Chaves, Moreirense, Vitoria Setubal
+- Marko Obradović (Q6771215, 9 languages): AS Eupen
+- Paulinho (Q7155313, 9 languages): Chaves, GIL Vicente, Maritimo, Moreirense, SC Braga, U. Madeira
+- Tom Boere (Q7815002, 9 languages): Cambuur, Gent, Twente
+- Tómané (Q7862292, 9 languages): AVS, Arouca, Farense, Tondela, Vitória SC
+- Uroš Vitas (Q7901088, 9 languages): Gent, KV Mechelen
+- David Boysen (Q12307805, 9 languages): Roda
+- Stallone Limbombe (Q14380171, 9 languages): Antwerp, Gent
+- Julen Etxabeguren (Q12261111, 9 languages): Dundee
+- Filip Marković (Q16234786, 9 languages): Royal Excel Mouscron
+- Lewis Enoh (Q16234745, 9 languages): Lokeren
+- Kyle Vassell (Q16235121, 9 languages): Kilmarnock
+- César Henrique Martins (Q17305765, 9 languages): Benfica, Farense, Nacional, Santa Clara, Vitoria Setubal
+- Christian Doidge (Q18125528, 9 languages): Hibernian, Kilmarnock
+- Anderson Correia (Q17612209, 9 languages): Boavista
+- Pedrão (Q18275705, 9 languages): Vitória SC
+- Billal Sebaihi (Q20716740, 9 languages): Estoril
+- Fabien Antunes (Q20972383, 9 languages): Oostende, St. Truiden
+- Kévin Hoggas (Q23800029, 9 languages): Cercle Brugge
+- Mamadou Fall (Q27514535, 9 languages): AS Eupen, Charleroi, Kasımpaşa
+- Cyril Mandouki (Q41501190, 9 languages): Gaziantep FK
+- Osman Çelik (Q27186771, 9 languages): Antalyaspor, Erzurumspor FK, Kardemir Karabukspor, Samsunspor
+- Jorge Félix (Q55759962, 9 languages): Sivasspor
+- Carnejy Antoine (Q107122118, 9 languages): Casa Pia
+- Cumali Bişi (Q551614, 9 languages): Beşiktaş, Rizespor
+- Marcel Ritzmaier (Q673882, 9 languages): Cambuur, GO Ahead Eagles, NEC Nijmegen, PSV Eindhoven
+- Aytaç Kara (Q793318, 9 languages): Bursaspor, Eskişehirspor, Galatasaray, Göztepe, Kasımpaşa, Trabzonspor, Yeni Malatyaspor
+- Eray Ataseven (Q1348172, 9 languages): Akhisarspor, Balıkesirspor, Manisaspor
+- Iván Bulos (Q392727, 9 languages): Boavista
+- Mirco Born (Q617508, 9 languages): Twente
+- Jurgen Mattheij (Q2523081, 9 languages): Excelsior, Sparta Rotterdam
+- Rob Schoofs (Q2335382, 9 languages): Gent, KV Mechelen, St. Truiden, Union St. Gilloise
+- Erdoğan Yeşilyurt (Q1349418, 9 languages): Antalyaspor, Sivasspor
+- Marko Pavlovski (Q3849636, 9 languages): Royal Excel Mouscron
+- Mansur (Q3386617, 9 languages): Estrela, Santa Clara
+- Igor de Carvalho Julião (Q4181600, 9 languages): Maritimo, Vizela
+- Brahim Darri (Q4955454, 9 languages): Erzurumspor FK, Fatih Karagümrük, Heracles, Vitesse
+- Junior Ponce (Q5956401, 9 languages): Vitoria Setubal
+- Fábio Martins (Q5511355, 9 languages): Chaves, Famalicao, Pacos Ferreira, SC Braga
+- Carl McHugh (Q5040538, 9 languages): Motherwell
+- Frederico Venâncio (Q5499238, 9 languages): Santa Clara, Vitoria Setubal, Vitória SC
+- Jason Holt (Q6162724, 9 languages): Heart Of Midlothian, Livingston, Rangers, ST Johnstone
+- Jayden Stockley (Q6167748, 9 languages): Aberdeen
+- Michael Devlin (Q6829838, 9 languages): Aberdeen, Hamilton Academical, Hibernian, Livingston
+- Sadık Çiftpınar (Q6059279, 9 languages): Fenerbahçe, Kasımpaşa, Yeni Malatyaspor
+- Jack Baldwin (Q6111125, 9 languages): Ross County
+- Joe Newell (Q6211533, 9 languages): Hibernian
+- Tayfur Bingöl (Q7689786, 9 languages): Alanyaspor, Beşiktaş, Eyüpspor, Gençlerbirliği S.K., Göztepe, Kocaelispor
+- Víctor Hugo García (Q7944642, 9 languages): FC Porto, Nacional, Vitória SC
+- Nicolas Ansell (Q7029493, 9 languages): Tondela
+- Peter Leeuwenburgh (Q14900436, 9 languages): Groningen
+- Konstantin Bazelyuk (Q14915764, 9 languages): Estoril
+- Salomon Nirisarike (Q13606534, 9 languages): St. Truiden
+- Erol Erdal Alkan (Q15651896, 9 languages): Elazığspor
+- Aleksandar Bjelica (Q15869715, 9 languages): ADO Den Haag, KV Mechelen, Oostende, PEC Zwolle, Utrecht
+- Fahd Aktaou (Q15875136, 9 languages): Heracles
+- Paulo Henrique Soares dos Santos (Q15831138, 9 languages): FC Porto, Portimonense
+- Nikos Ioannidis (Q14566963, 9 languages): Maritimo, PEC Zwolle
+- Christopher Dilo (Q16236092, 9 languages): ST Mirren
+- Diogo Alexis Rodrigues Coelho (Q16235294, 9 languages): Nacional
+- Formose Mendy (Q16235633, 9 languages): Zulte Waregem
+- Desley Ubbink (Q16801645, 9 languages): Waalwijk
+- Alphonse Kodjo Kassé (Q16442069, 9 languages): Feirense
+- Eduardo Antônio Machado Teixeira (Q17318992, 9 languages): Estoril, SC Braga
+- Rakish Bingham (Q16727520, 9 languages): Hamilton Academical
+- Casper Højer Nielsen (Q17341747, 9 languages): Rizespor
+- Alperen Uysal (Q17432101, 9 languages): Antalyaspor, Gaziantepspor, Rizespor
+- Carlos Manuel Santos Fortes (Q17612276, 9 languages): SC Braga
+- Michael Duffy (Q18217681, 9 languages): Dundee
+- Bruno Ramires (Q18719271, 9 languages): Belenenses, Moreirense
+- Kubilay Sönmez (Q18410537, 9 languages): Göztepe, Kayserispor
+- Bernardo Lopes (Q18066905, 9 languages): Maritimo
+- Tarkan Serbest (Q19971457, 9 languages): Kasımpaşa, Kocaelispor
+- Rúben Lameiras (Q19968716, 9 languages): Casa Pia, Chaves, Famalicao, Vitória SC
+- Ahmet Oğuz (Q19293039, 9 languages): Gençlerbirliği S.K., Kasımpaşa, Kocaelispor, Konyaspor, Sivasspor
+- Fausto Grillo (Q19847228, 9 languages): Göztepe
+- Rodrigo Abascal (Q20170904, 9 languages): Boavista, Vitória SC
+- Julian von Haacke (Q20752649, 9 languages): NEC Nijmegen
+- Charles Marcelo da Silva (Q21012406, 9 languages): Maritimo, Vitória SC, Vizela
+- Martin Regáli (Q20745226, 9 languages): Kortrijk
+- Seifedin Chabbi (Q21523344, 9 languages): ST Mirren
+- Gustavo Sauer (Q23994916, 9 languages): Boavista, Rizespor
+- Joyce Lomalisa (Q24053978, 9 languages): Royal Excel Mouscron
+- Zvonimir Kožulj (Q24579266, 9 languages): Gaziantep FK
+- Vinicius Silvestre da Costa (Q26256234, 9 languages): Portimonense
+- Bruno Lamas (Q29025362, 9 languages): Santa Clara
+- Jordan Smith (Q28748042, 9 languages): Hibernian
+- Richard Candido Coelho (Q41510959, 9 languages): Alanyaspor
+- Welinton Júnior (Q50226082, 9 languages): Aves, Portimonense
+- Tevi Steve Lawson (Q39091345, 9 languages): Livingston
+- Kahraman Demirtaş (Q50398601, 9 languages): Amed, Göztepe, Konyaspor
+- Ravy Tsouka (Q71982865, 9 languages): Zulte Waregem
+- Gökhan Akkan (Q1559253, 9 languages): Ankaragücü, Bodrum FK, Gençlerbirliği S.K., Rizespor
+- Dominik Mašek (Q532231, 9 languages): Cambuur
+- Oswal Álvarez (Q2276240, 9 languages): Anderlecht
+- Doğan Erdoğan (Q6076272, 9 languages): Fortuna Sittard, Gaziantep FK, Göztepe, Rizespor, Trabzonspor
+- Raphael Guzzo (Q10551729, 9 languages): Chaves, Maritimo, Tondela, Vizela
+- Cammy Smith (Q10535519, 9 languages): Aberdeen, Dundee Utd, ST Mirren
+- Peet Bijen (Q14854091, 9 languages): ADO Den Haag, Twente
+- João Aniceto Grandela Nunes (Q6298012, 9 languages): Casa Pia
+- Andy Kawaya (Q15870018, 9 languages): Anderlecht, KV Mechelen, Willem II
+- Maxime Dominguez (Q16021107, 9 languages): GIL Vicente, Maritimo
+- Gboly Ariyibi (Q16150344, 9 languages): Ankaragücü, Boavista, Motherwell
+- Dele Alampasu (Q15830727, 9 languages): Feirense
+- Damil Dankerlui (Q15874202, 9 languages): Almere City FC, Groningen, Willem II
+- Jonathan Rubio (Q15993894, 9 languages): Tondela
+- Denilson Pereira Júnior (Q15830963, 9 languages): Famalicao, Pacos Ferreira, Tondela
+- Eoghan O'Connell (Q15987171, 9 languages): Celtic
+- Vito van Crooy (Q15964814, 9 languages): NEC Nijmegen, PEC Zwolle, Sparta Rotterdam, VVV Venlo, Willem II
+- Cameron McGeehan (Q16844814, 9 languages): Oostende
+- Mathieu Maertens (Q16774261, 9 languages): Cambuur, Cercle Brugge, OH Leuven
+- Liam Lindsay (Q16236863, 9 languages): Partick
+- Ramzi Safouri (Q16236997, 9 languages): Antalyaspor
+- Frankie Kent (Q16845088, 9 languages): Heart Of Midlothian
+- Rochinha (Q17523818, 9 languages): Boavista, Casa Pia, Famalicao, Kasımpaşa, Sporting CP, Standard Liege, Vitória SC
+- Romário Baldé (Q17560726, 9 languages): GIL Vicente, Tondela
+- Sunday Abalo (Q17612031, 9 languages): Rio Ave
+- Estrela (Q17612542, 9 languages): Aves
+- Valeriy Luchkevych (Q18011040, 9 languages): Standard Liege
+- Scott Fraser (Q17198147, 9 languages): Dundee, Dundee Utd, Heart Of Midlothian
+- Fanos Katelaris (Q17386156, 9 languages): Oostende
+- Luka Zarandia (Q17300032, 9 languages): Zulte Waregem
+- Bruno Jacinto da Silva (Q18707866, 9 languages): Sporting CP
+- Blair Spittal (Q18128293, 9 languages): Dundee Utd, Heart Of Midlothian, Motherwell, Partick, Ross County
+- Pedro Nuno (Q18062375, 9 languages): Academica, Belenenses, Moreirense, Tondela
+- Wessel Dammers (Q18621013, 9 languages): Cambuur, Feyenoord, Fortuna Sittard, Groningen, Willem II
+- Brad Halliday (Q18670232, 9 languages): Dundee
+- Matheus da Cunha Gomes (Q19958173, 9 languages): Boavista, Estoril
+- Patrick Joosten (Q18922990, 9 languages): Cambuur, Groningen, Sparta Rotterdam, Utrecht, VVV Venlo, Willem II
+- Will Boyle (Q19560133, 9 languages): Kilmarnock
+- Cristian Marcelo González (Q20015287, 9 languages): Santa Clara
+- Denis Pineda (Q20676424, 9 languages): Santa Clara
+- Urho Nissilä (Q20249517, 9 languages): Zulte Waregem
+- Alexis De Sart (Q20972385, 9 languages): Antwerp, OH Leuven, RWDM, St. Truiden, Standard Liege
+- João Pedro Araújo Correia (Q20974177, 9 languages): Chaves, Vitória SC
+- Louis Nganioni (Q20727747, 9 languages): Utrecht
+- Viv Solomon-Otabor (Q20872300, 9 languages): ST Johnstone
+- Driess Saddiki (Q21152564, 9 languages): Kasımpaşa, Willem II
+- Richard Neudecker (Q21309171, 9 languages): VVV Venlo
+- Jordy Bruijn (Q21479699, 9 languages): Heerenveen, Heracles, NEC Nijmegen
+- Lionel Enguene (Q20994052, 9 languages): Antalyaspor
+- Mamadou Thiam (Q21055272, 9 languages): Oostende
+- Fiorin Durmishaj (Q21475091, 9 languages): SK Beveren
+- Jean-Pierre Rhyner (Q20994283, 9 languages): Emmen
+- Sean Clare (Q23770341, 9 languages): Heart Of Midlothian
+- Ryan Fulton (Q22280163, 9 languages): Hamilton Academical, Heart Of Midlothian
+- Jannik Pohl (Q22956346, 9 languages): Groningen
+- Craig Halkett (Q23007748, 9 languages): Heart Of Midlothian, Livingston
+- Fahad Al-Abdulrahman (Q26209575, 9 languages): AS Eupen
+- Sylla Sow (Q26221120, 9 languages): GO Ahead Eagles, NEC Nijmegen, Utrecht, Waalwijk
+- Rui Pedro Silva Costa (Q26405019, 9 languages): Farense, Portimonense, Santa Clara
+- Nemanja Ćalasan (Q26251485, 9 languages): Chaves
+- Reuven Niemeijer (Q28038573, 9 languages): Emmen, Heracles, Waalwijk
+- Aristote Nkaka (Q28839894, 9 languages): Oostende, Royal Excel Mouscron
+- Jamie McGrath (Q27915140, 9 languages): Aberdeen, Dundee Utd, Hibernian, ST Mirren
+- Guilherme (Q28113132, 9 languages): Belenenses
+- Guilherme Schettine (Q27979006, 9 languages): Moreirense, SC Braga, Santa Clara, Vizela
+- Raphael Sallinger (Q29982276, 9 languages): Hibernian
+- Stefan Knežević (Q30015473, 9 languages): Charleroi
+- Junior Pius (Q29343872, 9 languages): Antwerp, Chaves, St. Truiden, Tondela
+- Adrián Sporle (Q29386700, 9 languages): Dundee Utd
+- Vítor Tormena (Q46835821, 9 languages): Portimonense, SC Braga
+- Aaron McEneff (Q53567638, 9 languages): Heart Of Midlothian
+- Juninho Brandão (Q55081576, 9 languages): Rio Ave
+- Sean McLoughlin (Q57210827, 9 languages): ST Mirren
+- Adrián Lapeña (Q66441316, 9 languages): AS Eupen
+- Marvin Ekpiteta (Q66104782, 9 languages): Hibernian
+- Arno Verschueren (Q17496664, 9 languages): KVC Westerlo, NAC Breda, SK Beveren, Sparta Rotterdam, Twente
+- Rui Pedro Silva Sousa (Q19518210, 9 languages): Boavista, FC Porto, Hatayspor
+- Paolino Bertaccini (Q18907541, 9 languages): Genk
+- Ilmari Niskanen (Q20736619, 9 languages): Dundee Utd
+- Hélder José Castro Ferreira (Q21621291, 9 languages): Pacos Ferreira, Vitória SC
+- Dennis van der Heijden (Q22807266, 9 languages): ADO Den Haag
+- Thijmen Nijhuis (Q26232778, 9 languages): Utrecht
+- Emmanuel Sowah Adjei (Q26463636, 9 languages): AS Eupen, Anderlecht
+- Denis Granečný (Q26209565, 9 languages): Emmen
+- Rui Pires (Q26251767, 9 languages): Pacos Ferreira
+- Matheus Leonardo Sales Cardoso (Q27662767, 9 languages): Santa Clara
+- Abdoulaye Sissako (Q27663800, 9 languages): Kortrijk, St. Truiden, Zulte Waregem
+- Ilias Alhaft (Q27649620, 9 languages): Sparta Rotterdam
+- Alexander Schmidt (Q27870145, 9 languages): Vizela
+- Keziah Veendorp (Q27671241, 9 languages): Emmen, Groningen
+- Lazaros Lamprou (Q26924464, 9 languages): Excelsior, Fortuna Sittard, Twente
+- Ivan Zlobin (Q27927825, 9 languages): Benfica, Famalicao
+- Luis Segovia (Q29002247, 9 languages): RWDM
+- Alexandros Katranis (Q28924995, 9 languages): Hatayspor, Royal Excel Mouscron
+- João Othavio Basso (Q29052480, 9 languages): Arouca, Estoril
+- Kyle Magennis (Q29530410, 9 languages): Hibernian, Kilmarnock, ST Mirren
+- Casper de Norre (Q35130151, 9 languages): Genk, OH Leuven, St. Truiden
+- Orestis Kiomourtzoglou (Q36153798, 9 languages): Heart Of Midlothian, Heracles
+- Isaac Buckley-Ricketts (Q36337975, 9 languages): Twente
+- Jonas Arweiler (Q30585232, 9 languages): ADO Den Haag, Utrecht
+- Abou Ba (Q41789604, 9 languages): Seraing United
+- Ignacio De Arruabarrena (Q37350829, 9 languages): Arouca
+- Marko Ilić (Q39078823, 9 languages): Kortrijk
+- Mike Hauptmeijer (Q42434568, 9 languages): PEC Zwolle
+- Sam Stubbs (Q37771322, 9 languages): ADO Den Haag, Hamilton Academical
+- Jeredy Hilterman (Q40854285, 9 languages): Utrecht
+- Thijmen Goppel (Q48223916, 9 languages): ADO Den Haag
+- Mons Bassouamina (Q56065094, 9 languages): Maritimo
+- Hayden Coulson (Q55759511, 9 languages): Aberdeen, ST Mirren
+- Yago César (Q56280687, 9 languages): Pacos Ferreira
+- Radinio Balker (Q60055629, 9 languages): Groningen
+- Raul Opruț (Q56761331, 9 languages): Kortrijk
+- Adrián Szőke (Q65922690, 9 languages): Heracles
+- Tarık Çetin (Q64825285, 9 languages): Fenerbahçe, Rizespor
+- George Cox (Q60736700, 9 languages): FC Volendam, Fortuna Sittard
+- Maxime Awoudja (Q65950040, 9 languages): Excelsior
+- Danny McNamara (Q66108513, 9 languages): ST Johnstone
+- Darlan Mendes (Q66563856, 9 languages): Santa Clara
+- Ethan Santos (Q84725579, 9 languages): Rio Ave
+- Anderson Silva (Q66685948, 9 languages): Alanyaspor, Famalicao, Vitória SC
+- Erdon Daci (Q66728184, 9 languages): KVC Westerlo, Konyaspor
+- Bogdan Milovanov (Q82094804, 9 languages): Arouca
+- Júlio Romão (Q99925284, 9 languages): Santa Clara
+- Lucas Ribeiro Costa (Q97941158, 9 languages): Charleroi
+- Matheus Silva (Q100552599, 9 languages): Moreirense
+- Bouly Sambou (Q116031831, 9 languages): Konyaspor
+- Francesco Antonucci (Q28716762, 9 languages): FC Volendam, Feyenoord
+- Afeez Aremu (Q28870644, 9 languages): Aberdeen
+- Filipe Miguel Barros Soares (Q28975895, 9 languages): Famalicao, Farense, Moreirense, Nacional
+- Louis Verstraete (Q28053798, 9 languages): Antwerp, Gent, Oostende, SK Beveren
+- Toby Sibbick (Q29479762, 9 languages): Heart Of Midlothian
+- Delano Ladan (Q36068249, 9 languages): ADO Den Haag
+- Alan Souza (Q42685672, 9 languages): Moreirense, Vitória SC
+- Armin Đerlek (Q49560160, 9 languages): Sivasspor
+- Jelle Duin (Q47086365, 9 languages): AZ Alkmaar
+- Jan Gorenc (Q47088742, 9 languages): AS Eupen
+- James Scott (Q54887730, 9 languages): Hibernian, Motherwell, ST Mirren
+- Burak Kapacak (Q53870847, 9 languages): Bursaspor, Fatih Karagümrük, Fenerbahçe, Kayserispor, Sivasspor
+- Jasper ter Heide (Q56185318, 9 languages): Cambuur
+- Fabian de Keijzer (Q59534491, 9 languages): Heracles, Utrecht
+- Kasper Lunding (Q57409167, 9 languages): Heracles
+- Amar Ćatić (Q56255798, 9 languages): ADO Den Haag, PSV Eindhoven
+- Darko Nejašmić (Q59656161, 9 languages): NEC Nijmegen
+- Murat Akpınar (Q60050644, 9 languages): Giresunspor, Trabzonspor
+- Richonell Margaret (Q60677520, 9 languages): GO Ahead Eagles, Vitesse, Waalwijk
+- Rodrigo Conceição (Q60676458, 9 languages): FC Porto, Moreirense, Tondela
+- Sieben Dewaele (Q61960414, 9 languages): Anderlecht, Heerenveen, Oostende, SK Beveren
+- Mads Kikkenborg (Q62060108, 9 languages): Anderlecht
+- Simon Graves (Q61062388, 9 languages): PEC Zwolle
+- Alois Oroz (Q61818092, 9 languages): Vitesse
+- Zié Ouattara (Q63243660, 9 languages): Portimonense, Vitória SC
+- Kees de Boer (Q66707693, 9 languages): ADO Den Haag
+- Tyreek Magee (Q64682414, 9 languages): AS Eupen
+- Mohamed Amissi (Q64617347, 9 languages): Heracles
+- Søren Tengstedt (Q66394462, 9 languages): GO Ahead Eagles
+- Oscar Pettersson (Q66606352, 9 languages): GO Ahead Eagles
+- Mert Yılmaz (Q74208253, 9 languages): Antalyaspor, Ümraniyespor
+- Davy van den Berg (Q72301837, 9 languages): PEC Zwolle, Utrecht
+- Alexandros Kyziridis (Q88223124, 9 languages): Heart Of Midlothian, Çorum FK
+- Shawn Adewoye (Q67228473, 9 languages): Fortuna Sittard, Lommel United, Waalwijk
+- Marc Olivier Doue (Q66754656, 9 languages): PEC Zwolle
+- Brian Plat (Q71101738, 9 languages): Beerschot VA, FC Volendam
+- Jesse Bosch (Q84167286, 9 languages): Twente, Willem II
+- Richard Odada (Q96249888, 9 languages): Dundee Utd
+- Pape Habib Guèye (Q84169011, 9 languages): Aberdeen, Kasımpaşa, Kortrijk
+- Nathangelo Markelo (Q95191648, 9 languages): Excelsior, Fortuna Sittard, Twente
+- Víctor Griffith (Q100271499, 9 languages): ST Johnstone
+- Bernardo Vital (Q105947957, 9 languages): Estoril
+- Abdelkahar Kadri (Q108062088, 9 languages): Gent, Kortrijk
+- Niklas Vesterlund (Q106315270, 9 languages): Utrecht
+- Hiiro Komori (Q114755667, 9 languages): St. Truiden
+- Harry Cochrane (Q42300511, 9 languages): Heart Of Midlothian
+- Danilo Al-Saed (Q117570564, 9 languages): Heerenveen
+- Muhammed Emin Sarıkaya (Q53870846, 9 languages): Başakşehir, Bursaspor, Yeni Malatyaspor
+- Muhammed Gümüşkaya (Q60050584, 9 languages): Fenerbahçe, Gaziantep FK, Giresunspor, KVC Westerlo, Samsunspor
+- Ján Bernát (Q61951520, 9 languages): KVC Westerlo
+- Kion Etete (Q58304170, 9 languages): ST Mirren
+- Úmaro Embaló (Q60339241, 9 languages): Fortuna Sittard, Rio Ave, Vitória SC
+- Mateusz Żukowski (Q47088413, 9 languages): Rangers
+- Francisco Meixedo (Q66818558, 9 languages): FC Porto
+- Cezary Miszta (Q65159287, 9 languages): Rio Ave
+- Mattie Pollock (Q66667232, 9 languages): Aberdeen
+- Ousseynou Niang (Q64031832, 9 languages): Union St. Gilloise, Zulte Waregem
+- Franco Tongya (Q73789862, 9 languages): Gençlerbirliği S.K.
+- Kélian Nsona (Q77914122, 9 languages): Casa Pia
+- Romano Postema (Q67023240, 9 languages): Groningen
+- Gustavo Garcia (Q81826968, 9 languages): Famalicao, Nacional
+- Jakub Kałuziński (Q96575708, 9 languages): Antalyaspor, Başakşehir
+- Can Keleş (Q96207443, 9 languages): Beşiktaş, Fatih Karagümrük, Kasımpaşa, Kocaelispor
+- Juan (Q84837520, 9 languages): Göztepe
+- Luan Patrick (Q85713545, 9 languages): Estrela
+- Samuel Ballet (Q87137355, 9 languages): Amed, Antalyaspor
+- Daan Huisman (Q99592438, 9 languages): Vitesse
+- Nikolas Polster (Q98090130, 9 languages): NEC Nijmegen
+- Cristian Devenish (Q101368565, 9 languages): AVS, Boavista, Rio Ave
+- Remco Balk (Q100543902, 9 languages): Cambuur, Groningen, Utrecht
+- Oleksandr Drambayev (Q105506837, 9 languages): Zulte Waregem
+- Zico Buurmeester (Q104330537, 9 languages): AZ Alkmaar, PEC Zwolle
+- Didier La Torre (Q105522877, 9 languages): Emmen
+- Mohammed Aziz Ouattara (Q106317176, 9 languages): Genk, KV Mechelen
+- Bernardo Folha (Q105948169, 9 languages): FC Porto
+- Ricardinho Viana (Q106002340, 9 languages): Maritimo
+- Xander Severina (Q106368317, 9 languages): ADO Den Haag, Casa Pia
+- Ibrahim Said (Q107139323, 9 languages): Motherwell
+- Arthur Sales (Q107445349, 9 languages): Pacos Ferreira
+- Luca Everink (Q108517140, 9 languages): GO Ahead Eagles, Twente
+- Gerald Taylor (Q110974315, 9 languages): Heart Of Midlothian
+- Soufiane Benjdida (Q111051084, 9 languages): Standard Liege
+- Emmanuel Fernandez (Q111671692, 9 languages): Rangers
+- Montasser Lahtimi (Q110373053, 9 languages): Trabzonspor
+- Łukasz Łakomy (Q111536487, 9 languages): OH Leuven
+- Svit Sešlar (Q119882630, 9 languages): Eyüpspor
+- Kevor Palumets (Q113940107, 9 languages): Zulte Waregem
+- Beni Mukendi (Q116681385, 9 languages): Casa Pia, Vitória SC
+- Hugo Gambor (Q121333757, 9 languages): Academico Viseu, Gent
+- Makan Aïko (Q128087625, 9 languages): Fortuna Sittard, Tondela
+- Soufiane Hetli (Q134506447, 9 languages): Telstar
+- Camilo Durán (Q136308930, 9 languages): Celtic
+- Martin Wasinski (Q105955082, 9 languages): Charleroi, Kortrijk
+- Luca Oyen (Q98100719, 9 languages): Genk, Heerenveen
+- Josué Doké (Q105923530, 9 languages): Charleroi
+- Kamiel Van de Perre (Q105955340, 9 languages): Union St. Gilloise
+- Oskar Sivertsen (Q104629337, 9 languages): GO Ahead Eagles
+- Enzo Cornelisse (Q101210616, 9 languages): Vitesse
+- Nikolas Sattlberger (Q101242938, 9 languages): Genk
+- Calvin Twigt (Q101628137, 9 languages): FC Volendam, GO Ahead Eagles, Willem II
+- Jusef Erabi (Q107618959, 9 languages): Genk
+- Nikolai Hopland (Q106844239, 9 languages): Heerenveen
+- Tuur Rommens (Q109451597, 9 languages): Genk, KVC Westerlo, Rangers
+- Otso Liimatta (Q107486473, 9 languages): Famalicao
+- Kâzımcan Karataş (Q109442379, 9 languages): Altay, Ankaragücü, Başakşehir, Galatasaray
+- Andreas Ntoi (Q109497193, 9 languages): Rio Ave
+- Nectarios Triantis (Q110997967, 9 languages): Hibernian
+- Norman Bassette (Q108514645, 9 languages): KV Mechelen, KVC Westerlo
+- Daniel Karlsbakk (Q110561289, 9 languages): Heerenveen
+- Bradley Fink (Q110606121, 9 languages): Dundee
+- Wouter Goes (Q110935258, 9 languages): AZ Alkmaar
+- Sondre Holmlund Ørjasæter (Q111977453, 9 languages): Twente
+- Erik Hovden Flataker (Q112123592, 9 languages): GO Ahead Eagles
+- Milan Smit (Q111972164, 9 languages): Cambuur, GO Ahead Eagles
+- Amane Romeo (Q112277165, 9 languages): Anderlecht
+- Jochem Ritmeester van de Kamp (Q112626104, 9 languages): Almere City FC, Telstar
+- Ro-Zangelo Daal (Q113574281, 9 languages): AZ Alkmaar
+- Finn van Breemen (Q113639422, 9 languages): Famalicao
+- Thom van Bergen (Q116136785, 9 languages): Groningen
+- Yunus Emre Çift (Q116586786, 9 languages): Samsunspor
+- Mateja Stjepanović (Q118984440, 9 languages): Moreirense
+- Zsombor Gruber (Q123193170, 9 languages): RAAL La Louvière
+- Ahmed Abdullahi (Q117061559, 9 languages): Eyüpspor, Gent
+- Richie Omorowa (Q117921984, 9 languages): Excelsior
+- Samuel Kotto (Q118158676, 9 languages): Gent
+- Mario Dorgeles (Q118840339, 9 languages): SC Braga
+- Márk Csinger (Q124596586, 9 languages): Groningen
+- Otar Mamageishvili (Q127507031, 9 languages): Famalicao
+- Rajmund Tóth (Q133541007, 9 languages): Konyaspor
+- Juho Talvitie (Q108922590, 9 languages): Heracles, Lommel United, NAC Breda
+- Heriberto Jurado (Q109326260, 9 languages): Cercle Brugge
+- Oualid Agougil (Q112196384, 9 languages): Utrecht
+- Jaden Slory (Q112193123, 9 languages): Feyenoord, GO Ahead Eagles, Willem II
+- Andrei Borza (Q111805571, 9 languages): Çorum FK
+- Thijmen Blokzijl (Q112193624, 9 languages): Groningen
+- Oluwaseun Adewumi (Q112112780, 9 languages): Cercle Brugge, Dundee
+- Yassine Khalifi (Q117026604, 9 languages): Charleroi
+- Filip Thorvaldsen (Q117408847, 9 languages): Twente
+- Valdemar Andreasen (Q115046294, 9 languages): AZ Alkmaar
+- Thiago Helguera (Q116218871, 9 languages): SC Braga
+- Anas Tajaouart (Q116923314, 9 languages): Anderlecht, RAAL La Louvière
+- Taylan Bulut (Q118873004, 9 languages): Beşiktaş
+- Baran Gezek (Q119938213, 9 languages): Alanyaspor, Eyüpspor, Kayserispor
+- Noah Adedeji-Sternberg (Q121746392, 9 languages): Genk
+- Gerald Alders (Q122683554, 9 languages): Ajax, Telstar, Twente
+- João Rego (Q123274546, 9 languages): Benfica, Casa Pia
+- Zépiqueno Redmond (Q131139641, 9 languages): Feyenoord
+- Yoon Do-young (Q126683866, 9 languages): Excelsior
+- Don-Angelo Konadu (Q132354531, 9 languages): Ajax, Lommel United
+- Milan Roganović (Q133040647, 9 languages): Genk
+- Ayoni Santos (Q135394586, 9 languages): PSV Eindhoven, Sparta Rotterdam
+- Aaron Bouwman (Q130479109, 9 languages): Ajax
+- Anísio Cabral (Q134609381, 9 languages): Benfica
+- Renato Nhaga (Q135394784, 9 languages): Casa Pia, Galatasaray
+- Jadiel Pereira da Gama (Q135839014, 9 languages): PEC Zwolle
+- Khadim Faye (Q6398909, 8 languages): Boavista
+- Rab Douglas (Q1647272, 8 languages): Dundee
+- Spira Grujić (Q2212757, 8 languages): ADO Den Haag
+- Gert Claessens (Q2283453, 8 languages): Genk
+- Steve Banks (Q3973315, 8 languages): Dundee, Dundee Utd, Heart Of Midlothian, ST Johnstone
+- Tjörven De Brul (Q64593, 8 languages): Zulte Waregem
+- Neil McCann (Q352812, 8 languages): Falkirk, Heart Of Midlothian
+- Tamás Pető (Q751929, 8 languages): NAC Breda
+- Cenk İşler (Q824590, 8 languages): Bucaspor, Erciyesspor, Kasımpaşa
+- Olivier Doll (Q2932545, 8 languages): Lokeren
+- Evandro (Q3061336, 8 languages): Rio Ave
+- Noel Whelan (Q3877698, 8 languages): Livingston
+- Rogério Matias (Q3439732, 8 languages): Rio Ave, Vitória SC
+- Luís Andrade (Q6706739, 8 languages): Academica
+- Everson Pereira da Silva (Q922946, 8 languages): Aves, SC Braga
+- Mustafa Özkan (Q808661, 8 languages): Ankaragücü, Antalyaspor, Malatyaspor
+- Luís Loureiro (Q2077041, 8 languages): Boavista, Estrela, Sporting CP
+- Jim van Fessem (Q2219501, 8 languages): De Graafschap, NAC Breda
+- Dominic Foley (Q2053535, 8 languages): Cercle Brugge, Gent
+- Hans van de Haar (Q1583330, 8 languages): Waalwijk
+- Davy Oyen (Q2109447, 8 languages): KSV Roeselare
+- Tiago Pereira (Q3032378, 8 languages): Boavista, União de Leiria
+- İlyas Kahraman (Q3148834, 8 languages): Antalyaspor, Başakşehir, Diyarbakırspor
+- José Paulo Sousa da Silva (Q2730968, 8 languages): Pacos Ferreira
+- Jorge Luiz dos Santos Dias (Q3183855, 8 languages): SC Braga
+- Ramazan Tunç (Q3418390, 8 languages): Ankaraspor
+- Marcos Barbosa Oliveira (Q3953828, 8 languages): Maritimo
+- Wilson Raimundo Júnior (Q8023178, 8 languages): Naval 1893
+- Zbigniew Małkowski (Q168117, 8 languages): Hibernian, Inverness CT
+- İlker Avcıbay (Q343801, 8 languages): Antalyaspor, Kasımpaşa, Manisaspor
+- Audrius Kšanavičius (Q669823, 8 languages): Heart Of Midlothian
+- Pedro Taborda (Q473073, 8 languages): Moreirense, Naval 1893
+- Balázs Rabóczki (Q724829, 8 languages): Vitesse
+- Ninoslav Milenković (Q551102, 8 languages): Germinal Beerschot
+- Davy Schollen (Q979942, 8 languages): Anderlecht
+- Roberto Calmon Félix (Q1094273, 8 languages): GIL Vicente, Vitória SC
+- Paulo Adriano (Q2342408, 8 languages): Academica
+- Désiré Mbonabucya (Q2397701, 8 languages): St. Truiden
+- Mustafa Keçeli (Q1955557, 8 languages): Bursaspor, Denizlispor, Mersin Talimyurdu SK, Trabzonspor
+- Tininho (Q2768720, 8 languages): ADO Den Haag, NEC Nijmegen
+- Claude Kalisa (Q2977624, 8 languages): St. Truiden
+- Stuart Elliott (Q3100449, 8 languages): Hamilton Academical
+- Gunter Van Handenhoven (Q2720734, 8 languages): KSV Roeselare, Lokeren
+- Elbekay Bouchiba (Q3336640, 8 languages): Roda, Twente
+- Mehmet Polat (Q3545241, 8 languages): Gaziantepspor, Gençlerbirliği S.K., Mersin Talimyurdu SK, Samsunspor
+- Devran Ayhan (Q4059038, 8 languages): Ankaragücü, Erciyesspor, Sivasspor
+- Paul Dalglish (Q5109480, 8 languages): Hibernian, Kilmarnock
+- Okan Öztürk (Q7081769, 8 languages): Gençlerbirliği S.K., Rizespor
+- Nilton Fernandes (Q446236, 8 languages): Penafiel
+- İsmail Güldüren (Q344163, 8 languages): Bursaspor, Gençlerbirliği S.K., Konyaspor
+- Nuelson Wau (Q346172, 8 languages): Roda, Willem II
+- Sébastien Grimaldi (Q452778, 8 languages): Excelsior
+- Tristan Peersman (Q637136, 8 languages): Willem II
+- Alex von Schwedler (Q540402, 8 languages): Belenenses, Maritimo
+- Aydın Toscalı (Q550758, 8 languages): Ankaragücü, Kayserispor, Mersin Talimyurdu SK
+- Egutu Oliseh (Q1091130, 8 languages): La Louvière
+- Bora Körk (Q893284, 8 languages): Akhisarspor, Ankaragücü, Kardemir Karabukspor, Malatyaspor
+- Geraldo dos Santos Júnior (Q944627, 8 languages): Academica
+- João Paulo di Fabio (Q702857, 8 languages): Portimonense
+- Cihan Haspolatlı (Q722056, 8 languages): Ankaragücü, Başakşehir, Bursaspor, Galatasaray, Konyaspor
+- Danny Invincibile (Q953199, 8 languages): Kilmarnock
+- Juliano Spadacio (Q973284, 8 languages): Nacional
+- Ricky van den Bergh (Q1382476, 8 languages): ADO Den Haag, Heracles, Sparta Rotterdam, Waalwijk
+- Juan Robledo (Q1338908, 8 languages): Kasımpaşa
+- Valdomiro Duarte de Macedo (Q1339391, 8 languages): Samsunspor, Trofense, União de Leiria, Vitoria Setubal, Vitória SC
+- Peter Delorge (Q1774922, 8 languages): St. Truiden
+- Kevin van Dessel (Q2446538, 8 languages): Roda, St. Truiden, VVV Venlo
+- Joost Terol (Q2056690, 8 languages): De Graafschap, Sparta Rotterdam, Utrecht
+- Scott Severin (Q2412525, 8 languages): Aberdeen, Dundee Utd, Kilmarnock
+- Pāvels Mihadjuks (Q2425469, 8 languages): Dundee, Inverness CT
+- Steeve Theophile (Q2062934, 8 languages): Charleroi
+- Pape Ciré Dia (Q2974307, 8 languages): Rizespor
+- Everton Antônio Pereira (Q4529659, 8 languages): Boavista
+- Julio Marchant (Q5101579, 8 languages): Nacional
+- Diego Costa Silva (Q5274627, 8 languages): Leixões, Vitoria Setubal
+- Thiago Gentil (Q7783839, 8 languages): Nacional
+- Sedat Bayrak (Q278065, 8 languages): Ankaragücü, Elazığspor, Gençlerbirliği S.K., Orduspor, Sivasspor
+- Recep Biler (Q434163, 8 languages): Gaziantepspor, Hacettepe, Manisaspor
+- Davy De Beule (Q473090, 8 languages): Gent, Kortrijk, Roda
+- Jonathan Joseph-Augustin (Q358636, 8 languages): SK Beveren
+- Jorge Curbelo (Q481272, 8 languages): Nacional
+- Hernâni Borges (Q431170, 8 languages): Aves
+- Niels Wellenberg (Q441513, 8 languages): NEC Nijmegen, Twente
+- Robert Braber (Q527807, 8 languages): Excelsior, Waalwijk, Willem II
+- Thomas Chatelle (Q643270, 8 languages): Anderlecht, Genk, Mons, NEC Nijmegen, St. Truiden
+- Alan Gow (Q923459, 8 languages): Falkirk, Hibernian, Motherwell, Rangers, ST Mirren
+- Bartosz Ślusarski (Q809571, 8 languages): União de Leiria
+- Colin Nish (Q641837, 8 languages): Hibernian, Kilmarnock
+- André Hanssen (Q964215, 8 languages): Heerenveen
+- Rogier Meijer (Q965974, 8 languages): De Graafschap
+- Alje Schut (Q943894, 8 languages): Utrecht
+- Cândido Costa (Q973903, 8 languages): Belenenses, SC Braga
+- Jesper Håkansson (Q1105344, 8 languages): ADO Den Haag
+- Ferrie Bodde (Q1855275, 8 languages): ADO Den Haag
+- Rogier Molhoek (Q1381713, 8 languages): AZ Alkmaar, NAC Breda, VVV Venlo, Vitesse
+- Stef Wils (Q1644869, 8 languages): Cercle Brugge, Gent, KVC Westerlo
+- Hans Cornelis (Q1858210, 8 languages): Cercle Brugge, Genk
+- Sedat Ağçay (Q2264245, 8 languages): Ankaragücü, Antalyaspor, Başakşehir, Gaziantepspor, Konyaspor
+- Ricardo Jorge Novo Nunes (Q2054902, 8 languages): Academica, Chaves, Vitoria Setubal
+- Rafael Bracalli (Q2127033, 8 languages): Arouca, Boavista, FC Porto, Nacional, Olhanense
+- Paul Kpaka (Q2197614, 8 languages): Germinal Beerschot, KSV Roeselare, RBC Roosendaal
+- Orlando dos Santos Costa (Q2201497, 8 languages): Charleroi, Genk
+- Luiz Henrique de Souza Santos (Q1876806, 8 languages): Ankaragücü, Kasımpaşa
+- Hassan El Mouataz (Q2017161, 8 languages): Lokeren
+- Fábio Felício (Q2554221, 8 languages): Maritimo, Rio Ave, União de Leiria, Vitória SC
+- Peter Reekers (Q2352751, 8 languages): Heracles, VVV Venlo
+- Jim Goodwin (Q3178809, 8 languages): ST Mirren
+- Hassan Ahamada (Q3128114, 8 languages): Belenenses
+- Marnix Kolder (Q3335931, 8 languages): GO Ahead Eagles, Groningen
+- Paul Heffernan (Q3359793, 8 languages): Hibernian, Kilmarnock
+- Diego Pelicles da Silva (Q3707224, 8 languages): GIL Vicente, Maritimo
+- Antonio Reguero (Q4776905, 8 languages): Inverness CT, Ross County
+- Edmar Lacerda da Silva (Q5338799, 8 languages): Osasuna
+- Róbert Demjan (Q7386474, 8 languages): SK Beveren
+- Roberto Carlos (Q7351627, 8 languages): Manisaspor
+- Fahri Tatan (Q178148, 8 languages): Beşiktaş, Eskişehirspor, Konyaspor, Rizespor
+- Mark Fotheringham (Q325447, 8 languages): Ross County
+- Danny Mathijssen (Q436400, 8 languages): NAC Breda, Waalwijk, Willem II
+- Fevzi Elmas (Q349941, 8 languages): Antalyaspor, Galatasaray, Orduspor
+- Adem Alkaşi (Q355630, 8 languages): Elazığspor, Samsunspor
+- Owain Tudur Jones (Q533743, 8 languages): Hibernian, Inverness CT
+- Vjekoslav Tomić (Q551196, 8 languages): Kardemir Karabukspor
+- Sander Duits (Q704116, 8 languages): GO Ahead Eagles, Waalwijk
+- Leen van Steensel (Q719044, 8 languages): Excelsior, Utrecht
+- Anselmo Cardoso (Q569646, 8 languages): Estrela, Nacional, Rio Ave
+- Marvin Wijks (Q822608, 8 languages): Sparta Rotterdam
+- Barbaros Barut (Q807762, 8 languages): Ankaragücü, Kasımpaşa, Konyaspor
+- Benjamin Fuchs (Q817497, 8 languages): Konyaspor
+- Leon Panikvar (Q739110, 8 languages): Kilmarnock
+- Robbie Haemhouts (Q889332, 8 languages): Willem II
+- Richard Offiong (Q775268, 8 languages): Hamilton Academical
+- Romain Reynaud (Q779801, 8 languages): Kortrijk, OH Leuven
+- Sigourney Bandjar (Q982826, 8 languages): Excelsior, Waalwijk
+- Anatoli Gerk (Q1922747, 8 languages): Twente
+- Luís Lourenço (Q1438803, 8 languages): União de Leiria
+- Andy Graham (Q1871329, 8 languages): Hamilton Academical
+- Ivan Todorović (Q2055569, 8 languages): Nacional
+- Franck Berrier (Q2080068, 8 languages): Oostende, Standard Liege, Zulte Waregem
+- Mohamed Messoudi (Q2378711, 8 languages): Gent, Germinal Beerschot, Kortrijk, OH Leuven, Willem II, Zulte Waregem
+- Cephas Chimedza (Q2390070, 8 languages): St. Truiden
+- Moussa Sanogo (Q2293680, 8 languages): Brussels
+- Eurípedes Amoreirinha (Q2337923, 8 languages): Academica, Estrela, Vitoria Setubal
+- Tristan Lahaye (Q2288393, 8 languages): Kortrijk
+- Danijel Stojanović (Q2078269, 8 languages): Nacional
+- Nelson Benítez (Q2552361, 8 languages): FC Porto
+- Udo Nwoko (Q2473949, 8 languages): Leixões
+- Mohamed Amroune (Q2534303, 8 languages): Mons
+- Amir Azmy (Q2843469, 8 languages): Diyarbakırspor
+- Bruno Amaro (Q2926615, 8 languages): Academica, Arouca, Nacional, Penafiel, Vitoria Setubal
+- Peter Grajciar (Q3497546, 8 languages): Konyaspor
+- Diego Clementino (Q3027413, 8 languages): Nacional
+- Jack Tuyp (Q3066558, 8 languages): FC Volendam
+- Jerold Promes (Q3464969, 8 languages): Sparta Rotterdam, VVV Venlo, Waalwijk
+- Fabrício Lopes Alcântara (Q2878145, 8 languages): Naval 1893
+- Jesper Jørgensen (Q3808107, 8 languages): Club Brugge KV, Gent, Zulte Waregem
+- Michaël Niçoise (Q3308696, 8 languages): Brussels, Excelsior
+- Billy Mehmet (Q3640055, 8 languages): ST Mirren
+- Abel Thermeus (Q3709230, 8 languages): Motherwell
+- Paulo Sérgio Moreira Gonçalves (Q3372827, 8 languages): Arouca, Aves, Belenenses, Olhanense, Vitória SC
+- Rui Miguel Rodrigues (Q4399878, 8 languages): Naval 1893, Pacos Ferreira, Vitória SC
+- Luka Žinko (Q4180489, 8 languages): Kocaelispor
+- Adam Collin (Q4678884, 8 languages): Aberdeen
+- Michaël N'dri (Q3856360, 8 languages): Charleroi
+- Adam Virgo (Q4112017, 8 languages): Celtic
+- Artur Filipe Bernardes Moreira (Q4801611, 8 languages): Arouca, Beira-Mar, Maritimo
+- Dani Sánchez (Q5216260, 8 languages): Inverness CT
+- Eder Luís de Carvalho (Q4845596, 8 languages): Olhanense
+- Darryl Duffy (Q5225371, 8 languages): Hibernian
+- Reinaldo da Silva (Q6176161, 8 languages): Nacional
+- Márcio Rosário (Q6949671, 8 languages): Maritimo
+- Cheang Cheng Ieong (Q9189349, 8 languages): Benfica
+- Matías Omar Degra (Q10327515, 8 languages): Pacos Ferreira
+- Koen van der Biezen (Q138401, 8 languages): Utrecht
+- Wesley de Ruiter (Q444630, 8 languages): Excelsior, Utrecht
+- Abdulkadir Özgen (Q317518, 8 languages): Bucaspor, Sivasspor
+- Rutger Worm (Q429226, 8 languages): NEC Nijmegen
+- Ergün Teber (Q548218, 8 languages): Antalyaspor, Erciyesspor, Eskişehirspor, Gençlerbirliği S.K., Kasımpaşa, Kayserispor, Kocaelispor, Konyaspor, Samsunspor
+- Bekir Ozan Has (Q656214, 8 languages): Bursaspor, Gaziantepspor
+- Obi Ikechukwu Charles (Q754879, 8 languages): Boavista
+- Ard van Peppen (Q638339, 8 languages): Excelsior, Roda, Waalwijk
+- Thomas Matton (Q798685, 8 languages): Gent, Kortrijk, Zulte Waregem
+- Oğuzhan Türk (Q862773, 8 languages): Gaziantepspor, Heerenveen, VVV Venlo
+- Barroca (Q808959, 8 languages): Academica
+- Patrick Amoah (Q1370102, 8 languages): OH Leuven
+- Francisco Adriano da Silva Rodrigues (Q1441848, 8 languages): GIL Vicente, Nacional
+- Burhan Eşer (Q1016271, 8 languages): Diyarbakırspor, Eskişehirspor, Gençlerbirliği S.K., Mersin Talimyurdu SK, Sivasspor
+- Kristoffer Andersen (Q1789421, 8 languages): Brussels
+- Uche Kalu (Q1692959, 8 languages): Rizespor
+- Jeanvion Yulu-Matondo (Q1871388, 8 languages): Club Brugge KV, KVC Westerlo, Roda
+- Paul Quasten (Q1647060, 8 languages): Waalwijk, Willem II
+- Rachid Bourabia (Q1984405, 8 languages): Lierse, Mons
+- Siebe Blondelle (Q2223535, 8 languages): AS Eupen, Dender, Mons, SK Beveren, VVV Venlo, Vitesse
+- Davide Grassi (Q2307456, 8 languages): Aberdeen, Dundee
+- Gary Irvine (Q2243640, 8 languages): Dundee, ST Johnstone
+- Matan Ohayon (Q2135801, 8 languages): Charleroi
+- Alessandro Cordaro (Q2832773, 8 languages): Charleroi, KV Mechelen, Mons, Zulte Waregem
+- Onur Kaya (Q2546115, 8 languages): Charleroi, KV Mechelen, Lokeren, Vitesse, Zulte Waregem
+- Hugo Bargas (Q2478549, 8 languages): De Graafschap
+- Steven Anderson (Q2489962, 8 languages): ST Johnstone
+- Susito (Q2405755, 8 languages): Heart Of Midlothian
+- Richie Ryan (Q3022652, 8 languages): Dundee Utd
+- Paul Quinn (Q3052503, 8 languages): Aberdeen, Motherwell, Ross County
+- Gary Coulibaly (Q3098531, 8 languages): SK Beveren
+- Renan Teixeira (Q3932557, 8 languages): Vitória SC
+- Tomáš Borek (Q3992971, 8 languages): Konyaspor
+- Vinicius Oliveira Franco (Q4013693, 8 languages): Moreirense, Olhanense, SC Braga
+- José Tadeu Mouro Júnior (Q4818577, 8 languages): Bursaspor
+- Dean Brill (Q5246026, 8 languages): Inverness CT
+- Brian McLean (Q4964732, 8 languages): Dundee Utd, Falkirk, Motherwell, Rangers, Ross County
+- Edson José da Silva (Q5340315, 8 languages): Benfica
+- Rúben Fernandes (Q7386742, 8 languages): Estoril, GIL Vicente, Portimonense, St. Truiden
+- David Tetteh (Q10555834, 8 languages): Benfica
+- Serginho (Q7666060, 8 languages): Akhisarspor
+- Mekeme Tamla Ladji (Q9031262, 8 languages): SK Beveren
+- Filipe Duarte (Q17489870, 8 languages): Benfica
+- Marcel Stutter (Q108519, 8 languages): NEC Nijmegen
+- Zeki Korkmaz (Q187264, 8 languages): Başakşehir
+- Ahmet İlhan Özek (Q402011, 8 languages): Gençlerbirliği S.K., Kardemir Karabukspor, Manisaspor, Rizespor
+- Ömer Can Sokullu (Q297458, 8 languages): Başakşehir
+- Özgür İleri (Q307865, 8 languages): Gençlerbirliği S.K.
+- Mülâyim Erdem (Q351298, 8 languages): Galatasaray
+- Andrew McNeil (Q350924, 8 languages): Hibernian
+- Ross Campbell (Q375088, 8 languages): Hibernian
+- Jeroen Veldmate (Q349483, 8 languages): Emmen, Groningen, Heracles
+- Özgür Özkaya (Q307856, 8 languages): Altay, Elazığspor, Konyaspor
+- Abdullah Karmil (Q317678, 8 languages): Trabzonspor
+- Kevin McCann (Q374660, 8 languages): Hibernian, Inverness CT
+- İbrahim Ferdi Coşkun (Q343278, 8 languages): Gaziantepspor, Mersin Talimyurdu SK
+- Sercan Kaya (Q550947, 8 languages): Bucaspor, Rizespor, Trabzonspor
+- Caner Osmanpaşa (Q573208, 8 languages): Akhisarspor, Kayseri Erciyesspor, Sivasspor, Trabzonspor
+- Jonathan Tuffey (Q455909, 8 languages): Inverness CT, ST Johnstone
+- André Marques (Q521558, 8 languages): Beira-Mar, Moreirense, Sporting CP, Vitoria Setubal
+- Halil Çolak (Q551618, 8 languages): Akhisarspor, Kasımpaşa
+- Geert Arend Roorda (Q645140, 8 languages): Excelsior, Heerenveen, NEC Nijmegen
+- Genséric Kusunga (Q672285, 8 languages): Dundee, U. Madeira
+- Giovanni Gravenbeek (Q633007, 8 languages): PEC Zwolle, Vitesse, Willem II
+- Murray Davidson (Q770765, 8 languages): ST Johnstone
+- Bekir Yılmaz (Q815029, 8 languages): Adanaspor, Bursaspor, Manisaspor
+- Benjamin Kirsten (Q817570, 8 languages): Club Brugge KV, KSV Roeselare, NEC Nijmegen
+- Aykut Öztürk (Q793016, 8 languages): Sivasspor
+- João Aurélio (Q1404330, 8 languages): Moreirense, Nacional, Vitória SC
+- Eray Birniçan (Q1348179, 8 languages): Gaziantepspor, Kasımpaşa, Konyaspor
+- Metin Erol (Q1355401, 8 languages): Kocaelispor
+- Deyvison Denílson (Q1207282, 8 languages): Maritimo
+- Hervé Tchami (Q1035783, 8 languages): Feirense
+- Robin Henkens (Q1894909, 8 languages): Genk, KV Mechelen, KVC Westerlo, SK Beveren
+- Marco van Duin (Q1894001, 8 languages): Ajax, NEC Nijmegen
+- Mbilla Etame (Q1621361, 8 languages): Alanyaspor, Antalyaspor
+- Mehmet Uslu (Q1795846, 8 languages): Konyaspor, Rizespor, Sakaryaspor
+- Kelvin Maynard (Q1810553, 8 languages): FC Volendam
+- Dalibor Veselinović (Q2235924, 8 languages): Anderlecht, Beerschot, KV Mechelen, Kortrijk, SK Beveren
+- Ramazan Köse (Q2130011, 8 languages): Gençlerbirliği S.K., Kasımpaşa
+- Tozé Marreco (Q2407030, 8 languages): Beira-Mar, Olhanense, Royal Excel Mouscron
+- Sander Fischer (Q2023490, 8 languages): Excelsior, GO Ahead Eagles, NAC Breda, Sparta Rotterdam
+- Jakub Řezníček (Q2054515, 8 languages): Lokeren
+- Orhan Taşdelen (Q2030372, 8 languages): Akhisarspor, Başakşehir, Gaziantepspor
+- Jeroen Drost (Q2065686, 8 languages): Vitesse
+- Philip Haglund (Q2543707, 8 languages): Heerenveen
+- Melvin de Leeuw (Q2523098, 8 languages): Ross County
+- Agil Etemadi (Q2582017, 8 languages): De Graafschap, Heerenveen
+- Ferry de Regt (Q2669553, 8 languages): VVV Venlo
+- Danny Haynes (Q3015255, 8 languages): Hibernian
+- Harlem Gnohéré (Q3144211, 8 languages): Charleroi, Royal Excel Mouscron
+- Antun Palić (Q3620461, 8 languages): Royal Excel Mouscron
+- Tiago Terroso (Q4456231, 8 languages): Olhanense, Rio Ave, União de Leiria, Vitoria Setubal
+- Vladimir Dimitrovski (Q4015809, 8 languages): KVC Westerlo
+- Pedro Guerreiro de Jesus Correia (Q3898646, 8 languages): Benfica, Vitória SC
+- Martin Spelmann (Q4994607, 8 languages): Gençlerbirliği S.K.
+- Calum Woods (Q5024053, 8 languages): Dunfermline
+- Arthur Henrique Ricciardi Oyama (Q4799024, 8 languages): Lokeren
+- Emanuel Dening (Q5369045, 8 languages): Yeni Malatyaspor
+- David McMillan (Q5237435, 8 languages): Hamilton Academical, ST Johnstone
+- Graham Cummins (Q5592759, 8 languages): ST Johnstone
+- João Vitor Lima Gomes (Q6298426, 8 languages): Gaziantepspor
+- João Diogo (Q6298117, 8 languages): Belenenses, Maritimo
+- Jones Carioca (Q6275153, 8 languages): Kardemir Karabukspor
+- Nicolas Verdier (Q7029849, 8 languages): AS Eupen, KV Mechelen
+- Sténio (Q7629950, 8 languages): Feirense
+- Sérgio Manuel Monteiro Semedo (Q7666085, 8 languages): Feirense, GIL Vicente, Maritimo
+- Robert Brito Luciano (Q7342372, 8 languages): União de Leiria
+- João Diogo Serpa Meira (Q10311409, 8 languages): Belenenses, Vitoria Setubal
+- Igor Stefanović (Q10436672, 8 languages): Arouca, Moreirense
+- Ericson Silva (Q15991762, 8 languages): Vitoria Setubal
+- Carlos Fonseca (Q13978574, 8 languages): Feirense
+- Armindo Rodrigues Mendes Furtado (Q16231672, 8 languages): Boavista, GIL Vicente, Maritimo
+- Thiago Santos (Q20973540, 8 languages): Academica, Tubize
+- Ricardo Nascimento (Q17386444, 8 languages): Academica
+- Gabriel (Q17612305, 8 languages): GIL Vicente
+- Lourival Júnior de Araújo Lopes (Q20639292, 8 languages): Academica
+- Çetin Güngör (Q272808, 8 languages): Galatasaray, Gaziantepspor
+- Zeki Ayvaz (Q187256, 8 languages): Akhisarspor, Balıkesirspor, Trabzonspor
+- Şahin Aygüneş (Q388072, 8 languages): Kasımpaşa, Trabzonspor
+- Erhan Şentürk (Q433099, 8 languages): Diyarbakırspor, Galatasaray
+- Diogo Amado (Q578292, 8 languages): Estoril, Sporting CP, União de Leiria
+- Moussa Traoré (Q472581, 8 languages): Zulte Waregem
+- Paddy John (Q526567, 8 languages): Heracles
+- Nathaniël Will (Q597612, 8 languages): Ajax, De Graafschap, NEC Nijmegen
+- Semih Aydilek (Q479641, 8 languages): Kayserispor, Motherwell
+- Jeff Stans (Q721606, 8 languages): Excelsior, Waalwijk
+- Mateusz Prus (Q795525, 8 languages): Roda
+- Bahattin Köse (Q800230, 8 languages): Akhisarspor, Mons
+- Milan Mišůn (Q936998, 8 languages): Celtic
+- Kai Heerings (Q795266, 8 languages): Cambuur, Fortuna Sittard, Utrecht
+- Jules Reimerink (Q862998, 8 languages): GO Ahead Eagles, Twente, VVV Venlo
+- Theo Lewis Weeks (Q1146823, 8 languages): Ankaragücü, Ankaraspor, Maritimo
+- Kennedy Ugoala Nwanganga (Q1102240, 8 languages): Genk
+- Ertaç Özbir (Q1362439, 8 languages): Adana Demirspor, Ankaragücü, Gençlerbirliği S.K., Kasımpaşa, Yeni Malatyaspor
+- Norichio Nieveld (Q1030611, 8 languages): Excelsior, Feyenoord, GO Ahead Eagles, PEC Zwolle
+- Dor Malul (Q1960216, 8 languages): Beerschot
+- Luis Fernando Páez (Q1750711, 8 languages): Sporting CP
+- Gökhan Değirmenci (Q1559257, 8 languages): Gaziantepspor, Kayseri Erciyesspor, Kayserispor, Kocaelispor
+- Joey Godee (Q2030474, 8 languages): Cercle Brugge, GO Ahead Eagles, Sparta Rotterdam
+- Jeroen Tesselaar (Q1687714, 8 languages): De Graafschap, Kilmarnock, ST Mirren
+- Joseph Boum (Q1704355, 8 languages): Antalyaspor, Mersin Talimyurdu SK
+- Kevin Wattamaleo (Q2481484, 8 languages): Excelsior, Feyenoord, NEC Nijmegen
+- Jo Coppens (Q2492766, 8 languages): Cercle Brugge, St. Truiden
+- Yannick Thoelen (Q2353698, 8 languages): Antwerp, Gent, KV Mechelen
+- Recep Aydın (Q2135156, 8 languages): Konyaspor
+- Pedro Beda (Q2313586, 8 languages): Heerenveen
+- Cédric D'Ulivo (Q2401911, 8 languages): SK Beveren, Zulte Waregem
+- Alex Emenike (Q2263798, 8 languages): VVV Venlo
+- Joey Suk (Q2791352, 8 languages): Beerschot, GO Ahead Eagles, NAC Breda
+- Leandro Kappel (Q2782298, 8 languages): Altay, Pendikspor, SC Braga
+- Jop van der Linden (Q2980533, 8 languages): AZ Alkmaar, GO Ahead Eagles, Willem II
+- Eridson (Q3731656, 8 languages): Pacos Ferreira
+- Yaya Soumahoro (Q4022614, 8 languages): Gent, St. Truiden
+- Philipe Fidélis dos Santos (Q3901482, 8 languages): Maritimo
+- Ridge Munsy (Q3935209, 8 languages): Erzurumspor FK
+- Josip Kvesić (Q3810357, 8 languages): Antalyaspor
+- Jonathan Heris (Q4362302, 8 languages): AS Eupen, RWDM
+- André Sousa (Q4760071, 8 languages): Beira-Mar, Belenenses, Gaziantep FK, Nacional
+- Arsénio Martins Lafuente Nunes (Q4796626, 8 languages): Arouca, Belenenses, Maritimo, Moreirense
+- Dimitri Mohamed (Q5277507, 8 languages): Royal Excel Mouscron
+- Craig Curran (Q5180859, 8 languages): Dundee, Ross County
+- Clevid Dikamona (Q5132337, 8 languages): Heart Of Midlothian, Kilmarnock
+- Elvis Vieira Araújo (Q5368248, 8 languages): União de Leiria
+- Nicolás Vélez (Q6042606, 8 languages): Belenenses
+- Enes Šipović (Q5377245, 8 languages): KVC Westerlo
+- Elizeu Araújo de Melo Batista (Q5363920, 8 languages): Estoril, Nacional
+- Oumar Diaby (Q6471044, 8 languages): Hamilton Academical
+- Keith Watson (Q6385193, 8 languages): Dundee, Dundee Utd, Ross County, ST Johnstone
+- Mourad Satli (Q6925875, 8 languages): Charleroi, KV Mechelen
+- Lucas De Lima Tagliapietra (Q6696136, 8 languages): Boavista, Hamilton Academical, Portimonense
+- Adamah Plange (Q7034346, 8 languages): Academica, Sporting CP, Vitória SC
+- Deivid Willian da Silva (Q10264786, 8 languages): Aves, Nacional
+- Hanan Maman (Q10514751, 8 languages): SK Beveren
+- Tom Elliott (Q8952291, 8 languages): Hamilton Academical
+- Kallum Higginbotham (Q10408458, 8 languages): Kilmarnock, Motherwell, Partick
+- Tom Aldred (Q7814759, 8 languages): Inverness CT, Motherwell
+- Jucimar Lima Pacheco (Q10312690, 8 languages): Gaziantepspor
+- Wout Droste (Q8037416, 8 languages): Cambuur, Heracles, Twente
+- Rodrigo Lindoso (Q15054468, 8 languages): Maritimo
+- Douglas Maia (Q14372186, 8 languages): OH Leuven
+- Thomas Mikkelsen (Q14214676, 8 languages): Ross County
+- Harramiz Soares (Q16233585, 8 languages): Tondela
+- Rafael Crivellaro (Q18043710, 8 languages): Arouca, Feirense, Vitória SC
+- Paul McGinn (Q17306262, 8 languages): Dundee, Hibernian, Motherwell, Partick, ST Mirren
+- Marvin Johnson (Q19560881, 8 languages): Motherwell
+- Elohim Rolland (Q20744659, 8 languages): Kortrijk
+- Muammer Yıldırım (Q19313886, 8 languages): Kayserispor, Mersin Talimyurdu SK, Sivasspor
+- Bruno Anderson da Silva Sabino (Q20992193, 8 languages): Vitoria Setubal
+- Volkan Fındıklı (Q18347235, 8 languages): Konyaspor
+- Michael Nottingham (Q30954716, 8 languages): Livingston
+- Pele van Anholt (Q194065, 8 languages): Heerenveen, NAC Breda, Willem II
+- Abdülkadir Kayalı (Q318063, 8 languages): Ankaragücü, Başakşehir, Fenerbahçe, Gaziantepspor, Orduspor
+- Furkan Aydın (Q444853, 8 languages): Fenerbahçe
+- Rıdvan Şimşek (Q444822, 8 languages): Antalyaspor, Beşiktaş, Kardemir Karabukspor, Sivasspor
+- Renze Fij (Q327554, 8 languages): Heracles
+- Thilo Leugers (Q137876, 8 languages): NAC Breda, Twente
+- Onur Cenik (Q206664, 8 languages): Kardemir Karabukspor
+- Ahmet Dereli (Q401796, 8 languages): Adanaspor
+- Oğuz Han Aynaoğlu (Q140299, 8 languages): Bursaspor, Rizespor
+- Kyle Hutton (Q734012, 8 languages): Dunfermline, Rangers
+- Shabir Isoufi (Q777184, 8 languages): Excelsior
+- Torric Jebrin (Q550727, 8 languages): Bucaspor, Trabzonspor
+- Youri Loen (Q645442, 8 languages): NEC Nijmegen
+- Arnor Angeli (Q464631, 8 languages): Beerschot, Mons, Standard Liege
+- Leon de Kogel (Q528402, 8 languages): GO Ahead Eagles, Utrecht
+- Bavon Tshibuabua (Q791515, 8 languages): Beerschot, Germinal Beerschot
+- Rick ten Voorde (Q645060, 8 languages): Dordrecht, NAC Breda, NEC Nijmegen, Waalwijk
+- Ben Gordon (Q596959, 8 languages): Kilmarnock, Ross County
+- Ryan Sanusi (Q889313, 8 languages): Beerschot VA, Sparta Rotterdam, Willem II
+- Stefano Marzo (Q1156508, 8 languages): Beerschot, Heerenveen, Lokeren, PSV Eindhoven
+- Samy Kehli (Q1729682, 8 languages): Lokeren
+- Anmar Almubaraki (Q2074968, 8 languages): Heracles
+- Lucas Dos Santos Rocha Da Silva (Q1873122, 8 languages): Boavista
+- Joachim Van Damme (Q2037647, 8 languages): KV Mechelen, SK Beveren, Standard Liege
+- Lukas Van Eenoo (Q2735788, 8 languages): Cercle Brugge, KVC Westerlo, Kortrijk, OH Leuven
+- Paul Gladon (Q2683463, 8 languages): Emmen, Fortuna Sittard, Groningen, Heracles, St. Truiden, Willem II
+- Hasan Kılıç (Q2517952, 8 languages): Ankaraspor, Pendikspor
+- Enes Sağlık (Q2613052, 8 languages): AS Eupen, Charleroi, Lokeren, Royal Excel Mouscron
+- Mohammed Aoulad (Q2182427, 8 languages): Charleroi, KVC Westerlo, SK Beveren
+- Mohammad Ghadir (Q2897004, 8 languages): Lokeren, SK Beveren
+- Nicky Low (Q2567040, 8 languages): Aberdeen, Dundee
+- Jimmy De Jonghe (Q2404765, 8 languages): Club Brugge KV, Lierse, Zulte Waregem
+- Ali Dere (Q2484731, 8 languages): Konyaspor
+- Lee Lucas (Q3829377, 8 languages): Motherwell
+- Adam Barton (Q3604973, 8 languages): Partick
+- Adnan Sečerović (Q3605391, 8 languages): Roda
+- José Adolfo Valencia (Q3810380, 8 languages): Feirense
+- Marvin Peersman (Q3180551, 8 languages): Cambuur, Dordrecht, Groningen, Telstar
+- Aaron Wildig (Q4662537, 8 languages): Hamilton Academical
+- Afonso Taira (Q4689386, 8 languages): Belenenses, Casa Pia, Estoril
+- Romário Leiria de Moura (Q3940945, 8 languages): Maritimo
+- Mario Bilate (Q5040658, 8 languages): Dundee Utd, Waalwijk
+- Christie Elliot (Q5110669, 8 languages): Dundee, Partick
+- David Vaněček (Q5240619, 8 languages): Heart Of Midlothian
+- David Stephens (Q5240068, 8 languages): Hibernian
+- Cristian Montaño (Q5186230, 8 languages): Livingston
+- Guido Herrera (Q5888110, 8 languages): Yeni Malatyaspor
+- Gastón Campi (Q5876164, 8 languages): Arouca, Chaves, Fatih Karagümrük, Trabzonspor, Yeni Malatyaspor
+- İbrahim Akdağ (Q6070874, 8 languages): Ankaragücü, Başakşehir, Erzurumspor FK, Kayserispor, Pendikspor, Sivasspor
+- Jacob Blyth (Q6118387, 8 languages): Motherwell
+- Ousmane Dramé (Q7111354, 8 languages): Belenenses, Moreirense
+- Vítor Bruno Rodrigues Gonçalves (Q7944781, 8 languages): Farense, GIL Vicente, Nacional
+- Rúben Brígido (Q7386743, 8 languages): Maritimo, União de Leiria
+- Vladimir Kovačević (Q7938422, 8 languages): Kortrijk
+- Ryan Dow (Q7384023, 8 languages): Dundee, Dundee Utd, Ross County
+- Dorian Dessoleil (Q13564522, 8 languages): Antwerp, Charleroi, Kortrijk
+- Erik Schouten (Q13578868, 8 languages): Cambuur, Willem II
+- Jon Guthrie (Q10547700, 8 languages): Livingston
+- Ludcinio Marengo (Q14852957, 8 languages): ADO Den Haag, GO Ahead Eagles
+- Luciano Guaycochea (Q15731525, 8 languages): Akhisarspor
+- Joaquim Adão (Q15821086, 8 languages): Heart Of Midlothian
+- Femi Balogun (Q16211932, 8 languages): Belenenses, Olhanense
+- Jovan Stojanović (Q16235058, 8 languages): Kortrijk
+- Matej Poplatnik (Q16234924, 8 languages): Livingston
+- Marion Silva Fernandes (Q16337907, 8 languages): Estoril
+- Roy Kortsmit (Q17048161, 8 languages): NAC Breda, Sparta Rotterdam
+- Gerrit Nauber (Q16679793, 8 languages): GO Ahead Eagles
+- Stefan Dražić (Q16979897, 8 languages): KV Mechelen
+- Mahmoud Ezzat (Q17180588, 8 languages): Nacional
+- Josip Vuković (Q18129104, 8 languages): Maritimo, Pendikspor
+- Cristian Guanca (Q19047002, 8 languages): Kasımpaşa
+- Kelle Roos (Q18127601, 8 languages): Aberdeen, Kilmarnock, PSV Eindhoven
+- Aboud Omar (Q18637834, 8 languages): Cercle Brugge
+- Rogério Conceição do Rosário (Q18128716, 8 languages): Konyaspor, Pendikspor
+- Iago Santos (Q18127774, 8 languages): Academica, Moreirense
+- Tomáš Hájek (Q20747805, 8 languages): Vitesse
+- Thibault Peyre (Q19587920, 8 languages): KV Mechelen, Royal Excel Mouscron
+- Guy Melamed (Q22347654, 8 languages): ST Johnstone
+- Dimitrios Chatziisaias (Q22277327, 8 languages): Cercle Brugge, Rizespor
+- Patrick de Oliveira Vieira (Q20974185, 8 languages): Maritimo, Santa Clara, Vitoria Setubal
+- Richard van der Venne (Q26828255, 8 languages): Waalwijk
+- Getterson (Q25757105, 8 languages): Maritimo
+- Mauro Cerqueira (Q22958748, 8 languages): Nacional
+- Samba Camara (Q23884184, 8 languages): Sivasspor
+- Kaká (Q24005340, 8 languages): Nacional
+- Fabien Tchenkoua (Q23747078, 8 languages): St. Truiden
+- Nico Olsak (Q27663481, 8 languages): Waalwijk
+- Jadson (Q29121645, 8 languages): Portimonense
+- Hasan Türk (Q369921, 8 languages): Beşiktaş
+- Sam Stanton (Q2084995, 8 languages): Hibernian, ST Johnstone
+- Mark Diemers (Q2130404, 8 languages): De Graafschap, Emmen, Feyenoord, Fortuna Sittard, Utrecht
+- Filip Twardzik (Q2979553, 8 languages): Celtic
+- Luuk Koopmans (Q2603034, 8 languages): ADO Den Haag, Fortuna Sittard
+- Marcus Fraser (Q2087866, 8 languages): Celtic, Ross County, ST Mirren
+- Erdal Akdarı (Q1348710, 8 languages): Kayserispor
+- Lucas Bijker (Q2552407, 8 languages): Cambuur, Heerenveen, KV Mechelen
+- Erten Ersu (Q4999499, 8 languages): Fenerbahçe, Gaziantepspor, Konyaspor
+- Alberto Coelho (Q4711980, 8 languages): Belenenses, Sporting CP, Vitoria Setubal
+- Vinícius Santos Silva (Q4013742, 8 languages): Adanaspor
+- Danny Handling (Q4502784, 8 languages): Hibernian
+- André Ferreira Teixeira (Q4759896, 8 languages): Belenenses
+- Péricles Pereira (Q3926123, 8 languages): GIL Vicente
+- Jamie Walker (Q4489711, 8 languages): Heart Of Midlothian
+- Fábio Sturgeon (Q5511373, 8 languages): Belenenses, Feirense, Vitória SC
+- Hernán Hinostroza (Q5742461, 8 languages): Zulte Waregem
+- Jorge Correa (Q5934800, 8 languages): Maritimo
+- Okan Derici (Q6100109, 8 languages): Galatasaray, Konyaspor
+- João Novais (Q6298278, 8 languages): Alanyaspor, Rio Ave, SC Braga
+- João Teixeira (Q6298361, 8 languages): Benfica, Chaves, GIL Vicente, Rio Ave, Vitoria Setubal, Vitória SC
+- Matthew Steenvoorden (Q6791267, 8 languages): Dordrecht, Feyenoord
+- João Mário Nunes Fernandes (Q6298273, 8 languages): Chaves
+- Mato Miloš (Q6787712, 8 languages): Aves
+- Nico Neidhart (Q7028814, 8 languages): Emmen
+- Riccardo Piscitelli (Q7322926, 8 languages): Nacional
+- Ryan Edwards (Q7384038, 8 languages): Dundee Utd
+- Sven Nieuwpoort (Q7652054, 8 languages): De Graafschap, Excelsior, GO Ahead Eagles
+- Charles Dunne (Q10535984, 8 languages): Motherwell, ST Mirren
+- Jamal Thiaré (Q14831169, 8 languages): Charleroi
+- Hasan Hüseyin Acar (Q14776693, 8 languages): Alanyaspor, Eskişehirspor, Kayserispor
+- Milan Savić (Q14853395, 8 languages): Gent
+- Terell Ondaan (Q14856076, 8 languages): Excelsior, PEC Zwolle, Willem II
+- Taşkın İlter (Q15214594, 8 languages): Eyüpspor
+- Levent Gülen (Q15665466, 8 languages): Kayserispor
+- Eugene Ansah (Q15720502, 8 languages): Lokeren
+- Samuel Asamoah (Q14306535, 8 languages): OH Leuven, St. Truiden
+- Emre Can Coşkun (Q15708673, 8 languages): Galatasaray
+- Christian Irobiso (Q15768492, 8 languages): Pacos Ferreira
+- Luiz Ricardo Alves (Q15831092, 8 languages): Maritimo
+- Darko Lazić (Q15707846, 8 languages): Alanyaspor
+- Canberk Dilaver (Q15790897, 8 languages): Adanaspor
+- Nuno Vieira Campos (Q16230022, 8 languages): Nacional
+- Alexis Pérez (Q16145424, 8 languages): Giresunspor
+- Danzell Gravenberch (Q14541293, 8 languages): NEC Nijmegen, Sparta Rotterdam
+- Leandro Miguel Pereira Silva (Q16236536, 8 languages): Academica, Arouca, Pacos Ferreira
+- Erson Stiven Dias Costa (Q16235304, 8 languages): Maritimo
+- Matěj Hanousek (Q16235431, 8 languages): Ankaragücü, Gaziantep FK, Gençlerbirliği S.K.
+- Aleksandar Paločević (Q17285680, 8 languages): Nacional
+- Hidde Jurjus (Q17505157, 8 languages): De Graafschap, Groningen, Roda
+- Pierre Bourdin (Q17422347, 8 languages): Beerschot VA, Cercle Brugge
+- Joey Sleegers (Q18176472, 8 languages): NEC Nijmegen
+- Michael Steven Chacón (Q19628650, 8 languages): Emmen
+- Rigino Cicilia (Q18225040, 8 languages): Roda
+- Jermaine Hylton (Q18707526, 8 languages): Motherwell, Ross County
+- Dimitrios Ferfelis (Q18686115, 8 languages): PEC Zwolle
+- Ricardinho (Q18390282, 8 languages): GIL Vicente
+- Mo Hamdaoui (Q18686560, 8 languages): De Graafschap, Dordrecht, GO Ahead Eagles, Telstar
+- Jefferson Nogueira Júnior (Q19958250, 8 languages): Gaziantep FK, Moreirense
+- Jordi Almeida (Q20048112, 8 languages): Pacos Ferreira
+- Halil İbrahim Pehlivan (Q19365419, 8 languages): Bursaspor
+- Abdulkadir Parmak (Q21033161, 8 languages): Gaziantep FK, Hatayspor, Kayserispor, Sivasspor, Trabzonspor
+- Luke Hendrie (Q21621469, 8 languages): Kilmarnock
+- Jonatan Lucca (Q21067323, 8 languages): AVS, Belenenses, Farense
+- Mattijs Branderhorst (Q21079295, 8 languages): Fortuna Sittard, NEC Nijmegen, Utrecht, Willem II
+- Guillaume Hubert (Q21079310, 8 languages): Cercle Brugge, Club Brugge KV, Oostende, RWDM, Standard Liege
+- Arthur Henrique (Q21901354, 8 languages): GIL Vicente
+- Brendan Hines-Ike (Q23883994, 8 languages): Kortrijk
+- Jean Carlos de Souza Irmer (Q26706906, 8 languages): GIL Vicente, Maritimo
+- Andrej Lukić (Q25501811, 8 languages): Emmen, SC Braga
+- Daniel Popa (Q27830842, 8 languages): Gençlerbirliği S.K.
+- Vítor Costa de Brito (Q29046828, 8 languages): Arouca, Aves, Maritimo
+- Kalindi Alves de Souza (Q29050598, 8 languages): Nacional
+- Sebastian Jakubiak (Q44521841, 8 languages): Heracles
+- Ricardo Ryller (Q48851936, 8 languages): SC Braga
+- Michael Brouwer (Q56787668, 8 languages): Heracles, Sparta Rotterdam, Utrecht
+- Wouter Marinus (Q3570070, 8 languages): Emmen, PEC Zwolle
+- David Álvarez (Q108187354, 8 languages): AS Eupen
+- Muhammed Demirci (Q546814, 8 languages): Beşiktaş
+- Ben Yagan (Q1824897, 8 languages): OH Leuven
+- Jordi Vanlerberghe (Q2681814, 8 languages): Club Brugge KV, KV Mechelen, Oostende
+- Adam King (Q15715913, 8 languages): Heart Of Midlothian
+- Kristopher Vida (Q14852289, 8 languages): De Graafschap
+- Cristian Ponde (Q10553667, 8 languages): Farense, Sporting CP
+- Mark O'Hara (Q6769074, 8 languages): Dundee, Kilmarnock, Motherwell, ST Mirren
+- Stephen Hendrie (Q7609462, 8 languages): Hamilton Academical, Kilmarnock, Motherwell
+- Cihat Çelik (Q14468463, 8 languages): Kocaelispor, NEC Nijmegen
+- Gilles Dewaele (Q15875688, 8 languages): Cercle Brugge, Kortrijk, Standard Liege
+- Muhammed Ali Doğan (Q15879323, 8 languages): Elazığspor
+- Jessy Gálvez López (Q15917290, 8 languages): Charleroi
+- Atabey Çiçek (Q15306277, 8 languages): Başakşehir, Gençlerbirliği S.K.
+- Stuart Findlay (Q16236745, 8 languages): Heart Of Midlothian, Kilmarnock
+- Ben Purrington (Q16239743, 8 languages): Ross County
+- Justin Mathieu (Q15830379, 8 languages): Willem II
+- Ivo Rodrigues (Q16236986, 8 languages): Antwerp, Arouca, FC Porto, Famalicao, Moreirense, Pacos Ferreira, Vitória SC
+- Barnes Osei (Q17517287, 8 languages): Pacos Ferreira
+- Muhammed Mert (Q18012228, 8 languages): Hatayspor
+- Rodney Antwi (Q17612084, 8 languages): Utrecht
+- Finn Stokkers (Q17351498, 8 languages): Fortuna Sittard, GO Ahead Eagles, Sparta Rotterdam, Waalwijk
+- Sagiv Yehezkel (Q17181080, 8 languages): Antalyaspor
+- Bent Sørmo (Q18362652, 8 languages): Zulte Waregem
+- Bart Straalman (Q18692852, 8 languages): De Graafschap
+- Jafar Arias (Q18637112, 8 languages): Emmen, Groningen, VVV Venlo
+- Ali Yaşar (Q17480799, 8 languages): Konyaspor, Standard Liege, İstanbulspor
+- Corentin Fiore (Q18620753, 8 languages): Cercle Brugge, Standard Liege
+- Eric Björkander (Q18389678, 8 languages): Altay
+- Çağlar Şahin Akbaba (Q18030084, 8 languages): Gaziantep FK, Kardemir Karabukspor
+- Indy Groothuizen (Q18638860, 8 languages): ADO Den Haag
+- Walter González (Q18719754, 8 languages): Arouca, Santa Clara
+- Ygor Nogueira de Paula (Q18169505, 8 languages): Chaves, GIL Vicente, Gent, Santa Clara
+- Hervé Matthys (Q18637714, 8 languages): Anderlecht, Beerschot VA, Excelsior, KVC Westerlo
+- Jeff Hardeveld (Q18923012, 8 languages): Emmen, Heracles, Telstar, Utrecht
+- Liam Smith (Q19587772, 8 languages): Dundee Utd, Heart Of Midlothian, ST Johnstone
+- Mert Kula (Q19611961, 8 languages): Kasımpaşa, Kayserispor
+- João Gamboa (Q19904025, 8 languages): Estoril, Maritimo, OH Leuven, SC Braga
+- Fábio Samuel Amorim Silva (Q19344500, 8 languages): Boavista, Vitória SC, Vizela
+- Karol Angielski (Q19281587, 8 languages): Sivasspor
+- Jorge Fernando dos Santos Silva (Q19518057, 8 languages): Pacos Ferreira
+- Karim Essikal (Q19882820, 8 languages): Royal Excel Mouscron, Zulte Waregem
+- Marcelo Hermes (Q20048196, 8 languages): Benfica, Maritimo
+- Yann Rolim (Q20745237, 8 languages): Vitoria Setubal
+- Uygar Mert Zeybek (Q20469821, 8 languages): Fenerbahçe
+- Ahmet Engin (Q20859227, 8 languages): Kasımpaşa
+- Marcos Felipe de Freitas Monteiro (Q20142392, 8 languages): Eyüpspor, Çorum FK
+- Anthony Syhre (Q20437501, 8 languages): Fortuna Sittard
+- Tobias Salquist (Q20641432, 8 languages): SK Beveren
+- Dylan Mertens (Q20972410, 8 languages): Telstar
+- James Horsfield (Q21621493, 8 languages): Dundee, NAC Breda
+- Jake Mulraney (Q21621563, 8 languages): Heart Of Midlothian, Inverness CT
+- João Paulo Santos Costa (Q21621085, 8 languages): FC Porto
+- Arthur Yamga (Q21623356, 8 languages): Aves
+- Flávio Medeiros da Silva (Q22004374, 8 languages): Giresunspor, Trabzonspor
+- Lucas Pirard (Q22002047, 8 languages): Kortrijk, SK Beveren, St. Truiden, Standard Liege, Union St. Gilloise
+- Maecky Ngombo (Q22927668, 8 languages): Roda
+- Bahadır Öztürk (Q22342693, 8 languages): Antalyaspor
+- Bruno Wilson (Q23769912, 8 languages): SC Braga, Tondela, Vizela
+- Eden Shamir (Q24038345, 8 languages): Standard Liege
+- Joher Rassoul (Q26228242, 8 languages): Adana Demirspor, Alanyaspor, Lokeren, Pendikspor
+- Rahman Buğra Çağıran (Q27037197, 8 languages): Erzurumspor FK, Yeni Malatyaspor
+- Dillon Barnes (Q26251792, 8 languages): Hibernian
+- Silvester van der Water (Q26235969, 8 languages): Cambuur, Heracles, PEC Zwolle, Waalwijk
+- Lourency do Nascimento Rodrigues (Q27927842, 8 languages): GIL Vicente, Göztepe
+- Ian Harkes (Q28137502, 8 languages): Dundee Utd
+- Jeferson de Araújo de Carvalho (Q28122483, 8 languages): Farense
+- Willyan da Silva Rocha (Q27862761, 8 languages): Portimonense
+- Djibril Dianessy (Q27825740, 8 languages): Fortuna Sittard
+- Nicky Cadden (Q30039582, 8 languages): Hibernian, Livingston
+- Lucas Oliveira de França (Q33059826, 8 languages): Nacional, Santa Clara
+- Emeka Friday Eze (Q29825550, 8 languages): Pendikspor, İstanbulspor
+- Samy Bourard (Q44178295, 8 languages): ADO Den Haag, St. Truiden
+- Anderson Emanuel (Q50221748, 8 languages): Rio Ave
+- Houssam Ghacha (Q55759694, 8 languages): Antalyaspor
+- Stefan Milošević (Q60643615, 8 languages): SK Beveren
+- Gaëtan Laura (Q98562829, 8 languages): Samsunspor
+- Guram Giorbelidze (Q71984435, 8 languages): Erzurumspor FK
+- Reda Kharchouch (Q66429794, 8 languages): Excelsior, Sparta Rotterdam
+- Ayyoub Allach (Q16467360, 8 languages): Lierse
+- Conor McMenamin (Q110908775, 8 languages): ST Mirren
+- Chidera Ezeh (Q16721715, 8 languages): Portimonense
+- Enis Bunjaki (Q17154511, 8 languages): Twente
+- Dirk Abels (Q17490431, 8 languages): PSV Eindhoven, Sparta Rotterdam
+- Ondřej Mihálik (Q19602505, 8 languages): AZ Alkmaar
+- Segun Owobowale (Q18418351, 8 languages): ADO Den Haag
+- Alperen Babacan (Q19259043, 8 languages): Akhisarspor, Ankaragücü
+- Juan José Calero (Q21010892, 8 languages): GIL Vicente
+- Leon Bergsma (Q21170420, 8 languages): AZ Alkmaar, Cambuur
+- Harun Alpsoy (Q23707669, 8 languages): Antalyaspor
+- Evren Korkmaz (Q23703388, 8 languages): VVV Venlo
+- Jari Schuurman (Q24038073, 8 languages): Feyenoord, Willem II
+- Bassala Sambou (Q21622687, 8 languages): Fortuna Sittard
+- Jason Thomas (Q21623098, 8 languages): SK Beveren
+- James Penrice (Q24084212, 8 languages): Heart Of Midlothian, Livingston, Partick, Rangers
+- Odysseus Velanas (Q26221148, 8 languages): PEC Zwolle, Utrecht
+- Rui Gomes (Q24005214, 8 languages): Portimonense
+- Abdoul Karim Dante (Q26509332, 8 languages): Anderlecht
+- Gor Agbaljan (Q27662904, 8 languages): Heracles
+- Kubilay Kanatsızkuş (Q27037473, 8 languages): Ankaragücü, Bursaspor, Göztepe, Kasımpaşa, Rizespor, Yeni Malatyaspor
+- Pedro Amaral (Q26869299, 8 languages): Estoril, Rio Ave
+- Josef Kvida (Q27950850, 8 languages): PEC Zwolle
+- Hasan Bilâl (Q30154787, 8 languages): Kasımpaşa
+- Yiğithan Güveli (Q30146866, 8 languages): Fenerbahçe, Yeni Malatyaspor
+- José Hernández (Q30161225, 8 languages): Aberdeen
+- Lassana Faye (Q28805430, 8 languages): ADO Den Haag, Sparta Rotterdam, Vitesse
+- Etienne Amenyido (Q40351426, 8 languages): VVV Venlo
+- Mees de Wit (Q40452277, 8 languages): AZ Alkmaar, PEC Zwolle
+- Alexander Laukart (Q36465562, 8 languages): Twente
+- Jamie Jacobs (Q40166002, 8 languages): Almere City FC, Cambuur
+- Panutche Camará (Q35836633, 8 languages): Dundee Utd
+- Lucas Cunha (Q29051050, 8 languages): GIL Vicente, SC Braga
+- Amine Benchaib (Q41188010, 8 languages): Charleroi, Kortrijk, Lokeren
+- Valon Ethemi (Q41256561, 8 languages): Konyaspor, İstanbulspor
+- Alex Plat (Q42299352, 8 languages): FC Volendam
+- Jake Doyle-Hayes (Q37803683, 8 languages): Hibernian, ST Mirren
+- Callum Lang (Q37771670, 8 languages): Motherwell
+- Ahmed Yasser Rayyan (Q39396117, 8 languages): Altay
+- Darnell Johnson (Q36696948, 8 languages): Hibernian
+- Joe Champness (Q41691105, 8 languages): Giresunspor
+- Amir Absalem (Q42299356, 8 languages): Groningen
+- Clint Essers (Q39336593, 8 languages): Fortuna Sittard
+- Philip Azango (Q42308110, 8 languages): Gent
+- Dario Šarić (Q43379383, 8 languages): Antalyaspor
+- Serhat Kot (Q48529308, 8 languages): Fenerbahçe
+- Bruno Rodrigues (Q48851846, 8 languages): Famalicao
+- Fatih Aksoy (Q44746147, 8 languages): Alanyaspor, Beşiktaş, Sivasspor
+- Marco Weymans (Q45283277, 8 languages): Beerschot VA
+- Daniel Armstrong (Q48816531, 8 languages): Kilmarnock
+- Adam Phillips (Q55375239, 8 languages): Hamilton Academical
+- Ilias Bronkhorst (Q56435277, 8 languages): Excelsior, NEC Nijmegen
+- Daniels Balodis (Q51845198, 8 languages): ST Johnstone
+- Yan Dhanda (Q56043350, 8 languages): Dundee, Heart Of Midlothian, Ross County
+- Kévin Appin (Q57017883, 8 languages): Cercle Brugge
+- Robby McCrorie (Q57315531, 8 languages): Kilmarnock, Livingston, Rangers
+- Fabijan Buntić (Q59329040, 8 languages): Vizela
+- Nordin Bakker (Q59624786, 8 languages): Almere City FC, Heerenveen
+- Jefferson Encada (Q59180346, 8 languages): Estrela, Vitória SC
+- Valdu Té (Q59180358, 8 languages): Vitoria Setubal
+- Marijan Čabraja (Q58495552, 8 languages): Hibernian
+- Sherwin Seedorf (Q55993490, 8 languages): Motherwell
+- Luke McCowan (Q61746772, 8 languages): Celtic, Dundee
+- Ufuk Akyol (Q64825284, 8 languages): Antalyaspor, Konyaspor
+- Matheus Bueno (Q63376669, 8 languages): GIL Vicente
+- Djibril Diani (Q64009826, 8 languages): Livingston
+- Álex Bermejo (Q64577761, 8 languages): Farense
+- Taofiq Jibril (Q61457260, 8 languages): Portimonense
+- Patryk Szysz (Q63247140, 8 languages): Başakşehir
+- Louka Andreasen (Q61787223, 8 languages): Konyaspor
+- Yann Kitala (Q67777216, 8 languages): Almere City FC
+- Emmanuel Boateng (Q68101566, 8 languages): Konyaspor
+- George Johnston (Q67841798, 8 languages): Feyenoord
+- Moussa Kyabou (Q106092166, 8 languages): Gençlerbirliği S.K.
+- José Pinto (Q107615946, 8 languages): Farense, Rio Ave
+- Val Soares (Q108016024, 8 languages): Maritimo
+- Žiga Frelih (Q106162374, 8 languages): GIL Vicente
+- Michel Lima (Q106253781, 8 languages): Santa Clara
+- Oleksandr Petrusenko (Q106555046, 8 languages): Antalyaspor
+- Francis Cann (Q107965713, 8 languages): Vizela
+- Kobamelo Kodisang (Q24007237, 8 languages): AVS, Moreirense, SC Braga
+- Jerome Deom (Q24037028, 8 languages): AS Eupen, Standard Liege
+- Filip Stuparević (Q26132398, 8 languages): Motherwell
+- Jandro Orellana (Q30345821, 8 languages): Estoril
+- Lenny Vallier (Q29841246, 8 languages): Nacional
+- Myles Beerman (Q29161403, 8 languages): Rangers
+- Fernando Pacheco (Q29359346, 8 languages): Emmen
+- Julius Eskesen (Q33112671, 8 languages): Dundee Utd
+- Tonio Teklić (Q41171003, 8 languages): Fatih Karagümrük, Trabzonspor
+- Ibrahima Bah (Q30139391, 8 languages): Oostende, Standard Liege
+- Kristófer Kristinsson (Q50227154, 8 languages): Willem II
+- Melle Meulensteen (Q47510522, 8 languages): GO Ahead Eagles, Vitesse, Waalwijk
+- Oğuz Kağan Güçtekin (Q43370049, 8 languages): Fenerbahçe, Konyaspor, Rizespor
+- Navajo Bakboord (Q46710716, 8 languages): Heracles
+- Darijo Grujcic (Q50628291, 8 languages): Fortuna Sittard
+- Alistair McCann (Q52824205, 8 languages): ST Johnstone
+- Milan Corryn (Q56641616, 8 languages): Almere City FC
+- Matheus Teixeira (Q59207125, 8 languages): Rio Ave
+- Joey Jacobs (Q57457157, 8 languages): Almere City FC
+- Antoine Baroan (Q56433795, 8 languages): AVS
+- Stephen Duke-McKenna (Q59240267, 8 languages): ST Johnstone
+- Abdallah Aberkane (Q56580476, 8 languages): Sparta Rotterdam
+- Thijs Oosting (Q60047724, 8 languages): AZ Alkmaar, Groningen, PEC Zwolle, Waalwijk, Willem II
+- Kevin Chamorro (Q60679163, 8 languages): Estoril, Rio Ave
+- Benjamin Mbunga-Kimpioka (Q56702388, 8 languages): ST Johnstone, Tondela
+- Romain Correia (Q56678390, 8 languages): Maritimo
+- Rodrigo Guth (Q56809236, 8 languages): Fortuna Sittard, NEC Nijmegen
+- Ibrahima Camará (Q61761734, 8 languages): Boavista, Moreirense
+- Issam El Maach (Q61653521, 8 languages): Waalwijk
+- Dominik Steczyk (Q64031826, 8 languages): Academico Viseu
+- Godfrey Stephen (Q64875585, 8 languages): Gaziantep FK
+- Alex Bangura (Q62075478, 8 languages): Cambuur
+- Adam Carlén (Q69043930, 8 languages): Excelsior
+- Melih İbrahimoğlu (Q69147159, 8 languages): Heracles, Konyaspor
+- Thierry Lutonda (Q65965427, 8 languages): Anderlecht, PEC Zwolle, RAAL La Louvière, Waalwijk
+- Godfried Frimpong (Q64743831, 8 languages): Kasımpaşa, Moreirense
+- Alassana Jatta (Q65262790, 8 languages): Casa Pia
+- David Philipp (Q66433812, 8 languages): ADO Den Haag
+- Josh Flint (Q71457445, 8 languages): FC Volendam
+- Pierre Akono (Q78663437, 8 languages): AS Eupen
+- Kevin Höög Jansson (Q87907791, 8 languages): Estrela
+- Raz Shlomo (Q67087732, 8 languages): OH Leuven
+- Vinícius Lopes (Q77896468, 8 languages): Santa Clara
+- Roni Medeiros de Moura (Q98270367, 8 languages): AVS
+- Emmanuel Toku (Q98523676, 8 languages): OH Leuven
+- Indrit Tuci (Q88459665, 8 languages): Kayserispor
+- Yanis Hamache (Q97379042, 8 languages): Arouca, Boavista
+- David Min (Q99604470, 8 languages): Utrecht, Waalwijk
+- Andrian Kraev (Q100166723, 8 languages): Casa Pia
+- Abraham Marcus (Q105956253, 8 languages): Estrela, FC Porto, Portimonense
+- Alessandro Albanese (Q100544827, 8 languages): Oostende, SK Beveren
+- Ayrton Costa (Q103967727, 8 languages): Antwerp
+- Du Queiroz (Q108932949, 8 languages): Portimonense
+- Boris Popovic (Q107745637, 8 languages): Arouca, Cercle Brugge
+- Théo Leoni (Q113516868, 8 languages): Anderlecht
+- Erison Danilo de Souza (Q110936974, 8 languages): Estoril
+- Malcom Bokele Mputu (Q109796867, 8 languages): Göztepe
+- Walid Ould-Chikh (Q110194872, 8 languages): FC Volendam, Heracles
+- Depú (Q110236348, 8 languages): GIL Vicente
+- Tim Jabol-Folcarelli (Q121494430, 8 languages): Trabzonspor
+- Gábor Szalai (Q118612113, 8 languages): Maritimo
+- Jacob Trenskow (Q120441540, 8 languages): Heerenveen
+- Amine Boutrah (Q120691860, 8 languages): Vitesse
+- Isaak Davies (Q57395537, 8 languages): Kortrijk
+- Cheick Touré (Q38035067, 8 languages): Feyenoord
+- Fredrik Hammar (Q56300322, 8 languages): KV Mechelen
+- Josh McPake (Q65684173, 8 languages): Heart Of Midlothian, Rangers, ST Johnstone
+- Adnan Uğur (Q66124829, 8 languages): Fatih Karagümrük, Fortuna Sittard, Pendikspor
+- Arjen van der Heide (Q66124857, 8 languages): Heerenveen, Tondela
+- Rodrigo Pinheiro (Q66859295, 8 languages): Famalicao
+- Dylan Mbayo (Q62080247, 8 languages): Gent, Kortrijk, Lokeren, PEC Zwolle
+- Ryan Teague (Q77669999, 8 languages): Famalicao, KV Mechelen
+- Jesús Gómez (Q75541322, 8 languages): Boavista
+- Ibrahim El Kadiri (Q77027065, 8 languages): FC Volendam
+- Tobe Leysen (Q74682140, 8 languages): Genk, OH Leuven
+- Djevencio van der Kust (Q83791595, 8 languages): Beerschot VA, Heracles, Sparta Rotterdam, Utrecht
+- Vasilis Sourlis (Q97446973, 8 languages): Fortuna Sittard
+- Connor Barron (Q94696435, 8 languages): Aberdeen, Rangers
+- Ísak Þorvaldsson (Q85247391, 8 languages): ST Mirren
+- Jajá (Q94726701, 8 languages): Casa Pia
+- Ramon Ramos Lima (Q97169033, 8 languages): Alanyaspor, Pacos Ferreira
+- Bruno (Q85749262, 8 languages): Chaves, Fatih Karagümrük, SC Braga
+- Filip Szymczak (Q96187476, 8 languages): Charleroi
+- Erik Ring (Q99042562, 8 languages): Kilmarnock
+- Tijs Velthuis (Q101008709, 8 languages): AZ Alkmaar, PEC Zwolle, Sparta Rotterdam
+- Lucas Calegari (Q98696683, 8 languages): Eyüpspor, Famalicao
+- Daniel Phillips (Q99499995, 8 languages): ST Johnstone
+- Damjan Pavlovic (Q99616236, 8 languages): Standard Liege
+- Stavros Gavriel (Q104771410, 8 languages): Nacional, Zulte Waregem
+- Ibe Hautekiet (Q100587674, 8 languages): Standard Liege
+- Martin Moormann (Q100774391, 8 languages): Motherwell
+- Jorn Berkhout (Q100969176, 8 languages): AZ Alkmaar, Cambuur
+- Matisse Didden (Q105364380, 8 languages): Genk, Utrecht
+- Kyan Vaesen (Q105481200, 8 languages): KVC Westerlo, OH Leuven, Willem II
+- Nicky Cleșcenco (Q107093700, 8 languages): Kilmarnock
+- Dal Varešanović (Q106678273, 8 languages): Gençlerbirliği S.K., Rizespor
+- Elias Manoel (Q106351999, 8 languages): Santa Clara
+- Gabriel Teixeira (Q106734264, 8 languages): Sporting CP
+- Sam McClelland (Q107031317, 8 languages): ST Johnstone
+- Chinonso Emeka (Q107077583, 8 languages): Gent
+- Noam Emeran (Q107922258, 8 languages): Groningen
+- Nathan Moriah-Welsh (Q106292970, 8 languages): Hibernian
+- Raymond Owusu (Q107649701, 8 languages): İstanbulspor
+- Emilio Kehrer (Q107654303, 8 languages): Cercle Brugge, Willem II
+- Renato Júnior (Q108332873, 8 languages): Portimonense
+- Agustin Anello (Q108421197, 8 languages): Sparta Rotterdam
+- Adam Kaied (Q108043464, 8 languages): NAC Breda
+- Václav Sejk (Q108667046, 8 languages): Famalicao, Heerenveen
+- Elias Hoff Melkersen (Q108991022, 8 languages): Hibernian, Sparta Rotterdam
+- Jonas Jensen-Abbew (Q109088427, 8 languages): ADO Den Haag
+- Kacper Tobiasz (Q109311565, 8 languages): Gaziantep FK
+- Richard King (Q110885426, 8 languages): ST Mirren
+- Anosike Ementa (Q110071950, 8 languages): Zulte Waregem
+- Munashe Peter Garananga (Q111306453, 8 languages): Hibernian, KV Mechelen
+- Meshack Ubochioma (Q112988022, 8 languages): Dundee Utd
+- Lewin Blum (Q110830881, 8 languages): Charleroi
+- Fally Mayulu (Q110980279, 8 languages): Arouca
+- Jesper Ceesay (Q111495265, 8 languages): Antalyaspor
+- Thomas Beelen (Q111703400, 8 languages): Feyenoord, PEC Zwolle
+- Diogo Nascimento (Q111734187, 8 languages): Rio Ave, Vizela
+- Serginho (Q114350084, 8 languages): Estoril
+- Leonardo Rivas (Q116209620, 8 languages): AVS
+- Dara Costelloe (Q113339663, 8 languages): Dundee, ST Johnstone
+- Ryan Fosso (Q113991111, 8 languages): Fortuna Sittard, Standard Liege
+- Sem Scheperman (Q115154997, 8 languages): Heracles
+- João Marques (Q117474361, 8 languages): Casa Pia, Estoril, GIL Vicente, SC Braga
+- Ken Masui (Q118697201, 8 languages): Kortrijk
+- Luan Campos (Q123465946, 8 languages): Portimonense
+- Nodar Lominadze (Q127424809, 8 languages): Estoril
+- Kaito Matsuzawa (Q123405516, 8 languages): St. Truiden
+- Fehmi Koç (Q60195192, 8 languages): Antalyaspor
+- Casper Widell (Q74223368, 8 languages): Excelsior
+- Stije Resink (Q105574125, 8 languages): Almere City FC, Groningen
+- Rio Hillen (Q104211566, 8 languages): NAC Breda
+- Samir Lagsir (Q101242927, 8 languages): PEC Zwolle
+- Mark Mampassi (Q105779017, 8 languages): Kortrijk
+- Levi Smans (Q108128947, 8 languages): Heerenveen
+- Anthony Descotte (Q106675991, 8 languages): Charleroi, FC Volendam, Fortuna Sittard, Utrecht
+- João Victor (Q107284347, 8 languages): Casa Pia
+- Roggerio Nyakossi (Q108000031, 8 languages): OH Leuven
+- Nikola Mituljikić (Q108145204, 8 languages): Zulte Waregem
+- Berkay Vardar (Q108735964, 8 languages): Beşiktaş
+- Mimeirhel Benita (Q109769631, 8 languages): Excelsior, Feyenoord, Heracles
+- Jahnoah Markelo (Q110466474, 8 languages): GO Ahead Eagles, Twente
+- Maestro (Q110885436, 8 languages): Adana Demirspor, Alanyaspor
+- Jonathan Okoronkwo (Q111168031, 8 languages): Hatayspor
+- Rome-Jayden Owusu-Oduro (Q113628059, 8 languages): AZ Alkmaar
+- Diogo Prioste (Q111734171, 8 languages): Benfica, GIL Vicente
+- Petter Nosakhare Dahl (Q112248185, 8 languages): KV Mechelen
+- Malamine Efekele (Q113505780, 8 languages): Cercle Brugge
+- Dylan Demuynck (Q113242320, 8 languages): Zulte Waregem
+- Tristan Gooijer (Q112118912, 8 languages): Ajax, Lommel United, PEC Zwolle
+- Emirhan Delibaş (Q113336358, 8 languages): Beşiktaş
+- Hamza Akman (Q113513563, 8 languages): Eyüpspor, Galatasaray
+- Amine Et Taïbi (Q113515005, 8 languages): Willem II
+- Emircan Gürlük (Q118340921, 8 languages): Çorum FK
+- Dominik Prpić (Q116762661, 8 languages): FC Porto
+- Lee Hyun-ju (Q115792726, 8 languages): Arouca
+- André Gomes (Q116745209, 8 languages): Alverca, Benfica, Casa Pia
+- Adedire Mebude (Q116820057, 8 languages): KVC Westerlo, Rizespor
+- Jorg Schreuders (Q118289670, 8 languages): Groningen
+- Oliver Braude (Q123024651, 8 languages): Heerenveen
+- Gijs Besselink (Q123147186, 8 languages): Twente
+- Matěj Šín (Q117266965, 8 languages): ADO Den Haag, AZ Alkmaar
+- Sami Ouaissa (Q117381761, 8 languages): NEC Nijmegen
+- Silas Andersen (Q122331794, 8 languages): Sporting CP, Utrecht
+- Albert Posiadała (Q124364933, 8 languages): Samsunspor
+- Espen van Ee (Q123463400, 8 languages): Arouca, Heerenveen
+- Emre Bilgin (Q124386688, 8 languages): Beşiktaş, Eyüpspor, Fatih Karagümrük
+- Juan Rodríguez (Q125698272, 8 languages): Alverca
+- Bernt Klaverboer (Q112208247, 8 languages): Heerenveen
+- Diogo Monteiro (Q106486439, 8 languages): Arouca
+- Aaron Essel (Q107325275, 8 languages): ST Johnstone
+- Valentin Sulzbacher (Q111648843, 8 languages): Excelsior
+- Karol Borys (Q114353122, 8 languages): KVC Westerlo
+- Adrian Blake (Q113681943, 8 languages): Utrecht
+- Faissal Al Mazyani (Q113681342, 8 languages): Waalwijk
+- Rocco Vata (Q114831606, 8 languages): Celtic
+- Tristan Degreef (Q115769150, 8 languages): Anderlecht
+- Benjamin Fredrick (Q118957173, 8 languages): Dender
+- Dies Janse (Q122683676, 8 languages): Ajax, Groningen
+- Ibrahim Kanaté (Q123397069, 8 languages): Anderlecht
+- Joel Ndala (Q123414261, 8 languages): Cercle Brugge
+- Juliën Mesbahi (Q124423950, 8 languages): Twente
+- Lucas Vennegoor of Hesselink (Q124964065, 8 languages): Twente
+- Antonio José Cordero Campillo (Q129257493, 8 languages): KVC Westerlo
+- Francisco Reyes Marizán (Q125896245, 8 languages): FC Volendam
+- Ayoub Oufkir (Q130899492, 8 languages): AZ Alkmaar, Sparta Rotterdam
+- Henrique Arreiol (Q132910475, 8 languages): Sporting CP
+- Youssef Hamdaoui (Q132071015, 8 languages): Antwerp
+- Saba Kharebashvili (Q127111577, 8 languages): Başakşehir
+- Gabriel Mec (Q130553755, 8 languages): FC Porto
+- Thijs Kraaijeveld (Q136031763, 8 languages): Feyenoord
+- Tobias van den Elshout (Q137836751, 8 languages): Feyenoord
+- Jan Michels (Q1785399, 7 languages): Sparta Rotterdam
+- Chris Janssens (Q1648115, 7 languages): KVC Westerlo, Lierse
+- Patrick Nys (Q3295873, 7 languages): Brussels
+- Patrick Pothuizen (Q519831, 7 languages): NEC Nijmegen
+- Stefaan Tanghe (Q2186149, 7 languages): Heracles, KSV Roeselare
+- Matthieu Verschuère (Q2265025, 7 languages): Zulte Waregem
+- Reinier Robbemond (Q2371259, 7 languages): De Graafschap
+- Chris van der Weerden (Q2347896, 7 languages): Germinal Beerschot
+- José Belman (Q3780229, 7 languages): Nacional
+- Ünal Alpuğan (Q334909, 7 languages): Başakşehir, Rizespor
+- Allan Johnston (Q2837725, 7 languages): Kilmarnock, ST Mirren
+- Emmanuel Dorado (Q2728761, 7 languages): Livingston
+- Frédéric Dindeleux (Q2535366, 7 languages): Zulte Waregem
+- Sertan Eser (Q7455463, 7 languages): Başakşehir, Malatyaspor
+- Boris Peškovič (Q443336, 7 languages): Academica
+- Rob Penders (Q640576, 7 languages): NAC Breda
+- Ali Lukunku (Q939718, 7 languages): Mons, Standard Liege
+- Cem Karaca (Q876784, 7 languages): Sivasspor
+- Yuri Cornelisse (Q1922672, 7 languages): ADO Den Haag, Groningen
+- Stephen Craigan (Q1983104, 7 languages): Motherwell
+- Juha Reini (Q2370702, 7 languages): AZ Alkmaar
+- Serdar Topraktepe (Q2272267, 7 languages): Kocaelispor, Sivasspor
+- Yasin Çelik (Q2856378, 7 languages): Ankaragücü, Konyaspor
+- Geert den Ouden (Q2786080, 7 languages): ADO Den Haag, De Graafschap, Excelsior, Willem II
+- Gaspar Azevedo (Q3098718, 7 languages): Belenenses, Rio Ave
+- Hugo Vieira (Q2320501, 7 languages): Sporting CP, Vitoria Setubal
+- Yan (Q4022484, 7 languages): Penafiel
+- Jack Ross (Q3805645, 7 languages): Falkirk, ST Mirren
+- Altan Aksoy (Q4736141, 7 languages): Rizespor
+- Bruno Ribeiro (Q4979379, 7 languages): Olhanense, Vitoria Setubal
+- Blessing Chinedu (Q10494166, 7 languages): Gent
+- Celaleddin Koçak (Q327709, 7 languages): Diyarbakırspor, Konyaspor, Manisaspor, Trabzonspor
+- Özden Öngün (Q307761, 7 languages): Ankaragücü, Denizlispor, Gaziantepspor, Konyaspor, Mersin Talimyurdu SK, Rizespor
+- Peter van der Vlag (Q605433, 7 languages): Groningen
+- Ricardo Manuel Fernandes (Q503855, 7 languages): Moreirense, Nacional
+- Erdinç Yavuz (Q1349279, 7 languages): Diyarbakırspor, Konyaspor, Trabzonspor
+- Gunter Thiebaut (Q892136, 7 languages): Lierse, Zulte Waregem
+- Erkan Özbey (Q759156, 7 languages): Gençlerbirliği S.K.
+- Emrah Eren (Q1339529, 7 languages): Akhisarspor, Malatyaspor, Rizespor
+- Christian Negouai (Q1779830, 7 languages): Brussels, Standard Liege
+- Karim Belhocine (Q2681117, 7 languages): Gent, Kortrijk, SK Beveren, Standard Liege
+- Siramana Dembélé (Q2194929, 7 languages): Standard Liege, Vitoria Setubal
+- Humphrey Rudge (Q2088168, 7 languages): Roda
+- Marcus Andreasson (Q2283381, 7 languages): Lierse
+- Jan-Paul Saeijs (Q1995051, 7 languages): De Graafschap
+- Erman Özgür (Q2542760, 7 languages): Ankaraspor, Gaziantepspor, Konyaspor, Mersin Talimyurdu SK
+- Cédric Uras (Q3009974, 7 languages): Falkirk
+- Rui Duarte (Q3452983, 7 languages): Estrela, Olhanense
+- Ender Alkan (Q5376054, 7 languages): Diyarbakırspor
+- Essam Mahmoud (Q5399360, 7 languages): Lierse
+- Sidney Moraes de Almeida Júnior (Q7509245, 7 languages): SC Braga
+- Özgür Bayer (Q307825, 7 languages): Ankaragücü, Ankaraspor, Erciyesspor, Gaziantepspor
+- Jarda Šimr (Q329771, 7 languages): Excelsior
+- Dieter Dekelver (Q446130, 7 languages): Cercle Brugge, KVC Westerlo
+- Atilla Koca (Q612897, 7 languages): Eskişehirspor, Kayseri Erciyesspor, Rizespor, Sivasspor
+- Kerem İnan (Q558754, 7 languages): Samsunspor
+- Kürşat Duymuş (Q523813, 7 languages): Akhisarspor, Ankaraspor, Erciyesspor, Rizespor
+- Januário (Q893146, 7 languages): Belenenses
+- Jarosław Bieniuk (Q947510, 7 languages): Antalyaspor
+- Ali Bouabé (Q734938, 7 languages): Lokeren
+- Vítor Moreno (Q746848, 7 languages): Estrela, União de Leiria, Vitória SC
+- Fatih Ceylan (Q823947, 7 languages): Antalyaspor, Kayserispor
+- Ricardo Jorge Ferreira Pinto da Silva (Q1085129, 7 languages): Beira-Mar, Pacos Ferreira, Vitória SC
+- Emre Toraman (Q1339601, 7 languages): Erciyesspor, Eskişehirspor, Kasımpaşa
+- Luís Filipe (Q1396248, 7 languages): Benfica, Olhanense, SC Braga, Vitória SC
+- Lee Wilkie (Q1812038, 7 languages): Dundee
+- Mahmut Yılmaz (Q1573871, 7 languages): Manisaspor
+- Vincent Lachambre (Q1768110, 7 languages): Roda
+- Avi Strool (Q1846930, 7 languages): Lokeren
+- Abderraouf Zarabi (Q1755852, 7 languages): Hibernian
+- João Lucas (Q2293545, 7 languages): Boavista
+- Arvid Smit (Q2044530, 7 languages): FC Volendam, Maritimo, União de Leiria, Willem II
+- William Kwabena Tiero (Q2055861, 7 languages): Academica, GIL Vicente, Olhanense, Vitória SC
+- Yuri Rose (Q2221302, 7 languages): De Graafschap, Sparta Rotterdam
+- Tolga Özgen (Q2439273, 7 languages): Kasımpaşa
+- Pedro Moutinho (Q2303547, 7 languages): Falkirk, Rio Ave
+- Andy Kirk (Q2451213, 7 languages): Dunfermline
+- Elimane Coulibaly (Q2486569, 7 languages): Beerschot, Gent, Kortrijk, Oostende, Royal Excel Mouscron
+- James Fowler (Q2419419, 7 languages): Kilmarnock
+- Karel D'Haene (Q2446164, 7 languages): Manisaspor, Zulte Waregem
+- Dave Mackay (Q2489968, 7 languages): ST Johnstone
+- Edwin Linssen (Q2879529, 7 languages): Roda, VVV Venlo
+- Bruno Lazaroni (Q2926617, 7 languages): Naval 1893
+- Guillaume Beuzelin (Q3119690, 7 languages): Hibernian
+- Donny de Groot (Q2962990, 7 languages): De Graafschap
+- Loris Reina (Q2656807, 7 languages): Charleroi, Kortrijk, Zulte Waregem
+- Janício Martins (Q2742945, 7 languages): Vitoria Setubal
+- Mércio José Santos da Silva (Q3333259, 7 languages): Aves, Trofense
+- Josiesley Ferreira Rosa (Q3186070, 7 languages): União de Leiria
+- Anderson Oliveira Almeida (Q3368611, 7 languages): Vitoria Setubal
+- Peterson Peçanha (Q3900980, 7 languages): Feirense, Maritimo
+- Briguel (Q3879469, 7 languages): Maritimo
+- Gary Mason (Q5525544, 7 languages): Dunfermline, ST Mirren
+- Ümit Aydın (Q4831526, 7 languages): Bursaspor, Kayserispor
+- Andy Campbell (Q4760487, 7 languages): Dunfermline
+- Luciano Ratinho (Q6696872, 7 languages): Beira-Mar
+- Luciano Fonseca (Q6696816, 7 languages): Academica, Nacional
+- Rhian Dodds (Q7320504, 7 languages): Kilmarnock
+- Márcio Martins (Q8946818, 7 languages): Vitória SC
+- Richie Foran (Q10384745, 7 languages): Inverness CT, Motherwell
+- Vasco Matos (Q7916419, 7 languages): Beira-Mar
+- Boubacar Dembélé (Q116491, 7 languages): KSV Roeselare
+- Nenad Stojanović (Q13882953, 7 languages): Genk
+- Zé Vítor (Q247493, 7 languages): Nacional
+- Özgür Öcal (Q307863, 7 languages): Ankaragücü, Kasımpaşa
+- Ömer Aysan Barış (Q297449, 7 languages): Ankaraspor, Bursaspor, Manisaspor, Mersin Talimyurdu SK, Trabzonspor
+- Paulo Jorge Vieira Alves (Q346739, 7 languages): Belenenses, Benfica, Boavista, GIL Vicente, Maritimo
+- Emerson da Luz (Q349513, 7 languages): Beira-Mar, Estrela
+- Hayrettin Yerlikaya (Q433109, 7 languages): Sivasspor
+- İsmail Şahmalı (Q344211, 7 languages): Denizlispor
+- Paul Jans (Q360264, 7 languages): NEC Nijmegen
+- Ahmet Kuru (Q401896, 7 languages): Antalyaspor
+- Tim Bakens (Q465300, 7 languages): FC Volendam, Waalwijk
+- Ahmet Burak Solakel (Q401786, 7 languages): Denizlispor, Gaziantepspor
+- Mohammed El Berkani (Q344912, 7 languages): Lierse
+- İbrahim Yavuz (Q343377, 7 languages): Ankaragücü
+- David van Zanten (Q375096, 7 languages): Hamilton Academical, Hibernian, ST Mirren
+- Frank Demouge (Q573275, 7 languages): Roda, Utrecht, Willem II
+- Fabián Yantorno (Q927649, 7 languages): Hibernian
+- Serdar Özbayraktar (Q775542, 7 languages): Eskişehirspor, Gaziantepspor
+- Nsumbu Mazuwa (Q961906, 7 languages): Başakşehir, Kocaelispor
+- Enoch Showunmi (Q956313, 7 languages): Falkirk
+- Moses Sakyi (Q961670, 7 languages): Estrela
+- Marcel Seip (Q862883, 7 languages): Heerenveen, VVV Venlo
+- Merthan Açıl (Q1242664, 7 languages): Kasımpaşa
+- Ján Slovenčiak (Q1714787, 7 languages): Excelsior
+- Mohamed Dahmane (Q1347295, 7 languages): AS Eupen, Club Brugge KV, Mons
+- Murat Akyüz (Q1290838, 7 languages): Ankaraspor, Elazığspor, Erciyesspor
+- Eren Aydın (Q1349995, 7 languages): Ankaraspor, Başakşehir, Elazığspor, Gençlerbirliği S.K., Manisaspor, Sivasspor
+- Łukasz Madej (Q2016035, 7 languages): Academica
+- Sertan Vardar (Q2274029, 7 languages): Akhisarspor
+- Ramazan Kurşunlu (Q2130008, 7 languages): Ankaraspor, Diyarbakırspor
+- Samuel Neva (Q2070436, 7 languages): Brussels, Dender
+- Martin Canning (Q2235478, 7 languages): Hamilton Academical, Hibernian
+- Haim Megrelashvili (Q2196954, 7 languages): Vitesse
+- Serkan Yalçın (Q2273758, 7 languages): Akhisarspor
+- Okan Koç (Q2017091, 7 languages): Ankaragücü, Denizlispor, Manisaspor
+- Miguelito (Q1754857, 7 languages): Belenenses, Maritimo
+- Seydou Badjan Kanté (Q2404820, 7 languages): SK Beveren
+- Srđan Blažić (Q2478218, 7 languages): Standard Liege
+- Bram Castro (Q1943975, 7 languages): Heracles, KV Mechelen, Oostende, Roda, St. Truiden
+- Borja Pérez (Q2679273, 7 languages): Kilmarnock
+- José Espinal (Q2431146, 7 languages): AS Eupen
+- Émile Mbamba (Q2392917, 7 languages): Vitoria Setubal
+- Mohamed Abdel Wahed (Q2499975, 7 languages): Lierse
+- Arsène Né (Q2506528, 7 languages): Germinal Beerschot
+- Manuel Pascali (Q2583761, 7 languages): Kilmarnock
+- Samuel Camazzola (Q2480447, 7 languages): Heart Of Midlothian
+- Jacques Momha (Q3112830, 7 languages): Gençlerbirliği S.K., Manisaspor
+- Moreno (Q3187316, 7 languages): Nacional, Vitória SC
+- Juan Martín Pietravallo (Q3187725, 7 languages): Olhanense
+- Simon Ford (Q2843515, 7 languages): Kilmarnock
+- Michel Simplício Rosseto (Q3310880, 7 languages): Naval 1893
+- Livio Prieto (Q3257171, 7 languages): Pacos Ferreira
+- Brendon Šantalab (Q4961205, 7 languages): St. Truiden
+- Hugo Machado (Q5934175, 7 languages): Naval 1893
+- Jaílson (Q6168520, 7 languages): SC Braga, Vitoria Setubal
+- Giancarlo da Silva Moro (Q5558077, 7 languages): Estrela
+- Fahel (Q5429547, 7 languages): Maritimo, Pacos Ferreira
+- Mohamed Abdullah (Q6890949, 7 languages): Konyaspor
+- Sidraílson (Q7509499, 7 languages): GIL Vicente
+- Zafer Çevik (Q140160, 7 languages): Bucaspor, Denizlispor
+- Benjamin Baltes (Q239104, 7 languages): Excelsior
+- Mahmut Hanefi Erdoğdu (Q175335, 7 languages): Fenerbahçe, Gaziantepspor, Sivasspor
+- Bram Verbist (Q289207, 7 languages): Cercle Brugge, Germinal Beerschot
+- Adrian Mrowiec (Q373634, 7 languages): Heart Of Midlothian
+- Peter Jungschläger (Q278723, 7 languages): ADO Den Haag, De Graafschap, VVV Venlo, Waalwijk
+- İskender Alın (Q344050, 7 languages): Başakşehir
+- Assan Jatta (Q369749, 7 languages): Lierse
+- Adnan Alisic (Q504349, 7 languages): Dordrecht, Excelsior, Utrecht
+- Koray Arslan (Q506906, 7 languages): Akhisarspor, Antalyaspor, Eskişehirspor, Gaziantepspor
+- Mickaël Antoine-Curier (Q605554, 7 languages): Hamilton Academical
+- Jakub Navrátil (Q548254, 7 languages): Sivasspor
+- Ahmet Görkem Görk (Q401848, 7 languages): Elazığspor, Rizespor, Sivasspor
+- Marinho (Q526578, 7 languages): Academica, Naval 1893
+- Metin Akan (Q587385, 7 languages): Ankaragücü, Başakşehir, Manisaspor
+- Frank van Mosselveld (Q721622, 7 languages): Waalwijk, Willem II
+- Tibor Tisza (Q721276, 7 languages): St. Truiden
+- Miguel Oliveira (Q628601, 7 languages): Arouca
+- İbrahim Dağaşan (Q936102, 7 languages): Antalyaspor, Bursaspor, Kayserispor, Sivasspor
+- Michaël Cordier (Q770069, 7 languages): Anderlecht, Brussels, KVC Westerlo, La Louvière
+- Jean Paul Yontcha (Q945468, 7 languages): Olhanense
+- Martijn Monteyne (Q766760, 7 languages): Beerschot, Germinal Beerschot, KSV Roeselare, Roda
+- Cerezo Fung a Wing (Q1069740, 7 languages): De Graafschap, Waalwijk
+- Marc Höcher (Q889248, 7 languages): ADO Den Haag, Heracles, Roda, Willem II
+- Tomáš Rada (Q1339404, 7 languages): Sivasspor
+- Muslu Nalbantoğlu (Q1383598, 7 languages): De Graafschap, NEC Nijmegen
+- Edgar Marcelino (Q1284033, 7 languages): RBC Roosendaal
+- Christophe Grondin (Q1644938, 7 languages): Cercle Brugge, Gent
+- Kerem Şeras (Q1727116, 7 languages): Ankaragücü, Antalyaspor, Gençlerbirliği S.K., Kasımpaşa
+- Onur Tuncer (Q1440540, 7 languages): Bucaspor, Orduspor, Sivasspor
+- Wouter Biebauw (Q1808293, 7 languages): Beerschot VA, KSV Roeselare, KV Mechelen, Oostende
+- Abdelhali Chaiat (Q1925250, 7 languages): De Graafschap
+- Ladji Keita (Q1750903, 7 languages): Nacional, Rio Ave, SC Braga, Vitoria Setubal
+- Henri Munyaneza (Q1763455, 7 languages): Dender, Germinal Beerschot, St. Truiden
+- Branimir Poljac (Q1780484, 7 languages): Konyaspor
+- Gökhan Kaba (Q1559266, 7 languages): Başakşehir, Rizespor
+- Numan Çürüksu (Q2004796, 7 languages): Ankaraspor, Kayseri Erciyesspor, Orduspor
+- Mehmet Kara (Q1536304, 7 languages): Gençlerbirliği S.K.
+- Olof Guterstam (Q2021121, 7 languages): Brussels
+- Oebele Schokker (Q2348227, 7 languages): Cambuur
+- Ahmed Ahahaoui (Q2250435, 7 languages): VVV Venlo
+- André Vilas Boas (Q2848785, 7 languages): Portimonense, Rio Ave
+- Tom Muyters (Q2439917, 7 languages): Excelsior, St. Truiden, Zulte Waregem
+- Obiora Odita (Q2486589, 7 languages): KVC Westerlo
+- Jean-Paul Eale Lutula (Q3168482, 7 languages): Brussels
+- Kheireddine Zarabi (Q3196132, 7 languages): U. Madeira
+- Goran Mujanović (Q3445872, 7 languages): Lierse
+- Rui Miguel (Q3656369, 7 languages): Academica, Kilmarnock, Penafiel
+- Danilo Nikolić (Q3702194, 7 languages): Kardemir Karabukspor
+- Léo Fortunato (Q3841088, 7 languages): SC Braga
+- Rodrigo Arroz (Q3940026, 7 languages): Belenenses
+- Herve Xavier Zengue (Q4191325, 7 languages): Ankaragücü
+- Jardel Pereira de Souza (Q4572288, 7 languages): Estrela, Maritimo
+- Andrija Vuković (Q4759344, 7 languages): Balıkesirspor
+- Claudemir Ferreira da Silva (Q5129104, 7 languages): Nacional
+- Daniel Mustafá (Q5218222, 7 languages): Belenenses, Estrela
+- Ariel Broggi (Q4790405, 7 languages): Ankaragücü
+- Ivan Božić (Q5295458, 7 languages): SK Beveren
+- Sérgio Organista (Q6125566, 7 languages): Belenenses
+- Maykon Daniel Elias Araújo (Q6797315, 7 languages): Belenenses, Pacos Ferreira, União de Leiria
+- Juan Pablo Rial (Q6300704, 7 languages): Charleroi
+- Steve Jennings (Q7612943, 7 languages): Motherwell
+- Rafael Miranda da Conceição (Q7282216, 7 languages): Maritimo, Vitória SC
+- Filipe Gonçalves (Q16223138, 7 languages): Estoril, Moreirense, Nacional, Pacos Ferreira, SC Braga, Vitoria Setubal
+- Idrissa Mandiang (Q16223253, 7 languages): Boavista
+- Rafael Defendi (Q18049694, 7 languages): Famalicao, Farense, Pacos Ferreira
+- Ante Kulušić (Q290288, 7 languages): Ankaragücü, Balıkesirspor, Gençlerbirliği S.K., Hacettepe
+- Michael Modubi (Q441478, 7 languages): KVC Westerlo
+- Chris Hogg (Q374702, 7 languages): Hibernian, Inverness CT
+- Dieter Van Tornhout (Q422280, 7 languages): Kilmarnock, Roda, Sparta Rotterdam
+- Ferdi Elmas (Q586379, 7 languages): Ankaraspor, Galatasaray, Kardemir Karabukspor, Rizespor
+- Rémi Amieux (Q645334, 7 languages): NAC Breda, NEC Nijmegen, Waalwijk
+- Phil Jackson Ibarguen Sanchez (Q619683, 7 languages): Pacos Ferreira
+- Craig Sives (Q737197, 7 languages): Heart Of Midlothian
+- Abraham Kumedor (Q1034284, 7 languages): Charleroi
+- Steven Smith (Q925535, 7 languages): Aberdeen, Kilmarnock, Rangers
+- Hamza Çakır (Q831896, 7 languages): Kardemir Karabukspor, Kayserispor
+- Istvan Bakx (Q840268, 7 languages): Genk, Kortrijk
+- Evren Özyiğit (Q1382648, 7 languages): Akhisarspor, Ankaraspor
+- Jamie Hamill (Q1638216, 7 languages): Heart Of Midlothian, Kilmarnock
+- Merter Yüce (Q1922131, 7 languages): Akhisarspor, Bursaspor, Kardemir Karabukspor
+- Serdar Deliktaş (Q1508861, 7 languages): Ankaraspor, Kardemir Karabukspor
+- Mazin Ahmed Al-Huthayfi (Q1554422, 7 languages): OH Leuven
+- Alexander Mathisen (Q1752515, 7 languages): Lierse
+- Maël Lépicier (Q2034864, 7 languages): Beerschot, Mons
+- Franco Miranda (Q1641789, 7 languages): ST Mirren
+- Engin Güngör (Q2180471, 7 languages): Hacettepe
+- Oktay Delibalta (Q2017620, 7 languages): Antalyaspor, Gaziantepspor, Gençlerbirliği S.K., Mersin Talimyurdu SK
+- Valery Sorokin (Q2258140, 7 languages): Brussels, Tubize
+- Emmanuel Boakye (Q2028440, 7 languages): Ajax, Heracles, Sparta Rotterdam
+- Paul Dixon (Q2073832, 7 languages): Dundee, Dundee Utd
+- Ivanildo Cassamá (Q2067383, 7 languages): Academica, FC Porto, Olhanense, Portimonense, União de Leiria
+- Rodrigo Peters Marques (Q2433440, 7 languages): Naval 1893, Sporting CP
+- Sam Morrow (Q2579716, 7 languages): Hibernian, Livingston
+- Jure Travner (Q2444202, 7 languages): ST Mirren
+- Ferne Snoyl (Q2655583, 7 languages): Aberdeen, NAC Breda, NEC Nijmegen
+- Lesly Fellinga (Q2520640, 7 languages): Heerenveen
+- Levi Schwiebbe (Q2779242, 7 languages): ADO Den Haag
+- Jan Šeda (Q3506501, 7 languages): Waalwijk
+- Tiago Valente (Q3528003, 7 languages): Pacos Ferreira, Penafiel, Vitoria Setubal
+- Evandro Roncatto (Q3735185, 7 languages): Belenenses
+- Gary Dicker (Q3758484, 7 languages): Kilmarnock
+- João Moreira (Q3819929, 7 languages): Leixões
+- Laionel (Q3826199, 7 languages): Academica, Boavista, GIL Vicente, Vitoria Setubal
+- Ademar Aparecido Xavier Júnior (Q4682130, 7 languages): Vitoria Setubal
+- Alexsandro Carvalho Lopes (Q4721564, 7 languages): Beira-Mar
+- Adam Stachowiak (Q4679834, 7 languages): Denizlispor
+- Farid El Alagui (Q5435249, 7 languages): Dundee Utd
+- David Buchanan (Q5231864, 7 languages): Hamilton Academical
+- Danny Swanson (Q5220870, 7 languages): Dundee, Dundee Utd, Heart Of Midlothian, Hibernian, ST Johnstone
+- Kenny Gillet (Q5759496, 7 languages): Inverness CT
+- João Vilela (Q6298424, 7 languages): Belenenses, GIL Vicente
+- Magno Batista da Silva (Q6731812, 7 languages): Moreirense
+- Keith Barker (Q6384027, 7 languages): Cercle Brugge
+- Sam Foley (Q7407476, 7 languages): Motherwell, ST Mirren
+- Tiago Targino (Q7800088, 7 languages): Manisaspor, Olhanense, Vitoria Setubal, Vitória SC
+- João Coimbra (Q9296115, 7 languages): Benfica, Estoril, Nacional
+- Gonçalo Abreu (Q10515115, 7 languages): Maritimo
+- Víctor Aquino (Q7944586, 7 languages): Maritimo
+- William Ribeiro Soares (Q15831212, 7 languages): Standard Liege
+- Özgür Yılmaz (Q17048388, 7 languages): Kardemir Karabukspor
+- Romero Regales (Q20158821, 7 languages): OH Leuven
+- Murat Gürbüzerol (Q264106, 7 languages): Balıkesirspor, Manisaspor
+- Guido Koçer (Q49790, 7 languages): Gençlerbirliği S.K.
+- Abdullah Keseroğlu (Q317682, 7 languages): Ankaragücü
+- Fırat Kocaoğlu (Q353796, 7 languages): Galatasaray, Kasımpaşa
+- Özgürcan Özcan (Q307872, 7 languages): Akhisarspor, Galatasaray, Gaziantepspor, Kayserispor
+- Abdullah Halman (Q317634, 7 languages): Mersin Talimyurdu SK
+- Cofie Bekoe (Q535289, 7 languages): Lierse
+- Andis Shala (Q492140, 7 languages): Dundee, Dundee Utd
+- Marijn Sterk (Q442423, 7 languages): FC Volendam
+- João da Rocha Ribeiro (Q550721, 7 languages): Academica, Naval 1893, Olhanense, Orduspor, Vitória SC
+- Santy Hulst (Q676130, 7 languages): ADO Den Haag
+- Anıl Taşdemir (Q615372, 7 languages): Akhisarspor, Ankaraspor, Orduspor
+- Anıl Karaer (Q615362, 7 languages): Ankaraspor, Eskişehirspor, Gençlerbirliği S.K., Kardemir Karabukspor, Kayseri Erciyesspor, Kayserispor, Manisaspor, Rizespor
+- Kağan Söylemezgiller (Q823933, 7 languages): Ankaragücü, Kardemir Karabukspor, Rizespor
+- Vito Plut (Q963260, 7 languages): SK Beveren
+- Jeffrey Altheer (Q862878, 7 languages): Excelsior, VVV Venlo
+- Jordens Peters (Q889584, 7 languages): Willem II
+- Mano (Q938150, 7 languages): Belenenses
+- Roald van Hout (Q982836, 7 languages): Waalwijk
+- Ferhat Bıkmaz (Q832166, 7 languages): Sivasspor
+- Orhan Ovacıklı (Q1513366, 7 languages): Erzurumspor FK, Rizespor
+- Emmanuel Banahene (Q1338182, 7 languages): Orduspor
+- Marc Kibong Mbamba (Q1892672, 7 languages): Denizlispor, Konyaspor
+- Murat Ceylan (Q1953531, 7 languages): Gaziantepspor, Mersin Talimyurdu SK, Samsunspor
+- Kadir Keleş (Q1720957, 7 languages): Akhisarspor, Trabzonspor
+- Tchô (Q1648810, 7 languages): Maritimo
+- Hüseyin Kala (Q1652477, 7 languages): Kasımpaşa, Kayseri Erciyesspor
+- David Barron (Q1822142, 7 languages): ST Mirren
+- Hrvoje Spahija (Q1632575, 7 languages): Elazığspor
+- Hüseyin Tok (Q1652491, 7 languages): Manisaspor, Sakaryaspor
+- Leroy Resodihardjo (Q2168351, 7 languages): ADO Den Haag
+- Jens van Son (Q2263739, 7 languages): Roda
+- Nils Schouterden (Q2270293, 7 languages): AS Eupen, KV Mechelen, KVC Westerlo, St. Truiden
+- Sjoerd Overgoor (Q2291267, 7 languages): Cambuur, De Graafschap, GO Ahead Eagles
+- Taha Yalçıner (Q2388257, 7 languages): Alanyaspor
+- Dennis Telgenkamp (Q2195520, 7 languages): Emmen, Heracles, Twente
+- Pär Ericsson (Q2120468, 7 languages): Mons
+- Ahmed Touré (Q2132631, 7 languages): Lokeren
+- Brecht Capon (Q2149108, 7 languages): Kortrijk, Oostende
+- Sergio Zijler (Q2397880, 7 languages): Twente, Willem II
+- Frédéric Gounongbé (Q2271792, 7 languages): KVC Westerlo
+- Bruno Filipe Tavares Pinheiro (Q2016940, 7 languages): Boavista, GIL Vicente
+- Serol Demirhan (Q2273811, 7 languages): Ankaragücü, Ankaraspor, Eskişehirspor, Mersin Talimyurdu SK
+- Tamir Kahlon (Q2540468, 7 languages): Charleroi
+- Floribert N'Galula (Q2499558, 7 languages): OH Leuven, Sparta Rotterdam
+- Marlon Pereira (Q2759555, 7 languages): Cambuur, Willem II
+- Matija Škarabot (Q2417700, 7 languages): Gent
+- Turgut Doğan Şahin (Q2460668, 7 languages): Ankaragücü, Gaziantepspor, Gençlerbirliği S.K., Kasımpaşa, Yeni Malatyaspor
+- Hélder Pelembe (Q3129584, 7 languages): Portimonense
+- Pieter Mbemba (Q2779128, 7 languages): KV Mechelen
+- Nelinho Quina (Q2831006, 7 languages): KVC Westerlo
+- Jordan McMillan (Q3183702, 7 languages): Dunfermline, Hamilton Academical, Partick, Rangers
+- Simon Ferry (Q3775857, 7 languages): Celtic, Dundee
+- Chiró N'Toko (Q3675182, 7 languages): ADO Den Haag
+- Vinicio Angulo (Q3601232, 7 languages): Pacos Ferreira
+- Chris Mitchell (Q4296913, 7 languages): Falkirk, Livingston
+- Jeffrey Rijsdijk (Q4392706, 7 languages): GO Ahead Eagles, Groningen, Sparta Rotterdam
+- Rory Loy (Q4265681, 7 languages): Dundee, Kilmarnock, Rangers, ST Mirren
+- Tam Scobbie (Q4421978, 7 languages): ST Johnstone
+- Brian Graham (Q4963872, 7 languages): Dundee Utd, Falkirk, Hibernian, Ross County, ST Johnstone
+- Esteban Carvajal (Q5400766, 7 languages): Olhanense
+- Elisson (Q5361868, 7 languages): Nacional
+- Gary Miller (Q5525595, 7 languages): Livingston, Partick, ST Johnstone
+- Luís Miguel Coimbra Aurélio (Q6706817, 7 languages): Feirense, Moreirense, Nacional
+- Juan Martín Amieva (Q6300441, 7 languages): Lokeren
+- Tom Siwe (Q6177365, 7 languages): Heerenveen
+- Pedro Trigueira (Q7159976, 7 languages): AVS, Academica, Moreirense, Rio Ave, Tondela, Vitoria Setubal
+- Pablo Olivera (Q7121711, 7 languages): Moreirense
+- Raffaele De Vita (Q7282512, 7 languages): Livingston, Ross County
+- Michael Coulson (Q6829498, 7 languages): ST Johnstone
+- Ross Draper (Q7369295, 7 languages): Inverness CT, Ross County
+- Stipe Bačelić-Grgić (Q7617495, 7 languages): Cercle Brugge
+- Roberto Porfirio Maximiano Rodrigo (Q7351854, 7 languages): Arouca, Moreirense
+- Imanol Iriberri (Q9008059, 7 languages): Boavista
+- Luís Carlos Lima (Q15119606, 7 languages): GIL Vicente, Moreirense
+- Michel Lugo (Q16231784, 7 languages): Pacos Ferreira
+- Ahmet Aras (Q15781883, 7 languages): Antalyaspor, Manisaspor, Sivasspor
+- William Dutoit (Q17429595, 7 languages): Oostende, St. Truiden
+- Djavan da Silva Ferreira (Q17151098, 7 languages): Academica, Chaves, Moreirense, SC Braga
+- Nélson Barbosa Conceição (Q17198390, 7 languages): Arouca
+- Mehmet Erdem Uğurlu (Q19521067, 7 languages): Gaziantep FK
+- Hugo Seco (Q19364996, 7 languages): Academica, Farense, Feirense
+- Antonio Mršić (Q21208800, 7 languages): Ümraniyespor
+- Paulo Vítor Fagundes dos Anjos (Q29055048, 7 languages): Chaves, Rio Ave
+- Paco van Moorsel (Q249106, 7 languages): Cambuur, Groningen, Sparta Rotterdam
+- İrfan Başaran (Q344007, 7 languages): Orduspor
+- Viktor Bopp (Q324684, 7 languages): Charleroi
+- Ahmet Arı (Q401760, 7 languages): Bursaspor, Gaziantepspor
+- Mert Erdoğan (Q550935, 7 languages): Ankaragücü
+- Attila Yıldırım (Q551622, 7 languages): Utrecht
+- Savaş Yılmaz (Q554088, 7 languages): Kayserispor, Samsunspor
+- Mikołaj Lebedyński (Q530098, 7 languages): Roda
+- Gideon Adinoy Sani (Q617983, 7 languages): Akhisarspor
+- Yiğit Gökoğlan (Q522688, 7 languages): Akhisarspor, Galatasaray, Kayseri Erciyesspor, Manisaspor, Orduspor
+- Ferhat Kiraz (Q552808, 7 languages): Bursaspor, Gençlerbirliği S.K., Kasımpaşa
+- Danny Verbeek (Q645077, 7 languages): NAC Breda, Utrecht
+- Berkay Samancı (Q820820, 7 languages): Kocaelispor
+- Bayram Olgun (Q812592, 7 languages): Ankaragücü
+- Sofian Akouili (Q889298, 7 languages): Heerenveen, Willem II
+- Jens Podevijn (Q889283, 7 languages): Willem II
+- Frank Olijve (Q1030562, 7 languages): De Graafschap, Groningen, PEC Zwolle
+- Selçuk Alibaz (Q1429170, 7 languages): Eskişehirspor, Konyaspor
+- Randy Wolters (Q941496, 7 languages): ADO Den Haag, Dundee, GO Ahead Eagles, Utrecht
+- Koen Van Langendonck (Q1155815, 7 languages): Beerschot, KVC Westerlo
+- Hikmet Balioğlu (Q1368791, 7 languages): Gençlerbirliği S.K., Manisaspor
+- Kerem Can Akyüz (Q1440146, 7 languages): Balıkesirspor, Denizlispor
+- Burak Çalık (Q1010205, 7 languages): Balıkesirspor, Denizlispor, Samsunspor
+- Deniz Aslan (Q1187832, 7 languages): Ajax, Antalyaspor, Elazığspor
+- Tolga Ünlü (Q1322532, 7 languages): Akhisarspor, Altay, Erzurumspor FK, Konyaspor
+- Stéphane Agbre Dasse (Q1334085, 7 languages): Arouca, Olhanense
+- Khalid Karami (Q2046634, 7 languages): Excelsior, NAC Breda, Sparta Rotterdam, Vitesse
+- Goran Galešić (Q1904201, 7 languages): Beerschot
+- Lokman Gör (Q1868561, 7 languages): Alanyaspor, Antalyaspor, Erzurumspor FK
+- Johnatan Opoku Agyemang (Q2045584, 7 languages): VVV Venlo
+- Rabiola (Q1642073, 7 languages): FC Porto, Olhanense
+- Mike van der Kooy (Q1933600, 7 languages): Utrecht
+- Kemal Tokak (Q1699998, 7 languages): Gaziantepspor, Samsunspor
+- Denis Mahmudov (Q1990668, 7 languages): Excelsior, PEC Zwolle
+- Jens Cools (Q2261071, 7 languages): AS Eupen, KVC Westerlo, SK Beveren
+- Erik Bakker (Q2389009, 7 languages): Cambuur, De Graafschap, PEC Zwolle
+- Eric Bokanga (Q2056315, 7 languages): Standard Liege
+- Tim Hofstede (Q2415253, 7 languages): NAC Breda
+- Leonard Nienhuis (Q2188742, 7 languages): Cambuur, Groningen, Sparta Rotterdam
+- Serhat Koç (Q2329852, 7 languages): Groningen
+- Soner Örnek (Q2301324, 7 languages): Gaziantepspor, Hatayspor
+- Umut Gündoğan (Q2478788, 7 languages): Galatasaray, Gençlerbirliği S.K.
+- Antoine N'Gossan (Q2854289, 7 languages): Zulte Waregem
+- Gary Woods (Q3098645, 7 languages): Aberdeen, Hamilton Academical, Ross County
+- Freek Heerkens (Q2611992, 7 languages): PSV Eindhoven, Willem II
+- Calvin Mac-Intosch (Q2973465, 7 languages): Ajax, Cambuur, Fortuna Sittard
+- Roel Janssen (Q2620869, 7 languages): Fortuna Sittard, VVV Venlo
+- William Owusu (Q3218448, 7 languages): Antwerp, Cercle Brugge, KVC Westerlo
+- Haraldur Björnsson (Q3783308, 7 languages): Heart Of Midlothian
+- Kostadin Gadzhalov (Q3625014, 7 languages): Dundee
+- Rambé (Q3557131, 7 languages): Vitoria Setubal
+- Xander Houtkoop (Q3321029, 7 languages): ADO Den Haag, Cambuur, GO Ahead Eagles, Heerenveen, Heracles
+- Rúben Rafael Sousa Ferreira (Q3943251, 7 languages): Chaves, Maritimo, Vitória SC
+- André Micael (Q4760001, 7 languages): Moreirense, Olhanense, Pacos Ferreira
+- Aaron Muirhead (Q4662279, 7 languages): Partick
+- Filipe Miguel Neves Ferreira (Q5448555, 7 languages): Belenenses, Boavista, Nacional, Pacos Ferreira, Tondela
+- Chris Fagan (Q5106522, 7 languages): Hamilton Academical
+- Daniel Filipe Faria Coelho (Q5217136, 7 languages): Penafiel
+- Mirko Bigazzi (Q5575752, 7 languages): Olhanense
+- James Dunne (Q6132961, 7 languages): ST Johnstone
+- James Vincent (Q6144682, 7 languages): Dundee, Inverness CT
+- Osman Sow (Q6184559, 7 languages): Heart Of Midlothian, Kilmarnock
+- Oliver Feldballe (Q7087532, 7 languages): Cambuur
+- Miguel Rosa (Q6844779, 7 languages): Belenenses
+- Mark Ridgers (Q6769429, 7 languages): Heart Of Midlothian, Kilmarnock, Partick, ST Mirren
+- Myles Anderson (Q6947653, 7 languages): Aberdeen
+- Patryk Tuszyński (Q7148180, 7 languages): Rizespor
+- Sean Welsh (Q7441525, 7 languages): Hibernian, Partick
+- Plamen Krachunov (Q7200843, 7 languages): ST Johnstone
+- Pedro Coronas (Q7159531, 7 languages): Maritimo, Moreirense, Vitoria Setubal
+- Ip Chung Long (Q9335635, 7 languages): Rangers
+- Yvan Erichot (Q8062271, 7 languages): St. Truiden, União de Leiria
+- Tiago Almeida (Q7800047, 7 languages): Belenenses, Moreirense
+- Tiago Jorge Oliveira Lopes (Q7800066, 7 languages): Denizlispor, Kayserispor
+- Yoiver González (Q8054520, 7 languages): Gaziantepspor
+- Rémi Pillot (Q10557230, 7 languages): Kortrijk
+- Robin Himmelmann (Q15842767, 7 languages): AS Eupen
+- Gökhan Karadeniz (Q15493338, 7 languages): Hatayspor, Trabzonspor
+- Vieux Sané (Q16232905, 7 languages): Bursaspor, Oostende
+- Raphael Rossi Branco (Q15831146, 7 languages): Boavista
+- Torino Hunte (Q15882987, 7 languages): VVV Venlo
+- Muhammed Bayır (Q15632405, 7 languages): Ankaraspor
+- Amedej Vetrih (Q17100151, 7 languages): Gaziantep FK, Rizespor
+- Yusuf Abdioğlu (Q17479621, 7 languages): Hatayspor
+- Assis Giovanaz (Q18043945, 7 languages): Belenenses, Boavista, Vitória SC
+- Fábio Szymonek (Q16940004, 7 languages): Aves
+- Joe Gormley (Q16840119, 7 languages): ST Johnstone
+- Richard Tait (Q17501397, 7 languages): Motherwell, ST Mirren
+- João Afonso (Q17612048, 7 languages): Estoril, Santa Clara, Tondela, Vitória SC
+- Kévin Vandendriessche (Q18638011, 7 languages): Kortrijk, Oostende, Royal Excel Mouscron
+- Francisco Lisvaldo Daniel Duarte (Q20715899, 7 languages): Maritimo
+- Lucas Espindola da Silva (Q21064123, 7 languages): Pacos Ferreira
+- Steeven Willems (Q19631471, 7 languages): Charleroi
+- Amilton (Q23007944, 7 languages): Antalyaspor, Aves, Konyaspor, U. Madeira
+- Pierre Sagna (Q27486050, 7 languages): Belenenses, Moreirense, Santa Clara
+- Ibson Pereira de Melo (Q32979713, 7 languages): Maritimo
+- Özgür Çek (Q174045, 7 languages): Ankaragücü, Denizlispor, Eskişehirspor, Fenerbahçe, Kasımpaşa, Rizespor
+- İshak Çakmak (Q344036, 7 languages): Konyaspor
+- Ömer Kahveci (Q297478, 7 languages): Bucaspor
+- Özkan Karabulut (Q307899, 7 languages): Gençlerbirliği S.K.
+- Leon van Dijk (Q392460, 7 languages): Heracles
+- Orhan Gülle (Q771678, 7 languages): Gaziantepspor, Kayseri Erciyesspor, Sivasspor
+- Steven Edwards (Q644802, 7 languages): NAC Breda
+- Aybars Garhan (Q473590, 7 languages): Ankaragücü, Kardemir Karabukspor
+- Evandro Brandão (Q523246, 7 languages): Olhanense
+- Furkan Alakmak (Q563145, 7 languages): NEC Nijmegen, Waalwijk
+- Okan Alkan (Q472505, 7 languages): Balıkesirspor, Fenerbahçe, Kayserispor
+- Cem Özdemir (Q1053268, 7 languages): Adanaspor, Kardemir Karabukspor, Sivasspor
+- Enzio Boldewijn (Q1291175, 7 languages): Utrecht
+- Aleksandar Stankov (Q861613, 7 languages): Roda
+- Craig Thomson (Q1138694, 7 languages): Heart Of Midlothian
+- Sezer Özmen (Q1326381, 7 languages): Rizespor
+- Tuomas Rannankari (Q1341792, 7 languages): Twente
+- Barış Örücü (Q809714, 7 languages): Bursaspor, Konyaspor
+- Tobias Kainz (Q1448831, 7 languages): Heerenveen
+- Gökhan Erdoğan (Q1559261, 7 languages): Ankaragücü
+- Júlio Regufe Alves (Q1715706, 7 languages): Beşiktaş, Rio Ave
+- Hicham Faik (Q2052250, 7 languages): Excelsior, Heerenveen, Roda, Zulte Waregem
+- Nick Ross (Q2076003, 7 languages): Dundee, Inverness CT
+- Thibaut Van Acker (Q2379726, 7 languages): Beerschot, Cercle Brugge, Club Brugge KV
+- Gévero Markiet (Q1559072, 7 languages): Utrecht
+- Bryan Verboom (Q2004844, 7 languages): Kortrijk, Roda, Zulte Waregem
+- Sakıp Aytaç (Q1674041, 7 languages): Antalyaspor, Denizlispor, Kasımpaşa, Kayserispor, Yeni Malatyaspor
+- Jean Acosta Soares (Q2340391, 7 languages): Beerschot, Germinal Beerschot
+- Leroy Labylle (Q2927374, 7 languages): Genk, PEC Zwolle, Standard Liege, VVV Venlo
+- Fabian Serrarens (Q2098166, 7 languages): De Graafschap
+- Pierre-Yves Ngawa (Q2522935, 7 languages): Lierse, OH Leuven, St. Truiden, Standard Liege
+- Kenny van der Weg (Q3009011, 7 languages): Hamilton Academical, NAC Breda, Ross County
+- Darren Maatsen (Q2223100, 7 languages): Excelsior, GO Ahead Eagles, Ross County, Waalwijk
+- Loris Brogno (Q3209952, 7 languages): Beerschot VA, Charleroi, OH Leuven, Sparta Rotterdam
+- Yann Songo'o (Q3331066, 7 languages): Ross County
+- Nathaniel Wedderburn (Q3367997, 7 languages): Inverness CT
+- Kalidou Yéro (Q3812592, 7 languages): GIL Vicente
+- Fábio Alexandre Silva Nunes (Q3755362, 7 languages): Belenenses, Farense, Tondela
+- Mark Connolly (Q3849461, 7 languages): Dundee Utd, Kilmarnock, ST Johnstone
+- Aaron McCarey (Q4662250, 7 languages): Ross County
+- Sebastian Mladen (Q3953714, 7 languages): Olhanense
+- Tomislav Glumac (Q3992667, 7 languages): Balıkesirspor, Ümraniyespor
+- Josh Thompson (Q4460329, 7 languages): Celtic
+- Aníbal Capela (Q4778496, 7 languages): Academica, Moreirense, Rio Ave, SC Braga
+- António Xavier (Q4777619, 7 languages): Estoril, Maritimo, Pacos Ferreira, Tondela
+- Aaron Sinclair (Q4662438, 7 languages): Livingston, Motherwell, Partick
+- Alex Cooper (Q4716852, 7 languages): Ross County
+- Carlos Olascuaga (Q5042447, 7 languages): Academica
+- Curtis Main (Q5195816, 7 languages): Aberdeen, Dundee, Motherwell, ST Mirren
+- André Claro (Q4759854, 7 languages): Arouca, Boavista, Estoril, Vitoria Setubal
+- Anthony Stewart (Q4773523, 7 languages): Aberdeen
+- Conrad Balatoni (Q5162483, 7 languages): Heart Of Midlothian, Kilmarnock, Partick
+- Alexandre Henrique Gonçalves Freitas (Q4720853, 7 languages): Moreirense, Vitoria Setubal, Vitória SC
+- Craig Clay (Q5180830, 7 languages): Dundee, Motherwell
+- Erik Moreno (Q5388733, 7 languages): SC Braga, Tondela
+- Fabien Boyer (Q5427744, 7 languages): Kortrijk
+- Yener Arıca (Q6042593, 7 languages): Kayserispor
+- İlhan Depe (Q6096581, 7 languages): Balıkesirspor, Kardemir Karabukspor, Kasımpaşa, Kayserispor
+- Keanu Marsh-Brown (Q6382176, 7 languages): Dundee Utd
+- Abdülaziz Demircan (Q6059067, 7 languages): Kardemir Karabukspor, Kayserispor, Konyaspor
+- James Keatings (Q6137133, 7 languages): Hamilton Academical, ST Johnstone
+- Kane Hemmings (Q6361813, 7 languages): Dundee, Rangers
+- Hugo Sousa (Q5934494, 7 languages): SK Beveren
+- Kévin Boli (Q6453711, 7 languages): Royal Excel Mouscron
+- Ousseynou Cissé (Q7111366, 7 languages): SK Beveren
+- Ricardo Dias (Q7322612, 7 languages): Beira-Mar, Belenenses, FC Porto, Feirense
+- Mark O'Brien (Q10469793, 7 languages): Motherwell
+- Kal Naismith (Q10529265, 7 languages): Rangers
+- Nick Bakker (Q10555790, 7 languages): Emmen, Groningen, Heerenveen
+- Jaroslav Navrátil (Q13639102, 7 languages): Heracles
+- Renan Zanelli (Q14855200, 7 languages): Willem II
+- Berkan Afşarlı (Q15856866, 7 languages): Mersin Talimyurdu SK
+- James Craigen (Q16233729, 7 languages): Partick
+- Ahmed Yasser (Q16234330, 7 languages): Lierse
+- Sebastian Steblecki (Q16600226, 7 languages): Cambuur
+- Luca Badr (Q16740287, 7 languages): Lierse
+- Mehmet Taş (Q17418282, 7 languages): Gençlerbirliği S.K., Mersin Talimyurdu SK
+- Barış Yardımcı (Q17418336, 7 languages): Bursaspor, Gaziantepspor, Konyaspor, Sivasspor
+- Bruno Batista Pereira Pires (Q17623150, 7 languages): Vitoria Setubal
+- Ronaldo Mendes (Q20048357, 7 languages): Rizespor
+- Amine Oudrhiri (Q20641275, 7 languages): Farense, Rio Ave
+- Hueglo dos Santos Neris (Q20048078, 7 languages): Boavista
+- Simon Diedhiou (Q20744858, 7 languages): Gent, Royal Excel Mouscron
+- Gramoz Kurtaj (Q20877136, 7 languages): Hamilton Academical
+- Youssef El Jebli (Q20972397, 7 languages): De Graafschap
+- Simon Murray (Q20877205, 7 languages): Dundee, Dundee Utd, Hibernian, Ross County
+- Raphael da Silva Arruda (Q23639449, 7 languages): Boavista
+- Rodrigo Alves Soares (Q29141646, 7 languages): Aves, Chaves
+- Matheus (Q35023477, 7 languages): Antwerp
+- Tom Vandenberghe (Q101812045, 7 languages): Gent, Kortrijk
+- Taşkın Çalış (Q249875, 7 languages): Akhisarspor, Bursaspor, Gaziantepspor
+- Alex Harris (Q390855, 7 languages): Dundee, Hibernian
+- Giovanni Hiwat (Q1029290, 7 languages): PEC Zwolle
+- Kenneth Houdret (Q2750656, 7 languages): Charleroi, OH Leuven
+- Daan Disveld (Q3011552, 7 languages): NEC Nijmegen
+- Moreno Rutten (Q2106077, 7 languages): VVV Venlo
+- Dylan McGeouch (Q4275597, 7 languages): Aberdeen, Celtic, Hibernian, Rangers
+- Ade Azeez (Q4681468, 7 languages): Partick
+- Dale Carrick (Q4188765, 7 languages): Heart Of Midlothian, Kilmarnock
+- Ayo Obileye (Q4831538, 7 languages): Livingston
+- Xandro Schenk (Q4027476, 7 languages): GO Ahead Eagles, Twente
+- Erkut Şentürk (Q3893557, 7 languages): Eskişehirspor
+- Billy King (Q4912853, 7 languages): Heart Of Midlothian, Inverness CT
+- David Moyo (Q5237782, 7 languages): Hamilton Academical
+- Donervon Daniels (Q5295673, 7 languages): Aberdeen
+- Jeffrey Monakana (Q6176174, 7 languages): Aberdeen
+- Luka Stojanović (Q6701631, 7 languages): Antwerp, Royal Excel Mouscron
+- Berk İsmail Ünsal (Q6063907, 7 languages): Galatasaray
+- Jakub Vojtuš (Q6125619, 7 languages): Olhanense
+- Jamie Reid (Q6147383, 7 languages): Dundee
+- Jason Naismith (Q6163176, 7 languages): Hibernian, Ross County, ST Mirren
+- Luís Augusto Martins Rocha (Q6706747, 7 languages): Vitória SC
+- Philip Roberts (Q7184290, 7 languages): Dundee, Inverness CT
+- Kevin Holt (Q6396513, 7 languages): Dundee, Dundee Utd
+- Zé Paulo (Q10395452, 7 languages): Rio Ave
+- Yusuf Emre Gültekin (Q8061943, 7 languages): Gençlerbirliği S.K.
+- Bahrudin Atajić (Q10555502, 7 languages): Celtic
+- Nicky Devlin (Q7028581, 7 languages): Aberdeen, Livingston
+- Tomás Dabó (Q7820455, 7 languages): Arouca, SC Braga
+- Yoell van Nieff (Q10557012, 7 languages): Excelsior, Groningen, Heracles
+- Robert Klaasen (Q14855237, 7 languages): De Graafschap, Kortrijk
+- Jordon Forster (Q13405901, 7 languages): Hibernian
+- Robin Buwalda (Q13546785, 7 languages): ADO Den Haag, NEC Nijmegen
+- Konstantinos Rougalas (Q12879701, 7 languages): OH Leuven
+- Ibrahima Diédhiou (Q13731388, 7 languages): AS Eupen
+- Giovanni Korte (Q13546793, 7 languages): ADO Den Haag, Dordrecht, NAC Breda
+- Everon Pisas (Q14850708, 7 languages): Dordrecht
+- Shadrach Eghan (Q14333735, 7 languages): Twente
+- Dmytro Yarchuk (Q15060687, 7 languages): Estoril
+- Taha Can Velioğlu (Q14470178, 7 languages): Bursaspor
+- Cătălin Țîră (Q15109076, 7 languages): ADO Den Haag
+- Sebastián Rincón (Q15401940, 7 languages): Vitória SC
+- Vidarrell Merencia (Q15630613, 7 languages): ADO Den Haag
+- Hakan Çinemre (Q15056601, 7 languages): Fenerbahçe, Gaziantepspor, Göztepe
+- Christian Neiva Afonso (Q16146444, 7 languages): AVS, Belenenses, Feirense, Rio Ave, Vizela
+- Mitchell Pinnock (Q16236451, 7 languages): Kilmarnock
+- Jack Hamilton (Q16070039, 7 languages): Dundee, Heart Of Midlothian, Livingston, Ross County
+- Fábio Abreu (Q16146062, 7 languages): Maritimo, Moreirense
+- Euan Murray (Q16236379, 7 languages): Motherwell
+- Floriano Vanzo (Q14524641, 7 languages): SK Beveren
+- Artur Jorge Marques Amorim (Q16149541, 7 languages): Farense, Moreirense, SC Braga, Vitoria Setubal
+- Hugo Basto (Q16212191, 7 languages): Arouca, Chaves
+- Steven Fernandes Pereira (Q15943712, 7 languages): PEC Zwolle
+- Miloš Stanojević (Q16235862, 7 languages): Ankaragücü
+- Judikael Magique Goualy (Q16235410, 7 languages): Academica
+- Willyan da Silva Barbosa (Q16236654, 7 languages): Nacional, Vitoria Setubal
+- Peterson Da Cruz (Q16302748, 7 languages): Aves
+- Adam Drury (Q16235339, 7 languages): ST Mirren
+- José Cleylton de Morais dos Santos (Q17386131, 7 languages): Belenenses
+- Richard Ofori (Q16739017, 7 languages): Academica, Lierse, Vizela
+- Rodrigo Longo Freitas (Q16940687, 7 languages): Adanaspor
+- Andreas Calcan (Q17275561, 7 languages): Willem II
+- Norbert Alblas (Q17523768, 7 languages): Excelsior
+- Gerald Kilota (Q18044415, 7 languages): Seraing United
+- Craig Tanner (Q18128622, 7 languages): Motherwell
+- Jordy Hiwula (Q18206461, 7 languages): Ross County
+- Jordi Balk (Q17659416, 7 languages): Ross County
+- Sergio Ayala (Q17167611, 7 languages): St. Truiden
+- Kieran Sadlier (Q19594183, 7 languages): ST Mirren
+- Cedric Omoigui (Q18704962, 7 languages): Royal Excel Mouscron
+- Mounir El Allouchi (Q18685877, 7 languages): NAC Breda
+- Danny Rogers (Q17984846, 7 languages): Aberdeen, Kilmarnock, ST Mirren
+- Danny Johnson (Q18640333, 7 languages): Motherwell
+- Semih Güler (Q18615940, 7 languages): Adana Demirspor, Eskişehirspor, Gaziantep FK, Kayserispor
+- Emem Eduok (Q18759062, 7 languages): Erzurumspor FK, Kasımpaşa, Konyaspor
+- Dylan Flores (Q20014635, 7 languages): Tondela
+- Hobie Verhulst (Q19280573, 7 languages): AZ Alkmaar
+- Lucas Colitto (Q19281901, 7 languages): Arouca
+- Tim Linthorst (Q20822230, 7 languages): De Graafschap
+- Jefferson de Jesus Santos (Q20676408, 7 languages): Chaves
+- Eric Lanini (Q20306037, 7 languages): KVC Westerlo
+- Merveille Goblet (Q20972398, 7 languages): SK Beveren
+- Victor Oliveira (Q20641613, 7 languages): Moreirense, Vitória SC
+- Adam Jackson (Q21621550, 7 languages): Hibernian
+- Nilton Soares Rodrigues (Q20945277, 7 languages): Chaves
+- Salimo Sylla (Q21428019, 7 languages): St. Truiden
+- Laurențiu Corbu (Q22003712, 7 languages): ST Mirren
+- Gian dos Santos Martins (Q22959015, 7 languages): Pacos Ferreira, U. Madeira
+- Hamza Sanhaji (Q24006668, 7 languages): AS Eupen
+- Soner Dikmen (Q27036597, 7 languages): Antalyaspor, Gençlerbirliği S.K., Konyaspor
+- David Milinković (Q27049180, 7 languages): Heart Of Midlothian
+- Taha Cengiz Demirtaş (Q26709729, 7 languages): Gençlerbirliği S.K.
+- Dave Richards (Q27306153, 7 languages): Dundee Utd
+- Alexandre De Bruyn (Q26271417, 7 languages): Gent, Kortrijk, St. Truiden
+- Ben Heneghan (Q26251606, 7 languages): Motherwell
+- Steffen Schäfer (Q26897393, 7 languages): VVV Venlo
+- Oğuz Yılmaz (Q26959584, 7 languages): Denizlispor
+- Hüseyin Altıntaş (Q41331516, 7 languages): Denizlispor
+- James Bolton (Q41247275, 7 languages): ST Mirren
+- Messias (Q50365518, 7 languages): Rio Ave
+- Cody Cooke (Q55759612, 7 languages): ST Mirren
+- Patrick (Q55629225, 7 languages): Chaves, Farense, Tondela
+- Vetle Dragsnes (Q62899338, 7 languages): Charleroi
+- Andy Dales (Q56043283, 7 languages): Dundee, Hamilton Academical
+- Hêndrio Araújo (Q60218139, 7 languages): Pacos Ferreira
+- Tim Hölscher (Q499670, 7 languages): Twente
+- Nuri Fatih Aydın (Q916259, 7 languages): Eskişehirspor, Yeni Malatyaspor
+- Ben Garuccio (Q4885702, 7 languages): Heart Of Midlothian
+- Élder Santana (Q108541319, 7 languages): GIL Vicente
+- Mike Havekotte (Q3313355, 7 languages): ADO Den Haag
+- Drey Wright (Q5307356, 7 languages): Dundee, Hibernian, ST Johnstone
+- Paul Digby (Q10522919, 7 languages): Dundee
+- Vedat Bora (Q14776381, 7 languages): Konyaspor
+- Gary Oliver (Q15099279, 7 languages): Falkirk, Heart Of Midlothian
+- Jefre Vargas (Q5929094, 7 languages): Arouca
+- Charlee Adams (Q15736047, 7 languages): Kilmarnock
+- Robbie Muirhead (Q16239688, 7 languages): Dundee Utd, Heart Of Midlothian, Kilmarnock, Livingston, Partick
+- João Pedro Sousa Silva (Q16239794, 7 languages): Pacos Ferreira, Vitória SC
+- Aidan Connolly (Q16236708, 7 languages): Dundee Utd
+- Jhoan Sebastián Ayala Sanabria (Q16836236, 7 languages): Nacional
+- İbrahim Serdar Aydın (Q16442106, 7 languages): Fenerbahçe, Kardemir Karabukspor
+- Alan Forrest (Q16736708, 7 languages): Dundee, Heart Of Midlothian, Livingston
+- Damian van Bruggen (Q17522214, 7 languages): Almere City FC, VVV Venlo
+- Charalambos Kyriakou (Q17386219, 7 languages): Estoril
+- José Gomes (Q17626864, 7 languages): Nacional, SC Braga
+- Ernest Ohemeng (Q17612705, 7 languages): Moreirense, Rio Ave
+- Breno Lorran (Q17305717, 7 languages): Vitória SC
+- Mohamed Helal (Q18690456, 7 languages): Lierse
+- Alassane Diallo (Q18705029, 7 languages): KVC Westerlo
+- İsmail Çipe (Q17432299, 7 languages): Galatasaray, Kayserispor
+- Jort van der Sande (Q18088570, 7 languages): Dundee Utd
+- João Afonso Crispim (Q18719353, 7 languages): GIL Vicente, Maritimo
+- Charlie Telfer (Q18128654, 7 languages): Dundee Utd, Ross County
+- Stevie Mallan (Q18712430, 7 languages): Hibernian, ST Mirren, Yeni Malatyaspor
+- Ramazan Civelek (Q19610926, 7 languages): Fatih Karagümrük, Fenerbahçe, Kayserispor
+- Xavier Mous (Q18907549, 7 languages): Heerenveen, PEC Zwolle
+- Rick Ketting (Q18746662, 7 languages): Sparta Rotterdam
+- Iago Maidana (Q19958149, 7 languages): GIL Vicente
+- George Green (Q19873684, 7 languages): Kilmarnock
+- Burak Çamoğlu (Q19281792, 7 languages): Hatayspor
+- Alisson Farias (Q20047911, 7 languages): Estoril
+- Mathias Bossaerts (Q19703865, 7 languages): Oostende
+- Conor Grant (Q19512755, 7 languages): Motherwell
+- Jeroen van der Lely (Q19803578, 7 languages): Twente
+- Hwang Mun-ki (Q20978202, 7 languages): Academica
+- Dario van den Buijs (Q20740679, 7 languages): Beerschot VA, Fortuna Sittard, Heracles, Waalwijk
+- Jamie Lindsay (Q20744986, 7 languages): Ross County
+- Bruno da Mota Miranda (Q21167389, 7 languages): Gaziantepspor
+- Jesse Curran (Q21181041, 7 languages): Dundee
+- Gustavo Hebling (Q20892700, 7 languages): PEC Zwolle
+- Carlos Eduardo Ferreira de Souza (Q21005273, 7 languages): Alanyaspor, Estoril
+- Tomislav Štrkalj (Q21064581, 7 languages): Tondela
+- Joel Pereira (Q21622350, 7 languages): GIL Vicente
+- Jesse Sekidika (Q24062452, 7 languages): Galatasaray, Konyaspor, OH Leuven, Ümraniyespor
+- Thaciano (Q24062447, 7 languages): Altay
+- Sven Sprangler (Q21523350, 7 languages): ST Johnstone
+- Fernando Medeiros (Q22004329, 7 languages): Portimonense
+- Shaun Rooney (Q22098123, 7 languages): ST Johnstone, ST Mirren
+- Matthew Millar (Q21932463, 7 languages): ST Mirren
+- Ibrahima Sory Sankhon (Q23541212, 7 languages): St. Truiden
+- Stijn van Gassel (Q24237856, 7 languages): Excelsior, NEC Nijmegen
+- Thomas Oude Kotte (Q23987492, 7 languages): Excelsior, Vitesse
+- Achraf Achaoui (Q23928614, 7 languages): Standard Liege
+- Nikola Jambor (Q24939015, 7 languages): Lokeren, Moreirense, Rio Ave
+- Sergio Antonio De Luiz Junior (Q27048988, 7 languages): Fatih Karagümrük, Giresunspor
+- Goran Karaćić (Q25478314, 7 languages): Adana Demirspor, Adanaspor
+- Jeroen Houwen (Q26262066, 7 languages): Vitesse, Waalwijk
+- Diego Pineda (Q26709232, 7 languages): Dundee
+- Wolke Janssens (Q26719549, 7 languages): St. Truiden
+- Ashley Smith-Brown (Q26251970, 7 languages): Heart Of Midlothian
+- Dženan Bureković (Q27663177, 7 languages): Göztepe
+- Onur Atasayar (Q28800452, 7 languages): Bursaspor, Ümraniyespor
+- Grégoire Amiot (Q27736116, 7 languages): Fortuna Sittard
+- Gildo Vilanculos (Q28174079, 7 languages): Maritimo
+- Alessandro Ciranni (Q27839153, 7 languages): Fortuna Sittard, Royal Excel Mouscron, Willem II, Zulte Waregem
+- Sinan Kurt (Q30611881, 7 languages): Adana Demirspor, Ankaraspor
+- Abdoulaye Diallo (Q29939312, 7 languages): Aves
+- André Pereira (Q29033786, 7 languages): FC Porto, Rio Ave, Vitoria Setubal, Vitória SC
+- Murilo Oliveira de Freitas (Q29052649, 7 languages): Pacos Ferreira, Rio Ave, Tondela
+- Joseph Efford (Q50378394, 7 languages): Motherwell, SK Beveren
+- Jake Eastwood (Q37764986, 7 languages): Kilmarnock, Ross County
+- Max Stryjek (Q38460650, 7 languages): Kilmarnock, Livingston
+- Carles Soria (Q46340342, 7 languages): Estoril
+- Cécé Pepe (Q37544927, 7 languages): Livingston
+- Redouan El Yaakoubi (Q40854308, 7 languages): Excelsior, Waalwijk
+- Jorge Braíma Nogueira (Q55956340, 7 languages): Aves, Farense
+- Ahmad Mendes Moreira (Q56235961, 7 languages): Groningen
+- Rubén Alejandro Ramírez Dos Ramos (Q55974057, 7 languages): Fortuna Sittard
+- Jack Iredale (Q49184483, 7 languages): Hibernian
+- Antoine Leautey (Q47519835, 7 languages): GIL Vicente
+- Christian Mbulu (Q58975001, 7 languages): Motherwell
+- Morten Bjørlo (Q102273419, 7 languages): Konyaspor
+- Kewin (Q104839564, 7 languages): Moreirense
+- Yasin Subaşı (Q65219444, 7 languages): Fenerbahçe, Kayserispor, Konyaspor
+- Christy Manzinga (Q77029910, 7 languages): Motherwell
+- Craig Wighton (Q16849262, 7 languages): Dundee, Heart Of Midlothian
+- Ali Coote (Q19861527, 7 languages): Dundee Utd
+- Marcos Peano (Q20016467, 7 languages): RAAL La Louvière
+- Gustavo Cascardo (Q19818648, 7 languages): Vitoria Setubal
+- Adam Frizzell (Q21621324, 7 languages): Kilmarnock
+- Frank Ross (Q21622600, 7 languages): Aberdeen, GO Ahead Eagles
+- Reno Wilmots (Q21907059, 7 languages): St. Truiden
+- Yusuf Fırat Kaplan (Q22342560, 7 languages): Adanaspor
+- Alan Goncalves Sousa (Q22959264, 7 languages): St. Truiden
+- Kyle Cameron (Q22084560, 7 languages): ST Johnstone
+- Dario Zanatta (Q21623372, 7 languages): Heart Of Midlothian
+- Joey Konings (Q21712225, 7 languages): Heracles
+- Zak Vyner (Q23463111, 7 languages): Aberdeen
+- Matthias Verreth (Q23090949, 7 languages): PSV Eindhoven, SK Beveren
+- Lucas Fernandes (Q23772475, 7 languages): AVS, Portimonense
+- Martin Remacle (Q23817865, 7 languages): Standard Liege
+- Bernardo Dias (Q26405260, 7 languages): Belenenses
+- Nigel Robertha (Q23962046, 7 languages): Feyenoord
+- Gökhan Kardeş (Q26132176, 7 languages): Erzurumspor FK
+- Eric Ocansey (Q26208597, 7 languages): AS Eupen, Kortrijk
+- Gonçalo Rodrigues (Q27914887, 7 languages): Famalicao, Rio Ave
+- Agim Zeka (Q27663518, 7 languages): Fortuna Sittard
+- Volkan Pala (Q25417348, 7 languages): Galatasaray, Rizespor
+- Barış Alıcı (Q26995331, 7 languages): Fenerbahçe, Rizespor, Yeni Malatyaspor
+- Mamadou Diarra (Q26911612, 7 languages): Giresunspor
+- André Vidigal (Q28561087, 7 languages): Alverca, Fortuna Sittard, Maritimo
+- Roman Květ (Q28841801, 7 languages): Dender, Sivasspor
+- James Brown (Q30122834, 7 languages): Livingston, ST Johnstone
+- Jean Armel Drolé (Q28968118, 7 languages): Antalyaspor
+- Matt Penney (Q29625619, 7 languages): Motherwell
+- Lucas de Souza Ventura (Q33026762, 7 languages): Portimonense
+- Thomas Kok (Q29982451, 7 languages): Willem II
+- Rubin Seigers (Q30003124, 7 languages): Genk, KVC Westerlo
+- Mink Peeters (Q40854671, 7 languages): VVV Venlo
+- Dominik Janošek (Q42348433, 7 languages): NAC Breda
+- Davor Zdravkovski (Q42357494, 7 languages): Motherwell
+- Tsiy-William Ndenge (Q39336410, 7 languages): Roda
+- Jason Kerr (Q41199527, 7 languages): Hibernian, ST Johnstone
+- Adil Demirbağ (Q38085271, 7 languages): Konyaspor
+- Moses Ebiye (Q43073391, 7 languages): Motherwell
+- Franck Kanouté (Q43979862, 7 languages): Cercle Brugge
+- Igor Liziero (Q50948979, 7 languages): Nacional
+- Jesús Andrés Ramírez (Q47495346, 7 languages): Maritimo, Nacional, Vitória SC, Çorum FK
+- Gabriel Batista (Q47495833, 7 languages): Santa Clara
+- Kay Tejan (Q47680219, 7 languages): Telstar
+- Jur Schryvers (Q42804478, 7 languages): SK Beveren
+- Elvis Bwomono (Q50316336, 7 languages): Aberdeen, ST Mirren
+- Ahmed Mostafa (Q55172532, 7 languages): Gent
+- Salem M'Bakata (Q56065093, 7 languages): Gaziantep FK
+- Erick de Arruda Serafim (Q56070722, 7 languages): GIL Vicente
+- Sidney Friede (Q57579891, 7 languages): Royal Excel Mouscron
+- Edwin Herrera (Q57904986, 7 languages): Famalicao
+- Loreintz Rosier (Q59180340, 7 languages): Estoril, Fortuna Sittard
+- Zdravko Dimitrov (Q56253822, 7 languages): Bodrum FK
+- Mohammed Kamara (Q60493223, 7 languages): Hatayspor
+- Robbe Decostere (Q62080205, 7 languages): Cercle Brugge
+- Oan Djorkaeff (Q65561250, 7 languages): ST Mirren
+- Alioune Ndour (Q64624124, 7 languages): Zulte Waregem
+- Enzo Gabriel Martínez (Q61854969, 7 languages): Tondela
+- Mehdi Boudjemaa (Q66360824, 7 languages): Hatayspor
+- Jafar Salmani (Q70221198, 7 languages): Portimonense
+- Samuel Obeng (Q66606364, 7 languages): Casa Pia
+- Soner Gönül (Q79572359, 7 languages): Samsunspor
+- Danny Henriques (Q84609873, 7 languages): Belenenses
+- Matheus Babi (Q96280211, 7 languages): Santa Clara
+- Ibrahim Olawoyin (Q90013872, 7 languages): Rizespor
+- Jamal Amofa (Q99600150, 7 languages): ADO Den Haag, Cambuur, GO Ahead Eagles
+- Guo Tianyu (Q25160400, 7 languages): Vizela
+- Kyle McAllister (Q28534199, 7 languages): ST Mirren
+- Jonathan Svedberg (Q29246596, 7 languages): ST Johnstone
+- Gustavo Viera (Q30092342, 7 languages): Santa Clara
+- Funsho Bamgboye (Q28722349, 7 languages): Hatayspor
+- Aksel Aktaş (Q45160049, 7 languages): Adana Demirspor, Fatih Karagümrük, Kayserispor
+- Apostolos Stamatelopoulos (Q42368767, 7 languages): Motherwell
+- Dimitris Emmanouilidis (Q44176879, 7 languages): Fortuna Sittard
+- Pedro Álvaro (Q45190299, 7 languages): Estoril
+- Kerem Atakan Kesgin (Q50793229, 7 languages): Beşiktaş, Fatih Karagümrük, Göztepe, Sivasspor
+- Vladan Danilović (Q50898230, 7 languages): Maritimo, Nacional
+- Tom Holmes (Q50366051, 7 languages): Dender
+- Lars Kramer (Q48223931, 7 languages): Groningen
+- Jhonny Lucas (Q55081309, 7 languages): St. Truiden
+- Rahmetullah Berişbek (Q51881842, 7 languages): Gençlerbirliği S.K., Giresunspor
+- Guy Kilama (Q55941099, 7 languages): Hatayspor
+- Atakan Akkaynak (Q56188114, 7 languages): Rizespor, Willem II
+- Elias Abouchabaka (Q56205031, 7 languages): Vitória SC
+- Trova Boni (Q54501666, 7 languages): Belenenses
+- Argyris Kampetsis (Q56434228, 7 languages): Willem II
+- Nicky Souren (Q57316073, 7 languages): Cambuur
+- Sebastjan Spahiu (Q56249925, 7 languages): Royal Excel Mouscron
+- Kaj de Rooij (Q56257843, 7 languages): PEC Zwolle
+- Stephen Kelly (Q60734164, 7 languages): Livingston, Rangers, Ross County
+- Ramazan Keskin (Q57242207, 7 languages): Bursaspor
+- Ryan Schofield (Q59913903, 7 languages): Livingston
+- Ashley Maynard-Brewer (Q58756509, 7 languages): Dundee Utd, Ross County
+- Uğurcan Yazgılı (Q59849409, 7 languages): Kasımpaşa, Konyaspor
+- Nuno Pina (Q64031878, 7 languages): Belenenses
+- Lucas Rodrigues (Q64031791, 7 languages): Moreirense
+- Filip Møller Delaveris (Q64223404, 7 languages): Vitesse
+- Tommy St. Jago (Q63164158, 7 languages): KV Mechelen, Utrecht, Willem II
+- Mike Eerdhuijzen (Q63241641, 7 languages): KV Mechelen, Sparta Rotterdam, Utrecht
+- Dean Huiberts (Q66371248, 7 languages): Beerschot VA, PEC Zwolle
+- Kacper Kostorz (Q65159580, 7 languages): NAC Breda
+- Hotman El Kababri (Q65967266, 7 languages): Anderlecht
+- Tomás Ribeiro (Q67937254, 7 languages): Belenenses, Farense, Vitória SC
+- Rayyan Baniya (Q69680339, 7 languages): Fatih Karagümrük, Konyaspor, Trabzonspor
+- Patrick Vroegh (Q72099724, 7 languages): Vitesse, Waalwijk
+- Victor Bobsin (Q81807242, 7 languages): Santa Clara
+- Bartłomiej Wdowik (Q87457865, 7 languages): SC Braga
+- Gonzalo Alejandro Crettaz (Q75291581, 7 languages): NEC Nijmegen
+- Chinonso Offor (Q88196384, 7 languages): Zulte Waregem
+- Sven Sonnenberg (Q66133496, 7 languages): Heracles
+- Osaze Urhoghide (Q81040518, 7 languages): Celtic, Oostende
+- Ruben Roosken (Q67575959, 7 languages): Emmen, Heracles
+- Robert Mejía (Q95994851, 7 languages): Giresunspor
+- João Marcelo (Q104839508, 7 languages): FC Porto
+- Callum Wright (Q105546034, 7 languages): Hibernian
+- Théo Ndicka (Q103827873, 7 languages): Oostende
+- Nikolas Agrafiotis (Q99350640, 7 languages): Excelsior, ST Mirren
+- Pascu (Q102425693, 7 languages): ADO Den Haag, Almere City FC
+- Max Balard (Q104640307, 7 languages): NAC Breda
+- Jules Gaudin (Q106677246, 7 languages): Charleroi
+- Lumbardh Dellova (Q107139948, 7 languages): Amed
+- Achraf Douiri (Q107556967, 7 languages): FC Volendam
+- Donát Bárány (Q106231790, 7 languages): ADO Den Haag
+- Tomás Silva (Q106916494, 7 languages): Sporting CP, Vizela
+- Wilinton Aponzá (Q108796984, 7 languages): Portimonense
+- Nauris Petkevičius (Q110233545, 7 languages): Charleroi
+- Jorge Aguirre (Q110415811, 7 languages): GIL Vicente
+- Alex Greive (Q110616470, 7 languages): ST Mirren
+- Dylan Collard (Q111378770, 7 languages): Maritimo
+- Dean Campbell (Q29913627, 7 languages): Aberdeen
+- Serkan Bakan (Q30247945, 7 languages): Gaziantepspor
+- Ester Sokler (Q119721040, 7 languages): Aberdeen
+- Nökkvi Þeyr Þórisson (Q116142363, 7 languages): Sparta Rotterdam, Telstar
+- Gabriel Pereira (Q118109881, 7 languages): GIL Vicente
+- Jack Burroughs (Q57313634, 7 languages): Kilmarnock, Ross County
+- Patrik Myslovič (Q61828728, 7 languages): Aberdeen
+- Arda Akbulut (Q61671698, 7 languages): Trabzonspor
+- Ken Nkuba (Q58010374, 7 languages): Charleroi, Genk
+- Nigel Thomas (Q55105081, 7 languages): ADO Den Haag, Nacional, Pacos Ferreira
+- Runar Hauge (Q55238089, 7 languages): Hibernian
+- Jannes Van Hecke (Q64748297, 7 languages): KV Mechelen, Zulte Waregem
+- Ringo Meerveld (Q66417384, 7 languages): Heerenveen, Willem II
+- Finlay Robertson (Q66584181, 7 languages): Dundee
+- Vicente Besuijen (Q63140600, 7 languages): ADO Den Haag, Aberdeen, Excelsior
+- Rafael Brito (Q66817707, 7 languages): Casa Pia, Maritimo
+- Nicolas Binder (Q65552957, 7 languages): Cambuur
+- Antoine Colassin (Q83191252, 7 languages): Anderlecht, Beerschot VA, Charleroi, Heerenveen, Zulte Waregem
+- Bryan Limbombe (Q83780921, 7 languages): Genk, Heracles, Maritimo
+- Syb van Ottele (Q84243663, 7 languages): Fortuna Sittard, Heerenveen
+- Nikolas Dyhr (Q70007730, 7 languages): Kortrijk
+- Erkan Eyibil (Q84230627, 7 languages): Antalyaspor
+- Elias Sierra (Q84810804, 7 languages): Genk, Heracles
+- Ivan Brnić (Q96116447, 7 languages): Başakşehir
+- Kornelius Normann Hansen (Q95453086, 7 languages): Almere City FC
+- Apostolos Konstantopoulos (Q97013640, 7 languages): Beerschot VA
+- Bamidele Yusuf (Q91200461, 7 languages): Estoril
+- Xander Blomme (Q98732198, 7 languages): GO Ahead Eagles
+- Julian Baas (Q98846968, 7 languages): Excelsior, Sparta Rotterdam
+- Thijs van Leeuwen (Q99243428, 7 languages): Twente
+- Facundo Cáseres (Q101070061, 7 languages): Farense, GIL Vicente
+- Gabriel Silva (Q98905196, 7 languages): SC Braga, Santa Clara
+- Thomas Van Den Keybus (Q98100545, 7 languages): Club Brugge KV, KVC Westerlo
+- Cedric Teguía (Q98710661, 7 languages): Moreirense
+- Tunahan Taşçı (Q98781730, 7 languages): Fortuna Sittard, Konyaspor
+- Emmanuel Matuta (Q99347360, 7 languages): Groningen
+- Joël van Kaam (Q101402599, 7 languages): Groningen
+- Jarne Steuckers (Q105024657, 7 languages): Genk, St. Truiden
+- Calem Nieuwenhof (Q102109764, 7 languages): Heart Of Midlothian
+- Lawrence Nicholas (Q103863328, 7 languages): Fatih Karagümrük
+- Diego Duarte (Q104523799, 7 languages): AVS
+- Sandro Cruz (Q105714142, 7 languages): Benfica, Chaves, GIL Vicente
+- Lyall Cameron (Q100583589, 7 languages): Aberdeen, Dundee, Dundee Utd, Rangers
+- Casper Staring (Q100951911, 7 languages): NAC Breda, Twente
+- Mathis Suray (Q102792890, 7 languages): GO Ahead Eagles
+- Mathijs Tielemans (Q104054517, 7 languages): Excelsior, Vitesse
+- Camiel Neghli (Q104521233, 7 languages): Sparta Rotterdam
+- Jonathan Mulder (Q104542145, 7 languages): ADO Den Haag
+- Jan Biegański (Q104732073, 7 languages): Sivasspor
+- Tiago Araújo (Q104833399, 7 languages): Arouca, Benfica, Estoril, Gent
+- Youssuf Sylla (Q104905207, 7 languages): Charleroi, Willem II, Zulte Waregem
+- Carlos Alberto (Q105476833, 7 languages): RWDM
+- Yunus Bahadır (Q105574656, 7 languages): Alanyaspor
+- Marcos Vinicios (Q107062526, 7 languages): Famalicao
+- Anel Husić (Q107695296, 7 languages): Gaziantep FK
+- Adewale Oladoye (Q107064496, 7 languages): Gent
+- Dion De Neve (Q107955308, 7 languages): Kortrijk, Zulte Waregem
+- Jay-Dee Geusens (Q108864216, 7 languages): Genk
+- Alex Mortensen (Q108304718, 7 languages): Groningen
+- Pedro Malheiro (Q108313974, 7 languages): Boavista, Trabzonspor
+- Nigel Lonwijk (Q108557240, 7 languages): Fortuna Sittard
+- Iurie Iovu (Q109590243, 7 languages): Dundee Utd
+- Denzel Hall (Q110665786, 7 languages): Feyenoord, Heerenveen
+- John Mercado (Q111192857, 7 languages): AVS
+- Tim Akinola (Q111793540, 7 languages): Dundee Utd
+- José Marsà (Q112043053, 7 languages): KV Mechelen, Sporting CP
+- Kaiky Naves (Q112144292, 7 languages): Alverca
+- Daniel Júnior (Q114344624, 7 languages): Nacional
+- Mamadou Tounkara (Q115206631, 7 languages): Vitória SC
+- Noah Naujoks (Q113463916, 7 languages): Excelsior, Feyenoord
+- Jovan Manev (Q113495759, 7 languages): Adana Demirspor
+- Óscar Aranda (Q115492548, 7 languages): Famalicao
+- Matheus Dias (Q118220047, 7 languages): Nacional
+- Alexander Jensen (Q118491715, 7 languages): Aberdeen
+- Pierre Landry Kaboré (Q126965696, 7 languages): Heart Of Midlothian
+- Michael Schjønning-Larsen (Q120269135, 7 languages): Kilmarnock
+- Amin Cherni (Q121832277, 7 languages): Göztepe
+- Peter Ambrose (Q123421492, 7 languages): Aberdeen
+- Joey Dawson (Q75175038, 7 languages): Celtic
+- Atanas Chernev (Q135395349, 7 languages): Estrela
+- Wassim Essanoussi (Q100924143, 7 languages): VVV Venlo
+- Oliwier Zych (Q105104357, 7 languages): Vitória SC
+- Mevlüt Han Ekelik (Q97670128, 7 languages): Antalyaspor
+- Nelson Abbey (Q99395704, 7 languages): Rio Ave
+- Mathis Servais (Q104381494, 7 languages): KV Mechelen
+- Devon Koswal (Q104716107, 7 languages): Telstar
+- Gibson Yah (Q104732108, 7 languages): FC Volendam
+- Gabriel Martínez Aguilera (Q108202408, 7 languages): SC Braga
+- Leon King (Q106813242, 7 languages): Rangers
+- Joe Hugill (Q107826291, 7 languages): Kilmarnock
+- Vasco Sousa (Q108033782, 7 languages): FC Porto, Moreirense
+- Hugo Félix (Q109058746, 7 languages): Benfica, Tondela
+- Ilyes Hamache (Q108649631, 7 languages): Cambuur
+- İzzet Çelik (Q108701837, 7 languages): Adana Demirspor, Alanyaspor
+- Pedro Bondo Francisco (Q109553241, 7 languages): Famalicao
+- Michel (Q110028664, 7 languages): Moreirense
+- Fabio Blanco (Q110367868, 7 languages): Vitória SC
+- Ertuğrul Çetin (Q110573588, 7 languages): Fenerbahçe
+- Mohamed Amine Essahel (Q110589303, 7 languages): AS Eupen
+- Cameron Congreve (Q111206274, 7 languages): Dundee, KVC Westerlo
+- Alan Godoy (Q111433876, 7 languages): Estrela
+- Félix Nzouango (Q113707332, 7 languages): Beerschot VA
+- Jo Jin-ho (Q111669592, 7 languages): Konyaspor
+- Lewis Schouten (Q111845112, 7 languages): AZ Alkmaar, Excelsior
+- Pedro Santos (Q111962626, 7 languages): Famalicao, Moreirense
+- Nohan Kenneh (Q113356953, 7 languages): Hibernian, Ross County
+- Alonzo Engwanda (Q113516869, 7 languages): Utrecht
+- Prince Aning (Q113530635, 7 languages): Telstar
+- Göktan Gürpüz (Q113636910, 7 languages): Gençlerbirliği S.K., Trabzonspor, Çorum FK
+- Arif Kocaman (Q114569521, 7 languages): Kayserispor
+- Niek Schiks (Q116052666, 7 languages): PSV Eindhoven
+- Julius Dirksen (Q114137119, 7 languages): Emmen, GO Ahead Eagles
+- Bosun Lawal (Q115860965, 7 languages): Celtic
+- Dennis Kaygin (Q119359768, 7 languages): Willem II
+- Gustav Mortensen (Q118840176, 7 languages): Standard Liege
+- Muhamed Buljubašić (Q121886763, 7 languages): Rizespor
+- Mathias De Amorim (Q124093284, 7 languages): Famalicao
+- Ryan Naderi (Q130298918, 7 languages): Rangers
+- Rayvien Rosario (Q125276717, 7 languages): Sparta Rotterdam
+- Arif Boşluk (Q123182289, 7 languages): Konyaspor, Trabzonspor
+- Taha Altıkardeş (Q123182313, 7 languages): Göztepe, Trabzonspor
+- Kaique Azarias (Q123284959, 7 languages): Farense, Nacional, Sporting CP
+- Emmanuel Adegboyega (Q124157116, 7 languages): Dundee Utd
+- Julián Martínez Crisanto (Q124311910, 7 languages): Alverca
+- Rayan Lutin (Q125019187, 7 languages): Amed
+- Kevin Amaro (Q125694499, 7 languages): Genk
+- Ondrej Kričfaluši (Q125695254, 7 languages): Union St. Gilloise
+- Anthony Dennis (Q127247950, 7 languages): Göztepe
+- Mohamed Soumah (Q127787777, 7 languages): Gent
+- Irakli Yegoian (Q131919340, 7 languages): Excelsior
+- Billy van Duijl (Q112629831, 7 languages): AZ Alkmaar, Cambuur, FC Volendam
+- Enver Kulašin (Q131358485, 7 languages): Gaziantep FK
+- Noah Saviolo (Q136305702, 7 languages): Trabzonspor, Vitória SC
+- Matai Akinmboni (Q111711024, 7 languages): Dundee
+- Youssoupha Mbodji (Q136318464, 7 languages): Zulte Waregem
+- Kasey Bos (Q131544724, 7 languages): Excelsior
+- David van der Werff (Q131718222, 7 languages): Groningen
+- Gora Diouf (Q133248582, 7 languages): KV Mechelen
+- Imran Nazih (Q113668556, 7 languages): FC Volendam
+- Kobe Corbanie (Q116250253, 7 languages): Antwerp, KV Mechelen
+- Romualdas Jansonas (Q117469734, 7 languages): Arouca
+- Kenan Bilalovic (Q117756721, 7 languages): Aberdeen
+- Stephano Carrillo (Q123458331, 7 languages): Feyenoord
+- Nick Verschuren (Q123168872, 7 languages): FC Volendam, Sparta Rotterdam
+- Daniel Bennie (Q123235832, 7 languages): Dundee Utd
+- Yakup Arda Kılıç (Q123249696, 7 languages): Beşiktaş
+- Saná Fernandes (Q124157108, 7 languages): NAC Breda
+- Abdoulie Manneh (Q124398184, 7 languages): Cercle Brugge
+- Cesar Garza (Q128809460, 7 languages): Dundee
+- Hamza Güreler (Q125791880, 7 languages): Başakşehir
+- Vince Osuji (Q127273307, 7 languages): Club Brugge KV
+- Eliot Bujupi (Q130268090, 7 languages): KVC Westerlo
+- Dimitris Rallis (Q130443089, 7 languages): Heerenveen
+- Marvin Young (Q130809319, 7 languages): Sparta Rotterdam
+- Reda Laalaoui (Q131274165, 7 languages): KVC Westerlo
+- Moïse Kaboré (Q131746924, 7 languages): SK Beveren
+- Emirhan Demircan (Q132064109, 7 languages): Telstar, Utrecht
+- Kasper Boogaard (Q134292818, 7 languages): AZ Alkmaar, Willem II
+- Abdoul Ayinde (Q136108609, 7 languages): Gent
+- Elijah Dijkstra (Q133857440, 7 languages): AZ Alkmaar
+- Aymen Sliti (Q133260303, 7 languages): Excelsior, Feyenoord
+- Cheveyo Tsawa (Q133500275, 7 languages): Club Brugge KV
+- Ibrahima Ba (Q133891199, 7 languages): Famalicao, Sporting CP
+- Colby Donovan (Q135982912, 7 languages): Celtic
+- Semm Renders (Q130459792, 7 languages): Antwerp
+- Landon Emenalo (Q132129020, 7 languages): Celtic
+- Eduardo Felicíssimo (Q132722974, 7 languages): Sporting CP
+- Moncef Zekri (Q133885761, 7 languages): KV Mechelen
+- Daniel Banjaqui (Q134610038, 7 languages): Benfica
+- Oumar Camara (Q135395766, 7 languages): Vitória SC
+- Joël van den Berg (Q135537974, 7 languages): Celtic, PSV Eindhoven
+- Flávio Gonçalves (Q136680436, 7 languages): Sporting CP
+- Andrej Vasović (Q136850054, 7 languages): Club Brugge KV
+- Pedro Roma (Q3374119, 6 languages): Academica
+- Tom Van Mol (Q650779, 6 languages): Cercle Brugge
+- Yılmaz Özlem (Q1717999, 6 languages): Manisaspor
+- Jan Van Steenberghe (Q2234780, 6 languages): Anderlecht
+- Hakan Kutlu (Q1569830, 6 languages): Ankaragücü
+- Peter van den Berg (Q2079317, 6 languages): Vitesse
+- Ramon van Haaren (Q2795601, 6 languages): Waalwijk
+- Tony Bullock (Q3531706, 6 languages): ST Mirren
+- Jim McIntyre (Q10379491, 6 languages): Dundee, Dunfermline
+- Etienne Shew-Atjon (Q630527, 6 languages): Utrecht
+- Richard Culek (Q2149267, 6 languages): Brussels
+- Steve Dugardein (Q2429113, 6 languages): Excelsior
+- Carlos Chaínho (Q2441518, 6 languages): Nacional
+- Marco Paulo Faria Lemos (Q3290144, 6 languages): Estrela
+- Đorđe Svetličić (Q2695404, 6 languages): Cercle Brugge, Gent, Germinal Beerschot
+- Hugo Costa (Q3142376, 6 languages): União de Leiria
+- Renato Jorge Magalhães Dias Assunção (Q3424821, 6 languages): União de Leiria
+- Bülent Ataman (Q5005275, 6 languages): Kardemir Karabukspor, Manisaspor
+- Bülent Bölükbaşı (Q370545, 6 languages): Gaziantepspor, Kayserispor, Konyaspor
+- Darko Pivaljević (Q324593, 6 languages): Cercle Brugge
+- Fernando Derveld (Q507486, 6 languages): Heerenveen
+- Callum Davidson (Q592098, 6 languages): ST Johnstone
+- Paul Matthijs (Q2398443, 6 languages): Groningen
+- Cédric Berthelin (Q2039837, 6 languages): Dender, Mons, Oostende
+- Mark McLaughlin (Q1880616, 6 languages): Hamilton Academical
+- Frédéric Jay (Q2069141, 6 languages): Mons
+- Chris Innes (Q2124120, 6 languages): Inverness CT, ST Mirren
+- Gary Locke (Q2828986, 6 languages): Kilmarnock
+- Eduardas Kurskis (Q2719818, 6 languages): Heart Of Midlothian
+- Djalmir Vieira Andrade (Q3032744, 6 languages): Olhanense
+- Kenan Yelek (Q3737282, 6 languages): Samsunspor
+- Dmitri Shoukov (Q4527457, 6 languages): Twente
+- Goran Stankovski (Q4439468, 6 languages): Diyarbakırspor
+- Arkadiusz Klimek (Q4791672, 6 languages): Heart Of Midlothian
+- Ricardo Emídio Ramalho Silva (Q4394630, 6 languages): Boavista, Vitoria Setubal
+- Flávio Meireles (Q5463721, 6 languages): Vitória SC
+- Gábor Vincze (Q5625783, 6 languages): Livingston
+- Maurício Fernandes (Q6794006, 6 languages): Estrela, Olhanense
+- Stephen Glass (Q7609323, 6 languages): Dunfermline, Hibernian
+- Ümit Bozkurt (Q8079469, 6 languages): Diyarbakırspor, Hacettepe, Konyaspor, Manisaspor
+- Ragıp Başdağ (Q373394, 6 languages): Bucaspor, Eskişehirspor, Kayserispor
+- Pedrinha (Q457617, 6 languages): Pacos Ferreira
+- Akın Vardar (Q424750, 6 languages): Sivasspor
+- Bülent Ertuğrul (Q526631, 6 languages): Elazığspor, Eskişehirspor
+- Thomas Bælum (Q710388, 6 languages): Willem II
+- Marc Wagemakers (Q713121, 6 languages): KVC Westerlo, St. Truiden
+- Ivan Jovanović (Q1026475, 6 languages): Lokeren
+- Gavin Rae (Q1109402, 6 languages): Aberdeen, Rangers
+- Ludovic Roy (Q954838, 6 languages): Livingston
+- Bart Deelkens (Q809189, 6 languages): KVC Westerlo, St. Truiden
+- Atilla Birlik (Q755911, 6 languages): Sivasspor
+- Nélson Veríssimo (Q976320, 6 languages): Vitoria Setubal
+- Tony Sergeant (Q1116413, 6 languages): Cercle Brugge, Zulte Waregem
+- Mario Espartero (Q1813627, 6 languages): Brussels
+- Mathieu Assou-Ekotto (Q1621926, 6 languages): Excelsior, Willem II
+- Jiří Mašek (Q1689806, 6 languages): Ankaragücü, Malatyaspor
+- Ekrem Ekşioğlu (Q1323520, 6 languages): Başakşehir, Kayseri Erciyesspor
+- Barry Nicholson (Q1995360, 6 languages): Aberdeen
+- Hugo Morais (Q2055215, 6 languages): Academica, Leixões
+- Steven Thomson (Q2078769, 6 languages): Falkirk, ST Mirren
+- Frederik Vanderbiest (Q2317709, 6 languages): Dender, KSV Roeselare
+- Recep Öztürk (Q2135187, 6 languages): Gençlerbirliği S.K.
+- Roberto Mirri (Q2487270, 6 languages): Mons
+- Serkan Özsoy (Q2273768, 6 languages): Gaziantepspor
+- Garry Hay (Q2310063, 6 languages): Kilmarnock
+- Kelly Berville (Q3194882, 6 languages): Pacos Ferreira, Penafiel
+- Carlos Fernandes (Q2939410, 6 languages): Olhanense, SC Braga
+- Danny Griffin (Q3015248, 6 languages): Aberdeen
+- René Bot (Q2877968, 6 languages): De Graafschap
+- Ricardo Chaves (Q3430225, 6 languages): Rio Ave, SC Braga, Vitoria Setubal
+- Manoel da Silva Filho (Q3286107, 6 languages): Vitória SC
+- Zéphirin Zoko (Q3576511, 6 languages): Gent
+- Alan Archibald (Q4706074, 6 languages): Dundee
+- Engin Öztonga (Q5377636, 6 languages): Gaziantepspor
+- Vítor Pereira (Q7944809, 6 languages): União de Leiria
+- Paulo Musse (Q7155266, 6 languages): Aves
+- Maciel Lima Barbosa da Cunha (Q6724095, 6 languages): SC Braga, União de Leiria
+- Zada (Q10394850, 6 languages): Academica
+- Frederico Tavares (Q279104, 6 languages): Beira-Mar
+- Ünal Demirkıran (Q334912, 6 languages): Sivasspor
+- Gonzague Vandooren (Q541285, 6 languages): Lierse
+- Oumar Kondé (Q673081, 6 languages): Hibernian
+- Jamie Smith (Q657446, 6 languages): Aberdeen
+- Luiz Carlos Guedes Stukas (Q947734, 6 languages): Pacos Ferreira
+- Youl Mawéné (Q735422, 6 languages): Aberdeen
+- Dean Holden (Q767662, 6 languages): Falkirk
+- Lee Mair (Q778978, 6 languages): Aberdeen, Dundee, Partick, ST Mirren
+- Efe İnanç (Q1295771, 6 languages): Başakşehir
+- Vasco Faísca (Q969891, 6 languages): Belenenses
+- Hugo Carreira (Q1029335, 6 languages): Estrela
+- Ryan Esson (Q1823189, 6 languages): Aberdeen, Inverness CT
+- Rudy Jansen (Q1990049, 6 languages): Excelsior, Heracles
+- Uğur Kavuk (Q1723232, 6 languages): Antalyaspor, Gaziantepspor, Sivasspor
+- Allan Russell (Q2483107, 6 languages): Kilmarnock
+- Peter MacDonald (Q2565478, 6 languages): Dundee, ST Johnstone
+- Oğuz Dağlaroğlu (Q2043168, 6 languages): Akhisarspor, Gaziantepspor, Sivasspor
+- Jimmy De Wulf (Q2055757, 6 languages): Cercle Brugge
+- Mattia Notari (Q2252583, 6 languages): Lierse
+- Gerry Koning (Q2054738, 6 languages): FC Volendam, Heerenveen
+- Oumar Bakari (Q2141202, 6 languages): Charleroi
+- Chris Clark (Q2964679, 6 languages): Aberdeen
+- Davy Theunis (Q2744632, 6 languages): Brussels, SK Beveren
+- Bjorn Ruytinx (Q2905191, 6 languages): OH Leuven, Oostende
+- Cédric Sabin (Q3009956, 6 languages): Konyaspor
+- Frank van Kouwen (Q2607326, 6 languages): Roda, VVV Venlo
+- Alonso Ferreira de Matos (Q2839259, 6 languages): Maritimo, Nacional
+- Hamílton Hênio Ferreira Calheiros (Q3126633, 6 languages): Ankaraspor
+- Jocivalter Liberato (Q3179889, 6 languages): Aves
+- Ilson Wilians Rodrigues (Q4396037, 6 languages): Maritimo
+- Delson Ferreira (Q5254524, 6 languages): Olhanense, Rio Ave
+- Ertuğrul Arslan (Q5395921, 6 languages): Antalyaspor, Konyaspor
+- Levent Kartop (Q4820125, 6 languages): Antalyaspor, Denizlispor, Kocaelispor
+- Fernando da Silva Cardozo (Q5444979, 6 languages): Leixões, Maritimo, Nacional
+- Carlos Alberto dos Santos Gomes (Q5041720, 6 languages): Denizlispor
+- Marcelo Rodrigues Alves (Q6756627, 6 languages): Estrela
+- Wênio (Q8040744, 6 languages): Maritimo, Vitória SC
+- Cleiton Oliveira Pinto (Q9774735, 6 languages): Estrela, Rio Ave
+- Reinaldo de Souza (Q7310263, 6 languages): Manisaspor
+- João Paulo Pinto Ribeiro (Q8273116, 6 languages): Estoril, Leixões, Pacos Ferreira
+- Michael Nelson (Q10379052, 6 languages): Hibernian, Kilmarnock
+- Gérald Forschelet (Q165455, 6 languages): Charleroi, Tubize
+- İlkem Özkaynak (Q343789, 6 languages): Ankaragücü, Antalyaspor, Erciyesspor
+- Daniel Wansi (Q506930, 6 languages): Mons
+- Arjan Christianen (Q671134, 6 languages): NAC Breda, Willem II
+- Behram Zülaloğlu (Q814550, 6 languages): Başakşehir
+- Michal Meduna (Q898240, 6 languages): Manisaspor
+- Tuna Üzümcü (Q792953, 6 languages): Antalyaspor, Bursaspor, Gençlerbirliği S.K.
+- Jimmy Hempte (Q795146, 6 languages): Kortrijk, Oostende, Roda
+- Kevin Hatchi (Q623848, 6 languages): Excelsior, Mons
+- Jorge Luiz Alves Justino (Q625837, 6 languages): Vitoria Setubal
+- Olivier Fontenette (Q652423, 6 languages): Kortrijk, SK Beveren
+- Issame Charaï (Q969256, 6 languages): KV Mechelen, St. Truiden
+- Thorsten Stuckmann (Q876578, 6 languages): Partick
+- Philipp Haastrup (Q889258, 6 languages): Willem II
+- Güven Varol (Q1562318, 6 languages): Ankaragücü, Kardemir Karabukspor, Manisaspor, Mersin Talimyurdu SK
+- Cem Can (Q1053252, 6 languages): Ankaragücü, Gençlerbirliği S.K., Kayseri Erciyesspor, Kayserispor, Sivasspor
+- Marco Ingrao (Q1069522, 6 languages): Lierse, Standard Liege
+- Faruk Bayar (Q1397194, 6 languages): Gaziantepspor, Kasımpaşa, Sivasspor
+- Rızvan Şahin (Q1661819, 6 languages): Başakşehir
+- Kevin Roelandts (Q1899867, 6 languages): Club Brugge KV, Germinal Beerschot, OH Leuven, Zulte Waregem
+- Jonathan Walasiak (Q2202923, 6 languages): Excelsior, Standard Liege
+- Cliff Mardulier (Q2256647, 6 languages): Roda
+- Patrick Dimbala (Q2137264, 6 languages): Excelsior
+- Metin Depe (Q1925639, 6 languages): Başakşehir
+- Johan Sotil (Q2212870, 6 languages): KVC Westerlo
+- Nebojša Pavlović (Q2442746, 6 languages): Gent, Kortrijk, Lokeren
+- Jeffrey de Visscher (Q2521136, 6 languages): Aberdeen
+- Jasar Takak (Q1934149, 6 languages): VVV Venlo
+- Paul de Lange (Q1948536, 6 languages): FC Volendam, RBC Roosendaal
+- Arnau Riera (Q2383294, 6 languages): Falkirk
+- Barak Badash (Q2509604, 6 languages): SK Beveren
+- Wíres José de Souza (Q3032341, 6 languages): Rio Ave
+- Justice Wamfor (Q2775814, 6 languages): Beerschot
+- Alexandre Hauw (Q2833739, 6 languages): Naval 1893
+- Julien Brellier (Q3189389, 6 languages): Heart Of Midlothian
+- Jérémy Sopalski (Q3190772, 6 languages): Naval 1893
+- Carlos Eduardo Castro da Silva (Q2939332, 6 languages): Olhanense, União de Leiria
+- Derek Lyle (Q3023751, 6 languages): Hamilton Academical
+- Jean-Félix Dorothée (Q3165999, 6 languages): Excelsior
+- Nuno Piloto (Q3346429, 6 languages): Academica, Olhanense
+- Fernando Livramento (Q3742926, 6 languages): Boavista, Pacos Ferreira, Rio Ave
+- Murat Ocak (Q3740691, 6 languages): Ankaragücü, Başakşehir
+- Abdoulaye Djire (Q4160343, 6 languages): Germinal Beerschot, SK Beveren
+- Trésor Luntala (Q3999919, 6 languages): La Louvière
+- David McCracken (Q4351813, 6 languages): Dundee, ST Johnstone
+- Ricardo Jorge Rodrigues Pessoa (Q3934331, 6 languages): Moreirense, Portimonense
+- Gary McDonald (Q5525566, 6 languages): Aberdeen, Hamilton Academical, Kilmarnock, ST Johnstone
+- Genalvo da Silva Oliviera (Q5530878, 6 languages): Nacional
+- Fábio Júnior dos Santos (Q5511348, 6 languages): Naval 1893
+- José Claudeon dos Santos (Q18127776, 6 languages): Boavista
+- İbrahim Aydemir (Q343220, 6 languages): Sivasspor
+- İbrahim Şahin (Q343406, 6 languages): Hacettepe, Orduspor, Sivasspor
+- Rowin van Zaanen (Q534066, 6 languages): FC Volendam, Willem II
+- Şenol Akın (Q388860, 6 languages): Kardemir Karabukspor, Konyaspor
+- Guillano Grot (Q512226, 6 languages): Excelsior, NEC Nijmegen
+- Alessandro Iandoli (Q514474, 6 languages): St. Truiden, Standard Liege
+- Tjeerd Korf (Q378942, 6 languages): Excelsior
+- Hurşut Meriç (Q548204, 6 languages): Gençlerbirliği S.K., Rizespor
+- Kenneth Van Goethem (Q672166, 6 languages): Genk, KV Mechelen, OH Leuven
+- Serkan Atak (Q823876, 6 languages): Hacettepe, Kayseri Erciyesspor
+- Eser Yağmur (Q820148, 6 languages): Bursaspor
+- Pedro Queirós (Q599289, 6 languages): Chaves, Feirense, Pacos Ferreira, Vitoria Setubal
+- Emin Aladağ (Q967755, 6 languages): Akhisarspor, Denizlispor
+- Caner Ağca (Q1033114, 6 languages): Ankaraspor
+- Cihan Yılmaz (Q832172, 6 languages): Sivasspor
+- Eldridge Rojer (Q919346, 6 languages): Excelsior, Vitesse
+- Eren Şen (Q832125, 6 languages): Konyaspor
+- Vukašin Dević (Q945003, 6 languages): Beira-Mar, Belenenses
+- Eren Özen (Q1350006, 6 languages): Hacettepe
+- Doğa Kaya (Q1253603, 6 languages): Antalyaspor, Eskişehirspor, Gençlerbirliği S.K., Sivasspor
+- Koen Persoons (Q1838728, 6 languages): KV Mechelen, Lokeren
+- Yasin Karaca (Q2003441, 6 languages): Tubize
+- Hakan Söyler (Q1569840, 6 languages): Elazığspor, Kardemir Karabukspor, Malatyaspor
+- Charles Dissels (Q1811229, 6 languages): Sparta Rotterdam
+- Moussa Kalisse (Q1823457, 6 languages): Excelsior
+- Roei Dayan (Q1902005, 6 languages): Beerschot
+- Fabio Caracciolo (Q1748846, 6 languages): ADO Den Haag
+- Honour Gombami (Q1755679, 6 languages): Cercle Brugge
+- Vuza Nyoni (Q2163042, 6 languages): Beerschot, Cercle Brugge, Mons
+- Joep van den Ouweland (Q1939429, 6 languages): De Graafschap
+- Nicolas Godemèche (Q2058455, 6 languages): Naval 1893, SK Beveren
+- Alan McCormack (Q2206865, 6 languages): Motherwell
+- Sergio Hellings (Q2230968, 6 languages): Heracles, KSV Roeselare, KVC Westerlo
+- Robert van Boxel (Q2017870, 6 languages): Cambuur
+- Harrie Gommans (Q2408935, 6 languages): KSV Roeselare, Vitesse
+- Sean O'Hanlon (Q2071989, 6 languages): Hibernian
+- João Daniel Mendes Real (Q2055285, 6 languages): Academica, Naval 1893
+- Kenny Van Hoevelen (Q2261394, 6 languages): KV Mechelen, Waalwijk
+- Serhat Akyüz (Q2273307, 6 languages): Başakşehir
+- Sulejman Smajić (Q2402709, 6 languages): Dender, Lokeren
+- Kanú (Q2072211, 6 languages): Maritimo
+- Chris Millar (Q2462519, 6 languages): ST Johnstone
+- Alexander Prent (Q2530784, 6 languages): NEC Nijmegen
+- Yasin Avcı (Q2577499, 6 languages): Kardemir Karabukspor
+- Alioune Kébé (Q2686039, 6 languages): Excelsior
+- Maxime Brillault (Q2491918, 6 languages): Charleroi
+- Bruno Cristiano Conceição Carvalho Santos (Q2926714, 6 languages): Feirense
+- Jonathan Téhoué (Q3183489, 6 languages): Brussels, Konyaspor
+- Chidi Onyemah (Q2963430, 6 languages): Rio Ave
+- Martin Ekani (Q3295416, 6 languages): La Louvière
+- Antonielton Ferreira (Q2857098, 6 languages): Maritimo, Pacos Ferreira
+- Kauê (Q3194306, 6 languages): Konyaspor
+- Miguel Pedro (Q3312997, 6 languages): Feirense, Vitoria Setubal
+- Eduardo Jumisse (Q3719817, 6 languages): Portimonense
+- Miguel Ângelo Ferreira de Castro (Q3313046, 6 languages): Olhanense, Trofense
+- Ulrick Lupède (Q3547974, 6 languages): Naval 1893
+- Willie Gibson (Q4020204, 6 languages): Kilmarnock, ST Johnstone
+- Calvin Zola (Q5024536, 6 languages): Aberdeen
+- Samir El Gaaouiri (Q4788037, 6 languages): KSV Roeselare, VVV Venlo
+- Diogo Jefferson Mendes de Melo (Q5279206, 6 languages): Academica
+- Getúlio Vargas (Q5554807, 6 languages): KVC Westerlo
+- Irineu Calixto Couto (Q6070001, 6 languages): Academica, Denizlispor
+- Leandro dos Santos Branco (Q5485378, 6 languages): Vitoria Setubal
+- Edson Feliciano Sitta (Q5340307, 6 languages): Beira-Mar, Nacional, Vitória SC
+- Mateusz Bąk (Q6786685, 6 languages): Maritimo
+- Roberto Tucker (Q6110031, 6 languages): Leixões
+- Onur Acar (Q7095093, 6 languages): Ankaragücü
+- Ramazan Kahya (Q7289146, 6 languages): Ankaraspor, Malatyaspor
+- Tarantini (Q7322685, 6 languages): Rio Ave
+- Paulo Ribeiro (Q7155290, 6 languages): FC Porto
+- Pedro Manuel Mendes Ribeiro (Q7159748, 6 languages): Penafiel
+- Scott Morrison (Q7436904, 6 languages): Dunfermline
+- Nuno Viveiros (Q7069902, 6 languages): Estrela, Nacional
+- Rafael Coutinho Barcellos dos Santos (Q7282101, 6 languages): Estrela
+- Vítor Emanuel Cruz da Silva (Q15041931, 6 languages): Pacos Ferreira, Sporting CP
+- Dušan Mićić (Q16223282, 6 languages): Lierse
+- Diogo Santos (Q16223424, 6 languages): Santa Clara
+- Huanderson (Q10551953, 6 languages): Rio Ave
+- Adamu Mohammed (Q10442053, 6 languages): Gençlerbirliği S.K.
+- Xavier Luissint (Q14520998, 6 languages): Oostende
+- Bart Goossens (Q280395, 6 languages): KSV Roeselare
+- Héverton Durães Coutinho Alves (Q495121, 6 languages): Ankaragücü
+- Arif Şahin (Q547786, 6 languages): Elazığspor
+- Samir El Moussaoui (Q508572, 6 languages): ADO Den Haag
+- Isaac Osbourne (Q614954, 6 languages): Aberdeen, Partick, ST Mirren
+- Bojan Božović (Q680563, 6 languages): Cercle Brugge
+- Krisztián Vermes (Q730423, 6 languages): Sparta Rotterdam
+- Murat Kalkan (Q824377, 6 languages): Gençlerbirliği S.K., Hacettepe, Orduspor
+- Cem Demir (Q1053251, 6 languages): Trabzonspor
+- Guima (Q772423, 6 languages): Feirense
+- Aytaç Ak (Q793314, 6 languages): Malatyaspor, Sivasspor
+- Kıvanç Karakaş (Q1258627, 6 languages): Eskişehirspor, Rizespor, Sivasspor
+- Erkan Taşkıran (Q1354983, 6 languages): Akhisarspor, Bucaspor, Kardemir Karabukspor
+- Emre Aktaş (Q1339542, 6 languages): Ankaraspor
+- Maxime Biset (Q1394163, 6 languages): KV Mechelen
+- Göksu Türkdoğan (Q1401074, 6 languages): Elazığspor
+- Veysel Aksu (Q1622596, 6 languages): Kayserispor
+- Halil Zeybek (Q1571121, 6 languages): Bursaspor
+- Daan Huiskamp (Q1785735, 6 languages): Utrecht
+- Mahmut Bezgin (Q1884984, 6 languages): Gaziantepspor, Sivasspor
+- Kenny Thompson (Q1644916, 6 languages): Gent, KSV Roeselare, Lierse, OH Leuven
+- Yenal Tuncer (Q1802469, 6 languages): Antalyaspor, Bursaspor, Mersin Talimyurdu SK, Samsunspor
+- Köksal Yedek (Q1748946, 6 languages): Antalyaspor, Elazığspor, Kayserispor
+- Cees Keizer (Q2002515, 6 languages): Vitesse
+- Nurullah Kaya (Q2005426, 6 languages): Mersin Talimyurdu SK
+- Glenn Verbauwhede (Q2141967, 6 languages): Club Brugge KV, KVC Westerlo, Kortrijk
+- Kostadin Hazurov (Q1998002, 6 languages): Lierse
+- Ramazan Sal (Q2130019, 6 languages): Bursaspor
+- Shaibu Yakubu (Q2276475, 6 languages): Hacettepe
+- David Vandenbroeck (Q2080091, 6 languages): Charleroi, Kortrijk, OH Leuven, Zulte Waregem
+- Wim Raymaekers (Q2109782, 6 languages): OH Leuven
+- Bayram Çetin (Q2225636, 6 languages): Kayserispor
+- Malcolm Esajas (Q2142032, 6 languages): ADO Den Haag
+- Mark van den Boogaart (Q2503553, 6 languages): NEC Nijmegen
+- Lecsinel Jean-François (Q3228763, 6 languages): Falkirk
+- Jason Vandelannoite (Q3163011, 6 languages): Bursaspor, Club Brugge KV, Tubize
+- João Manuel Antunes Dias (Q3187312, 6 languages): Academica, Boavista
+- Maranhão (Q3046202, 6 languages): Vitória SC
+- Yoann Folly (Q3572360, 6 languages): Aberdeen
+- Antoine Ponroy (Q3618830, 6 languages): Rangers
+- Stephen O'Donnell (Q3973208, 6 languages): Falkirk
+- Darian MacKinnon (Q5222708, 6 languages): Hamilton Academical
+- Fernando Alexandre (Q5444576, 6 languages): Academica, Estrela, Leixões, Moreirense, Olhanense
+- Cristian Trombetta (Q5186271, 6 languages): Leixões
+- Douglas de Oliveira (Q5302151, 6 languages): Beira-Mar, Vitória SC
+- Hélder Castro (Q5964142, 6 languages): Feirense, Portimonense
+- Fernando Ferreira (Q5444709, 6 languages): Belenenses, Maritimo, Tondela
+- Gary MacKenzie (Q5525507, 6 languages): Rangers, ST Mirren
+- Jean Romaric Kevin Koffi (Q6171458, 6 languages): KVC Westerlo
+- João Pedro Guerra Cunha (Q6298330, 6 languages): Belenenses, Moreirense, Naval 1893, SC Braga
+- Pintassilgo (Q7196514, 6 languages): Arouca, Moreirense
+- Scott Boyd (Q7436023, 6 languages): Kilmarnock, Livingston, Ross County
+- Stuart Abbot (Q7626259, 6 languages): Dundee
+- Nuno Henrique Gonçalves Nogueira (Q7069877, 6 languages): Academica, Arouca, Boavista, Feirense, Penafiel
+- Sean Clohessy (Q7440890, 6 languages): Kilmarnock
+- Olberdam (Q7083276, 6 languages): Maritimo, SC Braga
+- Zafer Şakar (Q8064289, 6 languages): Denizlispor, Manisaspor
+- Gonçalo Santos (Q16231528, 6 languages): Academica, Aves, Estoril
+- André Fontes (Q18062120, 6 languages): Academica, Feirense, Moreirense, Penafiel
+- Paulo Tavares (Q16223873, 6 languages): Leixões, Vitoria Setubal
+- Cristian Edgardo Amado (Q16208779, 6 languages): Tondela
+- Benjamin Delacourt (Q19587509, 6 languages): Cercle Brugge, Excelsior, Royal Excel Mouscron
+- Zülküf Özer (Q248064, 6 languages): Elazığspor, Kayseri Erciyesspor
+- Miguel Dachelet (Q82168, 6 languages): Lierse, Zulte Waregem
+- İsmail Konuk (Q162581, 6 languages): Akhisarspor, Bursaspor, Denizlispor
+- Abdul-Ganiyu Iddi (Q308506, 6 languages): KV Mechelen
+- İsmail Baydil (Q344141, 6 languages): Denizlispor
+- Üstün Bilgi (Q335079, 6 languages): Kayseri Erciyesspor
+- Ahmet Sağlam (Q401921, 6 languages): Eskişehirspor
+- Evariste Ngolok (Q506387, 6 languages): KVC Westerlo, Lokeren, OH Leuven
+- Barış Ataş (Q510379, 6 languages): Diyarbakırspor, Mersin Talimyurdu SK, Trabzonspor
+- Müslüm Yelken (Q525240, 6 languages): Orduspor
+- Cafercan Aksu (Q556101, 6 languages): Galatasaray
+- Sinan Ören (Q548811, 6 languages): Eskişehirspor
+- Daan Bovenberg (Q672291, 6 languages): Excelsior, NEC Nijmegen, Utrecht
+- Serkan Şahin (Q692122, 6 languages): Konyaspor
+- Can Erdem (Q953595, 6 languages): Mersin Talimyurdu SK
+- Erik Cummins (Q795484, 6 languages): GO Ahead Eagles, Utrecht
+- Daniel Addo (Q1159879, 6 languages): Gençlerbirliği S.K.
+- Emrah Tuncel (Q1339533, 6 languages): Akhisarspor, Malatyaspor
+- Karim Fachtali (Q1146868, 6 languages): NEC Nijmegen, Waalwijk
+- Musa Sinan Yılmazer (Q1953982, 6 languages): Denizlispor, Sakaryaspor, Sivasspor
+- Mustafa Aşan (Q1955517, 6 languages): Akhisarspor
+- Massimo Moia (Q1963120, 6 languages): Charleroi, Gent
+- Seth de Witte (Q1445519, 6 languages): KV Mechelen
+- Kayacan Erdoğan (Q1737417, 6 languages): Erzurumspor FK, Eskişehirspor, Kayserispor
+- Jordan Remacle (Q1826797, 6 languages): Charleroi, Genk, Gent, Lokeren, OH Leuven, SK Beveren, Waalwijk
+- Radek Dejmek (Q1905016, 6 languages): OH Leuven
+- Anthony Van Loo (Q1445680, 6 languages): KSV Roeselare, KV Mechelen, Kortrijk
+- Julien Bailleul (Q1585108, 6 languages): Lokeren
+- Joeri Dequevy (Q2071067, 6 languages): Antwerp, KSV Roeselare, Lierse
+- Benjamin van den Broek (Q2227744, 6 languages): NAC Breda
+- Niels Vorthoren (Q2056684, 6 languages): Excelsior, Willem II
+- Nenad Srećković (Q2057251, 6 languages): De Graafschap
+- Gertjan De Mets (Q2253605, 6 languages): Club Brugge KV, Kortrijk, Zulte Waregem
+- Serigne Diop (Q2341736, 6 languages): Germinal Beerschot
+- Robbert te Loeke (Q2156155, 6 languages): Dordrecht
+- Pim Balkestein (Q2279289, 6 languages): Heerenveen
+- Timmi Johansen (Q2131485, 6 languages): Heerenveen
+- Robin Huisman de Jong (Q2206296, 6 languages): Heerenveen
+- Dominique Scholten (Q2645903, 6 languages): NEC Nijmegen
+- Volkan Yılmaz (Q2530816, 6 languages): Elazığspor, Samsunspor
+- Daniel Christensen (Q2601529, 6 languages): KVC Westerlo
+- Rémi Sergio (Q2450602, 6 languages): Charleroi
+- Gerson Sheotahul (Q2669389, 6 languages): FC Volendam, Willem II
+- Mohammed Faouzi (Q2705559, 6 languages): Utrecht
+- Uğur Akdemir (Q2505079, 6 languages): Balıkesirspor
+- Shkodran Metaj (Q2764162, 6 languages): Groningen, Waalwijk
+- Benjamin Lambot (Q2796363, 6 languages): Cercle Brugge, Lierse
+- Kevin Moon (Q2854930, 6 languages): ST Johnstone
+- Michiel Hemmen (Q3133146, 6 languages): Cambuur, Excelsior, KVC Westerlo
+- Alex Moraes (Q2832996, 6 languages): Standard Liege
+- Alexandre Jansen Da Silva (Q2833766, 6 languages): Club Brugge KV, Standard Liege
+- Martijn van der Laan (Q3271165, 6 languages): Cambuur, Groningen
+- Revson Cordeiro dos Santos (Q3428587, 6 languages): Nacional
+- Felipe Garcia (Q3742285, 6 languages): Moreirense
+- Pádraig Amond (Q3776404, 6 languages): Pacos Ferreira
+- Luis Francisco Grando (Q3840362, 6 languages): Antalyaspor, Gaziantepspor
+- Martin Baran (Q3934774, 6 languages): Kasımpaşa
+- Ryan O'Leary (Q3943086, 6 languages): Kilmarnock
+- Abílio Rafael Barbosa Sousa (Q4670802, 6 languages): Moreirense, Nacional, Penafiel
+- Abdul Osman (Q4665583, 6 languages): Gretna, Partick
+- Ali Öztürk (Q4725338, 6 languages): Balıkesirspor
+- Anderson Luiz Ribeiro Pereira (Q4754121, 6 languages): Arouca, Estoril
+- Adalberto Hilário Ferreira Neto (Q4678543, 6 languages): KVC Westerlo
+- Edin Ademović (Q5338093, 6 languages): Kasımpaşa
+- Fausto Lourenço (Q5438342, 6 languages): Academica
+- Edgar Costa (Q5337186, 6 languages): Maritimo, Nacional
+- Elvis Kokalović (Q5368200, 6 languages): Kardemir Karabukspor, Konyaspor
+- Greg Tansey (Q5606319, 6 languages): Aberdeen, Inverness CT, Ross County, ST Mirren
+- Nicky Deverdics (Q5621082, 6 languages): Gretna
+- Emanuel Molina (Q5934953, 6 languages): Vitória SC
+- Hélder Guedes (Q5964155, 6 languages): Pacos Ferreira, Penafiel, Rio Ave, Vitoria Setubal
+- Víctor Meza (Q5557667, 6 languages): Olhanense
+- Galip Güzel (Q6078377, 6 languages): Ankaraspor, Sivasspor
+- James Dayton (Q6132454, 6 languages): Kilmarnock, ST Mirren
+- Yeray González Luis (Q6169942, 6 languages): Genk
+- Joe Cardle (Q6208988, 6 languages): Dunfermline, Ross County
+- Juan Carlos Carrizo (Q6299219, 6 languages): PSV Eindhoven
+- Kemal Akbaba (Q6386814, 6 languages): Beşiktaş, Gençlerbirliği S.K.
+- João Pedro Silva (Q6298339, 6 languages): Estoril, Moreirense, Penafiel
+- Miloš Obradović (Q6860640, 6 languages): União de Leiria
+- Leonardo Ferreira (Q6525985, 6 languages): Boavista
+- Rúben Tiago Rodrigues Ribeiro (Q7386746, 6 languages): Beira-Mar, Boavista, Chaves, GIL Vicente, Hatayspor, Leixões, Pacos Ferreira, Rio Ave, Sporting CP
+- Sean Lynch (Q7441174, 6 languages): Falkirk, Hibernian, ST Mirren
+- Stevan Kovačević (Q7611718, 6 languages): Arouca, Naval 1893
+- Tevfik Altındağ (Q7707129, 6 languages): Adanaspor, Ankaragücü, Sivasspor
+- Scott Fox (Q7436352, 6 languages): Celtic, Partick, Ross County
+- Samuel Elias do Carmo Soares (Q7411323, 6 languages): Pacos Ferreira
+- Scott Agnew (Q7435873, 6 languages): Rangers
+- Rodrigo Antônio do Nascimento (Q10363829, 6 languages): Maritimo, Pacos Ferreira
+- Henrique de Jesus Bernardo (Q10294877, 6 languages): Vitoria Setubal
+- Mihael Kovačević (Q10423916, 6 languages): Ross County
+- Jorge Filipe Monteiro (Q10515951, 6 languages): Moreirense
+- Leandro Paulo Roberto Souza (Q16231770, 6 languages): Moreirense
+- Niels De Schutter (Q13895950, 6 languages): Oostende, SK Beveren
+- Josiel Alves de Oliveira (Q15831054, 6 languages): Moreirense, União de Leiria
+- Hakan Canbazoğlu (Q19284686, 6 languages): Ankaraspor, Erzurumspor FK
+- Augusto (Q17385600, 6 languages): Moreirense
+- Gideão (Q18057074, 6 languages): Boavista
+- José Edipo Deodato dos Santos (Q17484149, 6 languages): Maritimo
+- Rafael Amorim (Q18049679, 6 languages): Belenenses, Pacos Ferreira, Tondela
+- Carlitos (Q18205406, 6 languages): Pacos Ferreira
+- Nuno Borges (Q55627126, 6 languages): Nacional
+- João Paulo Sales de Souza (Q28363916, 6 languages): Vitoria Setubal
+- Jefferson Gomes de Oliveira (Q22974925, 6 languages): Vitoria Setubal
+- Hasan Ali Durtuluk (Q283012, 6 languages): Başakşehir
+- Uğur Demirkol (Q284155, 6 languages): Ankaragücü, Ankaraspor, Kayseri Erciyesspor
+- Jaap van Duijn (Q195840, 6 languages): ADO Den Haag, Feyenoord
+- Cihan Kaptan (Q177806, 6 languages): Bursaspor
+- René Oosterhof (Q513828, 6 languages): Heerenveen
+- Rafael Uiterloo (Q444342, 6 languages): Utrecht
+- Anıl Dilaver (Q506568, 6 languages): Galatasaray, Samsunspor
+- Gregory Schaken (Q645090, 6 languages): Utrecht
+- Johan Jansen (Q538317, 6 languages): NAC Breda
+- Artur Krysiak (Q576688, 6 languages): Gretna, Motherwell
+- Aykut Çeviker (Q793009, 6 languages): Akhisarspor, Balıkesirspor
+- Branimir Kostadinov (Q745904, 6 languages): Heart Of Midlothian
+- Rahman Soyudoğru (Q824433, 6 languages): Sivasspor
+- Alpha Bâ (Q971202, 6 languages): Gent
+- Genaro Snijders (Q889252, 6 languages): Vitesse, Willem II
+- Gerrit Pressel (Q821444, 6 languages): Willem II
+- Umut Sözen (Q1293904, 6 languages): Ankaragücü, Ankaraspor, Gençlerbirliği S.K., Kardemir Karabukspor, Kayserispor
+- Furhgill Zeldenrust (Q1474935, 6 languages): Waalwijk
+- Erdem Şen (Q1349081, 6 languages): Ankaragücü, Chaves, Gaziantepspor, Maritimo
+- Fatih Yılmaz (Q1398115, 6 languages): Manisaspor
+- Dávid Gróf (Q1028383, 6 languages): Hibernian
+- Eric Odhiambo (Q1351519, 6 languages): Dundee, Inverness CT
+- Fatih Candan (Q1398090, 6 languages): Kardemir Karabukspor
+- Diederik Bangma (Q1220221, 6 languages): Heerenveen
+- Gökhan Alsan (Q1559254, 6 languages): Gaziantep FK, Trabzonspor
+- Gökhan Öztürk (Q1559274, 6 languages): Gaziantepspor
+- Thomas Konrad (Q1734862, 6 languages): Dundee
+- Andréa Mbuyi-Mutombo (Q1748326, 6 languages): Cercle Brugge, Inverness CT, St. Truiden
+- Fazlı Kocabaş (Q1929362, 6 languages): AS Eupen, Kayseri Erciyesspor, Standard Liege
+- Koray Şanlı (Q1784233, 6 languages): Beşiktaş
+- Frédéric Frans (Q1660178, 6 languages): Beerschot VA, Lierse, Partick
+- Kai van Hese (Q2102454, 6 languages): ADO Den Haag
+- Manteiga (Q2206423, 6 languages): Feyenoord
+- Liroy Zhairi (Q2258264, 6 languages): KV Mechelen
+- Sébastien Bruzzese (Q2162547, 6 languages): Anderlecht, Cercle Brugge, Club Brugge KV, Gent, Kortrijk, Zulte Waregem
+- Lars Hutten (Q2312841, 6 languages): Excelsior, Fortuna Sittard, PSV Eindhoven, Willem II
+- Wang Yang (Q2477781, 6 languages): Cercle Brugge
+- Thomas Wils (Q2655510, 6 languages): Lierse
+- Nick Hengelman (Q3124213, 6 languages): Twente
+- Mart Lieder (Q2748854, 6 languages): Dordrecht, Vitesse, Waalwijk
+- Lorenzo Piqué (Q3102688, 6 languages): ADO Den Haag, Feyenoord
+- Soufiane Laghmouchi (Q2803357, 6 languages): Vitesse
+- Thomas Kind Bendiksen (Q3432768, 6 languages): Rangers
+- Uğur Aktaş (Q3552825, 6 languages): Denizlispor
+- Christopher Routis (Q3675878, 6 languages): Ross County
+- Tom Hateley (Q3992481, 6 languages): Dundee, Motherwell
+- Alexander Bannink (Q4718307, 6 languages): De Graafschap, Emmen, Heracles, Twente
+- Alex Fisher (Q4716997, 6 languages): Inverness CT, Motherwell
+- Andre Blackman (Q4754738, 6 languages): Celtic, Inverness CT
+- Bruno Miguel Mendes Alves (Q4979319, 6 languages): Vitória SC
+- Dejan Školnik (Q5252714, 6 languages): Nacional
+- Callum Morris (Q5022984, 6 languages): Dundee Utd, Ross County
+- Donald Dering Djousse (Q5294246, 6 languages): Maritimo
+- Elliott Frear (Q5365652, 6 languages): Heart Of Midlothian, Motherwell
+- Gabriel Rodríguez (Q5515829, 6 languages): GIL Vicente
+- Scott Boden (Q5827484, 6 languages): Inverness CT
+- Josh Law (Q6289087, 6 languages): Motherwell
+- Kristian Dennis (Q6437887, 6 languages): ST Mirren
+- Jesús García Tena (Q6188468, 6 languages): Hamilton Academical
+- Lee Cox (Q6513386, 6 languages): Inverness CT
+- Marco Baixinho (Q6757457, 6 languages): Pacos Ferreira
+- Romeu Ribeiro (Q7363182, 6 languages): Penafiel
+- Ricardo Abreu Ribeiro (Q7322520, 6 languages): Belenenses, Estoril, Moreirense, Pacos Ferreira
+- Ricardo Abel Barbosa Ferreira (Q7322521, 6 languages): Maritimo, Olhanense, Portimonense, SC Braga
+- Thiago Galvão (Q7783837, 6 languages): Chaves
+- Jonny Rowell (Q10454857, 6 languages): SK Beveren
+- Jaime Simões (Q10514697, 6 languages): Beira-Mar
+- Tiago Mesquita (Q7800075, 6 languages): Boavista, Feirense
+- Uğur Arslan Kuru (Q7905366, 6 languages): Fenerbahçe
+- Michiel Jonckheere (Q13850692, 6 languages): Kortrijk, Oostende
+- Jean Alassane Mendy (Q11978307, 6 languages): Dundee, Lokeren
+- Mamadou Diawara (Q10557899, 6 languages): Belenenses
+- Volkan Okumak (Q14624791, 6 languages): Kayseri Erciyesspor
+- Christian da Silva Fiel (Q15830950, 6 languages): Nacional, Pacos Ferreira
+- Scott Gallacher (Q16232580, 6 languages): Rangers
+- Mehmet Gürkan Öztürk (Q15715544, 6 languages): Rizespor
+- Luis Miguel Pinheiro Andrade (Q16150382, 6 languages): Boavista
+- Cleyton Rafael Lima da Silva (Q16540393, 6 languages): Academica
+- Aaron Chapman (Q18016125, 6 languages): Motherwell
+- Caio Secco (Q16727783, 6 languages): Feirense, Maritimo, Moreirense
+- Kristian Opseth (Q17058197, 6 languages): Erzurumspor FK
+- Julián Montenegro (Q17612858, 6 languages): Boavista
+- Platiny (Q17916968, 6 languages): Chaves, Feirense
+- Carlos Manuel Guedes Santos (Q18127772, 6 languages): Boavista
+- Bady (Q18356083, 6 languages): Gençlerbirliği S.K.
+- Ruca (Q20641415, 6 languages): Tondela, Vitoria Setubal
+- Yannick Loemba (Q20024989, 6 languages): Oostende
+- Tom Miller (Q20873444, 6 languages): Rangers
+- Uillian Correia (Q20048418, 6 languages): Pacos Ferreira
+- Jean Cléber (Q25714036, 6 languages): Maritimo
+- Okacha Hamzaoui (Q24689208, 6 languages): Nacional
+- Laurens Paulussen (Q21760532, 6 languages): Germinal Beerschot, KV Mechelen
+- Halil İbrahim Sönmez (Q22342786, 6 languages): Konyaspor
+- Rafael Assis (Q29158006, 6 languages): Chaves, Pacos Ferreira, SC Braga
+- Roberto de Jesus Machado (Q29016772, 6 languages): Maritimo, Tondela
+- Jérémy Serwy (Q772301, 6 languages): Charleroi, Zulte Waregem
+- Cayfano Latupeirissa (Q532866, 6 languages): NEC Nijmegen
+- Mark Janssen (Q704129, 6 languages): Waalwijk
+- Samet Bülbül (Q1230845, 6 languages): Bucaspor
+- Yasin Kocatepe (Q1401688, 6 languages): Orduspor
+- Gökay Iravul (Q970281, 6 languages): Alanyaspor, Fenerbahçe
+- Oğuzhan Berber (Q1115783, 6 languages): Rizespor, İstanbulspor
+- Robin Udegbe (Q819552, 6 languages): VVV Venlo
+- Bertul Kocabaş (Q828677, 6 languages): Eskişehirspor, Kardemir Karabukspor
+- Nurettin Kayaoğlu (Q820154, 6 languages): Kayserispor
+- Cüneyt Köz (Q975826, 6 languages): Kayserispor
+- Emre Öztürk (Q1339606, 6 languages): Kayseri Erciyesspor, Sivasspor
+- Berk Neziroğluları (Q820773, 6 languages): Galatasaray, Sivasspor
+- Cem Sultan (Q1053263, 6 languages): Galatasaray, Kayserispor, Mersin Talimyurdu SK
+- Ceyhun Yazar (Q1057884, 6 languages): Kardemir Karabukspor
+- Jason Bourdouxhe (Q2033815, 6 languages): Emmen, PSV Eindhoven
+- Taner Yıldız (Q2392346, 6 languages): Kasımpaşa
+- Lewis Toshney (Q1822168, 6 languages): Celtic, Dundee, Kilmarnock, Ross County
+- Nick Kuipers (Q2081980, 6 languages): ADO Den Haag, Emmen
+- Alessandro Cerigioni (Q2080065, 6 languages): OH Leuven, SK Beveren
+- Mahmut Boz (Q1884988, 6 languages): Eskişehirspor, Gençlerbirliği S.K., Sivasspor
+- Nayib Lagouireh (Q2086920, 6 languages): Excelsior
+- Hüsamettin Tut (Q1652459, 6 languages): Giresunspor, Orduspor
+- Hakan Bilgiç (Q2674128, 6 languages): Sivasspor
+- Guilherme Lazaroni (Q3119563, 6 languages): Portimonense
+- Lion Kaak (Q2248435, 6 languages): De Graafschap
+- Thomas Azevedo (Q2315242, 6 languages): GO Ahead Eagles, OH Leuven
+- Kenneth Schuermans (Q2686453, 6 languages): KVC Westerlo, OH Leuven
+- Laurent Henkinet (Q2621701, 6 languages): Kortrijk, SK Beveren, St. Truiden, Standard Liege
+- Henk Bos (Q2236889, 6 languages): Emmen, Groningen
+- Dylan De Belder (Q2427989, 6 languages): Cercle Brugge, Mons, SK Beveren
+- Andréa Fileccia (Q2462032, 6 languages): Excelsior
+- Nenê Bonilha (Q3206230, 6 languages): Nacional, Vitoria Setubal
+- Bacar Baldé (Q3632473, 6 languages): Pacos Ferreira
+- Luis Pedro da Silva Ferreira (Q3359023, 6 languages): Groningen
+- Antonio German (Q4776654, 6 languages): Partick
+- Tim Receveur (Q4489077, 6 languages): Almere City FC
+- Pim Bouwman (Q4332781, 6 languages): NAC Breda
+- Volkan Dikmen (Q3915789, 6 languages): Kayserispor
+- Darren Cole (Q4236413, 6 languages): Rangers
+- Blair Alston (Q4924039, 6 languages): Hamilton Academical, Kilmarnock, ST Johnstone
+- Bryan Smeets (Q5102810, 6 languages): De Graafschap, Sparta Rotterdam
+- Callum Ball (Q5022945, 6 languages): ST Mirren
+- Daniel Devine (Q5216965, 6 languages): Inverness CT, Partick
+- Robinson Ferreira (Q4985085, 6 languages): Estoril
+- Tim Eekman (Q5081147, 6 languages): Excelsior
+- Florian Pinteaux (Q5461028, 6 languages): Sparta Rotterdam
+- Gonçalo Silva (Q5582324, 6 languages): Belenenses, Farense, SC Braga
+- Deniz Doğan Mehmet (Q6093707, 6 languages): Dundee Utd
+- Juan Tomás Ortuño Martínez (Q6301066, 6 languages): Belenenses
+- Marc McNulty (Q6755741, 6 languages): Dundee Utd, Hibernian
+- Tom Parkes (Q6035839, 6 languages): Livingston
+- Isaac Koné (Q6076614, 6 languages): Antwerp, Cercle Brugge
+- Josh Meekings (Q6289178, 6 languages): Dundee, Inverness CT
+- Jhonny Vidales (Q6191154, 6 languages): Maritimo
+- Luís Machado (Q6706806, 6 languages): Feirense, Moreirense, Tondela
+- Luis Silva (Q6706809, 6 languages): AVS, Academico Viseu, Belenenses, GIL Vicente, SC Braga
+- Ognjen Gnjatić (Q7080164, 6 languages): Roda
+- Pedro Filipe Barbosa Moreira (Q7159581, 6 languages): Ankaragücü, GIL Vicente, Pacos Ferreira
+- Noyan Öz (Q7067345, 6 languages): Elazığspor
+- René Sterckx (Q7313800, 6 languages): SK Beveren, Zulte Waregem
+- Luís Felipe Dias do Nascimento (Q6706773, 6 languages): Vitoria Setubal
+- Mertan Caner Öztürk (Q6820644, 6 languages): Galatasaray
+- Diego Francisco Rocha (Q10266206, 6 languages): Belenenses, Estoril
+- Ricardo Miguel Martins Alves (Q7322728, 6 languages): Maritimo, Tondela
+- Sérgio Marakis (Q7666086, 6 languages): Maritimo, Nacional
+- Rui Caetano (Q7378695, 6 languages): GIL Vicente, Pacos Ferreira
+- Thijs Bouma (Q7784139, 6 languages): De Graafschap, Twente
+- Stephen Buyl (Q14402075, 6 languages): Cercle Brugge, Zulte Waregem
+- Leandro Chaparro (Q10514205, 6 languages): Estoril
+- Tobias Haitz (Q14657718, 6 languages): NEC Nijmegen
+- João Reis (Q11310500, 6 languages): Estrela, Tondela
+- Ramazan Çevik (Q10557542, 6 languages): Antalyaspor
+- Ahmet Şahbaz (Q15715542, 6 languages): Sivasspor
+- Dan Twardzik (Q16234272, 6 languages): Motherwell
+- Jakub Szumski (Q15408685, 6 languages): Erzurumspor FK, Samsunspor
+- Bruno Brigido (Q16336979, 6 languages): Estrela, Feirense
+- Ricardo Jorge Oliveira Valente (Q16234280, 6 languages): Maritimo, Pacos Ferreira, Tondela, Vitória SC
+- Ferhat Yazgan (Q17432155, 6 languages): Trabzonspor, İstanbulspor
+- Andreas Hadenius (Q16633004, 6 languages): Dundee
+- Tim Coremans (Q17279242, 6 languages): ADO Den Haag, NAC Breda, Sparta Rotterdam
+- Marcos Vinícius Gomes Nascimento (Q17580322, 6 languages): Vitoria Setubal
+- Kevin van Veen (Q17747550, 6 languages): Cambuur, Kilmarnock, Motherwell, ST Mirren
+- Kees Heemskerk (Q18426171, 6 languages): Waalwijk
+- Faissal El Bakhtaoui (Q18977949, 6 languages): Dundee
+- Thomas Verheijdt (Q21479752, 6 languages): Willem II
+- William Gustavo (Q20676858, 6 languages): Academica
+- Vinicius José Ignácio (Q22342542, 6 languages): Adanaspor
+- Mateus da Silva (Q28861521, 6 languages): Pacos Ferreira
+- Ângelo Pelegrinelli Neto (Q29043251, 6 languages): Casa Pia, Farense, Moreirense
+- Fabrício Isidoro (Q29217753, 6 languages): Farense
+- Guilherme António de Souza (Q29168686, 6 languages): Maritimo
+- Wanderson de Macedo Costa (Q35040326, 6 languages): Nacional
+- Luciano Nequecaur (Q42408693, 6 languages): Maritimo
+- Jeferson Santos (Q29055132, 6 languages): Portimonense
+- Alan Henrique (Q29646566, 6 languages): Nacional
+- Bruno Silva (Q30122110, 6 languages): Moreirense
+- Tracy Mpati (Q42211516, 6 languages): Lokeren
+- Paul Grant (Q334595, 6 languages): Hibernian
+- Babacar Diop (Q797546, 6 languages): Kayserispor
+- Bilâl Gülden (Q860276, 6 languages): Ankaragücü, Kayserispor
+- Ozan Evrim Özenç (Q512278, 6 languages): Antalyaspor
+- Enes Kubat (Q1121974, 6 languages): Ankaragücü
+- Okan Deniz (Q548294, 6 languages): Bursaspor
+- Artun Akçakın (Q714112, 6 languages): Gençlerbirliği S.K.
+- Cas Peters (Q2541287, 6 languages): De Graafschap, Emmen
+- Boy de Jong (Q2922985, 6 languages): PEC Zwolle
+- Marko Maletić (Q1900834, 6 languages): Excelsior
+- Jason Adesanya (Q2918826, 6 languages): KV Mechelen, Lierse
+- Sven Braken (Q2189523, 6 languages): Emmen
+- Metin Aydın (Q1925629, 6 languages): Ankaragücü
+- Glenn Claes (Q2153358, 6 languages): KV Mechelen, Lierse
+- Milan Massop (Q1848134, 6 languages): Excelsior, SK Beveren
+- Jordy Tutuarima (Q2758079, 6 languages): De Graafschap, NEC Nijmegen
+- Adam Cummins (Q4678918, 6 languages): Motherwell
+- Mustafa Samican Keskin (Q3917212, 6 languages): Adanaspor
+- Fabrice Fokobo (Q5428150, 6 languages): Arouca, Sporting CP
+- David Morgan (Q5237709, 6 languages): Dundee
+- Declan McManus (Q5249365, 6 languages): Aberdeen
+- Ho Man Fai (Q5874104, 6 languages): Benfica
+- Gary Fraser (Q5525092, 6 languages): Partick
+- Ömer Arslan (Q6050230, 6 languages): Antalyaspor
+- Mario Jelavić (Q6764737, 6 languages): Royal Excel Mouscron
+- Liam Polworth (Q6539770, 6 languages): Inverness CT, Kilmarnock, Motherwell
+- Mitchell Paulissen (Q6881338, 6 languages): Cambuur, Roda
+- Berat Tosun (Q6077828, 6 languages): Gençlerbirliği S.K.
+- Kurtis Guthrie (Q6447197, 6 languages): Livingston
+- Miles Storey (Q6851551, 6 languages): Aberdeen, Inverness CT, Partick
+- Murat Torun (Q6937430, 6 languages): Orduspor
+- Paul McCallum (Q7152302, 6 languages): Heart Of Midlothian
+- Jack Grimmer (Q6112828, 6 languages): Aberdeen
+- Joe Chalmers (Q6209058, 6 languages): Celtic, Motherwell, Ross County
+- Kevin McHattie (Q6396938, 6 languages): Heart Of Midlothian, Kilmarnock
+- Miguel Fernando Pereira Rodrigues (Q6844542, 6 languages): Nacional, Rio Ave, União de Leiria
+- Nathan Ralph (Q6969298, 6 languages): Dundee
+- Lucas Farias (Q10320199, 6 languages): Estoril
+- Rory McKenzie (Q7366918, 6 languages): Kilmarnock
+- Sancidino Silva (Q7415645, 6 languages): Arouca
+- Chan Man (Q9368272, 6 languages): Benfica
+- Ziggy Gordon (Q8071772, 6 languages): Hamilton Academical, Partick
+- Gyliano van Velzen (Q13648955, 6 languages): Roda, Utrecht
+- Alexander Christovao (Q13428976, 6 languages): Cambuur, Groningen
+- Ingo van Weert (Q14851554, 6 languages): Waalwijk
+- Elso Brito (Q14850571, 6 languages): Excelsior
+- Anthony Bassey (Q13429848, 6 languages): AS Eupen
+- Batuhan Artarslan (Q15814426, 6 languages): Trabzonspor
+- Seddar Karaman (Q15712763, 6 languages): Antalyaspor
+- Jean Felipe (Q15831043, 6 languages): Estrela
+- İbrahim Sürgülü (Q15409451, 6 languages): Sivasspor
+- Javier Vet (Q16070140, 6 languages): De Graafschap, Dordrecht, NEC Nijmegen
+- Rúben Alexandre Gomes Oliveira (Q16236415, 6 languages): Aves, Santa Clara
+- Jorn Brondeel (Q16070314, 6 languages): Twente, Willem II
+- Nigel Bertrams (Q14517146, 6 languages): De Graafschap, NAC Breda
+- Lee Ashcroft (Q16149171, 6 languages): Dundee, Kilmarnock
+- Sean Kelly (Q16235506, 6 languages): Dundee, Livingston, Ross County, ST Mirren
+- Rafael Veloso (Q16235949, 6 languages): Belenenses
+- Oumar Diakhite (Q16235326, 6 languages): Aves, Estoril, Olhanense
+- Erivaldo Jorge Paulo Ferreira (Q16236119, 6 languages): Maritimo, SC Braga
+- Scott Tanser (Q16245873, 6 languages): Falkirk, ST Johnstone, ST Mirren
+- Shaun Byrne (Q16727769, 6 languages): Dundee, Livingston
+- Oscar Threlkeld (Q16733871, 6 languages): SK Beveren
+- João Pedro Gomes Camacho (Q16727795, 6 languages): Fatih Karagümrük, Moreirense, Nacional
+- Kristján Emilsson (Q17493058, 6 languages): NEC Nijmegen
+- Nicolas Rommens (Q17496672, 6 languages): KVC Westerlo, Lommel United, Zulte Waregem
+- Matija Ljujić (Q17612569, 6 languages): Belenenses
+- Mehmet Enes Sığırcı (Q17418255, 6 languages): Mersin Talimyurdu SK
+- Carraça (Q18022223, 6 languages): Belenenses, Boavista, Chaves, FC Porto, GIL Vicente
+- Mahmut Akan (Q18221012, 6 languages): Ankaragücü, Ankaraspor, Kardemir Karabukspor
+- Jordan Turnbull (Q17496338, 6 languages): Partick
+- Thales Oleques (Q17299907, 6 languages): Arouca
+- Olivier Myny (Q19587838, 6 languages): OH Leuven, SK Beveren
+- Yannick Cortie (Q17747430, 6 languages): Utrecht
+- Felipe Francisco Macedo (Q18274915, 6 languages): Portimonense
+- Dénis Duarte (Q18921674, 6 languages): Vitória SC
+- Tomáš Břečka (Q18587241, 6 languages): Kasımpaşa
+- Damien Dussaut (Q18685828, 6 languages): St. Truiden, Standard Liege
+- Lamine Ndao (Q20896010, 6 languages): SK Beveren
+- Mohcine Hassan Nader (Q21622165, 6 languages): Vitoria Setubal
+- PC (Q20641299, 6 languages): Belenenses
+- Bruno Araújo dos Santos (Q20641441, 6 languages): Pacos Ferreira
+- Kieran Kennedy (Q21006859, 6 languages): Motherwell
+- Ian Lawlor (Q21995569, 6 languages): Dundee
+- Thibang Phete (Q23541191, 6 languages): Belenenses, Chaves, Famalicao, Vitória SC
+- Hamad Ibrahim (Q24450623, 6 languages): Gaziantepspor
+- Erce Kardeşler (Q22342563, 6 languages): Hatayspor, Trabzonspor
+- Francesco Ruberto (Q23799357, 6 languages): Vizela
+- Walterson (Q24062438, 6 languages): Famalicao, Moreirense
+- Mickaël Tırpan (Q22280415, 6 languages): AS Eupen, Fortuna Sittard, Kasımpaşa, Lokeren, Royal Excel Mouscron, Samsunspor, Willem II
+- Aymen Souda (Q24809805, 6 languages): Livingston
+- Marwan Mohammed (Q24663892, 6 languages): ST Mirren
+- Robbie Crawford (Q27830807, 6 languages): Livingston, Motherwell
+- Everton (Q28714652, 6 languages): Maritimo
+- Nicholas Marfelt (Q28835804, 6 languages): Sparta Rotterdam
+- Willian Klaus (Q28382615, 6 languages): RWDM
+- Alioune Fall (Q29051302, 6 languages): Chaves
+- Brian Gómez (Q30111776, 6 languages): Feirense
+- Allef de Andrade Rodrigues (Q39269930, 6 languages): Vitoria Setubal
+- Flávio da Silva Ramos (Q30122116, 6 languages): Feirense, Gençlerbirliği S.K., Pacos Ferreira
+- João Sabino Mendes (Q52889806, 6 languages): Chaves, Kayserispor, Tondela, Vitória SC
+- Caíque Venâncio Lemes (Q65030972, 6 languages): Aves
+- Adílio (Q60736830, 6 languages): Arouca
+- Maracás (Q67771902, 6 languages): Moreirense, Pacos Ferreira
+- Murat Paluli (Q66817256, 6 languages): Göztepe, Sivasspor
+- Hasan Ayaroğlu (Q1588087, 6 languages): Alanyaspor, Ankaragücü, Denizlispor
+- Anıl Koç (Q4353979, 6 languages): Antalyaspor, Kasımpaşa, Standard Liege
+- Gergely Bobál (Q832783, 6 languages): Nacional
+- Manel Royo (Q106376976, 6 languages): Almere City FC, NAC Breda
+- Berk Yıldız (Q6085055, 6 languages): Adana Demirspor, Galatasaray, Yeni Malatyaspor
+- Oğuzhan Kayar (Q15076827, 6 languages): Galatasaray
+- François Marquet (Q13637705, 6 languages): Oostende, Royal Excel Mouscron, SK Beveren, Standard Liege
+- Dario Tanda (Q14492691, 6 languages): PEC Zwolle, Twente
+- Faysel Kasmi (Q15638197, 6 languages): Lierse, Standard Liege
+- Wato Kuaté (Q15937835, 6 languages): Akhisarspor
+- João Graça (Q16236758, 6 languages): Feirense, Rio Ave
+- Coll Donaldson (Q15729171, 6 languages): Dundee Utd, Falkirk, Ross County
+- Miguel Rodrigues (Q16027304, 6 languages): Farense
+- Sébastien Locigno (Q15632714, 6 languages): GO Ahead Eagles, Gent, Oostende, Royal Excel Mouscron
+- Aaron McGowan (Q16239662, 6 languages): Hamilton Academical, Kilmarnock
+- Jinty Caenepeel (Q15632810, 6 languages): Cercle Brugge, Excelsior, Gent
+- Luka Luković (Q16853389, 6 languages): Royal Excel Mouscron
+- Muhammed Akarslan (Q16908483, 6 languages): Fenerbahçe
+- Ross Stewart (Q16237030, 6 languages): Heart Of Midlothian, Livingston
+- İbrahim Demir (Q16632351, 6 languages): Trabzonspor
+- Cammy Kerr (Q16236820, 6 languages): Dundee
+- Aaron Kuhl (Q17580168, 6 languages): Dundee Utd
+- Iebe Swers (Q18012786, 6 languages): KV Mechelen, St. Truiden
+- Thierry Graça (Q17859786, 6 languages): Estoril
+- Rick Dekker (Q18225079, 6 languages): PEC Zwolle
+- Diogo Gouveia (Q18705215, 6 languages): Boavista
+- Marcos Barbeiro (Q18066868, 6 languages): Maritimo
+- Bruno Gomes (Q18239107, 6 languages): Aves, Estoril
+- Ronan Jerônimo (Q18391080, 6 languages): Rio Ave, Tondela
+- Erik Nascimento (Q18685940, 6 languages): Aves
+- Jan Lammers (Q18690435, 6 languages): De Graafschap
+- Tolgahan Çiçek (Q18225037, 6 languages): De Graafschap
+- Mark Waddington (Q18129117, 6 languages): Kilmarnock
+- Mason Bloomfield (Q18022082, 6 languages): Hamilton Academical
+- Miloš Zukanović (Q18955368, 6 languages): NAC Breda
+- Ante Blažević (Q18640147, 6 languages): Oostende
+- Gustavo Tocantins (Q19578098, 6 languages): Estoril
+- Terry Lartey Sanniez (Q18907562, 6 languages): NEC Nijmegen
+- Niall Keown (Q19560982, 6 languages): Partick
+- Justin Johnson (Q19968635, 6 languages): Dundee Utd, Hamilton Academical
+- Kaiyne Woolery (Q19668383, 6 languages): Motherwell
+- Rúben Macedo (Q19518017, 6 languages): Aves, Chaves, Maritimo, Nacional
+- Tarik Kada (Q19787530, 6 languages): Heerenveen, Heracles
+- Faruk Çakır (Q20472108, 6 languages): Başakşehir
+- Jonny Burn (Q20807076, 6 languages): Kilmarnock
+- Paul McMullan (Q20877189, 6 languages): Dundee, Dundee Utd
+- Robin van der Meer (Q20972424, 6 languages): Excelsior, GO Ahead Eagles, Utrecht
+- David Keltjens (Q21330692, 6 languages): ST Johnstone
+- Rafael Barbosa (Q21620832, 6 languages): AVS, Farense, Portimonense, Tondela
+- Riccardo Calder (Q21003863, 6 languages): Dundee
+- Saviour Godwin (Q21621371, 6 languages): Casa Pia, Oostende
+- Justin Amaluzor (Q21622242, 6 languages): Motherwell
+- Henrique Gelain Custodio (Q21558326, 6 languages): Portimonense
+- João Jaquité (Q22005624, 6 languages): Tondela
+- Dylan Seys (Q22944417, 6 languages): Royal Excel Mouscron, Twente, Waalwijk
+- Michał Nalepa (Q22162732, 6 languages): Gençlerbirliği S.K.
+- Samed Ali Kaya (Q22342565, 6 languages): Erzurumspor FK, Göztepe
+- Selim Ilgaz (Q23063348, 6 languages): Hatayspor
+- Martin Smith (Q24006722, 6 languages): Kilmarnock
+- Kemal Rüzgar (Q24038478, 6 languages): Rizespor
+- Odeni George (Q27448066, 6 languages): AS Eupen
+- Quentin Daubin (Q27448065, 6 languages): Gaziantep FK
+- Younes Bnou Marzouk (Q25349789, 6 languages): KVC Westerlo
+- Yavuz Aygün (Q27036924, 6 languages): Alanyaspor, Fatih Karagümrük, Trabzonspor
+- Raz Meir (Q26924846, 6 languages): Waalwijk
+- João Paulo Lázaro Lucas (Q26405010, 6 languages): Santa Clara
+- Leandro Alves de Carvalho (Q28113082, 6 languages): GIL Vicente
+- James Efmorfidis (Q28131996, 6 languages): Waalwijk
+- Jorrit Smeets (Q27893987, 6 languages): Fortuna Sittard
+- Gabriel Airton de Souza (Q28680660, 6 languages): Moreirense, Rio Ave
+- Theo Ryuki (Q29117061, 6 languages): Portimonense
+- Lucas Marques de Oliveira (Q29277369, 6 languages): Santa Clara
+- Melih Okutan (Q38258463, 6 languages): Fenerbahçe, Kayserispor
+- Mathias Fixelles (Q35498175, 6 languages): KVC Westerlo, Kortrijk
+- Thiago Rodrigues da Silva (Q29034150, 6 languages): Arouca, Estoril
+- Gleison (Q29118167, 6 languages): Pacos Ferreira
+- Douglas Abner (Q29168977, 6 languages): Boavista
+- Conor Shaughnessy (Q35498020, 6 languages): Heart Of Midlothian
+- Kurt Abrahams (Q35497970, 6 languages): SK Beveren, St. Truiden
+- Inácio Carneiro dos Santos (Q29045345, 6 languages): FC Porto, Portimonense
+- Harouna Sy (Q29511473, 6 languages): Estoril
+- David Cancola (Q37036626, 6 languages): Ross County
+- Mateo Mužek (Q38959332, 6 languages): ST Mirren
+- Efkan Bekiroğlu (Q56043335, 6 languages): Alanyaspor, Ankaragücü, Göztepe, Sivasspor
+- Zakaria Naidji (Q56232592, 6 languages): GIL Vicente
+- Yuri Antonio Costa da Silva (Q55364060, 6 languages): Portimonense
+- Robbert de Vos (Q56788270, 6 languages): Emmen
+- Matej Rodin (Q59656118, 6 languages): Oostende
+- Luke Armstrong (Q60579461, 6 languages): Motherwell
+- Ruan (Q60662511, 6 languages): Göztepe
+- Tiago Esgaio (Q67931156, 6 languages): Arouca, Belenenses, SC Braga
+- Ahmed Isaiah (Q85007910, 6 languages): GIL Vicente
+- Hasan Kaya (Q66730578, 6 languages): Ankaragücü
+- Edwin Banguera (Q66581869, 6 languages): GIL Vicente
+- Žan Žužek (Q17181086, 6 languages): Gençlerbirliği S.K.
+- Sander Kartum (Q107002583, 6 languages): Heart Of Midlothian
+- Greg Kiltie (Q16730844, 6 languages): Kilmarnock, ST Mirren
+- Lucas Schoofs (Q18012782, 6 languages): Gent, Heracles, Lommel United, NAC Breda
+- Josh Ginnelly (Q18043944, 6 languages): Heart Of Midlothian
+- Ryan Sweeney (Q20202242, 6 languages): Dundee
+- Martijn Berden (Q21064889, 6 languages): GO Ahead Eagles
+- Aidan Nesbitt (Q21171693, 6 languages): Celtic, Falkirk, Partick
+- Ronaldo Tavares (Q22162778, 6 languages): Estrela
+- Din Sula (Q21622980, 6 languages): OH Leuven, SK Beveren
+- Fadel Gobitaka (Q22002036, 6 languages): Standard Liege
+- Jules Van Cleemput (Q22937167, 6 languages): Charleroi, KV Mechelen
+- Hakeem Odoffin (Q22007233, 6 languages): Hamilton Academical, Livingston
+- Cian Harries (Q22162714, 6 languages): Fortuna Sittard
+- Pedro David Rosendo Marques (Q26405420, 6 languages): Famalicao, GIL Vicente, NEC Nijmegen, Sporting CP
+- Mert Örnek (Q26678538, 6 languages): Bursaspor, Yeni Malatyaspor
+- Alex Iacovitti (Q26251601, 6 languages): Ross County, ST Mirren
+- Jamie McCart (Q26405670, 6 languages): Celtic, Heart Of Midlothian, Inverness CT, ST Johnstone
+- Emirhan Aydoğan (Q26912314, 6 languages): Alanyaspor, Bursaspor
+- Fabian Gmeiner (Q26851851, 6 languages): NEC Nijmegen
+- Hakim Ouro-Sama (Q28222909, 6 languages): Belenenses
+- Stephen Humphrys (Q28037544, 6 languages): Heart Of Midlothian
+- Trevor David (Q28568005, 6 languages): ADO Den Haag
+- Zak Jules (Q28600232, 6 languages): Eyüpspor, Motherwell
+- Jeremy Helmer (Q28037469, 6 languages): AZ Alkmaar
+- Calvin Miller (Q28045315, 6 languages): Celtic, Dundee, Falkirk, Heart Of Midlothian
+- Iain Wilson (Q28924330, 6 languages): Kilmarnock
+- Luke Southwood (Q30271822, 6 languages): Hamilton Academical
+- Léo Natel (Q30123207, 6 languages): Casa Pia
+- Oli Shaw (Q28853785, 6 languages): Hibernian, Kilmarnock, Motherwell, Ross County
+- Dylan George (Q28872349, 6 languages): Twente
+- Henri Weigelt (Q28968100, 6 languages): AZ Alkmaar
+- Benjamin Van Durmen (Q35497559, 6 languages): Royal Excel Mouscron
+- Mees Hoedemakers (Q40166328, 6 languages): AZ Alkmaar, Cambuur, NEC Nijmegen
+- Sean Mackie (Q29578885, 6 languages): Falkirk, Hibernian
+- Guévin Tormin (Q42381497, 6 languages): Cercle Brugge
+- Aaron Nemane (Q39183899, 6 languages): Rangers
+- Kofi Amoako Atta (Q39446182, 6 languages): Bursaspor
+- Mouhamed Mbaye (Q33528633, 6 languages): FC Porto
+- Shamal George (Q38458594, 6 languages): Livingston, ST Mirren
+- Rody de Boer (Q40582920, 6 languages): AZ Alkmaar
+- Madi Queta (Q38216984, 6 languages): Farense
+- Lennerd Daneels (Q40561169, 6 languages): Waalwijk
+- Babacar Dione (Q41187993, 6 languages): Royal Excel Mouscron
+- André Luis (Q47540889, 6 languages): GIL Vicente, Nacional, Vitória SC
+- Ross Doohan (Q56087095, 6 languages): Aberdeen, Dundee Utd, Ross County
+- Luiz Felipe da Silva Nunes (Q56368835, 6 languages): Belenenses, Farense, Vizela
+- Sava Petrov (Q52714271, 6 languages): Vizela
+- Steve Seddon (Q56433884, 6 languages): Motherwell
+- Pedro Amador (Q51879296, 6 languages): Moreirense, SC Braga
+- David Hrnčár (Q56043495, 6 languages): Dender
+- Brad Lyons (Q60733975, 6 languages): Aberdeen, Kilmarnock, ST Mirren
+- Pedro Ferreira (Q60734146, 6 languages): Santa Clara
+- Jack Walton (Q60733962, 6 languages): Dundee Utd
+- Bruce Anderson (Q56253811, 6 languages): Aberdeen, Hamilton Academical, Kilmarnock, Livingston
+- Abdürrahim Dursun (Q57400965, 6 languages): Adana Demirspor, Ankaragücü, Antalyaspor, Gençlerbirliği S.K., Trabzonspor
+- Vitor Carvalho Vieira (Q63376372, 6 languages): GIL Vicente, SC Braga
+- Jens Teunckens (Q64137809, 6 languages): Antwerp
+- Okan Erdoğan (Q66049740, 6 languages): İstanbulspor
+- Raffael Behounek (Q61818931, 6 languages): Willem II
+- Rafael Santos (Q65030007, 6 languages): Moreirense
+- Anderson Oliveira (Q77859979, 6 languages): Portimonense
+- Jhonny Quiñónez (Q66809487, 6 languages): Willem II
+- Kobe Cools (Q67637961, 6 languages): Dender
+- Khalid Hachadi (Q67214497, 6 languages): Vitoria Setubal
+- Arda Kızıldağ (Q66764105, 6 languages): Ankaragücü, Gaziantep FK, Gençlerbirliği S.K.
+- Sami Lahssaini (Q66432195, 6 languages): RAAL La Louvière, Seraing United
+- Aleksandar Busnić (Q98515254, 6 languages): Vizela
+- Anderson Cordeiro Costa (Q98953003, 6 languages): Casa Pia
+- Marcelo Alves (Q101680179, 6 languages): Tondela
+- Léo Andrade (Q104533581, 6 languages): Maritimo
+- Jeremy Petris (Q99198840, 6 languages): Charleroi
+- Yahya Nadrani (Q105968391, 6 languages): Seraing United
+- Iker Unzueta (Q107120044, 6 languages): Vizela
+- Viktor Boone (Q105968481, 6 languages): SK Beveren, Union St. Gilloise
+- William Akio (Q107358648, 6 languages): Ross County
+- Filip Damjanovic (Q114557848, 6 languages): Konyaspor
+- Liam Burt (Q23007650, 6 languages): Rangers
+- Dennis Adeniran (Q26252942, 6 languages): Portimonense, ST Mirren
+- Elves Baldé (Q26405963, 6 languages): Farense
+- Paolo Sabak (Q26468459, 6 languages): Genk
+- Henok Teklab (Q122160026, 6 languages): OH Leuven, Union St. Gilloise
+- Serge Atakayi (Q20379049, 6 languages): Rangers
+- Fraser Murray (Q29578865, 6 languages): Hibernian, Kilmarnock
+- Eduardo Fereira (Q30070455, 6 languages): Casa Pia
+- Chovanie Amatkarijo (Q28849173, 6 languages): ADO Den Haag
+- Hennos Asmelash (Q28738389, 6 languages): ADO Den Haag
+- Miguel Reisinho (Q37765320, 6 languages): Boavista
+- Jan Král (Q39945693, 6 languages): AS Eupen
+- Stan van Dijck (Q40854691, 6 languages): VVV Venlo
+- Luke Thomas (Q46586138, 6 languages): ST Mirren
+- Charlie Lakin (Q48010168, 6 languages): Ross County
+- Koen Kostons (Q42097529, 6 languages): Kortrijk, PEC Zwolle
+- Ewan Henderson (Q53008133, 6 languages): Beerschot VA, Celtic, Hibernian, Ross County
+- Çağatay Yılmaz (Q53870832, 6 languages): Bursaspor
+- İlker Karakaş (Q52004913, 6 languages): Gaziantep FK, Gençlerbirliği S.K.
+- Muhayer Oktay (Q57400814, 6 languages): Beşiktaş
+- Jari De Busser (Q56257938, 6 languages): AZ Alkmaar, GO Ahead Eagles
+- Luke Jephcott (Q59179585, 6 languages): ST Johnstone
+- Azad Toptik (Q60784907, 6 languages): Kasımpaşa
+- Simon Janssen (Q56788069, 6 languages): Excelsior, VVV Venlo
+- Anderson López (Q60676387, 6 languages): Cercle Brugge
+- Alpay Çelebi (Q60050401, 6 languages): Alanyaspor, Beşiktaş, Kayserispor
+- Gökay Güney (Q60050610, 6 languages): Galatasaray
+- Ivan Dolček (Q61900852, 6 languages): Dundee Utd, Famalicao
+- Daniel Bielica (Q63213454, 6 languages): NAC Breda
+- Wagner Leonardo Calvelo de Souza (Q61995785, 6 languages): Portimonense
+- George Stanger (Q64031856, 6 languages): Hamilton Academical, Kilmarnock
+- Jaden Brown (Q61118243, 6 languages): ST Mirren
+- Mark Pabai (Q62075563, 6 languages): PEC Zwolle
+- Richie Musaba (Q64032914, 6 languages): Fortuna Sittard, Vitesse
+- Jan Ras (Q66371237, 6 languages): Heerenveen
+- Jordy Wehrmann (Q66377920, 6 languages): Feyenoord
+- Yaw Ackah (Q66629163, 6 languages): Boavista, Erzurumspor FK, Kayserispor
+- Thibo Somers (Q72888946, 6 languages): Antwerp, Cercle Brugge
+- Kevin Martin Krygård (Q65962649, 6 languages): Casa Pia
+- George Alexander (Q65030151, 6 languages): Ross County
+- Freddy Quispel (Q66707715, 6 languages): Emmen
+- Pedro Mendes (Q73916000, 6 languages): Gençlerbirliği S.K., Nacional, Sporting CP
+- Eduardo Kau (Q66360815, 6 languages): Belenenses
+- Justin Ogenia (Q67023209, 6 languages): Willem II
+- Dimitrios Ioannidis (Q66142111, 6 languages): Fortuna Sittard
+- Caolan Boyd-Munce (Q66305723, 6 languages): ST Mirren
+- Kartal Yılmaz (Q72414471, 6 languages): Beşiktaş, Kayserispor, Ümraniyespor
+- Derik Lacerda (Q75299959, 6 languages): Moreirense
+- Giannis-Fivos Botos (Q83204367, 6 languages): GO Ahead Eagles
+- Jarni Koorman (Q84501387, 6 languages): PEC Zwolle
+- Josh Campbell (Q85772042, 6 languages): Hibernian, ST Johnstone
+- Darius Johnson (Q66809448, 6 languages): FC Volendam
+- Anton Tanghe (Q86125373, 6 languages): Oostende, Zulte Waregem
+- Heitor Rodrigues da Fonseca (Q66309096, 6 languages): Cercle Brugge
+- Edi Semedo (Q81878954, 6 languages): Belenenses
+- Jonathan Afolabi (Q84494340, 6 languages): Kortrijk
+- Christopher Lungoyi (Q84811701, 6 languages): Gaziantep FK
+- Toon Raemaekers (Q84857379, 6 languages): KV Mechelen, OH Leuven
+- Josip Mitrović (Q96971901, 6 languages): Fortuna Sittard
+- Kelvin Boateng (Q97154103, 6 languages): Aves
+- Warren O’Hora (Q98795417, 6 languages): Hibernian
+- Siemen Voet (Q97343725, 6 languages): Fortuna Sittard, KV Mechelen, PEC Zwolle
+- Berk Çetin (Q83687949, 6 languages): Kasımpaşa
+- Michael Steinwender (Q96475255, 6 languages): Heart Of Midlothian
+- Brian De Keersmaecker (Q98536294, 6 languages): Heracles
+- Luuk Wouters (Q99600148, 6 languages): Waalwijk
+- Gonçalo Franco (Q99617382, 6 languages): Moreirense
+- Issiar Dramé (Q103813547, 6 languages): Estrela
+- Baptiste Roux (Q104674493, 6 languages): AVS
+- Pedro Ganchas (Q99755654, 6 languages): Pacos Ferreira
+- Brendan Schoonbaert (Q100182455, 6 languages): SK Beveren
+- Mert Çelik (Q100728312, 6 languages): Başakşehir
+- Lucas Bernadou (Q100989422, 6 languages): Emmen
+- Jota Gonçalves (Q101247327, 6 languages): Tondela, Vizela
+- João Silva (Q106039534, 6 languages): Kortrijk, Tondela
+- Will Ferry (Q107987266, 6 languages): Dundee Utd
+- Gabriel dos Santos Francisco (Q108435726, 6 languages): Nacional
+- Altin Zeqiri (Q106484293, 6 languages): Rizespor
+- Rúnar Þór Sigurgeirsson (Q107026047, 6 languages): Willem II
+- Ben Paton (Q108200523, 6 languages): Ross County
+- Leonardo Lelo (Q113110927, 6 languages): Casa Pia, SC Braga
+- Dante Polvara (Q110487543, 6 languages): Aberdeen
+- Bilal Bayazit (Q110930316, 6 languages): Kayserispor, Samsunspor
+- Sadat Anaku (Q113673749, 6 languages): Dundee Utd
+- Justin Heekeren (Q112306203, 6 languages): Anderlecht
+- Yago Cariello (Q113575645, 6 languages): Portimonense
+- Dalisson de Almeida (Q115045864, 6 languages): Chaves
+- Muhammet Taha Şahin (Q119450470, 6 languages): Rizespor
+- Luka Kulenović (Q122678871, 6 languages): Heracles
+- Noah Chilvers (Q62036506, 6 languages): Ross County
+- Adem Doğan (Q53870854, 6 languages): Kayserispor
+- Sibiry Keita (Q65800998, 6 languages): AS Eupen
+- Stan Van Dessel (Q66099779, 6 languages): St. Truiden
+- Robbe Quirynen (Q66142008, 6 languages): Antwerp, Royal Excel Mouscron
+- Matthew Alexander (Q66363808, 6 languages): Dundee Utd
+- Maxim Gullit (Q63256470, 6 languages): AZ Alkmaar, Cambuur
+- Théo Barbet (Q66424664, 6 languages): Almere City FC
+- Rodrigo Fernandes (Q78213451, 6 languages): Sporting CP
+- Matheus Araujo (Q81742761, 6 languages): Santa Clara
+- Jeriel De Santis (Q70223990, 6 languages): Boavista
+- Kian Slor (Q84501412, 6 languages): Groningen
+- Oğuzhan Akgün (Q69485053, 6 languages): Beşiktaş
+- Iman Griffith (Q72547040, 6 languages): Fortuna Sittard
+- Nikos Michelis (Q94753411, 6 languages): Academico Viseu, Willem II
+- David Sousa (Q97176079, 6 languages): Casa Pia, Cercle Brugge, RWDM
+- Arda Okan Kurtulan (Q84769530, 6 languages): Adana Demirspor, Fenerbahçe, Göztepe
+- Josh Mulligan (Q97131817, 6 languages): Dundee, Hibernian
+- Logan Delaurier-Chaubet (Q100029727, 6 languages): Almere City FC
+- Vinicius Zanocelo (Q100188065, 6 languages): Estoril
+- Ross Graham (Q100151881, 6 languages): Dundee Utd
+- Jair Tavares (Q99756681, 6 languages): Hibernian, Motherwell
+- Isaac Asante (Q98400383, 6 languages): KV Mechelen, OH Leuven
+- Lewis Fiorini (Q99344688, 6 languages): Dundee Utd
+- Callum Jones (Q99400589, 6 languages): Dundee
+- Jamie Lawrence (Q101072572, 6 languages): OH Leuven
+- Max Anderson (Q100719241, 6 languages): Dundee
+- Vincent Schippers (Q100741373, 6 languages): Willem II
+- Marciano Aziz (Q102251727, 6 languages): AS Eupen
+- Lucas Lissens (Q104192876, 6 languages): Anderlecht
+- Nicolas Milanovic (Q104541161, 6 languages): Aberdeen
+- Ben Williamson (Q105438810, 6 languages): Livingston
+- Alioune Ndour (Q105473941, 6 languages): Belenenses, Estrela
+- Joselpho Barnes (Q105725394, 6 languages): St. Truiden
+- Adam Montgomery (Q106822395, 6 languages): Aberdeen, Celtic, Livingston, Motherwell, ST Johnstone
+- Alexander Briedl (Q105737607, 6 languages): Aberdeen
+- Fernand Gouré (Q106253927, 6 languages): KVC Westerlo
+- Rick Meissen (Q106613523, 6 languages): Excelsior, Sparta Rotterdam, Utrecht
+- Nikolaj Möller (Q107737083, 6 languages): Dundee Utd
+- Mathieu Cachbach (Q108301857, 6 languages): Seraing United
+- Serano Seymor (Q108219325, 6 languages): Excelsior
+- Fabio Ferraro (Q109196443, 6 languages): Charleroi, Dender, KVC Westerlo, RWDM
+- Kevin Villodres Medina (Q108120312, 6 languages): GIL Vicente
+- Henry Lawrence (Q108083946, 6 languages): Standard Liege
+- Ayouba Kosiah (Q108169782, 6 languages): Beerschot VA
+- Bálint Szabó (Q109667657, 6 languages): Antalyaspor
+- El Mami Tetah (Q109924049, 6 languages): Alanyaspor
+- Teun Wilke (Q113660679, 6 languages): Cercle Brugge
+- Timothy Martin (Q110242730, 6 languages): Seraing United
+- Krisztián Hegyi (Q113644506, 6 languages): Motherwell
+- Cristian Makate (Q113648527, 6 languages): RAAL La Louvière, Union St. Gilloise
+- Antony Alves Santos (Q110319646, 6 languages): Arouca
+- André Luiz (Q110882527, 6 languages): Estrela, Rio Ave
+- Miguel Maga (Q111326777, 6 languages): Vitória SC
+- Matías Galarza (Q111015083, 6 languages): Genk
+- Alper Demirol (Q111046797, 6 languages): Fatih Karagümrük
+- Brian Mansilla (Q111518118, 6 languages): Arouca
+- Ivan Pavlić (Q112082206, 6 languages): Estoril, Union St. Gilloise
+- Alioune Ndoye (Q112988045, 6 languages): Vitória SC
+- Rafael Fernandes (Q113570318, 6 languages): Arouca, Maritimo, Rangers
+- Zé Carlos (Q114350307, 6 languages): Farense, GIL Vicente, Vitória SC
+- Deniss Meļņiks (Q119348650, 6 languages): Falkirk
+- Christiaan Ravych (Q113367245, 6 languages): Cercle Brugge, Genk
+- Ryan Astley (Q113462988, 6 languages): Dundee
+- Azeem Abdulai (Q113483655, 6 languages): Hibernian
+- Ziyad Larkeche (Q114245249, 6 languages): Dundee
+- Manu Silva (Q116856091, 6 languages): Benfica, Vitória SC
+- Léo Linck (Q116872137, 6 languages): Estrela
+- Metehan Baltacı (Q117451926, 6 languages): Galatasaray, Gençlerbirliği S.K.
+- João Victor Tornich (Q118567394, 6 languages): Portimonense
+- Juho Kilo (Q124460367, 6 languages): ADO Den Haag
+- Kahveh Zahiroleslam (Q121483985, 6 languages): St. Truiden
+- Emrecan Bulut (Q119980462, 6 languages): Rizespor
+- Chris-Kévin Nadje (Q126642707, 6 languages): Excelsior, Feyenoord
+- Jaurès Assoumou (Q131635269, 6 languages): Samsunspor
+- Metehan Altunbaş (Q60182084, 6 languages): Eyüpspor, Kocaelispor
+- João Neto (Q104830023, 6 languages): Famalicao
+- Luc Marijnissen (Q101628205, 6 languages): Dender, KV Mechelen
+- Fedde de Jong (Q104330309, 6 languages): AZ Alkmaar
+- Ryan Duncan (Q104598089, 6 languages): Aberdeen
+- Denzel De Roeve (Q105729567, 6 languages): Union St. Gilloise
+- Lennard Hartjes (Q108067197, 6 languages): Excelsior, Feyenoord
+- Mees Rijks (Q106610953, 6 languages): Utrecht
+- Dane Murray (Q107571007, 6 languages): Celtic
+- Kerr Smith (Q106092221, 6 languages): Dundee Utd, ST Johnstone
+- Alexandro Calut (Q106775936, 6 languages): Standard Liege
+- Manuel Osifo (Q107094082, 6 languages): OH Leuven, Oostende
+- Yassine Ben Hamed (Q107447959, 6 languages): Antwerp
+- Charlie Webster (Q108544560, 6 languages): Heerenveen
+- Camil Mmaee (Q111089351, 6 languages): Standard Liege
+- Jorge Meireles (Q110098693, 6 languages): Estrela
+- Milan de Haan (Q111245151, 6 languages): Almere City FC, FC Volendam
+- Alex Lowry (Q110714650, 6 languages): Heart Of Midlothian, Motherwell, Rangers
+- Mustafa Erdilman (Q110043439, 6 languages): Antalyaspor
+- Miguel Falé (Q110321702, 6 languages): SC Braga
+- Niko Rak (Q110414076, 6 languages): Konyaspor
+- Korede Osundina (Q111244465, 6 languages): Casa Pia
+- Mathias Delorge (Q111609872, 6 languages): Gent, St. Truiden
+- Andy Musayev (Q113257724, 6 languages): Oostende
+- Timo Zaal (Q113457275, 6 languages): Heerenveen
+- Tom de Graaff (Q113579490, 6 languages): PEC Zwolle, Utrecht
+- Dave Kwakman (Q113741645, 6 languages): AZ Alkmaar, FC Volendam, Groningen
+- Đorđe Gordić (Q111363146, 6 languages): Lommel United
+- Jakob Napoleon Romsaas (Q111908509, 6 languages): Charleroi
+- João Moreira (Q111936083, 6 languages): Estrela
+- Gyan de Regt (Q112750604, 6 languages): Excelsior, Vitesse
+- Mateja Milovanovic (Q113513038, 6 languages): Heerenveen
+- Ibrahima Sory Bangoura (Q113515016, 6 languages): Genk
+- João Tomé (Q113535241, 6 languages): Rio Ave
+- Chris Lokesa (Q113577269, 6 languages): SK Beveren, Waalwijk
+- Victor Andersson (Q114402797, 6 languages): Vitória SC
+- Darío Serra Álvarez (Q116617260, 6 languages): GO Ahead Eagles
+- Pedro Lima (Q118219992, 6 languages): AVS, Sporting CP
+- Dani van den Heuvel (Q116047075, 6 languages): Club Brugge KV, OH Leuven
+- Amando Lapage (Q114010462, 6 languages): Anderlecht, KVC Westerlo
+- Johannes Schenk (Q114897810, 6 languages): SK Beveren
+- Noé Lebreton (Q115477105, 6 languages): NEC Nijmegen
+- Michael Ologo (Q115864984, 6 languages): İstanbulspor
+- Talha Sarıarslan (Q115915018, 6 languages): Kayserispor
+- Bram Lagae (Q118442244, 6 languages): Gent, Kortrijk
+- Luca Stephenson (Q118590934, 6 languages): Dundee Utd
+- Alwande Roaldsøy (Q117307798, 6 languages): Sparta Rotterdam
+- Samuel Justo (Q120551213, 6 languages): Casa Pia, Farense
+- Zach Booth (Q122808666, 6 languages): Excelsior, FC Volendam
+- Maxim Kireev (Q122830464, 6 languages): KV Mechelen
+- Daouda Weidmann (Q123036242, 6 languages): Twente, Waalwijk
+- Tika de Jonge (Q123140675, 6 languages): Groningen
+- Gabriel Rukavina (Q118113032, 6 languages): Arouca
+- Alessandro Fontanarosa (Q118146176, 6 languages): OH Leuven
+- Juan Diego Castillo (Q118984745, 6 languages): Vitória SC
+- Marcus Rafferty (Q120286647, 6 languages): Kasımpaşa
+- Diogo Pinto (Q120833434, 6 languages): Sporting CP
+- Djibril Soumaré (Q121484420, 6 languages): Nacional, SC Braga
+- Yiğit Efe Demir (Q121822843, 6 languages): Fenerbahçe
+- Marcus Linday (Q125323413, 6 languages): Heerenveen
+- Emrecan Terzi (Q123837931, 6 languages): Beşiktaş
+- Marc Giger (Q124639921, 6 languages): Union St. Gilloise
+- Jesper Uneken (Q121287299, 6 languages): PSV Eindhoven
+- Jordan Semedo (Q121437938, 6 languages): Cercle Brugge
+- Michael Forbes (Q123472999, 6 languages): Dundee Utd
+- Victor Udoh (Q125961892, 6 languages): Antwerp
+- Raul Paula (Q129333408, 6 languages): NAC Breda
+- Diogo Travassos (Q130442684, 6 languages): Moreirense, SC Braga, Sporting CP
+- Mike Kleijn (Q112194335, 6 languages): Sparta Rotterdam
+- Robbin Weijenberg (Q129644996, 6 languages): GO Ahead Eagles
+- Brahim Ghalidi (Q111609870, 6 languages): NAC Breda, Standard Liege
+- Tamás Szűcs (Q113414660, 6 languages): Famalicao
+- Danny Schmidt (Q130760411, 6 languages): ST Johnstone
+- Oskar Øhlenschlæger (Q134437355, 6 languages): Samsunspor
+- Travis Hernes (Q114098730, 6 languages): Groningen
+- Jardell Kanga (Q114270351, 6 languages): Motherwell
+- Enock Agyei (Q113516873, 6 languages): KV Mechelen
+- Roy Steur (Q118215190, 6 languages): FC Volendam
+- Jesse Bal (Q118571358, 6 languages): ADO Den Haag, Sparta Rotterdam
+- Markus Jensen (Q118849065, 6 languages): Nacional
+- Robin Mirisola (Q120887652, 6 languages): Genk, OH Leuven
+- Josue Kongolo (Q120506897, 6 languages): Genk
+- Dario Naamo (Q123002371, 6 languages): Dundee Utd
+- Nicolas Verkooijen (Q123438512, 6 languages): PSV Eindhoven
+- Tibe De Vlieger (Q124304377, 6 languages): Gent
+- Tomás Pérez (Q128406895, 6 languages): FC Porto
+- Leandro Santos (Q131336867, 6 languages): Benfica, Moreirense
+- Jerry Afriyie (Q126279173, 6 languages): Genk, RAAL La Louvière
+- Dylan Aquino (Q128544639, 6 languages): Union St. Gilloise
+- Lasse Flø (Q128824528, 6 languages): KVC Westerlo
+- Rafael Nel (Q130443234, 6 languages): Sporting CP
+- Precious Ugwu (Q130479110, 6 languages): FC Volendam
+- Ethan Williams (Q131995199, 6 languages): Falkirk
+- Francisco Chissumba (Q132458460, 6 languages): Alverca, SC Braga
+- Otávio (Q139856103, 6 languages): Estrela
+- Jerolldino Bergraaf (Q133849212, 6 languages): AZ Alkmaar, Excelsior
+- Owen Elding (Q133849478, 6 languages): Hibernian
+- Elyess Dao (Q132130428, 6 languages): Anderlecht
+- Jan Plug (Q134470771, 6 languages): Excelsior, Feyenoord
+- Wassim Bouziane (Q133269607, 6 languages): AZ Alkmaar
+- Umar Abubakar (Q135616267, 6 languages): Famalicao
+- Mohammed El Âdfaoui (Q134506452, 6 languages): Gent
+- Lucca Brughmans (Q131828146, 6 languages): Genk
+- Berat Luş (Q131539476, 6 languages): Galatasaray
+- Eser Gürbüz (Q132184286, 6 languages): Heerenveen, Willem II
+- Mathys Angély (Q125849921, 6 languages): Anderlecht
+- Afonso Patrão (Q126364659, 6 languages): KVC Westerlo, SC Braga
+- René Mitongo Muteba (Q134410138, 6 languages): Estrela, Standard Liege
+- João Aragão (Q134617603, 6 languages): SC Braga
+- Pepijn Reulen (Q135692997, 6 languages): NAC Breda
+- Fabian Merién (Q136673109, 6 languages): PSV Eindhoven
+- Andy Millen (Q3306613, 5 languages): ST Mirren
+- Jan Moons (Q685120, 5 languages): Genk, Germinal Beerschot
+- Robert Molenaar (Q1983384, 5 languages): RBC Roosendaal
+- Christophe Lauwers (Q2286894, 5 languages): KSV Roeselare
+- Patrick van Diemen (Q3369979, 5 languages): Waalwijk
+- Eric Joly (Q5386841, 5 languages): KSV Roeselare
+- Jordão (Q6277562, 5 languages): Estrela
+- Craig Hinchliffe (Q5181048, 5 languages): ST Mirren
+- Lee Bullen (Q6513154, 5 languages): Falkirk
+- Rein Baart (Q7310192, 5 languages): NEC Nijmegen
+- Istvan Dudas (Q910774, 5 languages): Brussels
+- Mohamed Ali Kurtuluş (Q1951915, 5 languages): Diyarbakırspor, Sivasspor
+- Evren Nuri Turhan (Q2115076, 5 languages): Malatyaspor
+- Stuart Taylor (Q2003475, 5 languages): Hamilton Academical
+- Nem (Q2401920, 5 languages): SC Braga
+- Frank Defays (Q2108013, 5 languages): Charleroi
+- Filipe Gouveia (Q2857740, 5 languages): GIL Vicente
+- Damiën Hertog (Q2556512, 5 languages): Excelsior
+- Goran Stavrevski (Q3110812, 5 languages): Diyarbakırspor
+- Sandro Gaúcho (Q3472026, 5 languages): Belenenses
+- Gilmar Lobato da Rocha (Q5562493, 5 languages): Naval 1893
+- Erman Güraçar (Q5389872, 5 languages): Ankaragücü, Bucaspor, Denizlispor
+- Romeu Almeida (Q7363178, 5 languages): Belenenses
+- Virgilio Teixeira (Q7933865, 5 languages): ADO Den Haag, Waalwijk
+- Carlos Carneiro (Q10404939, 5 languages): Pacos Ferreira
+- Paulo Sérgio Rodrigues Duarte de Almeida (Q544274, 5 languages): Vitória SC
+- Christophe Martin (Q514745, 5 languages): Excelsior
+- Alexandre Teklak (Q339202, 5 languages): Excelsior, La Louvière
+- Yavuz Eraydın (Q1419830, 5 languages): Bursaspor
+- David Van Hoyweghen (Q920141, 5 languages): KSV Roeselare, SK Beveren, St. Truiden
+- Milenko Milošević (Q1825117, 5 languages): Cercle Brugge
+- Taner Gülleri (Q2392344, 5 languages): Başakşehir, Kocaelispor
+- Tolga Doğantez (Q1457850, 5 languages): Ankaragücü, Rizespor, Samsunspor
+- Garry Brady (Q2881765, 5 languages): ST Mirren
+- Martin Hardie (Q2740692, 5 languages): Dunfermline, ST Johnstone
+- Wilko de Vogt (Q2576467, 5 languages): VVV Venlo
+- Jochen Janssen (Q2536881, 5 languages): Waalwijk
+- Darren Dods (Q3016493, 5 languages): Dundee, Dundee Utd, Inverness CT
+- Predrag Filipović (Q2625357, 5 languages): Dender, Lokeren
+- Greg Strong (Q3116284, 5 languages): Livingston
+- Albert van der Haar (Q2427143, 5 languages): Willem II
+- Robert Fuchs (Q3410519, 5 languages): Waalwijk
+- Grant Murray (Q3775763, 5 languages): Kilmarnock
+- Nuno Silva (Q3346430, 5 languages): Leixões
+- Manoel de Oliveira da Silva Júnior (Q6751123, 5 languages): Pacos Ferreira
+- Dejan Maksić (Q5252673, 5 languages): Samsunspor
+- Hasan Yiğit (Q5678310, 5 languages): Ankaraspor, Bursaspor, Denizlispor
+- Pedro Jorge Santos Santos (Q7159669, 5 languages): Naval 1893
+- Serkan Özdemir (Q7454959, 5 languages): Eskişehirspor, Rizespor
+- Paul Ritchie (Q7153246, 5 languages): Dundee
+- Bruno Patacas (Q464593, 5 languages): Nacional
+- José Pedro (Q667706, 5 languages): Belenenses, Vitoria Setubal
+- Kurt Elshot (Q573175, 5 languages): NAC Breda
+- Danny Schenkel (Q1164746, 5 languages): Sparta Rotterdam, Willem II
+- Aziz El Khanchaf (Q1937178, 5 languages): Mons
+- Ermin Rakovič (Q1355934, 5 languages): Diyarbakırspor
+- Metin Aslan (Q1721050, 5 languages): Antalyaspor
+- Bernt Evens (Q1940751, 5 languages): Cercle Brugge, Club Brugge KV, KVC Westerlo
+- Muhammet Özdin (Q1951919, 5 languages): Kardemir Karabukspor, Kocaelispor
+- Tomáš Michálek (Q1989538, 5 languages): Malatyaspor
+- Stijn Meert (Q2340365, 5 languages): Zulte Waregem
+- Volkan Kürşat Bekiroğlu (Q2530821, 5 languages): Bursaspor, Malatyaspor
+- Tom Peeters (Q2549431, 5 languages): Dender, KSV Roeselare
+- Ekrem Kahya (Q2779307, 5 languages): ADO Den Haag, VVV Venlo
+- Mark Volders (Q2749185, 5 languages): Excelsior, RBC Roosendaal, St. Truiden
+- José Carlos Leite de Sousa (Q3186227, 5 languages): Belenenses
+- Lionel Medeiros (Q3241907, 5 languages): Academica, Vitória SC
+- Jimmy Smet (Q2965441, 5 languages): Lierse
+- Chico Silva (Q2963405, 5 languages): Pacos Ferreira
+- Vítor Castanheira (Q3564482, 5 languages): Leixões, SC Braga
+- Rui Lima (Q3452978, 5 languages): Beira-Mar
+- David Lilley (Q3703235, 5 languages): Kilmarnock
+- Rui Dolores (Q3452972, 5 languages): Pacos Ferreira, Vitoria Setubal
+- Scott Wilson (Q3952879, 5 languages): Dunfermline
+- Bülent Bal (Q5005274, 5 languages): Kardemir Karabukspor
+- Ediglê Quaresma Farias (Q5338070, 5 languages): Maritimo
+- Luciano Andrade Rissutt (Q6696777, 5 languages): Boavista
+- Grant Brebner (Q8964981, 5 languages): Dundee
+- Martín Morales (Q9029816, 5 languages): Maritimo
+- João Fajardo (Q10312001, 5 languages): Belenenses, Naval 1893, Vitória SC
+- Neil MacFarlane (Q10379384, 5 languages): Aberdeen
+- Murat İbrahim Uslu (Q6937446, 5 languages): Kardemir Karabukspor
+- Nuno Santos (Q7069893, 5 languages): Penafiel, Vitoria Setubal, Vitória SC
+- Trevor Molloy (Q7839335, 5 languages): Motherwell
+- Reginaldo Araújo (Q7308932, 5 languages): Beira-Mar
+- Zdeněk Kroča (Q169003, 5 languages): Kilmarnock
+- Hasan Üçüncü (Q630587, 5 languages): Ankaragücü, Mersin Talimyurdu SK, Trabzonspor
+- Geir Ludvig Fevang (Q592986, 5 languages): Lokeren
+- Michaël Citony (Q607171, 5 languages): Brussels
+- Danilo Moreira Serrano (Q958453, 5 languages): Academica
+- İhsan Burak Özsaraç (Q1010206, 5 languages): Ankaragücü, Denizlispor, Gençlerbirliği S.K., Konyaspor, Manisaspor
+- Kamber Arslan (Q1722875, 5 languages): Antalyaspor, Kayserispor
+- David Destorme (Q1445661, 5 languages): Dender, KV Mechelen, SK Beveren
+- Frédéric Dupré (Q1962406, 5 languages): Lokeren, Standard Liege, Zulte Waregem
+- Serhat Gülpınar (Q2273311, 5 languages): Başakşehir, Denizlispor
+- Dominique van Dijk (Q2366346, 5 languages): FC Volendam, Waalwijk
+- Resit Schuurman (Q2419661, 5 languages): De Graafschap, Heracles, Twente
+- Rui Baião (Q2424318, 5 languages): Olhanense
+- Kevin Geudens (Q2088217, 5 languages): KV Mechelen, KVC Westerlo
+- Alexandre Di Gregorio (Q2181553, 5 languages): Waalwijk
+- Karim Touzani (Q2211122, 5 languages): Aberdeen, Sparta Rotterdam, Twente
+- Oğuzhan Bahadır (Q2043180, 5 languages): Başakşehir, Konyaspor
+- Remon de Vries (Q2787908, 5 languages): Heracles
+- Pieter Merlier (Q2748346, 5 languages): Zulte Waregem
+- Kenny Deuchar (Q3195221, 5 languages): Hamilton Academical, ST Johnstone
+- Cédric Moukouri (Q3009942, 5 languages): Maritimo
+- Alhandra (Q2836057, 5 languages): União de Leiria
+- Fernando Screpis (Q3742964, 5 languages): Heart Of Midlothian
+- Ricardo Pateiro (Q3430316, 5 languages): Nacional, Rio Ave, União de Leiria
+- Ronald Gutiérrez (Q3441529, 5 languages): Bursaspor
+- Sebastian Johansson (Q3476877, 5 languages): Malatyaspor
+- William Modibo (Q3568830, 5 languages): Aves
+- Orlando Neto (Q3942587, 5 languages): Academica
+- Michael Hart (Q3308245, 5 languages): Aberdeen, Hibernian
+- Tininho (Q3313010, 5 languages): Beira-Mar, Belenenses
+- Ross Tokely (Q3376517, 5 languages): Inverness CT, Ross County
+- Mark Corcoran (Q3294036, 5 languages): Hamilton Academical, Ross County, ST Mirren
+- John Potter (Q4551957, 5 languages): Dunfermline, ST Mirren
+- Stuart McCaffrey (Q3919066, 5 languages): Inverness CT, ST Johnstone
+- Abdoulaye Soumaré (Q4665184, 5 languages): KSV Roeselare
+- Adem Dursun (Q4682114, 5 languages): Gaziantepspor, Gençlerbirliği S.K.
+- Fernando Pilar (Q5444874, 5 languages): Pacos Ferreira
+- Austin McCann (Q4823191, 5 languages): Dunfermline
+- Michael Devenney (Q6829829, 5 languages): Dender, Mons, Zulte Waregem
+- Nuno Santos (Q7069892, 5 languages): Pacos Ferreira, Tondela
+- Karel Kroupa, Jr. (Q6369324, 5 languages): Denizlispor
+- Milton do Ó (Q6861543, 5 languages): Maritimo, Trofense
+- Patrick Fabionn Lopes (Q7146479, 5 languages): União de Leiria
+- Yunus Murat Ceylan (Q6085967, 5 languages): Manisaspor
+- Murat Karakoç (Q6937410, 5 languages): Denizlispor
+- Tayfun Seven (Q7689784, 5 languages): Konyaspor
+- Ulaş Güler (Q7878781, 5 languages): Gençlerbirliği S.K., Hacettepe
+- Ronaldo Maczinski (Q7365434, 5 languages): Rio Ave
+- Önder Çengel (Q297605, 5 languages): Gaziantepspor
+- Graeme Smith (Q370049, 5 languages): Kilmarnock, Rangers, ST Johnstone
+- Błażej Radler (Q465008, 5 languages): Tubize
+- David Meul (Q721635, 5 languages): Willem II
+- Darren Mackie (Q640942, 5 languages): Aberdeen
+- Danny Guijt (Q889330, 5 languages): RBC Roosendaal, Willem II
+- Felix Luz (Q877013, 5 languages): KVC Westerlo
+- Brecht Verbrugghe (Q1445664, 5 languages): Kortrijk
+- Kaya Tarakçı (Q1418755, 5 languages): Gaziantepspor, Konyaspor
+- Charles Asampong Taylor (Q1652349, 5 languages): Dender
+- Dominik Werling (Q1237907, 5 languages): Sakaryaspor
+- Semavi Özgür (Q1251405, 5 languages): Ankaragücü
+- Nicolas Timmermans (Q1659250, 5 languages): AS Eupen, KVC Westerlo, Lierse, Mons
+- Kevin McBride (Q2166152, 5 languages): Dundee, Falkirk, Hibernian, Motherwell
+- Theo Zwarthoed (Q2155488, 5 languages): AZ Alkmaar, Excelsior, GO Ahead Eagles
+- Sjors Verdellen (Q2120669, 5 languages): VVV Venlo
+- Tom Van Imschoot (Q2478388, 5 languages): KVC Westerlo, Mons, Oostende
+- Yasin Elmacı (Q2483820, 5 languages): Diyarbakırspor, Gençlerbirliği S.K.
+- Antun Dunković (Q2346007, 5 languages): KV Mechelen
+- Gabriel Ngalula (Q2629113, 5 languages): Standard Liege
+- Age Hains Boersma (Q2604399, 5 languages): Heerenveen
+- İzzet Akgül (Q2680796, 5 languages): Charleroi, Denizlispor, KSV Roeselare
+- Kristof Snelders (Q2376089, 5 languages): Brussels, Cercle Brugge, Lierse, SK Beveren
+- Vincent Euvrard (Q2647509, 5 languages): St. Truiden
+- Brendan McGill (Q2924432, 5 languages): Gretna
+- Steven Robb (Q2878898, 5 languages): Dundee, ST Mirren
+- Gavin Skelton (Q3099602, 5 languages): Gretna, Hamilton Academical, Kilmarnock
+- Stuart Duff (Q3207652, 5 languages): Aberdeen, Dundee, Inverness CT
+- Bram Vandenbussche (Q2923629, 5 languages): Cercle Brugge, KSV Roeselare
+- Murat Onur (Q2947435, 5 languages): Eskişehirspor
+- Jean-Jacques Domoraud (Q3166236, 5 languages): Gent
+- Nyron Wau (Q3196439, 5 languages): RBC Roosendaal
+- Stephen Hughes (Q3498538, 5 languages): Aberdeen, Motherwell
+- Mark Kerr (Q3294132, 5 languages): Aberdeen, Dundee, Dunfermline, Partick
+- Vítor Lima (Q3561293, 5 languages): Falkirk
+- Adilson Tibes Granemann (Q3605347, 5 languages): Maritimo, Olhanense
+- Mangualde (Q3285803, 5 languages): Pacos Ferreira
+- Richie Byrne (Q3431449, 5 languages): Aberdeen, Inverness CT
+- Zé Rui (Q3658280, 5 languages): Nacional, Penafiel
+- Jerel Ifil (Q4354550, 5 languages): Aberdeen
+- Bruno Fogaça (Q4979209, 5 languages): Maritimo, Naval 1893, Rio Ave
+- Alex Bruno (Q4716754, 5 languages): Nacional
+- Danilo Aguiar Rocha (Q5219579, 5 languages): Vitória SC
+- Cícero Vítor dos Santos Júnior (Q5202675, 5 languages): Pacos Ferreira, Vitoria Setubal, Vitória SC
+- Gabriel Iribarren (Q5515688, 5 languages): Dender
+- Ali Cansun Begeçarslan (Q6055982, 5 languages): Antalyaspor, Gaziantepspor, Gençlerbirliği S.K.
+- Fernando Dinis (Q5444684, 5 languages): Boavista
+- Jorge Costa Pires (Q6277867, 5 languages): Portimonense
+- José Luis Mamone (Q6292795, 5 languages): Vitoria Setubal
+- Leonardo Tambussi (Q6526100, 5 languages): Boavista
+- Pedro Costa (Q7159542, 5 languages): Academica, SC Braga
+- Paul Tierney (Q7154016, 5 languages): Livingston
+- Stephen Simmons (Q7610533, 5 languages): Dunfermline
+- Tiago Alves Fraga (Q8214874, 5 languages): Naval 1893
+- Stuart Nelson (Q7626899, 5 languages): Aberdeen
+- Sérgio da Silva Andrade (Q7666115, 5 languages): Santa Clara
+- Yusuf Soysal (Q8061986, 5 languages): Erciyesspor, Kayserispor
+- Sam Parkin (Q7407998, 5 languages): ST Johnstone, ST Mirren
+- Uedson Ney dos Santos (Q10387161, 5 languages): Estrela, Vitoria Setubal
+- João Afonso (Q16769578, 5 languages): Belenenses
+- Graham Weir (Q253441, 5 languages): Heart Of Midlothian
+- Ümit Tütüncü (Q334864, 5 languages): Gaziantepspor, Hacettepe
+- Selçuk Şahin (Q823959, 5 languages): Hacettepe, Orduspor
+- Steffen Wohlfarth (Q596700, 5 languages): Ross County
+- Bülent Kocabey (Q1020683, 5 languages): Eskişehirspor, Hacettepe, Kardemir Karabukspor, Samsunspor
+- Fatih Yiğen (Q1398118, 5 languages): Denizlispor
+- Erkan Sekman (Q1354977, 5 languages): Antalyaspor
+- Jérôme Colinet (Q1714992, 5 languages): AS Eupen, Roda
+- Nathan Rutjes (Q1905523, 5 languages): Roda, Sparta Rotterdam
+- Graeme Smith (Q1541338, 5 languages): Hibernian, Motherwell
+- Josef Cinar (Q1704450, 5 languages): Kayseri Erciyesspor
+- Mehmet Çoğum (Q1716782, 5 languages): Ankaragücü, Denizlispor, Gaziantepspor, Konyaspor
+- Ozan Özkan (Q1617758, 5 languages): Denizlispor, Konyaspor
+- Olgay Coşkun (Q2019770, 5 languages): Hacettepe
+- Sebastiaan Steur (Q2227146, 5 languages): Excelsior, Heerenveen, Heracles
+- Akwety Mensah (Q2023493, 5 languages): Lierse
+- Peter Mollez (Q2327747, 5 languages): Gent, Kortrijk
+- Fabrice Omonga (Q2086649, 5 languages): Brussels
+- Adolphe Tohoua (Q2658303, 5 languages): Excelsior, Lierse
+- Yassine Benajiba (Q2691673, 5 languages): Excelsior
+- Raymond van Driel (Q2518155, 5 languages): VVV Venlo, Vitesse
+- Veldin Muharemović (Q2445808, 5 languages): Lokeren
+- Markus Paatelainen (Q3291530, 5 languages): Inverness CT
+- Michael Fraser (Q3027628, 5 languages): Inverness CT, Motherwell
+- Sandro Luiz da Silva (Q3472040, 5 languages): Leixões, Olhanense
+- Wouter Gudde (Q3099908, 5 languages): Excelsior, Sparta Rotterdam, Waalwijk
+- Pedro Moreira (Q3374094, 5 languages): Beira-Mar
+- Leonardo Augusto Gomes Aro - LÉO (Q3830332, 5 languages): Leixões
+- Sofiene Zaaboub (Q3963983, 5 languages): Brussels
+- Aaron Labonte (Q4662177, 5 languages): Dunfermline
+- Claude Gnakpa (Q5128860, 5 languages): Inverness CT
+- Andy Dowie (Q4760620, 5 languages): Dunfermline
+- Fatih Öztürk (Q5437805, 5 languages): Kardemir Karabukspor
+- Tom Brighton (Q5645957, 5 languages): ST Mirren
+- Francisco Silva (Q5867479, 5 languages): Başakşehir
+- Gary Warren (Q5526115, 5 languages): Inverness CT
+- Liam Fox (Q6539597, 5 languages): Inverness CT
+- Martijn Barto (Q6774755, 5 languages): Cambuur, Waalwijk
+- Metin Tuğlu (Q6824101, 5 languages): Gaziantepspor
+- Paul Burns (Q7149612, 5 languages): Dunfermline
+- Muhammet Hanifi Yoldaş (Q6932987, 5 languages): Ankaragücü, Ankaraspor, Kardemir Karabukspor, Kayserispor
+- Tony da Costa Pinho (Q7823735, 5 languages): Naval 1893
+- Mateus Garcia Borges (Q10327333, 5 languages): Estrela, Olhanense
+- Taylan Aydoğan (Q13420226, 5 languages): Malatyaspor
+- Fábio Luís Santos de Almeida (Q10286882, 5 languages): Academica
+- Diogo Fonseca (Q13553866, 5 languages): Vitoria Setubal
+- Fabrício Simões (Q15831004, 5 languages): União de Leiria
+- Éder Monteiro Fernandes (Q15831217, 5 languages): Rio Ave
+- Tiago Caeiro (Q16769708, 5 languages): Belenenses
+- Rocco Quinn (Q653010, 5 languages): Celtic, Hamilton Academical, Kilmarnock, Ross County
+- Borko Veselinović (Q625173, 5 languages): Beira-Mar
+- Ferhat Çökmüş (Q692000, 5 languages): Manisaspor, Orduspor, Trabzonspor
+- Volkan Altın (Q831872, 5 languages): Antalyaspor
+- Rubin Dantschotter (Q979064, 5 languages): Cercle Brugge
+- Freddy Mombongo-Dues (Q822285, 5 languages): AS Eupen, Mons
+- Durmuş Bayram (Q832193, 5 languages): Kayserispor
+- Sean Murdoch (Q1190617, 5 languages): Dunfermline, Hamilton Academical, Hibernian
+- Tolgahan Acar (Q1369009, 5 languages): Denizlispor, Gaziantepspor, Sivasspor
+- David Witteveen (Q1177223, 5 languages): Heart Of Midlothian
+- Emre Aygün (Q1339548, 5 languages): Gençlerbirliği S.K.
+- Muhammed Türkmen (Q1951914, 5 languages): Ankaragücü
+- Jasper Bolland (Q1684027, 5 languages): Utrecht
+- Jérémy De Vriendt (Q1922761, 5 languages): KV Mechelen, Standard Liege
+- Murat Sözgelmez (Q1953556, 5 languages): Sivasspor
+- Kemal Okyay (Q1738452, 5 languages): Kayserispor, Manisaspor
+- Kevin Janssens (Q2326707, 5 languages): Cercle Brugge, Lierse
+- Tom Van Hyfte (Q2343275, 5 languages): OH Leuven, Roda
+- Maxime Annys (Q2133652, 5 languages): KVC Westerlo, OH Leuven
+- Alexandre Martinović (Q2206863, 5 languages): Dender, Gent
+- Rodney Ubbergen (Q2227168, 5 languages): RBC Roosendaal
+- Nemanja Džodžo (Q2313728, 5 languages): Charleroi
+- Emmerik De Vriese (Q2329886, 5 languages): OH Leuven
+- Aboubacar M'Baye Camara (Q2801190, 5 languages): Lokeren
+- Dickson Agyeman (Q2461082, 5 languages): Germinal Beerschot
+- Alfredo Marcos da Silva Junior (Q2789962, 5 languages): KVC Westerlo
+- Ali Güzeldal (Q2542849, 5 languages): Başakşehir, Trabzonspor
+- Ufukhan Bayraktar (Q2473840, 5 languages): Konyaspor, Trabzonspor
+- Bruno Camacho (Q2622076, 5 languages): Lierse
+- Hesdey Suart (Q2660098, 5 languages): Vitesse
+- Egon Wisniowski (Q3049244, 5 languages): St. Truiden
+- Dejan Mezga (Q3704835, 5 languages): Nacional
+- Jakub Diviš (Q3508472, 5 languages): Hibernian
+- Danilo Gomes Cintra (Q3702179, 5 languages): Academica
+- Sidnei (Q3960166, 5 languages): GIL Vicente, Maritimo
+- Carl Finnigan (Q5040139, 5 languages): Dundee, Falkirk, ST Johnstone
+- Burak Karaduman (Q4998096, 5 languages): Ankaragücü, Diyarbakırspor
+- Alişan Şeker (Q4727582, 5 languages): Sivasspor
+- Dean McDonald (Q5246346, 5 languages): Inverness CT
+- Ercüment Kafkasyalı (Q5385241, 5 languages): Gençlerbirliği S.K., Hacettepe, Kardemir Karabukspor, Konyaspor
+- Dani López (Q5216239, 5 languages): Inverness CT
+- Jim McAlister (Q6196699, 5 languages): Dundee, Hamilton Academical
+- Filipe Mendes (Q5448554, 5 languages): Belenenses, Estrela
+- Niek Loohuis (Q5813495, 5 languages): Heerenveen
+- João Luiz (Q6298219, 5 languages): Beira-Mar, Maritimo
+- Martin Scott (Q6776563, 5 languages): Hibernian, Livingston, Ross County
+- Michael Gardyne (Q6830526, 5 languages): Celtic, Dundee Utd, Kilmarnock, Ross County
+- Matt Jones (Q6788861, 5 languages): Belenenses, Tondela
+- Lewis Guy (Q6536629, 5 languages): ST Mirren
+- Marcos Assis Santana (Q6757822, 5 languages): GIL Vicente
+- Marius Činikas (Q6766014, 5 languages): Heart Of Midlothian
+- Mostafa Shebeita (Q6916882, 5 languages): Lierse
+- Silas Feitosa Jose De Souza (Q7514151, 5 languages): Vitoria Setubal
+- Rıza Şen (Q7386936, 5 languages): Beşiktaş
+- Rui Nereu (Q7378722, 5 languages): Academica, Benfica
+- Sunday Patrick Okoro (Q7639517, 5 languages): Germinal Beerschot
+- Nick Hegarty (Q7027287, 5 languages): ST Mirren
+- João Paulo Oliveira (Q10411656, 5 languages): Belenenses
+- Diogo Cunha (Q17612225, 5 languages): Feirense, Moreirense
+- Christopher de Almeida Pilar (Q17318112, 5 languages): Maritimo
+- António Filipe de Carvalho (Q16197355, 5 languages): Chaves, Estrela, Nacional, Pacos Ferreira
+- Marco Aurélio Iubel (Q17465644, 5 languages): Maritimo
+- Luís Tinoco (Q16231578, 5 languages): Arouca, Beira-Mar, GIL Vicente, Tondela
+- Jeferson Gusmao Maciel (Q23007683, 5 languages): Feirense
+- Luís Carlos Rocha Rodrigues (Q29051886, 5 languages): Feirense, Santa Clara
+- Paul Cairney (Q402451, 5 languages): Hibernian, Kilmarnock
+- Süleyman Olgun (Q302653, 5 languages): Denizlispor
+- Dijilly Arsene Dit Patrick Vouho (Q512969, 5 languages): Academica
+- Severin Brice Bikoko (Q553022, 5 languages): Akhisarspor
+- Oğuz Sabankay (Q740321, 5 languages): Başakşehir, Manisaspor
+- Rik Sebens (Q634159, 5 languages): De Graafschap
+- Atilla Özmen (Q755921, 5 languages): Beşiktaş, Bucaspor, Konyaspor, Samsunspor
+- Ruud van der Rijt (Q889270, 5 languages): Willem II
+- Emrullah Şalk (Q1339619, 5 languages): Balıkesirspor, Rizespor
+- Emre Balak (Q1339555, 5 languages): Gençlerbirliği S.K., Samsunspor
+- Emre Özkan (Q1339595, 5 languages): Ankaragücü, Beşiktaş, Eskişehirspor, Kardemir Karabukspor, Orduspor
+- Ronnie Reniers (Q1030650, 5 languages): PEC Zwolle, Willem II
+- Ross Chisholm (Q1670654, 5 languages): Hibernian
+- Bart van Brakel (Q1873917, 5 languages): Cambuur, NEC Nijmegen
+- Junior Livramento (Q1929539, 5 languages): Willem II
+- Vegard Braaten (Q1785097, 5 languages): Lokeren
+- Leon Broekhof (Q1914204, 5 languages): De Graafschap, Roda
+- Koray İçten (Q1784234, 5 languages): Konyaspor
+- Jorn Vermeulen (Q1996206, 5 languages): Club Brugge KV, OH Leuven, SK Beveren
+- Mustafa Kayabaşı (Q1955553, 5 languages): Gençlerbirliği S.K.
+- Nick Kuipers (Q1999747, 5 languages): Utrecht
+- Rachid Ofrany (Q1841168, 5 languages): VVV Venlo
+- Hervé Ndjana Onana (Q2093525, 5 languages): St. Truiden
+- Bo Storm (Q2015974, 5 languages): Heerenveen
+- Jerson Ribeiro (Q2024203, 5 languages): Excelsior
+- Rick Verbeek (Q2299291, 5 languages): VVV Venlo
+- Donovan Deekman (Q2216407, 5 languages): Heerenveen, Lokeren
+- Serkan Yanık (Q2273765, 5 languages): Bucaspor, Gençlerbirliği S.K., Kocaelispor, Mersin Talimyurdu SK
+- Lens Annab (Q2696084, 5 languages): KVC Westerlo, Lierse
+- Ingmar Maayen (Q2594473, 5 languages): Utrecht
+- Sander Rozema (Q2449586, 5 languages): Groningen
+- Mees Siers (Q2482432, 5 languages): De Graafschap
+- Wouter Corstjens (Q2742688, 5 languages): Genk, Gent, KVC Westerlo, Lierse, SK Beveren
+- Thomas De Corte (Q2429598, 5 languages): Lierse
+- Jaime Bruinier (Q2490470, 5 languages): Vitesse
+- Damon Gray (Q3701326, 5 languages): Hibernian
+- Cees Toet (Q3963073, 5 languages): Sparta Rotterdam
+- Adriano José de Lara (Q4685586, 5 languages): Rio Ave
+- Brian Gilmour (Q4963849, 5 languages): Rangers
+- Chris Erskine (Q5106507, 5 languages): Dundee Utd, Livingston, Partick
+- Alan Power (Q4707546, 5 languages): Kilmarnock, ST Mirren
+- Lars Lambooij (Q4506977, 5 languages): GO Ahead Eagles
+- Kevin Pariente (Q4818782, 5 languages): Bucaspor
+- Carlos Servín (Q5042646, 5 languages): Vitoria Setubal
+- Brian Allison (Q4962962, 5 languages): Falkirk
+- Bura (Q4998057, 5 languages): Beira-Mar, Pacos Ferreira, Penafiel
+- Alan Lithgow (Q4707159, 5 languages): Heart Of Midlothian, Livingston
+- Flávio Boaventura (Q5463710, 5 languages): Pacos Ferreira
+- Damián Casalinuovo (Q5212623, 5 languages): Dundee, Hamilton Academical
+- James Chambers (Q6131202, 5 languages): Hamilton Academical
+- Jamie Adams (Q6146538, 5 languages): Kilmarnock, ST Johnstone
+- Júlio César de Paula Muniz Júnior (Q6321708, 5 languages): Academica
+- Jennison Myrie-Williams (Q6179106, 5 languages): Dundee, Dundee Utd, ST Johnstone
+- Jordan Robertson (Q6276952, 5 languages): ST Johnstone
+- Julius Wille (Q6310161, 5 languages): Heracles
+- Mark Carrington (Q6767012, 5 languages): Hamilton Academical
+- Mark Millar (Q6768884, 5 languages): Dundee Utd
+- Milan Stojanović (Q6850691, 5 languages): Lokeren
+- Marco André Rocha Pereira (Q6757410, 5 languages): Santa Clara, Trofense
+- Mark Stewart (Q6769857, 5 languages): Dundee, Falkirk, Kilmarnock
+- Marc McAusland (Q6755733, 5 languages): ST Mirren
+- William Soares da Silva (Q8018597, 5 languages): Arouca, GIL Vicente, Portimonense, Rio Ave, U. Madeira
+- Robin Previtali (Q7352726, 5 languages): Naval 1893
+- Rory Boulding (Q7366857, 5 languages): Dundee Utd
+- Simeon Raykov (Q7517638, 5 languages): Roda
+- Zezinando (Q8069985, 5 languages): Sporting CP
+- Lázaro Luan Scapolan (Q10321924, 5 languages): Akhisarspor, GIL Vicente
+- Nadjim Haroun (Q10335351, 5 languages): Germinal Beerschot
+- Fábio José Ferreira Pacheco (Q10286867, 5 languages): Maritimo, Moreirense, Pacos Ferreira, Vitoria Setubal
+- João Miguel Traquina André (Q10311904, 5 languages): Belenenses
+- Zequinha (Q8069355, 5 languages): Arouca, Nacional, Olhanense, Vitoria Setubal
+- Nilson Antonio (Q10515955, 5 languages): Portimonense, U. Madeira
+- Raphaël Lecomte (Q15056245, 5 languages): KVC Westerlo
+- Kenan Karışık (Q15839429, 5 languages): Akhisarspor
+- Ömer Kavak (Q13918566, 5 languages): GO Ahead Eagles, Heracles
+- Matthias Schamp (Q14754883, 5 languages): Heracles
+- Nélson Alexandre Farpelha Estrela (Q16728869, 5 languages): Pacos Ferreira, Santa Clara
+- Gilberto Silva (Q17385966, 5 languages): Boavista
+- Flavio Ciampichetti (Q18920582, 5 languages): AS Eupen
+- Wellington Carlos da Silva (Q20716830, 5 languages): Feirense
+- Sofien Moussa (Q20744557, 5 languages): Dundee
+- Florent Stevance (Q20972399, 5 languages): Charleroi
+- João Paulo (Q17486613, 5 languages): Penafiel
+- Elízio Albues (Q17612063, 5 languages): Moreirense
+- Fábio Manuel Matos Santos (Q16849433, 5 languages): Chaves, Maritimo
+- Alex Tenorio Rodrigues de Lima (Q19561236, 5 languages): Akhisarspor, Boavista
+- Thomas Verhaar (Q18225993, 5 languages): Sparta Rotterdam
+- Francisco Hércules de Araújo (Q51885537, 5 languages): GIL Vicente
+- Jorge Fellipe (Q60250253, 5 languages): Aves
+- Daniel Martins Guimaraes (Q52398837, 5 languages): Nacional
+- Carlos Leonel Gois Fernandes (Q47668975, 5 languages): Benfica
+- Gino Felixdaal (Q428769, 5 languages): Vitesse
+- Onur Bayramoğlu (Q472481, 5 languages): Beşiktaş, Eskişehirspor, Gençlerbirliği S.K.
+- Paulo Regula (Q577433, 5 languages): Olhanense, Vitoria Setubal
+- Karel Van Roose (Q593543, 5 languages): Cercle Brugge
+- Roy de Ruiter (Q676172, 5 languages): Vitesse
+- Kağan Timurçin Konuk (Q605947, 5 languages): Sivasspor
+- Arif Morkaya (Q660554, 5 languages): Ankaragücü
+- Cumhur Yılmaztürk (Q929166, 5 languages): Galatasaray
+- Ricardo Ippel (Q889244, 5 languages): Willem II
+- Shane Sutherland (Q737691, 5 languages): Inverness CT
+- Nick de Jong (Q777973, 5 languages): Utrecht
+- Bartek Pacuszka (Q809230, 5 languages): Heracles, Twente
+- Guus Joppen (Q862777, 5 languages): VVV Venlo, Willem II
+- Murat Kayalı (Q1230804, 5 languages): Elazığspor
+- Martin Sus (Q1354645, 5 languages): Twente
+- Theo Vogelsang (Q1410122, 5 languages): Twente
+- Erkam Reşmen (Q1354966, 5 languages): Kayserispor
+- Osahon Eboigbe (Q1226416, 5 languages): Cercle Brugge
+- Eddy Vorm (Q1283141, 5 languages): Waalwijk
+- Milan Nitrianský (Q1122808, 5 languages): Partick
+- Efe Halil Özarslan (Q1295765, 5 languages): Kayserispor, Mersin Talimyurdu SK
+- Mart Dijkstra (Q1967368, 5 languages): Cambuur, Sparta Rotterdam
+- Mahmut Temür (Q1885003, 5 languages): Mersin Talimyurdu SK
+- Wouter van der Steen (Q1818029, 5 languages): Heerenveen, Willem II
+- Dimitri Daeseleire (Q1776317, 5 languages): Genk, St. Truiden
+- Gençer Cansev (Q1502734, 5 languages): Başakşehir
+- Soufiane Dadda (Q1984924, 5 languages): VVV Venlo
+- Hakan Arslan (Q1569814, 5 languages): Erzurumspor FK
+- Alain Mendy (Q2103406, 5 languages): SK Beveren
+- Jasper Waalkens (Q2196926, 5 languages): PSV Eindhoven, Willem II
+- Elson do Rosario Almeida (Q2200081, 5 languages): Utrecht
+- Daan De Pever (Q2378187, 5 languages): Dender, KSV Roeselare
+- Harm Zeinstra (Q2157108, 5 languages): Cambuur, Heerenveen, Heracles
+- Kassim Doumbia (Q2382968, 5 languages): Gent, SK Beveren
+- Hubertson Pauletta (Q2397115, 5 languages): Waalwijk
+- Jochem Jansen (Q2056993, 5 languages): De Graafschap
+- Vlatko Lazić (Q2201811, 5 languages): Ajax
+- Alican Karadağ (Q2646817, 5 languages): Kardemir Karabukspor
+- Romeo Van Dessel (Q3134981, 5 languages): KV Mechelen
+- Gersom Klok (Q2516191, 5 languages): Emmen
+- James Gibson (Q3070963, 5 languages): Hamilton Academical
+- Diogo Rosado (Q3708469, 5 languages): Feirense, Pacos Ferreira, Sporting CP, Vitoria Setubal
+- Vladan Giljen (Q3784850, 5 languages): Nacional
+- Danny Uchechi (Q3674716, 5 languages): Aberdeen
+- Jorge Chula (Q3354102, 5 languages): Maritimo, Moreirense, União de Leiria, VVV Venlo
+- Jarno Molenberghs (Q4299023, 5 languages): KVC Westerlo
+- Pedro Moreira (Q3898681, 5 languages): Arouca, Boavista, GIL Vicente, Portimonense, Rio Ave
+- Artūrs Vaičulis (Q4102581, 5 languages): Rangers
+- Kurtis Byrne (Q3817503, 5 languages): Hibernian, Ross County
+- Kevin van Diermen (Q3814866, 5 languages): Excelsior, Vitesse
+- Alan Martin (Q4707259, 5 languages): Hamilton Academical, Motherwell
+- Adama François Sene (Q4680084, 5 languages): Vitoria Setubal
+- A-Jay Leitch-Smith (Q4652102, 5 languages): Dundee
+- Aidi (Q4696784, 5 languages): Boavista
+- Joel Tillema (Q4440236, 5 languages): ADO Den Haag
+- Tasos Karamanos (Q4751923, 5 languages): Feirense, Rio Ave
+- Alexandre Ludovic (Q4720867, 5 languages): Feirense
+- Clayton Nascimento Meireles (Q5130310, 5 languages): Benfica
+- Ricardo Manuel Cardoso Martins (Q5837498, 5 languages): Rio Ave
+- Georgios Sarris (Q5548437, 5 languages): Hamilton Academical
+- José Luis Pineda Sierra (Q5941601, 5 languages): Pacos Ferreira
+- Gonçalo Cardoso (Q5582315, 5 languages): Vitória SC
+- Josh Falkingham (Q6288848, 5 languages): ST Johnstone
+- Yusuf Akbulut (Q6075319, 5 languages): Kardemir Karabukspor
+- José Manuel Silva Oliveira (Q6293073, 5 languages): Boavista, Feirense, Rio Ave, SC Braga, Santa Clara, Vitoria Setubal
+- Keaghan Jacobs (Q6382100, 5 languages): Livingston
+- Levent Yılmaz (Q6535209, 5 languages): Kardemir Karabukspor
+- Leandro Pimenta (Q6509730, 5 languages): GIL Vicente
+- Marcelo Carné (Q6756516, 5 languages): Estoril, Maritimo
+- Mário Palmeira (Q6949737, 5 languages): Belenenses, SC Braga
+- Olivier ter Horst (Q7088206, 5 languages): Heracles, PSV Eindhoven
+- Ross Forbes (Q7369335, 5 languages): Motherwell, Partick
+- Rafael Santos (Q7282372, 5 languages): Beira-Mar, Chaves
+- Patrick Leonardo Carneiro da Silva (Q7147012, 5 languages): Portimonense
+- Sinan Uzun (Q7521769, 5 languages): Balıkesirspor
+- Álvaro Ricardo Faustino Gomes (Q8076750, 5 languages): Farense, Pacos Ferreira
+- Wellington Lima (Q7981438, 5 languages): Maritimo
+- Kevin Vermeulen (Q14852082, 5 languages): Charleroi, Excelsior, Waalwijk
+- Martijn de Zwart (Q10557417, 5 languages): ADO Den Haag
+- Damiano Schet (Q14849950, 5 languages): Cambuur, Waalwijk
+- Joren Dom (Q14633009, 5 languages): Beerschot VA, OH Leuven
+- Hélder Tavares (Q16232966, 5 languages): Tondela
+- Denis Mangafic (Q15805041, 5 languages): Heracles
+- Erhan Çelenk (Q15808321, 5 languages): Altay, Erzurumspor FK
+- Abdoulaye Fall (Q15830546, 5 languages): Benfica
+- Hasan Hatipoğlu (Q15858560, 5 languages): Balıkesirspor, Erzurumspor FK
+- Erman Bulucu (Q15712806, 5 languages): Gaziantepspor, Manisaspor
+- Rui Jorge Farto Correia (Q16233068, 5 languages): Nacional, Pacos Ferreira
+- Ziya Alkurt (Q15855772, 5 languages): Kayserispor
+- Vasco Rocha (Q16755925, 5 languages): Pacos Ferreira
+- Alessandro Damen (Q17818166, 5 languages): Excelsior
+- Léo (Q18044585, 5 languages): Rio Ave
+- Lázaro Vinícius Alves Martins (Q17490103, 5 languages): Heerenveen
+- Kenan Horić (Q16761662, 5 languages): Antalyaspor
+- Uroš Celcer (Q16864043, 5 languages): Ross County
+- Mohamed Aidara (Q21004752, 5 languages): Royal Excel Mouscron
+- David Batista (Q18388168, 5 languages): GIL Vicente
+- Nicolas Perez (Q20972392, 5 languages): Royal Excel Mouscron
+- Barry Beijer (Q20972369, 5 languages): Vitesse
+- Moussa Diallo (Q43388424, 5 languages): AS Eupen
+- Scott Smith (Q390851, 5 languages): Hibernian
+- İsmail Haktan Odabaşı (Q344187, 5 languages): Bursaspor, Gaziantepspor
+- Atakan Cangöz (Q753207, 5 languages): Antalyaspor
+- Ali Kuçik (Q556128, 5 languages): Beşiktaş, Bucaspor, Kardemir Karabukspor
+- Berkin Kamil Arslan (Q588864, 5 languages): Galatasaray
+- Alper Kalemci (Q1268421, 5 languages): Elazığspor, Hacettepe
+- Civar Çetin (Q1094416, 5 languages): Bucaspor
+- Mehmet İncebacak (Q1228908, 5 languages): Bucaspor
+- Onur Karakabak (Q1471939, 5 languages): Manisaspor
+- Hakan Turan (Q1569846, 5 languages): Manisaspor
+- Hüseyin Atalay (Q1652469, 5 languages): Antalyaspor
+- Grant Gillespie (Q2089003, 5 languages): Hamilton Academical
+- Jimmy Kamghain (Q1920320, 5 languages): Kortrijk
+- Timothy Durwael (Q1864277, 5 languages): Genk
+- Thanasis Karagounis (Q2081540, 5 languages): PEC Zwolle
+- Kyle Wilkie (Q2137232, 5 languages): Hamilton Academical
+- Fries Deschilder (Q2158003, 5 languages): Club Brugge KV
+- Marco Ospitalieri (Q2430659, 5 languages): Fortuna Sittard, PSV Eindhoven
+- Jordan Kirkpatrick (Q2437359, 5 languages): Hamilton Academical, ST Mirren
+- Jore Trompet (Q2630031, 5 languages): KVC Westerlo, Lokeren
+- Théo Defourny (Q2242105, 5 languages): AS Eupen, Charleroi, RWDM, Royal Excel Mouscron
+- Nicola Hatefi (Q2514022, 5 languages): Charleroi
+- Kaye Coppoolse (Q2513885, 5 languages): De Graafschap
+- Thiago Cardoso (Q2267307, 5 languages): Estoril, KVC Westerlo
+- Yasin Öztop (Q2599700, 5 languages): Orduspor
+- Pietro Perdichizzi (Q2721488, 5 languages): Charleroi, KVC Westerlo, Zulte Waregem
+- Ties Evers (Q2644559, 5 languages): De Graafschap
+- Alex Zahavi (Q3610735, 5 languages): Vitoria Setubal
+- Aidan Chippendale (Q4696669, 5 languages): Inverness CT
+- Tim Keurntjes (Q4314652, 5 languages): Groningen
+- Conor Newton (Q5162275, 5 languages): ST Mirren
+- Dener Gomes Clemente (Q5256896, 5 languages): Portimonense
+- Andrew Mitchell (Q4758038, 5 languages): Rangers
+- Armağan Kuş (Q4792918, 5 languages): Kayserispor
+- Samet Hasan Yıldıran (Q4803899, 5 languages): Samsunspor
+- Chris Forrester (Q5112346, 5 languages): Aberdeen
+- André Filipe Aguiar Dias (Q4759898, 5 languages): Rio Ave
+- Carlos Eduardo Ferreira Batista (Q5042014, 5 languages): Belenenses
+- Dean Jarvis (Q5246244, 5 languages): Aberdeen
+- Grant Adam (Q5596092, 5 languages): Rangers
+- Antonio Rojano (Q5699581, 5 languages): Hamilton Academical
+- Eduardo Rodrigues Souza (Q5340750, 5 languages): Beira-Mar
+- Efşan Geçgin (Q5347662, 5 languages): Gençlerbirliği S.K.
+- John Sullivan (Q6259617, 5 languages): Hamilton Academical
+- Kyle Jacobs (Q6451205, 5 languages): Kilmarnock
+- Ibra Sekajja (Q5984384, 5 languages): Inverness CT
+- Yakup Ramazan Zorlu (Q6089596, 5 languages): Kayseri Erciyesspor
+- João Amorim (Q6298003, 5 languages): Belenenses, Vitória SC
+- Joeri Schroyen (Q6214196, 5 languages): GO Ahead Eagles
+- Nuno Daniel Costeira Valente (Q7069871, 5 languages): Arouca, SC Braga, Vitoria Setubal
+- Oscar Gobern (Q7106001, 5 languages): Ross County
+- Paulo Grilo (Q7155222, 5 languages): Academica, Penafiel
+- Luís Ribeiro (Q6706837, 5 languages): Estoril
+- Michael Doyle (Q6829942, 5 languages): Kilmarnock, ST Johnstone
+- Stuart Bannigan (Q7626305, 5 languages): Partick
+- Stuart Carswell (Q7626399, 5 languages): Motherwell
+- Ross Laidlaw (Q7369461, 5 languages): Hibernian, Ross County
+- Ryan Scully (Q7384500, 5 languages): Partick
+- Sam Walker (Q7408288, 5 languages): Kilmarnock
+- William Gros (Q8010237, 5 languages): Kilmarnock
+- Ibrahim Olanrewaju (Q10299699, 5 languages): Maritimo
+- Steven Lawless (Q7614963, 5 languages): Livingston, Motherwell, Partick
+- Hilal Ben Moussa (Q10555931, 5 languages): Emmen, Groningen
+- Tarık Altuntaş (Q13551313, 5 languages): Mersin Talimyurdu SK
+- Roarie Deacon (Q10557720, 5 languages): Dundee
+- Oliver Minatel (Q15831133, 5 languages): Nacional
+- Draúsio (Q16233815, 5 languages): Maritimo
+- Alexandre Miguel Barros Soares (Q16234195, 5 languages): Estoril, Maritimo, Moreirense
+- Kenny Teijsse (Q14852076, 5 languages): GO Ahead Eagles, Utrecht
+- Michel Douglas Guedes (Q15831122, 5 languages): Aves
+- Marcos Acosta (Q16731976, 5 languages): Vitoria Setubal
+- Edivândio (Q16736703, 5 languages): Maritimo
+- Nuru Sulley (Q16235063, 5 languages): Alanyaspor
+- Miguel Cid (Q18043679, 5 languages): Boavista
+- Arnold Issoko (Q16738910, 5 languages): Vitoria Setubal
+- Erhun Oztumer (Q17715125, 5 languages): Adana Demirspor, Fatih Karagümrük
+- Pedro Henrique de Santana Almeida (Q18387346, 5 languages): Estoril
+- Jeferson Fernandes Macedo (Q17916885, 5 languages): Boavista, Chaves
+- Jaílson Araújo (Q18049682, 5 languages): Arouca, Aves, Pacos Ferreira, Tondela
+- Daan Rienstra (Q19943007, 5 languages): Heracles, Waalwijk
+- Vasco António Barbosa Costa (Q21621086, 5 languages): Vitoria Setubal
+- Joel Ferreira (Q20974189, 5 languages): Arouca, Estoril
+- Delano van Crooy (Q22955396, 5 languages): Sparta Rotterdam, VVV Venlo
+- Marcel Henrique Garcia Alves Pereira (Q29121325, 5 languages): Portimonense
+- Danny Lloyd (Q41225894, 5 languages): Livingston
+- Victor Braga (Q29043238, 5 languages): Arouca, Moreirense
+- Wellington Nascimento Carvalho (Q29050675, 5 languages): Portimonense
+- Jhonatan Luiz da Siqueira (Q45189346, 5 languages): Alverca, Moreirense, Rio Ave
+- Victor Massaia (Q29142432, 5 languages): Chaves
+- Alihan Kubalas (Q56641602, 5 languages): Ankaragücü
+- Onur Ergün (Q69509721, 5 languages): Başakşehir, Hatayspor, İstanbulspor
+- Lennart Mertens (Q101799140, 5 languages): SK Beveren
+- Wimilio Vink (Q889625, 5 languages): Vitesse
+- Sinan Kurumuş (Q1291159, 5 languages): Ankaragücü, Beşiktaş
+- Emre Torun (Q1339591, 5 languages): Antalyaspor
+- Arne Naudts (Q289899, 5 languages): Cercle Brugge
+- Coen Gortemaker (Q892942, 5 languages): Heracles, Twente
+- Jordy van Deelen (Q653852, 5 languages): Dordrecht, Excelsior, Feyenoord
+- Karim Tarfi (Q2012120, 5 languages): De Graafschap
+- David Smith (Q1951382, 5 languages): Heart Of Midlothian
+- Ethem Pülgir (Q1371178, 5 languages): Adanaspor, Bursaspor, Kayseri Erciyesspor
+- Tugay Kaçar (Q3162922, 5 languages): Ankaraspor, Eyüpspor
+- Jannes Vansteenkiste (Q2225075, 5 languages): Antwerp, Club Brugge KV, Roda
+- Tufan Kelleci (Q3611991, 5 languages): Gaziantepspor
+- Nicolas Šumský (Q3876453, 5 languages): Hamilton Academical
+- Brice Ntambwe (Q4965859, 5 languages): Lierse, Mons
+- Callum McFadzean (Q5022976, 5 languages): Kilmarnock
+- Ross Caldwell (Q4227663, 5 languages): Hibernian, ST Mirren
+- Jonathan Vervoort (Q3476745, 5 languages): Charleroi
+- Bruno Felipe de Abreu Barbosa (Q4979200, 5 languages): Aves
+- Nick de Bondt (Q3339813, 5 languages): GO Ahead Eagles
+- Filipe Santos Oliveira (Q5448561, 5 languages): Maritimo, União de Leiria
+- Frédéric Maciel (Q5506709, 5 languages): Moreirense, Royal Excel Mouscron
+- Callum Tapping (Q5022991, 5 languages): Heart Of Midlothian
+- Cole Stockton (Q5142686, 5 languages): Heart Of Midlothian
+- Gavin Reilly (Q5528257, 5 languages): Heart Of Midlothian, Livingston
+- Gaël Etock (Q5529235, 5 languages): Cercle Brugge
+- Darren Holden (Q5224969, 5 languages): Ross County
+- Francisco Manuel Geraldo Rosa (Q5483638, 5 languages): Vitoria Setubal
+- Mertcan Demirer (Q6064566, 5 languages): Beşiktaş
+- Jude Winchester (Q6302389, 5 languages): Kilmarnock
+- Pedro Lemos (Q7159699, 5 languages): Vitória SC
+- Süleyman Özdamar (Q6084515, 5 languages): Bodrum FK, Gaziantepspor
+- Thomas Reilly (Q7793469, 5 languages): ST Mirren
+- Elroy Pappot (Q10556509, 5 languages): Utrecht
+- Rory McKeown (Q7366919, 5 languages): Kilmarnock
+- Ross Barbour (Q7369182, 5 languages): Kilmarnock
+- Ross Docherty (Q7369289, 5 languages): Dundee Utd
+- Seweryn Michalski (Q7458256, 5 languages): KV Mechelen
+- Paul George (Q7150858, 5 languages): Celtic
+- Brad McKay (Q10554737, 5 languages): Heart Of Midlothian, Inverness CT, ST Johnstone
+- Gökhan Sazdağı (Q14943418, 5 languages): Beşiktaş, Kayserispor, Çorum FK
+- Albian Muzaqi (Q13487145, 5 languages): Cercle Brugge, Genk
+- Timo Plattel (Q14079842, 5 languages): Twente
+- Anthony Biekman (Q13429849, 5 languages): Dordrecht
+- Lars Nieuwpoort (Q14852357, 5 languages): De Graafschap, Waalwijk
+- Ntuthuko Radebe (Q13905201, 5 languages): AS Eupen
+- Metin Sevinç (Q15402153, 5 languages): Kasımpaşa
+- Craig Murray (Q15727523, 5 languages): Aberdeen
+- Seydina Diarra (Q14468462, 5 languages): NEC Nijmegen
+- Tim Waker (Q15117601, 5 languages): Maritimo
+- Boban Lazić (Q15147921, 5 languages): PEC Zwolle
+- Emre Uğur Uruç (Q15725860, 5 languages): Adanaspor
+- Ömer Kandemir (Q15856031, 5 languages): Antalyaspor
+- Tufan Özbozkurt (Q14454131, 5 languages): Konyaspor
+- Jordy Thomassen (Q14633008, 5 languages): De Graafschap
+- Abdel Malek El Hasnaoui (Q15004868, 5 languages): PEC Zwolle
+- Chris Kane (Q16236239, 5 languages): ST Johnstone
+- Rui Areias (Q16147402, 5 languages): Vitória SC
+- Dean Koolhof (Q15906750, 5 languages): De Graafschap
+- Adriano Castanheira (Q16230127, 5 languages): Pacos Ferreira
+- Fatih Kıran (Q15975583, 5 languages): Sivasspor
+- Jordan Gibbons (Q16235399, 5 languages): Inverness CT
+- John O'Sullivan (Q16235703, 5 languages): Dundee
+- Adam Evans (Q16236123, 5 languages): Inverness CT
+- Craig Slater (Q16236545, 5 languages): Kilmarnock
+- André Preto (Q16235748, 5 languages): Vitória SC
+- Iván Rossi (Q16957166, 5 languages): Maritimo
+- Gilles Ruyssen (Q16828126, 5 languages): Dender, Gent, KVC Westerlo, Kortrijk
+- Nicolas Rajsel (Q16890648, 5 languages): Oostende
+- Gino Bosz (Q18180893, 5 languages): Heracles, Vitesse
+- Louis Bostyn (Q17419184, 5 languages): Zulte Waregem
+- Teije ten Den (Q18169539, 5 languages): GO Ahead Eagles
+- Roniel Costa (Q17612811, 5 languages): Nacional, Pacos Ferreira
+- Alvin Arrondel (Q18164690, 5 languages): Vitória SC
+- Umut Sönmez (Q18413465, 5 languages): Kayserispor
+- Edgar Abreu (Q18637065, 5 languages): Nacional
+- Michał Szromnik (Q19578008, 5 languages): Dundee Utd
+- Conor Brennan (Q18637198, 5 languages): Kilmarnock
+- Fernando José da Cunha Neto (Q18124787, 5 languages): Pacos Ferreira
+- Daryl Werker (Q18692861, 5 languages): Roda
+- Jean Chopin (Q19973848, 5 languages): Oostende
+- Matheus Cotulio Bossa (Q19968820, 5 languages): Estoril
+- Anthony Carter (Q19871982, 5 languages): Santa Clara
+- Jesús Hernández (Q20871812, 5 languages): Belenenses
+- Mamadou Traoré (Q20732388, 5 languages): Maritimo
+- Eduard Rroca (Q20641414, 5 languages): İstanbulspor
+- Luis Zwick (Q20877374, 5 languages): Dundee Utd
+- Roman Ferber (Q20968857, 5 languages): Charleroi, Royal Excel Mouscron
+- António Carlos Souza da Silva Junior (Q20740573, 5 languages): Göztepe
+- Oscar Barreto (Q21706839, 5 languages): Rio Ave, Santa Clara
+- Pedro Sá (Q22166594, 5 languages): Estrela, Portimonense
+- Peter Haring (Q21523336, 5 languages): Heart Of Midlothian
+- Bilel Aouacheria (Q26838144, 5 languages): Farense, GIL Vicente, Moreirense
+- Alan Júnior (Q26405391, 5 languages): Arouca, Tondela
+- Eliseu Cassamá (Q26207471, 5 languages): Rio Ave
+- Ricardo Vaz (Q26742207, 5 languages): Estoril
+- Alan Eduardo Schons (Q29043250, 5 languages): Moreirense
+- Elmo Lieftink (Q28043404, 5 languages): Willem II
+- Menno Heerkes (Q28801928, 5 languages): Heracles
+- Diego Medeiros (Q28800375, 5 languages): Pacos Ferreira
+- Anthony D'Alberto (Q29051042, 5 languages): Charleroi, Moreirense
+- Joseph Amoah (Q30122117, 5 languages): Vitória SC
+- Kafoumba Touré (Q39075795, 5 languages): Antwerp
+- André Luis Silva de Aguiar (Q30932041, 5 languages): Chaves, Moreirense
+- Aka Serge Arnaud (Q63637314, 5 languages): Altay
+- Jacob Adebanjo (Q65558004, 5 languages): Vitoria Setubal
+- Simão Bertelli (Q67522021, 5 languages): AVS, Pacos Ferreira
+- Júlio César Czarneski (Q55314949, 5 languages): Portimonense
+- Cebrail Karayel (Q63465030, 5 languages): Altay, Ankaragücü, Konyaspor
+- Ibrahima Savane (Q55956305, 5 languages): Livingston
+- Cedric Badjeck (Q3456374, 5 languages): Excelsior, Utrecht
+- Craig Sibbald (Q5181447, 5 languages): Dundee Utd, Falkirk, Livingston
+- Emir Dautović (Q5372525, 5 languages): Royal Excel Mouscron
+- Dor Jan (Q79798755, 5 languages): Pacos Ferreira
+- Ahmet Bahçıvan (Q14776423, 5 languages): Adanaspor
+- Junior Morias (Q6313380, 5 languages): ST Mirren
+- Sam Hendriks (Q13539266, 5 languages): Ajax, Cambuur, GO Ahead Eagles
+- Ozan Papaker (Q14659729, 5 languages): Rizespor
+- Jari Oosterwijk (Q14851869, 5 languages): Twente
+- Steven Petkov (Q12295362, 5 languages): Feirense
+- Conor Wilkinson (Q15845170, 5 languages): Motherwell
+- Scott McMann (Q16239666, 5 languages): Dundee Utd, Hamilton Academical
+- Jordy Vleugels (Q17037911, 5 languages): Willem II
+- Jack Leitch (Q16236858, 5 languages): Motherwell
+- Murilo Otávio Mendes (Q16236906, 5 languages): Olhanense
+- Danny Mullen (Q16236930, 5 languages): Dundee, ST Mirren
+- Suently Alberto (Q16466956, 5 languages): PSV Eindhoven
+- Jon Nouble (Q16846574, 5 languages): Livingston
+- Jelle van der Heyden (Q17561022, 5 languages): Twente
+- Jorge Samuel Figueiredo Fernandes (Q17505089, 5 languages): Rio Ave, Tondela
+- Gaëtan Hendrickx (Q18012756, 5 languages): Charleroi, Kortrijk, St. Truiden
+- Mićo Kuzmanović (Q17612534, 5 languages): Royal Excel Mouscron
+- Preben De Man (Q18205731, 5 languages): Lokeren
+- André Filipe Carneiro Leal (Q18207108, 5 languages): Pacos Ferreira
+- Euan Spark (Q18128276, 5 languages): Dundee Utd
+- François-Xavier Fumu Tamuzo (Q17476772, 5 languages): Maritimo
+- Tom Rosenthal (Q18907526, 5 languages): Zulte Waregem
+- Jack Baird (Q18921375, 5 languages): ST Johnstone, ST Mirren
+- Dom Thomas (Q18712571, 5 languages): Kilmarnock, Motherwell
+- Hakim Borahsasar (Q18955363, 5 languages): NAC Breda
+- João Tiago Oliveira Cunha (Q18921590, 5 languages): Rio Ave
+- Liam Gordon (Q19587770, 5 languages): Motherwell, ST Johnstone
+- Diogo Firmino (Q19282096, 5 languages): U. Madeira
+- Joey Dujardin (Q19662935, 5 languages): Zulte Waregem
+- Will Nightingale (Q19667173, 5 languages): Ross County
+- Roland Baas (Q19280529, 5 languages): Groningen, Heracles
+- Achille Vaarnold (Q20791903, 5 languages): AZ Alkmaar
+- Gilson Costa (Q20974179, 5 languages): Arouca, Boavista
+- Joe Wright (Q20876898, 5 languages): Dundee, Kilmarnock
+- Alex Samuel (Q20979145, 5 languages): Ross County
+- Furkan Yaman (Q20472804, 5 languages): Beşiktaş, Kayserispor
+- Lewis Allan (Q20675848, 5 languages): Hibernian
+- Calum Waters (Q20877342, 5 languages): Kilmarnock, ST Mirren
+- Burak Yılmaz (Q21518436, 5 languages): Hatayspor
+- Flo Bojaj (Q21620901, 5 languages): Kilmarnock
+- Jordan Marshall (Q21006861, 5 languages): Dundee
+- Tiago Castro (Q22166515, 5 languages): Vitoria Setubal
+- Erhan Erentürk (Q22342445, 5 languages): Gençlerbirliği S.K., Konyaspor, Sivasspor, Çorum FK
+- Juan Antonio Portales (Q22279717, 5 languages): Dundee
+- Omar el Baad (Q23670492, 5 languages): Cambuur
+- Emil Velić (Q23987503, 5 languages): St. Truiden
+- Georgemy Gonçalves (Q26209578, 5 languages): Estoril
+- Gustavo Ermel (Q24450535, 5 languages): Feirense
+- Mert Özyıldırım (Q27049255, 5 languages): Kayserispor
+- Emircan Altıntaş (Q27049766, 5 languages): Alanyaspor
+- Russell Griffiths (Q26251731, 5 languages): Motherwell
+- Dejan Kerkez (Q24851774, 5 languages): Maritimo
+- Göktuğ Bakırbaş (Q27036925, 5 languages): Erzurumspor FK, Göztepe
+- Mert Ilıman (Q25477731, 5 languages): Bursaspor, Kayserispor
+- Sam Hart (Q26720720, 5 languages): Falkirk
+- Dylan Bikey (Q28536859, 5 languages): Heart Of Midlothian
+- Matheus dos Santos Batista (Q29052666, 5 languages): Tondela
+- Emmanuel Hackman (Q29055973, 5 languages): Boavista, GIL Vicente, Portimonense
+- Sodiq Fatai (Q29025440, 5 languages): Pacos Ferreira
+- Daniel dos Anjos (Q46991553, 5 languages): Benfica, Tondela
+- Nick Doodeman (Q40854624, 5 languages): Cambuur, Willem II
+- Nuno Tomás (Q36814500, 5 languages): Belenenses
+- Stef Gronsveld (Q47465622, 5 languages): Emmen
+- Sedat Şahintürk (Q43303398, 5 languages): Adana Demirspor, Beşiktaş, Denizlispor
+- Romeni Scott Bitsindou (Q56065106, 5 languages): Livingston
+- Júlio César Fernandes (Q54861278, 5 languages): Portimonense, Seraing United
+- Lucas Henrique da Silva (Q55584717, 5 languages): Estoril, Farense, Maritimo
+- Julien Dacosta (Q52160372, 5 languages): Portimonense
+- João Carlos Cardoso Santo (Q55071920, 5 languages): Estoril, Portimonense
+- Sávio Roberto (Q63165487, 5 languages): Vitoria Setubal
+- Júlio César de Freitas Filho (Q58433811, 5 languages): Nacional
+- Henrique Martins Gomes (Q55760951, 5 languages): GIL Vicente
+- Dylan Connolly (Q61409555, 5 languages): ST Mirren
+- Diego Moreno (Q66270309, 5 languages): Maritimo
+- Léo Cordeiro (Q67222759, 5 languages): Estrela, GIL Vicente
+- Chahreddine Boukholda (Q84584264, 5 languages): Belenenses
+- Andy Firth (Q64009079, 5 languages): Rangers
+- Warleson (Q85218642, 5 languages): Cercle Brugge
+- Dan Cleary (Q100271683, 5 languages): ST Johnstone
+- Chico (Q76760801, 5 languages): FC Porto, Nacional, Santa Clara, Vitória SC
+- Jack Gurr (Q87500663, 5 languages): Aberdeen
+- Gilchrist Nguema (Q81930959, 5 languages): Benfica
+- İbrahim Halil Keser (Q15646673, 5 languages): Gaziantepspor
+- Marko Nikolić (Q17461769, 5 languages): KVC Westerlo
+- Kiko Bondoso (Q105963345, 5 languages): Moreirense, Rio Ave, Vizela
+- Burak Öksüz (Q108304182, 5 languages): Hatayspor
+- Vítor Emanuel Araújo Ferreira (Q18921723, 5 languages): Casa Pia, Estrela, Rio Ave
+- Ross MacLean (Q19561316, 5 languages): Motherwell
+- Sean McKirdy (Q19587901, 5 languages): Heart Of Midlothian
+- Alpay Koçaklı (Q19611725, 5 languages): Gaziantepspor, Kardemir Karabukspor
+- Savaş Polat (Q19612279, 5 languages): Fenerbahçe, Konyaspor
+- Grad Damen (Q21479704, 5 languages): NAC Breda
+- Egli Kaja (Q21621630, 5 languages): Livingston
+- Joe Thomson (Q20868257, 5 languages): Celtic
+- Scott Martin (Q20713101, 5 languages): Hamilton Academical, Hibernian
+- Jack Fitzwater (Q21181127, 5 languages): Livingston
+- Toyosi Olusanya (Q24039515, 5 languages): Aberdeen, ST Mirren
+- Daniel Harvie (Q23771160, 5 languages): Aberdeen
+- Joe Nuttall (Q24084224, 5 languages): Aberdeen
+- Ben Hall (Q22004732, 5 languages): Motherwell
+- Oğuzhan Aydoğan (Q26212028, 5 languages): Beşiktaş
+- Tim Brinkman (Q26232128, 5 languages): Utrecht
+- Bernardo Sousa Pereira Brites Martins (Q26405405, 5 languages): Moreirense, Pacos Ferreira
+- Francisco Daniel Simões Rodrigues (Q26415140, 5 languages): Vitória SC
+- Alex Samizadeh (Q23799387, 5 languages): Kilmarnock
+- Idrisa Sambú (Q24450319, 5 languages): Royal Excel Mouscron
+- Holly Tshimanga (Q26219895, 5 languages): Genk
+- Akin Famewo (Q26704927, 5 languages): ST Mirren
+- João Escoval (Q26705115, 5 languages): Vizela
+- Mitchell van Rooijen (Q26232781, 5 languages): Utrecht
+- Scott Tiffoney (Q26251594, 5 languages): Dundee, Kilmarnock, Livingston
+- Harry McKirdy (Q26837822, 5 languages): Hibernian
+- André Teles (Q25713990, 5 languages): Maritimo
+- Mehmet Yeşil (Q26721617, 5 languages): Amed, Trabzonspor, İstanbulspor
+- Diego Snepvangers (Q28549617, 5 languages): NAC Breda
+- Shea Gordon (Q30122368, 5 languages): Motherwell
+- Hasan Özkan (Q28967831, 5 languages): Oostende
+- Scott Allardice (Q29353386, 5 languages): Ross County
+- Jeremy Cijntje (Q29441782, 5 languages): Heracles, SK Beveren
+- Jack McMillan (Q28531050, 5 languages): Falkirk, Livingston, Motherwell
+- Alex Pinto (Q29107575, 5 languages): Arouca, Farense, GIL Vicente, Vitória SC
+- Jake Hastie (Q28531024, 5 languages): Motherwell, Rangers
+- Jamie Brandon (Q35157218, 5 languages): Heart Of Midlothian, Kilmarnock, Livingston
+- Eslem Öztürk (Q31192492, 5 languages): Beşiktaş, İstanbulspor
+- João Queirós (Q30037535, 5 languages): Chaves
+- Alex Penny (Q36017664, 5 languages): Hamilton Academical
+- Justin Bakker (Q40166061, 5 languages): GO Ahead Eagles
+- Paschal Okoli (Q42198895, 5 languages): Bursaspor
+- Patrick Machado Ferreira (Q42372239, 5 languages): Santa Clara
+- Lars ten Teije (Q39314067, 5 languages): Vitesse
+- André Martins Sousa (Q40527119, 5 languages): Vitoria Setubal
+- Andy Fisher (Q39089765, 5 languages): ST Johnstone
+- Kadir Kaan Özdemir (Q36967671, 5 languages): Fenerbahçe, Konyaspor
+- Laurent Lemoine (Q42211945, 5 languages): Zulte Waregem
+- Daan Klomp (Q40470398, 5 languages): NAC Breda
+- Michael Breij (Q52348630, 5 languages): Cambuur, Groningen
+- Guilherme Mantuan (Q46317249, 5 languages): GIL Vicente
+- Ahmet Canbaz (Q42666934, 5 languages): Trabzonspor
+- Oliver Crankshaw (Q51048472, 5 languages): Motherwell
+- Ersin Zehir (Q52084430, 5 languages): Antalyaspor
+- Eike Bansen (Q47502719, 5 languages): Zulte Waregem
+- Callum Hendry (Q46321428, 5 languages): Aberdeen, Motherwell, ST Johnstone
+- Rogier Benschop (Q46683532, 5 languages): PEC Zwolle
+- Marco Tol (Q41970375, 5 languages): Cambuur
+- Mats van Kins (Q46690538, 5 languages): ADO Den Haag
+- Denzel Budde (Q47011755, 5 languages): Kortrijk
+- Guilherme Romão (Q47154616, 5 languages): Santa Clara
+- Pedrão (Q48850810, 5 languages): Nacional, Portimonense
+- Niels Leemhuis (Q52348635, 5 languages): Heracles
+- Charlie Scott (Q55361217, 5 languages): Hamilton Academical
+- Harvey St Clair (Q56249941, 5 languages): Kilmarnock
+- Nélson da Luz (Q53858072, 5 languages): Vitória SC
+- Cameron MacPherson (Q54337775, 5 languages): ST Johnstone, ST Mirren
+- Mikael Ndjoli (Q55820201, 5 languages): Kilmarnock, Motherwell
+- Rashaan Fernandes (Q53252566, 5 languages): GO Ahead Eagles, Twente
+- Atakan Çankaya (Q57402118, 5 languages): Ankaragücü, Fatih Karagümrük, Göztepe
+- Jari Vlak (Q56788112, 5 languages): Emmen
+- Rohan Ferguson (Q56331908, 5 languages): Motherwell
+- Matthew Nogueira (Q60675598, 5 languages): Maritimo
+- Damien Furtado (Q56043469, 5 languages): Rio Ave
+- Andrés de Jesús Sarmiento (Q60831751, 5 languages): Royal Excel Mouscron, Vizela
+- Ronan Hale (Q57210438, 5 languages): Ross County
+- André Silva (Q61776748, 5 languages): Arouca, Rio Ave, Vitória SC
+- Lawrence Ofori (Q61957797, 5 languages): Casa Pia, Famalicao, Feirense, Moreirense
+- Connor Shields (Q61707876, 5 languages): Motherwell
+- JJ Williams (Q63346849, 5 languages): Heart Of Midlothian
+- Ulaş Zengin (Q63182841, 5 languages): Gaziantep FK
+- Riccieli (Q63308958, 5 languages): Famalicao
+- Kgaogelo Sekgota (Q61774078, 5 languages): Vitoria Setubal
+- Fatih Kuruçuk (Q64825283, 5 languages): Fatih Karagümrük, Hatayspor
+- Antoine Bernier (Q65938771, 5 languages): Charleroi, Seraing United
+- Jacky Donkor (Q73150125, 5 languages): Excelsior, Fortuna Sittard
+- Daniel Penha (Q66541468, 5 languages): Nacional
+- Abbas Ibrahim (Q67532048, 5 languages): Pacos Ferreira
+- Matouš Trmal (Q69496541, 5 languages): Maritimo, Vitória SC
+- Jetmir Topalli (Q88555126, 5 languages): Yeni Malatyaspor, İstanbulspor
+- Adel Bettaieb (Q67629721, 5 languages): Ümraniyespor
+- Conor McCarthy (Q83557830, 5 languages): ST Mirren
+- Boyd Lucassen (Q72099751, 5 languages): GO Ahead Eagles, NAC Breda
+- Cihan Kahraman (Q66423138, 5 languages): Academico Viseu
+- Jefferson Galego (Q101247588, 5 languages): Moreirense
+- Matheus Clemente (Q99463694, 5 languages): Famalicao
+- Romain Matthys (Q105105048, 5 languages): AS Eupen
+- Prince Ampem (Q104514778, 5 languages): Eyüpspor
+- Lucas Paes (Q96617472, 5 languages): Casa Pia, Vitoria Setubal
+- Marco Rente (Q96678403, 5 languages): Groningen, Heracles
+- Serxho Ujka (Q97858371, 5 languages): Zulte Waregem
+- Zé Carlos (Q104840449, 5 languages): GIL Vicente, Rio Ave, SC Braga
+- Léo Bolgado (Q114391936, 5 languages): Casa Pia
+- Kouya Mabea (Q110939379, 5 languages): KVC Westerlo
+- Johnstone Omurwa (Q106666845, 5 languages): Estrela
+- Samy Baghdadi (Q108108933, 5 languages): Fortuna Sittard
+- Ignacio Miras Blanco (Q112816954, 5 languages): KV Mechelen
+- Jardel (Q115862071, 5 languages): Vizela
+- Sidney Lima (Q128942876, 5 languages): Santa Clara
+- Jamie Barjonas (Q29843097, 5 languages): Rangers
+- Innes Cameron (Q29917790, 5 languages): Kilmarnock
+- Jenthe Mertens (Q36324668, 5 languages): SK Beveren
+- Medjon Hoxha (Q47507531, 5 languages): Kortrijk
+- Mohamed Mallahi (Q46379261, 5 languages): Utrecht
+- Euan Henderson (Q46586286, 5 languages): Heart Of Midlothian
+- Logan Chalmers (Q47168983, 5 languages): Dundee Utd, ST Johnstone
+- Aidan Keena (Q46134596, 5 languages): Heart Of Midlothian
+- Daniel Baur (Q46238773, 5 languages): Heart Of Midlothian
+- Liam Brown (Q54887552, 5 languages): Motherwell
+- Lukas Fadinger (Q53844556, 5 languages): Motherwell
+- Josh Nisbet (Q55956145, 5 languages): Ross County
+- Jackson (Q55363879, 5 languages): İstanbulspor
+- Kristijan Trapanovski (Q54366410, 5 languages): Dundee Utd
+- Robbie D'Haese (Q55357061, 5 languages): Oostende
+- Logan Ndenbe (Q55357057, 5 languages): Oostende
+- İsmail Çokçalış (Q53870777, 5 languages): Adana Demirspor
+- Yentl Van Genechten (Q51754764, 5 languages): AS Eupen
+- Ryan Trotman (Q53252557, 5 languages): Twente
+- Bobby Burns (Q56254391, 5 languages): Heart Of Midlothian, Livingston
+- Lance Duijvestijn (Q56257818, 5 languages): Almere City FC, Excelsior, Fortuna Sittard, Sparta Rotterdam
+- Sylian Mokono (Q56394953, 5 languages): Utrecht
+- Halil Yeral (Q56175090, 5 languages): Akhisarspor, Samsunspor
+- Tom Grivosti (Q58007958, 5 languages): Ross County
+- Marwin Reuvers (Q56249869, 5 languages): NAC Breda
+- Lewis Smith (Q60734756, 5 languages): Aberdeen, Hamilton Academical, Livingston
+- Harry Robinson (Q60736826, 5 languages): Motherwell
+- Ilija Vukotić (Q57037588, 5 languages): Boavista
+- Omar Imeri (Q57086573, 5 languages): Antalyaspor
+- Batuhan Ahmet Şen (Q60050601, 5 languages): Fatih Karagümrük, Galatasaray, Gaziantep FK
+- Zak Rudden (Q56690528, 5 languages): Dundee, Livingston, ST Johnstone
+- Williams Kokolo (Q59656498, 5 languages): Nacional
+- Victor van den Bogert (Q58766999, 5 languages): Willem II
+- Callum Moore (Q61778272, 5 languages): Dundee
+- Andrew Dallas (Q61450661, 5 languages): Kilmarnock
+- Nassim El Ablak (Q66980700, 5 languages): Fortuna Sittard
+- Aldom Deuro (Q69496446, 5 languages): Cercle Brugge
+- David Tavares (Q64740150, 5 languages): Benfica, Famalicao, Moreirense
+- Diogo Almeida (Q67031258, 5 languages): Pacos Ferreira
+- Douglas Aurélio (Q66360812, 5 languages): Belenenses
+- Rijad Sadiku (Q63576401, 5 languages): Royal Excel Mouscron
+- Miguel Nóbrega (Q65686774, 5 languages): Rio Ave, Vitória SC
+- Jayden Richardson (Q66625340, 5 languages): Aberdeen, ST Mirren
+- Destan Bajselmani (Q70316252, 5 languages): PEC Zwolle
+- Alex de Oliveira Nascimento (Q64010056, 5 languages): Famalicao
+- Mohamed Bouchouari (Q65504236, 5 languages): Anderlecht, Emmen
+- Fıratcan Üzüm (Q66817731, 5 languages): Ankaragücü, Gençlerbirliği S.K., Trabzonspor
+- Ángel Torres (Q80220596, 5 languages): Eyüpspor
+- Tom Sang (Q84367031, 5 languages): ST Johnstone
+- Florent Hoti (Q88098955, 5 languages): Dundee Utd
+- Yahya Boussakou (Q67548641, 5 languages): ADO Den Haag
+- Kazu (Q86753675, 5 languages): GIL Vicente
+- Shaquil Delos (Q66809843, 5 languages): Estoril, RAAL La Louvière
+- Isaiah Jones (Q84615396, 5 languages): ST Johnstone
+- Dehninio Muringen (Q76451708, 5 languages): ADO Den Haag
+- Max Watters (Q78018030, 5 languages): Dundee Utd
+- Adriano Firmino dos Santos da Silva (Q83638398, 5 languages): Santa Clara
+- Davor Matijaš (Q98035956, 5 languages): Antwerp, Beerschot VA
+- Madson de Souza Silva (Q84314014, 5 languages): Moreirense
+- Leon Kreković (Q90563497, 5 languages): Beerschot VA
+- Stipe Radić (Q97278198, 5 languages): Beerschot VA, Fortuna Sittard
+- Weverson (Q97671459, 5 languages): Arouca, GIL Vicente
+- Zeno Ibsen Rossi (Q98066834, 5 languages): Dundee, Kilmarnock
+- Ulisses (Q96412173, 5 languages): Nacional
+- Valmir Veliu (Q83892411, 5 languages): Gaziantep FK, İstanbulspor
+- Jack MacKenzie (Q94696361, 5 languages): Aberdeen
+- Dimitar Sheytanov (Q97140287, 5 languages): Aves
+- Bruny Nsimba (Q98108430, 5 languages): Antwerp, Dender, Standard Liege
+- Neil Farrugia (Q102276813, 5 languages): Dundee Utd
+- Ulrich Meleke (Q105080382, 5 languages): Gaziantep FK
+- Alfonso Trezza (Q99308368, 5 languages): Arouca
+- Austin Samuels (Q100320540, 5 languages): Aberdeen
+- Boyd Reith (Q101627186, 5 languages): Sparta Rotterdam
+- Mouhamed Belkheir (Q103582611, 5 languages): Fortuna Sittard, RAAL La Louvière
+- Gary Magnée (Q104521915, 5 languages): AS Eupen, Cercle Brugge
+- Trazié Thomas (Q105613087, 5 languages): Kasımpaşa
+- Samuel Gueulette (Q107119635, 5 languages): RAAL La Louvière
+- Boris Lambert (Q107770621, 5 languages): AS Eupen, Kortrijk, Willem II
+- Jan de Boer (Q109253664, 5 languages): Groningen
+- Rui Mendes (Q108582959, 5 languages): Emmen, Groningen, Telstar
+- Jesaja Herrmann (Q107695097, 5 languages): Kortrijk
+- Kuku Fidelis (Q106596312, 5 languages): Boavista
+- Jason Ceka (Q107671130, 5 languages): Cambuur
+- Fabiano (Q108113058, 5 languages): Kasımpaşa, Moreirense, SC Braga
+- Filipe Relvas (Q108332550, 5 languages): Portimonense, Vitória SC
+- Nuno Moreira (Q108532924, 5 languages): Casa Pia, Vizela
+- Mondy Prunier (Q112623735, 5 languages): Charleroi
+- Óscar Rivas (Q110150572, 5 languages): Vitória SC
+- Bert Esselink (Q110307493, 5 languages): Dundee Utd
+- Clayton (Q111947959, 5 languages): Casa Pia, Rio Ave
+- Teo Quintero (Q113374899, 5 languages): Sparta Rotterdam
+- Pastor (Q114152695, 5 languages): Farense, Portimonense
+- Bernardo Schappo (Q115676064, 5 languages): Estrela
+- Cláudio Braga (Q122998118, 5 languages): Heart Of Midlothian
+- Jeppe Erenbjerg (Q131543134, 5 languages): Genk, Zulte Waregem
+- Paulo Rafael Pereira Araújo (Q117820722, 5 languages): Academico Viseu, Portimonense
+- Simo Bouzaidi (Q117034899, 5 languages): Maritimo
+- Stanley Kanu (Q116621852, 5 languages): Maritimo
+- Jon McCracken (Q117069687, 5 languages): Dundee
+- Joel Jorquera Romero (Q117156685, 5 languages): Moreirense
+- André Raymond (Q120599562, 5 languages): ST Johnstone
+- Jakob Kiilerich (Q126126407, 5 languages): Zulte Waregem
+- Sandro Trémoulet (Q135265361, 5 languages): Seraing United
+- Ethan Erhahon (Q55760430, 5 languages): ST Mirren
+- Redouan El Hankouri (Q56257879, 5 languages): Excelsior
+- Yahcuroo Roemer (Q56788654, 5 languages): VVV Venlo
+- Giorgos Liavas (Q56877022, 5 languages): Rio Ave
+- Bryang Kayo (Q63166972, 5 languages): OH Leuven
+- Nurettin Korkmaz (Q64010500, 5 languages): Kayserispor
+- Rick Zuijderwijk (Q66364707, 5 languages): Willem II
+- Dapo Mebude (Q64740098, 5 languages): Oostende, Rangers
+- Jarno Westerman (Q66099879, 5 languages): PEC Zwolle
+- Sekou Sidibe (Q66707989, 5 languages): Emmen, RAAL La Louvière
+- Mathéo Vroman (Q63675905, 5 languages): Royal Excel Mouscron
+- Rob Nizet (Q65555061, 5 languages): Gaziantep FK, Willem II
+- Valentino Vermeulen (Q66364706, 5 languages): Willem II
+- Max de Waal (Q67783104, 5 languages): PEC Zwolle
+- Zach Robinson (Q78541914, 5 languages): Dundee, Motherwell
+- Nilton Varela (Q76436344, 5 languages): Belenenses, Estrela, Maritimo
+- Patrik Raitanen (Q69001280, 5 languages): Fortuna Sittard
+- Evangelos Patoulidis (Q67911459, 5 languages): Oostende
+- Eren Erdoğan (Q69485000, 5 languages): Altay, Gaziantep FK
+- Devid Eugene Bouah (Q76761296, 5 languages): Cambuur
+- Cengiz Demir (Q82632338, 5 languages): Antalyaspor, Hatayspor
+- Pedro Bicalho (Q96361581, 5 languages): Santa Clara
+- Gökhan Altıparmak (Q87724769, 5 languages): Gençlerbirliği S.K.
+- Jalen Hawkins (Q96351264, 5 languages): ADO Den Haag
+- Rein Smit (Q80091776, 5 languages): Heerenveen
+- Thomas Poll (Q86703314, 5 languages): Groningen
+- Emre Kaplan (Q97351588, 5 languages): Başakşehir, Hatayspor
+- Hakan Yeşil (Q97351712, 5 languages): Trabzonspor
+- Andrej Đokanović (Q99615292, 5 languages): Ankaragücü
+- Isaac Nuhu (Q98581650, 5 languages): AS Eupen
+- Elias Oubella (Q101402989, 5 languages): Heracles
+- Dennis Vos (Q99348950, 5 languages): Emmen, PSV Eindhoven
+- Djenairo Daniels (Q99348963, 5 languages): Kilmarnock
+- Jasper Dahlhaus (Q99350558, 5 languages): Fortuna Sittard, Willem II
+- Wesley Spieringhs (Q99594458, 5 languages): Willem II
+- Mathias De Wolf (Q104369223, 5 languages): NEC Nijmegen
+- Wouter George (Q102362222, 5 languages): Gent, OH Leuven
+- Ali Yavuz Kol (Q102258850, 5 languages): Adana Demirspor, Denizlispor, Galatasaray, Kasımpaşa
+- Nathan Santos de Araújo (Q104538050, 5 languages): Boavista, Famalicao
+- Shayden Morris (Q105304572, 5 languages): Aberdeen
+- Beau Reus (Q101576159, 5 languages): Heart Of Midlothian
+- Henrique Jocú (Q102340371, 5 languages): Portimonense
+- Gerson Sousa (Q103323293, 5 languages): Benfica
+- Joshua Eijgenraam (Q104529927, 5 languages): Excelsior
+- Veton Tusha (Q104923176, 5 languages): Denizlispor
+- Tyreik Wright (Q105062243, 5 languages): Beerschot VA
+- Levi Malungu (Q105222271, 5 languages): Charleroi
+- Chiheb Labidi (Q105964197, 5 languages): Nacional
+- Vando Félix (Q105956320, 5 languages): Vitória SC
+- Hugo Oliveira (Q106237704, 5 languages): Vizela
+- Daan Reiziger (Q106412679, 5 languages): Telstar, Vitesse
+- Reece Devine (Q107572358, 5 languages): ST Johnstone
+- Figueiredo (Q107598809, 5 languages): Alverca
+- Olivier Dumont (Q107626163, 5 languages): St. Truiden, Standard Liege
+- Ross Tierney (Q110680576, 5 languages): Motherwell
+- Abdenego Nankishi (Q107992945, 5 languages): Heracles
+- Tibo Persyn (Q108143767, 5 languages): Club Brugge KV
+- Rafael Rodrigues (Q108219743, 5 languages): AVS
+- Mohamed Berte (Q108446753, 5 languages): Dender, Oostende
+- Geovani (Q108543957, 5 languages): Famalicao
+- Lars Dendoncker (Q108779672, 5 languages): ST Johnstone
+- Vefa Temel (Q109452465, 5 languages): İstanbulspor
+- Iuri Tavares (Q111365608, 5 languages): Vitória SC
+- Rein Van Helden (Q113660683, 5 languages): Antwerp, St. Truiden
+- Moisés Mosquera (Q110979340, 5 languages): Maritimo
+- Rune Paeshuyse (Q112035443, 5 languages): AS Eupen, KV Mechelen
+- Gorby Jean-Baptiste (Q110075394, 5 languages): SC Braga
+- Emmanuel Maviram (Q110972205, 5 languages): Tondela, Vizela
+- Maïdine Douane (Q110992134, 5 languages): Seraing United
+- Simon van Duivenbooden (Q111473514, 5 languages): Vitesse
+- Andrew (Q111940807, 5 languages): GIL Vicente
+- Talha Ülvan (Q112245068, 5 languages): Eyüpspor, Giresunspor
+- Gustavo Marques (Q112567459, 5 languages): Benfica
+- Emrecan Uzunhan (Q113171080, 5 languages): Antalyaspor, Beşiktaş
+- Nachon Nsingi (Q113242319, 5 languages): OH Leuven, RAAL La Louvière
+- Momodou Bojang (Q113577435, 5 languages): Hibernian
+- Augustin Drakpe (Q113637278, 5 languages): Sparta Rotterdam
+- Patrick Brouwer (Q115920013, 5 languages): Sparta Rotterdam, Telstar
+- Matei Ilie (Q114363546, 5 languages): Kasımpaşa
+- Roko Jurišić (Q115929671, 5 languages): Estoril
+- Cem Üstündağ (Q113465769, 5 languages): Amed, Kasımpaşa
+- Malachi Boateng (Q113512769, 5 languages): Dundee, Heart Of Midlothian
+- Simion Michez (Q113516870, 5 languages): Beerschot VA, KV Mechelen
+- Ennio van der Gouw (Q114000545, 5 languages): Rio Ave
+- Samuel Lobato (Q115105532, 5 languages): Famalicao
+- Lucas Cañizares (Q115492324, 5 languages): Tondela
+- Friday Etim (Q115745604, 5 languages): Vizela
+- Francisco Domingues (Q115802352, 5 languages): Moreirense
+- Pedro Alemañ (Q115958019, 5 languages): Sparta Rotterdam
+- Nito Gomes (Q116621682, 5 languages): Maritimo
+- Sergi Rosanas (Q116866404, 5 languages): Sparta Rotterdam
+- Déron Payne (Q116959709, 5 languages): FC Volendam
+- Ryan (Q117190807, 5 languages): Estrela
+- Tidjany Touré (Q118341361, 5 languages): GIL Vicente
+- Lasse Wehmeyer (Q120059456, 5 languages): Heracles
+- Franck Surdez (Q124364897, 5 languages): Gent
+- Amadou Ba-Sy (Q121333956, 5 languages): Heart Of Midlothian, Vizela
+- Régis N'Do (Q122750964, 5 languages): Estrela
+- Robert-Jan Vanwesemael (Q123865135, 5 languages): St. Truiden
+- Jalen Blesa (Q124684547, 5 languages): Rio Ave
+- Gavin Molloy (Q128825294, 5 languages): Aberdeen
+- Chris Mochrie (Q64176629, 5 languages): Dundee Utd, ST Mirren
+- Mehmet Eray Özbek (Q80319019, 5 languages): Kayserispor
+- Neville Ogidi Nwankwo (Q135394518, 5 languages): Telstar
+- Kagan Moradaoglu (Q73756145, 5 languages): Trabzonspor
+- Oucasse Mendy (Q137882749, 5 languages): RAAL La Louvière
+- Abdullah Sahindere (Q66817190, 5 languages): Gençlerbirliği S.K.
+- Raúl Blanco Juncal (Q130331696, 5 languages): Casa Pia
+- Stefán Ingi Sigurðarson (Q131321942, 5 languages): GO Ahead Eagles
+- Matthew Cudjoe Anim (Q90307841, 5 languages): Dundee Utd
+- Onurhan Babuşcu (Q96098564, 5 languages): Gaziantep FK
+- Lewis Neilson (Q97987986, 5 languages): Dundee Utd, Falkirk, Heart Of Midlothian, ST Johnstone
+- Ahmet Gülay (Q99943019, 5 languages): Alanyaspor
+- Kai Fotheringham (Q100151884, 5 languages): Dundee Utd, ST Johnstone
+- Fatih Yiğit Şanlıtürk (Q104777286, 5 languages): Fenerbahçe, Ümraniyespor
+- Joey Antonioli (Q107415566, 5 languages): FC Volendam
+- Ryan Howley (Q108056513, 5 languages): Dundee
+- Mylian Jimenez (Q106702271, 5 languages): ADO Den Haag
+- Tobias Hedl (Q107718863, 5 languages): Zulte Waregem
+- Liam Morrison (Q107723107, 5 languages): Aberdeen
+- Abderahmane Soussi (Q108073708, 5 languages): Antwerp
+- Bruno Gonçalves (Q108155044, 5 languages): Cercle Brugge
+- James Balagizi (Q109359665, 5 languages): Kilmarnock
+- Polat Yaldır (Q109452500, 5 languages): Samsunspor
+- Vic Chambaere (Q108615928, 5 languages): Union St. Gilloise
+- Milan Zonneveld (Q111609874, 5 languages): Sparta Rotterdam, Telstar
+- Christian Marques (Q108743416, 5 languages): Tondela
+- Luís Mota (Q108743560, 5 languages): Belenenses
+- Ege Bilsel (Q110042977, 5 languages): Antalyaspor, Bodrum FK
+- Kieran Offord (Q110243564, 5 languages): ST Mirren
+- Devin Haen (Q110728398, 5 languages): Willem II
+- Philip Brittijn (Q110728400, 5 languages): Fortuna Sittard
+- Arnaud Dony (Q110985833, 5 languages): St. Truiden, Union St. Gilloise
+- Nils De Wilde (Q113516874, 5 languages): Cercle Brugge
+- Martin Delavallée (Q112653393, 5 languages): Charleroi
+- Quincy Hoeve (Q112225280, 5 languages): FC Volendam
+- Nuno Félix (Q111733872, 5 languages): Benfica
+- Tristan van Gilst (Q111795534, 5 languages): Heracles, PEC Zwolle
+- Mateo Biondić (Q113252170, 5 languages): Union St. Gilloise
+- Sinclair Armstrong (Q113361592, 5 languages): Göztepe
+- Finn Stam (Q113368873, 5 languages): AZ Alkmaar, Groningen, Willem II
+- Pim Saathof (Q113471266, 5 languages): GO Ahead Eagles
+- Léandre Kuavita (Q113510256, 5 languages): SK Beveren, Standard Liege
+- Floris Smand (Q113513040, 5 languages): Cambuur
+- Rodri (Q113826249, 5 languages): Moreirense
+- Igor Drapiński (Q112988134, 5 languages): Samsunspor
+- Jake Girdwood-Reich (Q115112722, 5 languages): Motherwell
+- Jack Milne (Q115152837, 5 languages): Aberdeen
+- Argyris Darelas (Q116167423, 5 languages): NEC Nijmegen
+- Charlie Hughes (Q116413058, 5 languages): Hull City
+- Emir Ortakaya (Q116587175, 5 languages): Eyüpspor, Fenerbahçe, Gençlerbirliği S.K., KVC Westerlo, Kocaelispor, Rizespor
+- Max Dean (Q116692754, 5 languages): Gent
+- Shiloh 't Zand (Q121841645, 5 languages): Feyenoord, Fortuna Sittard, Heracles
+- Daniel de la Cruz (Q118958496, 5 languages): Nacional
+- Gabriele Guarino (Q119263682, 5 languages): Samsunspor
+- Gabriel Brás (Q120282825, 5 languages): NEC Nijmegen
+- Wouter Prins (Q123140685, 5 languages): Groningen
+- Mustapha Isah (Q116961129, 5 languages): RAAL La Louvière
+- Maas Willemsen (Q117212105, 5 languages): Heerenveen
+- Bilal Bafdili (Q117314361, 5 languages): KV Mechelen
+- Samuel Nongoh (Q119686334, 5 languages): Adana Demirspor
+- Matija Mitrovic (Q120641426, 5 languages): Vitória SC
+- Giovanni van Zwam (Q122839843, 5 languages): GO Ahead Eagles, Vitesse
+- Adrián Palacios (Q126940882, 5 languages): Genk
+- Sem van Duijn (Q129357311, 5 languages): AZ Alkmaar, Telstar, Utrecht
+- Benjamin Pauwels (Q121368405, 5 languages): Casa Pia, FC Volendam
+- Fernando Nava (Q121463453, 5 languages): Nacional
+- Jannik Robatsch (Q123330234, 5 languages): SK Beveren
+- Aytuğ Batur Kömeç (Q123766100, 5 languages): Beşiktaş
+- Oumar Diouf (Q124343252, 5 languages): Rizespor, St. Truiden
+- Mauricio Benítez (Q124434103, 5 languages): Antwerp
+- Salieu Drammeh (Q125316595, 5 languages): Standard Liege
+- Gilberto Batista (Q125972524, 5 languages): Moreirense
+- Erick Nunes (Q130302636, 5 languages): Cercle Brugge
+- Ágúst Orri Thorsteinsson (Q111034427, 5 languages): Excelsior
+- Jelani Seedorf (Q138007148, 5 languages): Sparta Rotterdam, Telstar
+- Emmanuel van de Blaak (Q108749056, 5 languages): PSV Eindhoven
+- Zak Lovelace (Q110493876, 5 languages): Rangers
+- Sebastian Clemmensen (Q130741333, 5 languages): Rio Ave
+- Tyrique Mercera (Q131196266, 5 languages): Groningen
+- Dieu-Merci Michel (Q131566371, 5 languages): Vitória SC
+- Rayan Touzghar (Q132306732, 5 languages): Standard Liege
+- Gustavo Mancha (Q133890399, 5 languages): Rio Ave
+- Isaac James (Q134693295, 5 languages): Alverca
+- Ali Turap Bülbül (Q115162377, 5 languages): Amed, Galatasaray
+- Kauan (Q117253641, 5 languages): Alverca
+- Gonçalo Sousa (Q118531309, 5 languages): FC Porto, Kocaelispor
+- Mauro Couto (Q118559486, 5 languages): Pacos Ferreira, Sporting CP
+- Deniz Ertaş (Q123182273, 5 languages): Konyaspor
+- Krzysztof Kurowski (Q122070428, 5 languages): Twente
+- Stijn Bultman (Q122917864, 5 languages): Heracles
+- Emre Gökay (Q121462651, 5 languages): Sivasspor
+- David Watson (Q121864798, 5 languages): Kilmarnock
+- Nils Rossen (Q122194146, 5 languages): NEC Nijmegen, Telstar
+- Bobby Wales (Q122269667, 5 languages): Dundee, Kilmarnock
+- Deniz Dilmen (Q123182241, 5 languages): Başakşehir
+- Wessel Kuhn (Q123197190, 5 languages): PSV Eindhoven
+- Roméo Beney (Q123743037, 5 languages): Famalicao
+- Karem Zoabi (Q124634632, 5 languages): Rio Ave
+- Daniel Kelly (Q124695936, 5 languages): Celtic
+- Massiré Sylla (Q129176438, 5 languages): Union St. Gilloise
+- Emir Bars (Q126063526, 5 languages): Konyaspor
+- Abdoul Kader Ouattara (Q128212662, 5 languages): Cercle Brugge
+- Andreas Verstraeten (Q129102512, 5 languages): Antwerp
+- Jan Faberski (Q129870511, 5 languages): Ajax, PEC Zwolle
+- Cedric Hatenboer (Q130240301, 5 languages): Sparta Rotterdam
+- Sven Bouland (Q130260924, 5 languages): Groningen
+- Joseph Opoku (Q131601593, 5 languages): Zulte Waregem
+- Mamadou Thierno Barry (Q131612390, 5 languages): Union St. Gilloise
+- Hyllarion Goore (Q131937854, 5 languages): Gent
+- Diego Rodrigues (Q132459367, 5 languages): SC Braga
+- Alexandre Brito (Q132527229, 5 languages): Sporting CP
+- Robin van Cruijsen (Q136104910, 5 languages): Sparta Rotterdam
+- Eddy Doué (Q137939471, 5 languages): Estrela
+- Arda Ünyay (Q119217732, 5 languages): Ankaragücü, Galatasaray
+- Nunzio Engwanda (Q122460669, 5 languages): Anderlecht
+- Reno Münz (Q133299248, 5 languages): KVC Westerlo
+- Essien Bassey (Q136951955, 5 languages): PSV Eindhoven
+- Zalán Átrok (Q140966312, 5 languages): Zulte Waregem
+- Deniz Eren Dönmezer (Q128899578, 5 languages): Adana Demirspor, Kayserispor
+- Michael Bresser (Q129811519, 5 languages): PSV Eindhoven
+- Ayodele Thomas (Q130459793, 5 languages): NEC Nijmegen
+- Ozan Demirbağ (Q124515004, 5 languages): Adana Demirspor
+- Abdoul Karim Traoré (Q129188320, 5 languages): OH Leuven
+- Yann Gboua (Q129568340, 5 languages): Standard Liege
+- August De Wannemacker (Q130692237, 5 languages): Genk
+- Evan Mooney (Q131626517, 5 languages): ST Mirren
+- Jinairo Johnson (Q133454867, 5 languages): Ajax
+- Elvis van der Laan (Q134089124, 5 languages): Groningen
+- Bernardo Lima (Q134612249, 5 languages): FC Porto
+- José Neto (Q134621531, 5 languages): Benfica
+- Salvador Blopa (Q136677136, 5 languages): Sporting CP
+- Mohamed Abdalla (Q138326667, 5 languages): Ajax
+- Jayden Onia Seke (Q129221941, 5 languages): Anderlecht
+- Jan Bürger (Q137040698, 5 languages): PEC Zwolle
+- Jacob Devaney (Q137570380, 5 languages): Hibernian, ST Mirren
 
 ## Players removed
 
-None.
+- Jordan Brown (Q20807057)
