@@ -4,11 +4,11 @@ Built 2027-01-02. Top 5 leagues, 2010-11 to 2026-27 (current season fetched fres
 
 - Club seasons: 1671; lists that failed to load: 0; with no appearance numbers: 0
 - Players who appeared: 13492; listed but never appeared (left out): 18811
-- Found in the Wikidata player list: 12202 of 13492
-- Linked pairs: 471947. Every other pair is not linked. Unsure: 0.
+- Found in the Wikidata player list: 12205 of 13492
+- Linked pairs: 472207. Every other pair is not linked. Unsure: 0.
 - Players added to a club season only by Club World Cup or super cup games the API files under another season: 37
 - Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): 623
-- Club seasons added because the API leaves the player out (raw/missing-players.json): 369
+- Club seasons added because the API leaves the player out (raw/missing-players.json): 379
 - Lines in that file not used (club or player not found): none
 - API calls this run: 214 (cached: 4186)
 
