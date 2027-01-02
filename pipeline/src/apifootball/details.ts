@@ -43,6 +43,28 @@ export function withFallback(d: Details, wikidata: string | null | undefined): D
   return position ? { ...d, position } : d;
 }
 
+/**
+ * Name, nationality and position for players the API has in none of our club seasons
+ * (raw/missing-players.json). Players the API does have stay as they are.
+ */
+export function fillDetails<P extends { id: string; name: string } & Details>(
+  players: P[],
+  missing: { id: string; name: string; nationality?: string; position?: string }[],
+  apiId: Map<string, number>,
+): P[] {
+  const byId = new Map(missing.map((m) => [m.id, m]));
+  return players.map((p) => {
+    const m = byId.get(p.id);
+    if (!m || apiId.has(p.id)) return p;
+    return {
+      ...p,
+      name: m.name,
+      ...(m.nationality && { nationality: m.nationality }),
+      ...(m.position && { position: m.position }),
+    };
+  });
+}
+
 /** A player's name to show and, if the API has it wrong, their nationality (raw/right-details.json). */
 export interface RightDetails {
   id: string;

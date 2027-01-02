@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { RightDetails } from "./details";
-import { DetailsCollector, correctDetails, wikidataPosition, withFallback } from "./details";
+import {
+  DetailsCollector,
+  correctDetails,
+  wikidataPosition,
+  withFallback,
+  fillDetails,
+} from "./details";
 
 const stat = (position: string, appearences: number) => ({
   team: { id: 1 },
@@ -83,5 +89,24 @@ describe("correctDetails", () => {
       expect(r.id).toMatch(/^Q\d+$/);
       expect(r.name).toBeTruthy();
     }
+  });
+});
+
+describe("fillDetails", () => {
+  const missing = [
+    { id: "Q1", name: "Diego Laxalt", nationality: "Uruguay", position: "Midfielder" },
+    { id: "Q2", name: "Danny Rose" },
+  ];
+  it("gives a player the API lacks their name, nationality and position", () => {
+    expect(fillDetails([{ id: "Q1", name: "Diego Walter" }], missing, new Map())).toEqual([
+      missing[0],
+    ]);
+  });
+  it("leaves players the API has, and everyone else, as they are", () => {
+    const players = [
+      { id: "Q1", name: "Diego Laxalt", nationality: "Italy" },
+      { id: "Q3", name: "Someone Else" },
+    ];
+    expect(fillDetails(players, missing, new Map([["Q1", 7]]))).toEqual(players);
   });
 });

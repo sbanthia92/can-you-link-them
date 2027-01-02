@@ -398,8 +398,11 @@ export function memberships(
   return { apiId, seasons, why };
 }
 
-/** A player whose API-Football record was matched to someone else (`insteadOf`, our id). */
-export type RightPlayer = OurPlayer & { insteadOf: string };
+/**
+ * A player our Wikidata list lacks, or has with a wrong name or birth date. `insteadOf` is
+ * the player (our id) his API-Football record was matched to, when there was one.
+ */
+export type RightPlayer = OurPlayer & { insteadOf?: string };
 
 /**
  * Hand club seasons matched to the wrong person to the right one (raw/right-players.json):
@@ -414,8 +417,8 @@ export function giveToRightPlayer(
 ): number {
   let n = 0;
   for (const { insteadOf, id } of fixes) {
-    const keys = seasons.get(insteadOf);
-    if (!keys || seasons.has(id)) continue;
+    const keys = insteadOf && seasons.get(insteadOf);
+    if (!insteadOf || !keys || seasons.has(id)) continue;
     seasons.set(id, keys);
     seasons.delete(insteadOf);
     const api = apiId.get(insteadOf);
@@ -455,6 +458,54 @@ export function dropWrongClubs(
     else seasons.delete(id);
   }
   return n;
+}
+
+/**
+ * Club seasons the API leaves a player out of (raw/missing-players.json). Players it
+ * has in none of our club seasons also carry the nationality and position to show.
+ */
+export interface MissingPlayer {
+  id: string;
+  name: string;
+  nationality?: string;
+  position?: string;
+  seasons: [club: string, season: number][];
+}
+
+/**
+ * Add the club seasons API-Football leaves out (raw/missing-players.json), such as
+ * Christopher Samba at Blackburn in 2010-11. Each one was checked on Wikipedia: the
+ * player has at least one appearance for that club that season. Changes `seasons`;
+ * returns how many club seasons it added and the lines whose club or player we don't know.
+ */
+export function addMissingPlayers(
+  seasons: Map<string, Set<string>>,
+  missing: MissingPlayer[],
+  teamSeasons: { teamId: number; season: number }[],
+  teamName: Map<number, string>,
+  known: Set<string>,
+): { added: number; unknown: string[] } {
+  const team = new Map(
+    teamSeasons.map((ts) => [
+      `${teamName.get(ts.teamId)}|${ts.season}`,
+      `${ts.teamId}|${ts.season}`,
+    ]),
+  );
+  let added = 0;
+  const unknown: string[] = [];
+  for (const { id, name, seasons: list } of missing)
+    for (const [club, season] of list) {
+      const key = team.get(`${club}|${season}`);
+      if (!key || !known.has(id)) {
+        unknown.push(`${name} (${id}): ${club} ${season}`);
+        continue;
+      }
+      const keys = seasons.get(id) ?? new Set<string>();
+      if (keys.has(key)) continue;
+      seasons.set(id, keys.add(key));
+      added++;
+    }
+  return { added, unknown };
 }
 
 /** Every pair of our players sharing a team season, with the first one they shared. */

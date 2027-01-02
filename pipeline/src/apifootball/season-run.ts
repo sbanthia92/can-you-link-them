@@ -16,15 +16,23 @@ import type { Build } from "./changes";
 import { changesMarkdown, diffBuilds } from "./changes";
 import { ApiFootball, BudgetSpent } from "./client";
 import type { RightDetails } from "./details";
-import { DetailsCollector, correctDetails, withFallback } from "./details";
+import { DetailsCollector, correctDetails, fillDetails, withFallback } from "./details";
 import { displayName } from "./display-names";
 import { publishPack, squadsFrom } from "./publish";
 import type { AfProfile } from "./names";
-import type { FixtureRow, RightPlayer, SeasonSquad, SeasonStat, WrongClub } from "./season";
+import type {
+  FixtureRow,
+  MissingPlayer,
+  RightPlayer,
+  SeasonSquad,
+  SeasonStat,
+  WrongClub,
+} from "./season";
 import {
   FIRST_SEASON,
   MOVED_IDS,
   TOP5,
+  addMissingPlayers,
   appearancesBySeason,
   dropWrongClubs,
   editionSeasons,
@@ -57,7 +65,7 @@ interface ProfileRow {
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
-  // Players it lacks, or has with a wrong birth date, come from raw/right-players.json.
+  // Players it lacks, or has with a wrong name or birth date, come from raw/right-players.json.
   const right = JSON.parse(readFileSync("raw/right-players.json", "utf8")) as (RawPlayer &
     RightPlayer)[];
   const fixed = new Set(right.map((p) => p.id));
@@ -176,6 +184,16 @@ async function main() {
   const wrong = JSON.parse(readFileSync("raw/wrong-clubs.json", "utf8")) as WrongClub[];
   const wrongDropped = dropWrongClubs(seasons, wrong, teamName);
   console.log(`${wrongDropped} wrong club seasons taken out`);
+  // club seasons the API leaves out, each proven on Wikipedia
+  const missing = JSON.parse(readFileSync("raw/missing-players.json", "utf8")) as MissingPlayer[];
+  const extra = addMissingPlayers(
+    seasons,
+    missing,
+    teamSeasons,
+    teamName,
+    new Set(players.map((p) => p.id)),
+  );
+  console.log(`${extra.added} missing club seasons added; ${extra.unknown.length} lines not used`);
   const links = seasonLinks(seasons);
   const pool = players.filter((p) => seasons.has(p.id));
   // names to show: odd Wikidata labels cleaned, or API-Football's name if still wrong
@@ -192,12 +210,16 @@ async function main() {
   // names and nationalities the sources get wrong, put right last
   const rightDetails = JSON.parse(readFileSync("raw/right-details.json", "utf8")) as RightDetails[];
   const shownPlayers = correctDetails(
-    pool.map((p) => ({
-      id: p.id,
-      name: shown.get(p.id)!,
-      fame: p.sitelinks,
-      ...withFallback(details.get(apiId.get(p.id)), p.position),
-    })),
+    fillDetails(
+      pool.map((p) => ({
+        id: p.id,
+        name: shown.get(p.id)!,
+        fame: p.sitelinks,
+        ...withFallback(details.get(apiId.get(p.id)), p.position),
+      })),
+      missing,
+      apiId,
+    ),
     rightDetails,
   );
   for (const p of shownPlayers) {
@@ -289,6 +311,8 @@ async function main() {
       `- Linked pairs: ${links.size}. Every other pair is not linked. Unsure: 0.`,
       `- Players added to a club season only by Club World Cup or super cup games the API files under another season: ${movedNotes.length}`,
       `- Club seasons taken out because the player wasn't at the club (raw/wrong-clubs.json): ${wrongDropped}`,
+      `- Club seasons added because the API leaves the player out (raw/missing-players.json): ${extra.added}`,
+      `- Lines in that file not used (club or player not found): ${extra.unknown.join("; ") || "none"}`,
       `- API calls this run: ${api.calls} (cached: ${api.cached})`,
       "",
       "Players added to a club season by its Club World Cup or super cup games (first 30):",
