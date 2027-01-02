@@ -34,5 +34,14 @@
     "birth": "2004-05-25",
     "nationality": "Spain",
     "position": "midfielder"
+  },
+  {
+    "insteadOf": "Q2617601",
+    "id": "Q973230",
+    "name": "Tiago Gomes",
+    "sitelinks": 12,
+    "birth": "1985-08-18",
+    "nationality": "Portugal",
+    "position": "midfielder"
   }
 ]

@@ -457,6 +457,54 @@ export function dropWrongClubs(
   return n;
 }
 
+/**
+ * Club seasons the API leaves a player out of (raw/missing-players.json). Players it
+ * has in none of our club seasons also carry the nationality and position to show.
+ */
+export interface MissingPlayer {
+  id: string;
+  name: string;
+  nationality?: string;
+  position?: string;
+  seasons: [club: string, season: number][];
+}
+
+/**
+ * Add the club seasons API-Football leaves out (raw/missing-players.json), such as
+ * Christopher Samba at Blackburn in 2010-11. Each one was checked on Wikipedia: the
+ * player has at least one appearance for that club that season. Changes `seasons`;
+ * returns how many club seasons it added and the lines whose club or player we don't know.
+ */
+export function addMissingPlayers(
+  seasons: Map<string, Set<string>>,
+  missing: MissingPlayer[],
+  teamSeasons: { teamId: number; season: number }[],
+  teamName: Map<number, string>,
+  known: Set<string>,
+): { added: number; unknown: string[] } {
+  const team = new Map(
+    teamSeasons.map((ts) => [
+      `${teamName.get(ts.teamId)}|${ts.season}`,
+      `${ts.teamId}|${ts.season}`,
+    ]),
+  );
+  let added = 0;
+  const unknown: string[] = [];
+  for (const { id, name, seasons: list } of missing)
+    for (const [club, season] of list) {
+      const key = team.get(`${club}|${season}`);
+      if (!key || !known.has(id)) {
+        unknown.push(`${name} (${id}): ${club} ${season}`);
+        continue;
+      }
+      const keys = seasons.get(id) ?? new Set<string>();
+      if (keys.has(key)) continue;
+      seasons.set(id, keys.add(key));
+      added++;
+    }
+  return { added, unknown };
+}
+
 /** Every pair of our players sharing a team season, with the first one they shared. */
 export function seasonLinks(seasons: Map<string, Set<string>>): Map<string, string> {
   const at = new Map<string, string[]>();

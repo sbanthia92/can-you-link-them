@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  addMissingPlayers,
   appearances,
   appearancesBySeason,
   clubSeasonOf,
@@ -17,6 +19,7 @@ import {
   seasonLinks,
   swapDayMonth,
 } from "./season";
+import type { MissingPlayer, WrongClub } from "./season";
 
 const fx = (league: number, season: number, date: string, home: number, away: number) => ({
   fixture: { date },
@@ -554,5 +557,85 @@ describe("friendly and moved", () => {
     expect(moved({ league: { id: 531, name: "UEFA Super Cup" } })).toBe(true);
     expect(moved({ league: { id: 99, name: "Trophée des Champions" } })).toBe(true);
     expect(moved({ league: { id: 45, name: "FA Cup" } })).toBe(false);
+  });
+});
+
+describe("addMissingPlayers", () => {
+  const teams = new Map([
+    [67, "Blackburn"],
+    [60, "West Brom"],
+  ]);
+  const lists = [
+    { teamId: 67, season: 2010 },
+    { teamId: 60, season: 2010 },
+    { teamId: 60, season: 2011 },
+  ];
+  it("adds new players and new seasons, and counts each once", () => {
+    const seasons = new Map([["Q1", new Set(["60|2011"])]]);
+    const r = addMissingPlayers(
+      seasons,
+      [
+        {
+          id: "Q1",
+          name: "Peter Odemwingie",
+          seasons: [
+            ["West Brom", 2010],
+            ["West Brom", 2011], // the API has it by now
+          ],
+        },
+        { id: "Q2", name: "Christopher Samba", seasons: [["Blackburn", 2010]] },
+      ],
+      lists,
+      teams,
+      new Set(["Q1", "Q2"]),
+    );
+    expect(r).toEqual({ added: 2, unknown: [] });
+    expect(seasons).toEqual(
+      new Map([
+        ["Q1", new Set(["60|2011", "60|2010"])],
+        ["Q2", new Set(["67|2010"])],
+      ]),
+    );
+  });
+  it("leaves out a club not in that season, and a player not on our list", () => {
+    const seasons = new Map<string, Set<string>>();
+    const r = addMissingPlayers(
+      seasons,
+      [
+        { id: "Q2", name: "Christopher Samba", seasons: [["Blackburn", 2012]] },
+        { id: "Q9", name: "Nobody", seasons: [["Blackburn", 2010]] },
+      ],
+      lists,
+      teams,
+      new Set(["Q2"]),
+    );
+    expect(r.added).toBe(0);
+    expect(r.unknown).toEqual([
+      "Christopher Samba (Q2): Blackburn 2012",
+      "Nobody (Q9): Blackburn 2010",
+    ]);
+    expect(seasons.size).toBe(0);
+  });
+});
+
+describe("raw/missing-players.json", () => {
+  const read = (f: string) =>
+    JSON.parse(readFileSync(new URL(`../../raw/${f}`, import.meta.url), "utf8"));
+  const missing = read("missing-players.json") as MissingPlayer[];
+  it("lists each player and club season once", () => {
+    expect(new Set(missing.map((p) => p.id)).size).toBe(missing.length);
+    for (const p of missing) {
+      expect(p.seasons.length).toBeGreaterThan(0);
+      expect(new Set(p.seasons.map((s) => s.join("|"))).size).toBe(p.seasons.length);
+    }
+  });
+  it("never adds back a club season known to be wrong", () => {
+    const wrong = new Set(
+      (read("wrong-clubs.json") as WrongClub[]).map(([id, , club, s]) => `${id}|${club}|${s}`),
+    );
+    const both = missing.flatMap((p) =>
+      p.seasons.map(([club, s]) => `${p.id}|${club}|${s}`).filter((k) => wrong.has(k)),
+    );
+    expect(both).toEqual([]);
   });
 });
