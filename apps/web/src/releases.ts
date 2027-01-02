@@ -16,9 +16,13 @@ export const RELEASES: Release[] = [
     version: "1.6",
     notes: [
       "Big game days: when two big clubs meet, the puzzle links a current player from each.",
-      "See your link proven: two careers run side by side until the seasons they shared line up.",
+      "Tap Check my link and each pair's careers run side by side until the seasons they shared line up.",
       "A goal when you link them, and a referee who shows you the card when you don't.",
     ],
+    popup: {
+      title: "New animations",
+      text: "Checking your link just got more fun. Play today's puzzle to see it.",
+    },
   },
   {
     version: "1.5",
