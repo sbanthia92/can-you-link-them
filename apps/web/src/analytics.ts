@@ -1,6 +1,6 @@
 /**
  * Cloudflare Web Analytics: cookieless page-view counts (see public/privacy.html).
- * Website only, never in the iPhone app, and only in production builds.
+ * Website only, never in the apps, and only in production builds.
  */
 const TOKEN = "d3dc8f3cddb047fa916e8e948e91c852";
 

@@ -52,8 +52,13 @@ describe("StatsPanel", () => {
     render(<StatsPanel stats={computeStats({ 1: 3 })} />);
     expect(screen.getByText("Kept on this device only.")).toBeTruthy();
   });
-  it("says stats sync with iCloud in the app", () => {
-    render(<StatsPanel stats={computeStats({ 1: 3 })} cloud />);
+  it("says stats sync with iCloud in the iPhone app", () => {
+    render(<StatsPanel stats={computeStats({ 1: 3 })} backup="icloud" />);
     expect(screen.getByText(/Synced with iCloud/)).toBeTruthy();
+  });
+  it("says stats are in the Google backup in the Android app", () => {
+    render(<StatsPanel stats={computeStats({ 1: 3 })} backup="google" />);
+    expect(screen.getByText(/Google backup/)).toBeTruthy();
+    expect(screen.queryByText(/iCloud/)).toBeNull();
   });
 });

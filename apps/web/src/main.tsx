@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { readAdmin } from "./admin";
 import { addAnalytics } from "./analytics";
+import { goBack } from "./back";
 import { isApp } from "./native";
 import { App } from "./App";
 import "@fontsource/space-grotesk/latin-400.css";
@@ -42,8 +43,12 @@ void Promise.race([fonts, shortWait])
     ),
   );
 
-// Saves the game on the device so it plays offline after one visit.
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+// Android's back button calls this (MainActivity.java).
+if (isApp()) Object.assign(window, { fslBack: () => goBack(document) });
+
+// Website: saves the game on the device so it plays offline after one visit.
+// The apps ship with every file, and an old saved copy would hide an update.
+if (import.meta.env.PROD && !isApp() && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });

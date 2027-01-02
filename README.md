@@ -11,6 +11,7 @@ Play it at [fiveasidelink.com](https://fiveasidelink.com) or get the
 - `pipeline`: builds the teammate data and the daily puzzles.
 - `apps/web`: the website, and the small Cloudflare Worker that serves it.
 - `apps/web/ios`: the iPhone app (the website wrapped with Capacitor) and its Home Screen widget.
+- `apps/web/android`: the Android app, the same website wrapped the same way. Not on Google Play yet.
 - `docs`: how it works (see below).
 
 ## Run it
@@ -40,6 +41,10 @@ To test in a browser, add `?admin=on` to the address: you can replay a puzzle an
 - **Website:** Cloudflare deploys every merge to `main`. Each pull request gets its own preview link.
 - **Teammate data:** the "Data teammates" workflow runs once a week and commits a new data file.
 - **iPhone test build:** run "iOS app to TestFlight" by hand.
+- **Android test build:** the "Android test app" workflow builds an installable APK and takes screenshots on an
+  emulator. It runs on pull requests that touch the Android app, or by hand.
+- **Google Play build:** run "Android app for Google Play" by hand, then upload the bundle in Play Console. Raise
+  `versionName` in `apps/web/android/app/build.gradle` first, to match the iPhone version.
 - **App Store release:** started by hand, never on a merge. In this order:
   1. Raise the app version (`MARKETING_VERSION` in the Xcode project), and add the version to
      `apps/web/src/releases.ts`. Test it with an iPhone test build.

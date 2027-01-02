@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon and splash picture. Same shape as public/icons/logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1250"
+    android:viewportHeight="1250">
+    <group android:translateX="87" android:translateY="119">
+        <path
+            android:pathData="M664,270H388L366,488C430,452 488,440 544,442C664,448 724,528 724,616C724,724 640,784 536,784C452,784 388,752 352,704"
+            android:strokeColor="#ff8a3d"
+            android:strokeWidth="68"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#f2f4f8"
+            android:pathData="M588,270a76,76 0 1,0 152,0a76,76 0 1,0 -152,0M276,704a76,76 0 1,0 152,0a76,76 0 1,0 -152,0M340,270a48,48 0 1,0 96,0a48,48 0 1,0 -96,0M318,488a48,48 0 1,0 96,0a48,48 0 1,0 -96,0M676,616a48,48 0 1,0 96,0a48,48 0 1,0 -96,0" />
+    </group>
+</vector>

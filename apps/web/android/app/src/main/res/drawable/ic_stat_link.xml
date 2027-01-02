@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reminder icon in the status bar (Android shows only its outline). Same shape as public/icons/logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="760"
+    android:viewportHeight="760">
+    <group android:translateX="-158" android:translateY="-126">
+        <path
+            android:pathData="M664,270H388L366,488C430,452 488,440 544,442C664,448 724,528 724,616C724,724 640,784 536,784C452,784 388,752 352,704"
+            android:strokeColor="#ffffff"
+            android:strokeWidth="68"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M588,270a76,76 0 1,0 152,0a76,76 0 1,0 -152,0M276,704a76,76 0 1,0 152,0a76,76 0 1,0 -152,0M340,270a48,48 0 1,0 96,0a48,48 0 1,0 -96,0M318,488a48,48 0 1,0 96,0a48,48 0 1,0 -96,0M676,616a48,48 0 1,0 96,0a48,48 0 1,0 -96,0" />
+    </group>
+</vector>
