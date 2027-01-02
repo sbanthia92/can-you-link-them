@@ -398,8 +398,11 @@ export function memberships(
   return { apiId, seasons, why };
 }
 
-/** A player whose API-Football record was matched to someone else (`insteadOf`, our id). */
-export type RightPlayer = OurPlayer & { insteadOf: string };
+/**
+ * A player our Wikidata list lacks, or has with a wrong name or birth date. `insteadOf` is
+ * the player (our id) his API-Football record was matched to, when there was one.
+ */
+export type RightPlayer = OurPlayer & { insteadOf?: string };
 
 /**
  * Hand club seasons matched to the wrong person to the right one (raw/right-players.json):
@@ -414,8 +417,8 @@ export function giveToRightPlayer(
 ): number {
   let n = 0;
   for (const { insteadOf, id } of fixes) {
-    const keys = seasons.get(insteadOf);
-    if (!keys || seasons.has(id)) continue;
+    const keys = insteadOf && seasons.get(insteadOf);
+    if (!insteadOf || !keys || seasons.has(id)) continue;
     seasons.set(id, keys);
     seasons.delete(insteadOf);
     const api = apiId.get(insteadOf);

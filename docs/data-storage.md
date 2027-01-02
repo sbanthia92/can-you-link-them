@@ -38,6 +38,7 @@ Files in `apps/web/public/data`:
   The newest 2 packs are kept, so a player who is mid-download still finds their file.
 - The full link list (`pipeline/raw/season-links.json.gz`) and the reports in `pipeline/review` are committed too.
 - Players who appeared but aren't in API-Football's lists are added from `pipeline/raw/missing-players.json`. Each club season there was checked on Wikipedia (1+ appearance for the first team).
+- Players whose name or birth date is wrong in the Wikidata list (Joaquín was "elpisha") are corrected in `pipeline/raw/right-players.json`, so their API-Football record can be matched.
 - Raw API answers are never committed. They sit only in the GitHub Actions cache.
 - Played puzzles stay as they are. New days are added at the end, and an upcoming day is swapped only if new data
   breaks it.

@@ -19,7 +19,7 @@ import {
   seasonLinks,
   swapDayMonth,
 } from "./season";
-import type { MissingPlayer, WrongClub } from "./season";
+import type { MissingPlayer, RightPlayer, WrongClub } from "./season";
 
 const fx = (league: number, season: number, date: string, home: number, away: number) => ({
   fixture: { date },
@@ -495,6 +495,12 @@ describe("giveToRightPlayer", () => {
     expect(seasons.get("Q2")).toEqual(new Set(["1|2020"]));
     expect(giveToRightPlayer(new Map(), new Map(), [araujo])).toBe(0);
   });
+  it("skips a player who only needed the right name or birth date", () => {
+    const seasons = new Map([["Q2", new Set(["1|2020"])]]);
+    const joaquin = { id: "Q294204", name: "Joaquín", birth: "1981-07-21" };
+    expect(giveToRightPlayer(seasons, new Map(), [joaquin])).toBe(0);
+    expect(seasons).toEqual(new Map([["Q2", new Set(["1|2020"])]]));
+  });
 });
 
 describe("dropWrongClubs", () => {
@@ -615,6 +621,49 @@ describe("addMissingPlayers", () => {
       "Nobody (Q9): Blackburn 2010",
     ]);
     expect(seasons.size).toBe(0);
+  });
+});
+
+describe("raw/right-players.json", () => {
+  const right: (RightPlayer & { sitelinks: number })[] = JSON.parse(
+    readFileSync(new URL("../../raw/right-players.json", import.meta.url), "utf8"),
+  );
+  it("has each player once, with a name, a full birth date and a fame count", () => {
+    expect(new Set(right.map((p) => p.id)).size).toBe(right.length);
+    for (const p of right) {
+      expect(p.id).toMatch(/^Q\d+$/);
+      expect(p.name.trim()).toBeTruthy();
+      expect(p.birth).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(p.sitelinks).toBeGreaterThanOrEqual(5);
+    }
+  });
+  it("lets Joaquín and Ibrahim Sangaré be found in the squad lists", () => {
+    const af = (id: number, name: string, firstname: string, lastname: string, birth: string) => ({
+      id,
+      name,
+      firstname,
+      lastname,
+      birth,
+    });
+    const squads = [
+      {
+        teamId: 543,
+        season: 2018,
+        players: [af(1, "Joaquín", "Joaquín", "Sánchez Rodríguez", "1981-07-21")],
+      },
+      {
+        teamId: 65,
+        season: 2023,
+        players: [af(2, "I. Sangaré", "Ibrahim", "Sangaré", "1997-12-02")],
+      },
+    ];
+    const { seasons } = memberships(squads, right);
+    expect(seasons).toEqual(
+      new Map([
+        ["Q294204", new Set(["543|2018"])],
+        ["Q27832634", new Set(["65|2023"])],
+      ]),
+    );
   });
 });
 

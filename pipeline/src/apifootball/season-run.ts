@@ -65,7 +65,7 @@ interface ProfileRow {
 async function main() {
   const api = ApiFootball.fromEnv(CACHE);
   // Wikidata's player list: ids, names, birth dates and fame (Wikipedia language count).
-  // Players it lacks, or has with a wrong birth date, come from raw/right-players.json.
+  // Players it lacks, or has with a wrong name or birth date, come from raw/right-players.json.
   const right = JSON.parse(readFileSync("raw/right-players.json", "utf8")) as (RawPlayer &
     RightPlayer)[];
   const fixed = new Set(right.map((p) => p.id));
